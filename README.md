@@ -1,6 +1,6 @@
 # Indian 2D Cartoon Story Generator
 
-**Development milestone 0.4.6 — school/temple character acting and wildlife motion. 59 ready asset IDs. Not production-ready V1.0.0.**
+**Development milestone 0.4.7 — mythology, royalty and devotional asset expansion. 91 ready asset IDs. Not production-ready V1.0.0.**
 
 Original painted environments and flat cartoon sprites. CPU/Pillow/FFmpeg, no paid API and no 3D models. Eight environments, nine human characters, nine animals/birds and six prop assets. Farmer has idle, gesture and stride poses. V0.3.0 adds original-art layered 2D pose rigs, independent limbs and two-bone IK, timed character interactions, and an exact-audio reuse mode. The V0.2.0 mesh remains as a fallback for bird and idle animals. This is a partial 2D skeletal/cutout rig; it is not multi-view or phoneme-level lip sync.
 
@@ -297,3 +297,21 @@ python render.py scripts/school-forest-temple-acting-dialogue.json --voice auto 
 ```
 
 CI exercises the new dialogue script with the unchanged native Indic-TTS CPU settings and runs the original human, domestic animal and prop quality gates in addition to the new expansion rig gate. Previous V0.4.5 is preserved at `ea8d34592c5e74acc8df2dd147b03d4ad59eb32b`. Total assets remain 59/396; this release makes 12 existing actors animated rather than adding art.
+
+
+## V0.4.7 — Mythology, royalty and devotional artwork
+
+32 reviewed original 2D files are now installed: 8 painted backgrounds (royal palace, court, temple garbhagriha, gurukul ashram, heavenly realm, dusk river ghat, empty Jagannath shrine altar and royal garden); 6 historic/royal people (king, queen, prince, princess, minister and sage); 12 devotional figures (Rama, Sita, Krishna, Hanuman, Shiva, Ganesha, Jagannath, Balabhadra, Subhadra, Vishnu, Lakshmi and Parvati); and 6 props (diya, puja thali, kalash, conch, flute and scripture book).
+
+The catalog has 402 registered IDs (the original 396 plus six new story-specific extensions: the dedicated empty Jagannath shrine and five previously absent sacred items). **91 are render-ready, 311 remain planned**. There are no placeholders. All 32 assets have a reviewed raster SHA-256 fingerprint and source-sheet fingerprint; artwork is checked in and no image generation/API service is required during rendering. This is stylized original devotional art, not a claim of historical or temple-exact reproduction.
+
+The 18 new characters are approved for idle/neutral only. The human-form figures use gentle whole-sprite breathing; the Jagannath, Balabhadra and Subhadra images are fixed wooden icons, without breathing, and the original orientation of the 12 devotional figures is locked (no mirrored attributes). No hand grips, articulated movement, or character dialogue have been registered for these new sprites. Existing animated priest and other original rigs can still speak and move. The new props are static; a diya flame is painted into its artwork, not animated. Existing V0.4.6 art, rig behavior, voice settings and prior story files are preserved.
+
+```bash
+python asset_registry.py stats
+python asset_registry.py preflight scripts/mythology-devotional-showcase.json
+python render.py scripts/mythology-devotional-showcase.json --silent --output output/mythology-preview.mp4
+python render.py scripts/mythology-devotional-dialogue.json --voice auto --output output/mythology-story.mp4
+```
+
+The ten-scene dialogue demo is an explicitly fictional devotional story interspersed with illustrative tableaux. It uses narration and an existing approved priest character for spoken dialogue, not unsupported deity mouth motion. To stage an original production sheet use `python tools/import_mythology_pack.py PACK SOURCE.png`. It validates the grid/alpha and refuses overwriting installed or approved files; manual review is mandatory. Previous V0.4.6 remains at `476638019c21c5df3e1f1e436b91f953c611246b`.

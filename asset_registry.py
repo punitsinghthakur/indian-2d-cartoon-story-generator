@@ -27,6 +27,10 @@ EXPRESSIONS={"neutral","happy","sad","angry","shocked","crying","thinking","scar
 # Grip anchor on source prop PNG: center of the raised bucket handle.
 HAND_PROPS={"prop_bucket_well":(.50,.035)}
 HAND_PROP_SHA256={"prop_bucket_well":"914e7782b6bbf8391d62f7ca5e2e37a08fca239f756c1750d823d4b546e0daee"}
+FIXED_DEVOTIONAL_ICONS={"char_lord_jagannath","char_lord_balabhadra","char_goddess_subhadra"}
+# Preserve original orientation of devotional art: a mirror would swap
+# traditional attributes (held conch/chakra, bow, trident, tilak, etc.).
+DEVOTIONAL_ORIENTATION_LOCKED=FIXED_DEVOTIONAL_ICONS|{"char_lord_ram","char_goddess_sita","char_lord_krishna","char_lord_hanuman","char_lord_shiva","char_lord_ganesha","char_lord_vishnu","char_goddess_lakshmi","char_goddess_parvati"}
 LEGACY_ACTORS={"farmer","woman","elder","calf","cow","pigeon"}
 PROCEDURAL_EFFECTS={"vfx_rain","vfx_snow","vfx_heavy_fog_scroll","vfx_lightning_flash","vfx_vignette_dark"}
 TIME_OF_DAY={"day","evening","night"}
@@ -113,6 +117,8 @@ class AssetRegistry:
                     raise ValueError(f"{i}: invalid expressions")
                 if mode=="static" and (set(a["actions"])!={"idle"} or set(a["expressions"])!={"neutral"}):
                     raise ValueError(f"{i}: static actors support idle/neutral only; implement rig first")
+            if i in FIXED_DEVOTIONAL_ICONS and a.get("status")=="approved" and (mode!="static" or a.get("idle_motion") is not None or a.get("rig_profile")!="fixed_devotional_icon"):
+                raise ValueError(f"{i}: devotional statue/icon must stay fixed")
             if "idle_motion" in a and (a["idle_motion"]!="breathing" or kind not in ACTOR_TYPES or mode!="static"):
                 raise ValueError(f"{i}: unsupported whole-cutout idle motion")
             if a.get("gender") not in (None,"male","female"):raise ValueError(f"{i}: invalid voice gender")
@@ -323,6 +329,8 @@ class AssetRegistry:
                 where=f"{loc}.actors[{j}]"
                 if not isinstance(a,dict):issue("invalid_schema",where,"Actor must be an object");continue
                 ent=need(a.get("asset"),ACTOR_TYPES,where,a.get("action","idle"),a.get("expression","neutral"))
+                if ent and ent["id"] in DEVOTIONAL_ORIENTATION_LOCKED and a.get("facing","right")!="right":
+                    issue("invalid_placement",where,"Devotional art has a locked original orientation; use the registered view",ent["id"])
                 if ent and ent["renderer"] in {"static","domestic_rig","wild_rig"}:
                     if ent["renderer"]=="static" and a.get("end_x",a.get("x"))!=a.get("x"):issue("unsupported_action",where,"Static actor cannot translate as a walking rig",ent["id"])
                     actor_id=a.get("id",a.get("asset"))

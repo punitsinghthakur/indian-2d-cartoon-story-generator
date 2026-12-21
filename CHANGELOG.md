@@ -1,4 +1,8 @@
 # Changelog
+## V0.4.7 — Mythology, royalty and devotional asset expansion
+- Install 32 distinct reviewed original 2D files: 8 environments, 18 characters/devotional figures, 6 ritual props. Add six missing domain-specific catalog IDs; coverage is 91/402, versus 59/396.
+- Source-sheet and reviewed raster hashes, strict non-overwriting sheet importer, fixed Jagannath/Balabhadra/Subhadra icons and original orientation protection for all 12 devotional figures. New characters are idle-only; no false grip/acting claims.
+- Ten-scene visual showcase and original fictional Hindi devotional story, with unchanged Indic-TTS defaults and old rigs. Prior release: `476638019c21c5df3e1f1e436b91f953c611246b`.
 ## V0.4.6 — School/temple character acting and wildlife motion
 - Six original V0.4.5 characters receive individually measured continuous two-arm/leg/head mesh profiles, bounded walking, nod/gesture/talk, amplitude-linked mouth motion and selected expressions. No garment cutout holes or unmeasured grip/pose claims.
 - Five wildlife sprites receive bounded measured gait; the seated rabbit receives a stationary hop and ear twitch. Original artwork and audio settings are unchanged.

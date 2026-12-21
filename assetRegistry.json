@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "project_version": "0.4.6",
+  "project_version": "0.4.7",
   "source": "Master Cartoon & Horror Asset Registry (Mega Expanded), plus project extensions",
   "style": "Original Indian 2D story cartoon, painterly colorful backgrounds, clean outlined flat characters, no 3D, no existing copyrighted characters or art.",
   "assets": [
@@ -596,9 +596,13 @@
       "group": "palace_myth",
       "description": "विशाल राजमहल का बाहरी दृश्य, बाग-बगीचे",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "background",
-      "file": "backgrounds/palace_myth/bg_royal_palace_exterior.jpg"
+      "file": "backgrounds/palace_myth/bg_royal_palace_exterior.jpg",
+      "art_sha256": "89f1867744a4240017d13b85e4810ec07179ae8556fc27e01c360bbc05d464c8",
+      "art_batch": "v0.4.7-mythology-locations-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "e32957defae0ba3727de9e810a6ede688f13b31aac069d5fcbc525180a3075bb"
     },
     {
       "id": "bg_royal_court",
@@ -606,9 +610,13 @@
       "group": "palace_myth",
       "description": "राजा का दरबार, सिंहासन, स्तंभ",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "background",
-      "file": "backgrounds/palace_myth/bg_royal_court.jpg"
+      "file": "backgrounds/palace_myth/bg_royal_court.jpg",
+      "art_sha256": "d49134b077e2a8866251787ca35db41aa006d82d38f416278695f1a4e63cdc65",
+      "art_batch": "v0.4.7-mythology-locations-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "e32957defae0ba3727de9e810a6ede688f13b31aac069d5fcbc525180a3075bb"
     },
     {
       "id": "bg_royal_bedroom",
@@ -626,9 +634,13 @@
       "group": "palace_myth",
       "description": "महल का शाही उपवन/बगीचा और फव्वारा",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "background",
-      "file": "backgrounds/palace_myth/bg_royal_garden.jpg"
+      "file": "backgrounds/palace_myth/bg_royal_garden.jpg",
+      "art_sha256": "a0c82c75c67393f0dc5510ba2bd9db2aa2d71e51ef73d6bf1b7db99d6f554abb",
+      "art_batch": "v0.4.7-mythology-extra_locations-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "dd00badda0750870d74baa9ad272833dd81934a0e49626da029ac33827b30aac"
     },
     {
       "id": "bg_royal_dungeon",
@@ -679,9 +691,13 @@
       "group": "palace_myth",
       "description": "मंदिर के अंदर मूर्ति के सामने का दृश्य",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "background",
-      "file": "backgrounds/palace_myth/bg_temple_garbhagriha.jpg"
+      "file": "backgrounds/palace_myth/bg_temple_garbhagriha.jpg",
+      "art_sha256": "c048a91b0d48b1127fe630f5c83fc53e350cc5f1f8de14e1a20a0e7d55c5468d",
+      "art_batch": "v0.4.7-mythology-locations-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "e32957defae0ba3727de9e810a6ede688f13b31aac069d5fcbc525180a3075bb"
     },
     {
       "id": "bg_gurukul_ashram",
@@ -689,9 +705,13 @@
       "group": "palace_myth",
       "description": "ऋषि का आश्रम, कुटिया, यज्ञ वेदी",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "background",
-      "file": "backgrounds/palace_myth/bg_gurukul_ashram.jpg"
+      "file": "backgrounds/palace_myth/bg_gurukul_ashram.jpg",
+      "art_sha256": "5654e566d976bcabeb8604737da92f1ba8560fe5f5b1eb1d548c70359f94f23b",
+      "art_batch": "v0.4.7-mythology-locations-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "e32957defae0ba3727de9e810a6ede688f13b31aac069d5fcbc525180a3075bb"
     },
     {
       "id": "bg_river_ghat_aarti",
@@ -699,9 +719,13 @@
       "group": "palace_myth",
       "description": "पवित्र नदी का घाट, दीये और आरती",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "background",
-      "file": "backgrounds/palace_myth/bg_river_ghat_aarti.jpg"
+      "file": "backgrounds/palace_myth/bg_river_ghat_aarti.jpg",
+      "art_sha256": "e2e556d563dc7205a5f0c8de7f44635dd35e5eb192275b996786e94536db5e56",
+      "art_batch": "v0.4.7-mythology-extra_locations-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "dd00badda0750870d74baa9ad272833dd81934a0e49626da029ac33827b30aac"
     },
     {
       "id": "bg_heaven_swarg",
@@ -709,9 +733,13 @@
       "group": "palace_myth",
       "description": "बादलों के ऊपर स्वर्गलोक, सुनहरे महल",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "background",
-      "file": "backgrounds/palace_myth/bg_heaven_swarg.jpg"
+      "file": "backgrounds/palace_myth/bg_heaven_swarg.jpg",
+      "art_sha256": "cafbd73dc4d26af819073f20f84036702ab9adc12731fc2be0233ab20cc2bd5f",
+      "art_batch": "v0.4.7-mythology-extra_locations-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "dd00badda0750870d74baa9ad272833dd81934a0e49626da029ac33827b30aac"
     },
     {
       "id": "bg_magical_forest",
@@ -1939,16 +1967,22 @@
       "group": "myth_fantasy",
       "description": "राजा (मुकुट, शाही वस्त्र)",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/myth_fantasy/char_king.png",
-      "rig_profile": "humanoid",
+      "rig_profile": "unrigged_original_art",
       "actions": [
         "idle"
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_sha256": "d66dba5229703b776cd2bc59d94905b8a1472adb42558e631b44098a7024e815",
+      "art_batch": "v0.4.7-mythology-royalty-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "ade12d87735fa536402ecaef6bafc513921770bf40bde5c360c20d99e6ebd47a",
+      "gender": "male",
+      "idle_motion": "breathing"
     },
     {
       "id": "char_queen",
@@ -1956,17 +1990,22 @@
       "group": "myth_fantasy",
       "description": "रानी",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/myth_fantasy/char_queen.png",
-      "rig_profile": "humanoid",
+      "rig_profile": "unrigged_original_art",
       "actions": [
         "idle"
       ],
       "expressions": [
         "neutral"
       ],
-      "gender": "female"
+      "gender": "female",
+      "art_sha256": "92a73900f3b59674abacd9419eca5f6bee63612fac8dea0d55d9acdfcb1cedd9",
+      "art_batch": "v0.4.7-mythology-royalty-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "ade12d87735fa536402ecaef6bafc513921770bf40bde5c360c20d99e6ebd47a",
+      "idle_motion": "breathing"
     },
     {
       "id": "char_prince",
@@ -1974,16 +2013,22 @@
       "group": "myth_fantasy",
       "description": "राजकुमार और राजकुमारी",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/myth_fantasy/char_prince.png",
-      "rig_profile": "humanoid",
+      "rig_profile": "unrigged_original_art",
       "actions": [
         "idle"
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_sha256": "27b075ea7244f96f2cc9caaaa8e9eee29ca5925b4074b588363bbd0f9fe4a782",
+      "art_batch": "v0.4.7-mythology-royalty-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "ade12d87735fa536402ecaef6bafc513921770bf40bde5c360c20d99e6ebd47a",
+      "gender": "male",
+      "idle_motion": "breathing"
     },
     {
       "id": "char_princess",
@@ -1991,17 +2036,22 @@
       "group": "myth_fantasy",
       "description": "राजकुमार और राजकुमारी",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/myth_fantasy/char_princess.png",
-      "rig_profile": "humanoid",
+      "rig_profile": "unrigged_original_art",
       "actions": [
         "idle"
       ],
       "expressions": [
         "neutral"
       ],
-      "gender": "female"
+      "gender": "female",
+      "art_sha256": "743ebb3e553662d800ecd9409dfff9c71351e47dee7266efc98d6f40fd65f027",
+      "art_batch": "v0.4.7-mythology-royalty-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "ade12d87735fa536402ecaef6bafc513921770bf40bde5c360c20d99e6ebd47a",
+      "idle_motion": "breathing"
     },
     {
       "id": "char_minister",
@@ -2009,16 +2059,22 @@
       "group": "myth_fantasy",
       "description": "मंत्री/बीरबल जैसा बुद्धिमान पात्र",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/myth_fantasy/char_minister.png",
-      "rig_profile": "humanoid",
+      "rig_profile": "unrigged_original_art",
       "actions": [
         "idle"
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_sha256": "c6438b01622a46be74a8743f6ce85d6c8968803eeac52cb5213d638840c24522",
+      "art_batch": "v0.4.7-mythology-royalty-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "ade12d87735fa536402ecaef6bafc513921770bf40bde5c360c20d99e6ebd47a",
+      "gender": "male",
+      "idle_motion": "breathing"
     },
     {
       "id": "char_royal_soldier",
@@ -2078,16 +2134,22 @@
       "group": "myth_fantasy",
       "description": "ऋषि/मुनि (जटा, कमंडल, भगवा वस्त्र)",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/myth_fantasy/char_sage_rishi.png",
-      "rig_profile": "humanoid",
+      "rig_profile": "unrigged_original_art",
       "actions": [
         "idle"
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_sha256": "d64e451fa93a65a4b8750b9a60edfffe04c361e612dc438b165d79010ff99b0e",
+      "art_batch": "v0.4.7-mythology-royalty-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "ade12d87735fa536402ecaef6bafc513921770bf40bde5c360c20d99e6ebd47a",
+      "gender": "male",
+      "idle_motion": "breathing"
     },
     {
       "id": "char_pandit_pujari",
@@ -4350,9 +4412,13 @@
       "group": "general",
       "description": "musical flute",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
-      "file": "props/general/prop_musical_flute.png"
+      "file": "props/general/prop_musical_flute.png",
+      "art_sha256": "4d03f32fb41b171cfd1d022bee3637cfd97743cfee1fa1bb3efa237fc34f26a3",
+      "art_batch": "v0.4.7-mythology-ritualprops-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "29e6c17a383dbe7486478376ad336fcdbd30b4d9da50ad264cb2e84d4e8ab80b"
     },
     {
       "id": "prop_cricket_bat_ball",
@@ -5086,16 +5152,22 @@
       "group": "myth_fantasy",
       "description": "भगवान श्रीराम, सम्मानजनक स्वतंत्र 2D डिज़ाइन",
       "source": "extension",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/myth_fantasy/char_lord_ram.png",
-      "rig_profile": "humanoid",
+      "rig_profile": "unrigged_original_art",
       "actions": [
         "idle"
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_sha256": "58cdbdadee5e930a50336e2996b604727a08c8b739ff71cb6f5e006fc1486781",
+      "art_batch": "v0.4.7-mythology-deities-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "6e6c5d814751cff54e8168aa8c593638db7597a75fed242680561cb83473173a",
+      "gender": "male",
+      "idle_motion": "breathing"
     },
     {
       "id": "char_lord_krishna",
@@ -5103,16 +5175,22 @@
       "group": "myth_fantasy",
       "description": "भगवान श्रीकृष्ण, मोरपंख और बांसुरी",
       "source": "extension",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/myth_fantasy/char_lord_krishna.png",
-      "rig_profile": "humanoid",
+      "rig_profile": "unrigged_original_art",
       "actions": [
         "idle"
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_sha256": "2f2e06ef818c935811427237766b19fa94d13db9edb8a3fd9074dd24f8fccf15",
+      "art_batch": "v0.4.7-mythology-deities-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "6e6c5d814751cff54e8168aa8c593638db7597a75fed242680561cb83473173a",
+      "gender": "male",
+      "idle_motion": "breathing"
     },
     {
       "id": "char_lord_shiva",
@@ -5120,16 +5198,22 @@
       "group": "myth_fantasy",
       "description": "भगवान शिव, जटाएँ और त्रिशूल",
       "source": "extension",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/myth_fantasy/char_lord_shiva.png",
-      "rig_profile": "humanoid",
+      "rig_profile": "unrigged_original_art",
       "actions": [
         "idle"
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_sha256": "5c36ded3415fa18dfae53c75552d24aabe45d695581cc533b123eda09717b410",
+      "art_batch": "v0.4.7-mythology-deities-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "6e6c5d814751cff54e8168aa8c593638db7597a75fed242680561cb83473173a",
+      "gender": "male",
+      "idle_motion": "breathing"
     },
     {
       "id": "char_lord_ganesha",
@@ -5137,16 +5221,22 @@
       "group": "myth_fantasy",
       "description": "भगवान गणेश, गजमुख",
       "source": "extension",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/myth_fantasy/char_lord_ganesha.png",
-      "rig_profile": "humanoid",
+      "rig_profile": "unrigged_original_art",
       "actions": [
         "idle"
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_sha256": "749d0374794e5cb683e3ca7bac5cc229fb04a4b6138900e14f8517739d9c3342",
+      "art_batch": "v0.4.7-mythology-deities-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "6e6c5d814751cff54e8168aa8c593638db7597a75fed242680561cb83473173a",
+      "gender": "male",
+      "idle_motion": "breathing"
     },
     {
       "id": "char_lord_vishnu",
@@ -5154,16 +5244,22 @@
       "group": "myth_fantasy",
       "description": "भगवान विष्णु, सम्मानजनक 2D डिज़ाइन",
       "source": "extension",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/myth_fantasy/char_lord_vishnu.png",
-      "rig_profile": "humanoid",
+      "rig_profile": "unrigged_original_art",
       "actions": [
         "idle"
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_sha256": "a319071cd0f5a6dacd77802c7408588479e403e3c6d48f0ecdf29636fc80b519",
+      "art_batch": "v0.4.7-mythology-devotional-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "5a14470b5841d8b8ea9c9413f37d98c633d8de72437c98e03927716d7abe5624",
+      "gender": "male",
+      "idle_motion": "breathing"
     },
     {
       "id": "char_lord_hanuman",
@@ -5171,16 +5267,22 @@
       "group": "myth_fantasy",
       "description": "भगवान हनुमान, वानर मुख और गदा",
       "source": "extension",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/myth_fantasy/char_lord_hanuman.png",
-      "rig_profile": "humanoid",
+      "rig_profile": "unrigged_original_art",
       "actions": [
         "idle"
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_sha256": "6e9f3124678983a89b28a2ce080e440c7057c1a3df8937f671d445db765b9fa1",
+      "art_batch": "v0.4.7-mythology-deities-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "6e6c5d814751cff54e8168aa8c593638db7597a75fed242680561cb83473173a",
+      "gender": "male",
+      "idle_motion": "breathing"
     },
     {
       "id": "char_goddess_sita",
@@ -5188,17 +5290,22 @@
       "group": "myth_fantasy",
       "description": "माता सीता",
       "source": "extension",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/myth_fantasy/char_goddess_sita.png",
-      "rig_profile": "humanoid",
+      "rig_profile": "unrigged_original_art",
       "actions": [
         "idle"
       ],
       "expressions": [
         "neutral"
       ],
-      "gender": "female"
+      "gender": "female",
+      "art_sha256": "04627770905fb552547eb7e75736ae9d7415bcd8492457f315f0bfca7e43ecbf",
+      "art_batch": "v0.4.7-mythology-deities-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "6e6c5d814751cff54e8168aa8c593638db7597a75fed242680561cb83473173a",
+      "idle_motion": "breathing"
     },
     {
       "id": "char_goddess_parvati",
@@ -5206,17 +5313,22 @@
       "group": "myth_fantasy",
       "description": "माता पार्वती",
       "source": "extension",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/myth_fantasy/char_goddess_parvati.png",
-      "rig_profile": "humanoid",
+      "rig_profile": "unrigged_original_art",
       "actions": [
         "idle"
       ],
       "expressions": [
         "neutral"
       ],
-      "gender": "female"
+      "gender": "female",
+      "art_sha256": "9bc1fcfda304fec9a3f63984664c5ceb5eda4b96eed4523cc90feed8afce584e",
+      "art_batch": "v0.4.7-mythology-devotional-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "5a14470b5841d8b8ea9c9413f37d98c633d8de72437c98e03927716d7abe5624",
+      "idle_motion": "breathing"
     },
     {
       "id": "char_goddess_lakshmi",
@@ -5224,17 +5336,22 @@
       "group": "myth_fantasy",
       "description": "माता लक्ष्मी",
       "source": "extension",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/myth_fantasy/char_goddess_lakshmi.png",
-      "rig_profile": "humanoid",
+      "rig_profile": "unrigged_original_art",
       "actions": [
         "idle"
       ],
       "expressions": [
         "neutral"
       ],
-      "gender": "female"
+      "gender": "female",
+      "art_sha256": "c7b3ed1a27f758543c41d43e2ac3108e38df13af8e98509e2630b5fa3e7e84ec",
+      "art_batch": "v0.4.7-mythology-devotional-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "5a14470b5841d8b8ea9c9413f37d98c633d8de72437c98e03927716d7abe5624",
+      "idle_motion": "breathing"
     },
     {
       "id": "char_lord_jagannath",
@@ -5242,16 +5359,21 @@
       "group": "myth_fantasy",
       "description": "श्री जगन्नाथ जी",
       "source": "extension",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/myth_fantasy/char_lord_jagannath.png",
-      "rig_profile": "humanoid",
+      "rig_profile": "fixed_devotional_icon",
       "actions": [
         "idle"
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_sha256": "25278d1fbf9f29b37a4ab177e88e4009d31b8dbfce1aceff992260b213131557",
+      "art_batch": "v0.4.7-mythology-devotional-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "5a14470b5841d8b8ea9c9413f37d98c633d8de72437c98e03927716d7abe5624",
+      "gender": "male"
     },
     {
       "id": "char_lord_balabhadra",
@@ -5259,16 +5381,21 @@
       "group": "myth_fantasy",
       "description": "बलभद्र जी",
       "source": "extension",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/myth_fantasy/char_lord_balabhadra.png",
-      "rig_profile": "humanoid",
+      "rig_profile": "fixed_devotional_icon",
       "actions": [
         "idle"
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_sha256": "0854fd9c976f1df3080d25232603e5c82e16316fe66a2fa3c8abec8529b6592d",
+      "art_batch": "v0.4.7-mythology-devotional-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "5a14470b5841d8b8ea9c9413f37d98c633d8de72437c98e03927716d7abe5624",
+      "gender": "male"
     },
     {
       "id": "char_goddess_subhadra",
@@ -5276,17 +5403,21 @@
       "group": "myth_fantasy",
       "description": "देवी सुभद्रा",
       "source": "extension",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/myth_fantasy/char_goddess_subhadra.png",
-      "rig_profile": "humanoid",
+      "rig_profile": "fixed_devotional_icon",
       "actions": [
         "idle"
       ],
       "expressions": [
         "neutral"
       ],
-      "gender": "female"
+      "gender": "female",
+      "art_sha256": "5ad6203220ffbeb21eff223fe36f1b64ef1b352b61e150598044b3da646ecd65",
+      "art_batch": "v0.4.7-mythology-devotional-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "5a14470b5841d8b8ea9c9413f37d98c633d8de72437c98e03927716d7abe5624"
     },
     {
       "id": "char_narada",
@@ -5562,6 +5693,90 @@
       "status": "planned",
       "renderer": "static",
       "file": "props/general/prop_cricket_ball.png"
+    },
+    {
+      "id": "bg_jagannath_sanctum",
+      "type": "background",
+      "group": "palace_myth",
+      "description": "श्री जगन्नाथ, बलभद्र और सुभद्रा के लिए खाली गरिमामय मंदिर वेदी, पूजा के दृश्य",
+      "source": "extension",
+      "status": "approved",
+      "renderer": "background",
+      "file": "backgrounds/palace_myth/bg_jagannath_sanctum.jpg",
+      "art_sha256": "59a4d61f2b717f61daa9cca3b6a1f4a491b8c247887234b4b25a64b440888673",
+      "art_batch": "v0.4.7-mythology-extra_locations-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "dd00badda0750870d74baa9ad272833dd81934a0e49626da029ac33827b30aac"
+    },
+    {
+      "id": "prop_clay_diya",
+      "type": "prop",
+      "group": "religious",
+      "description": "मिट्टी का जलता हुआ दीपक",
+      "source": "extension",
+      "status": "approved",
+      "renderer": "static",
+      "file": "props/religious/prop_clay_diya.png",
+      "art_sha256": "a8497670b5b46741257068b72f51ae10d36755c6fe4736919c03ac76ff968dfa",
+      "art_batch": "v0.4.7-mythology-ritualprops-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "29e6c17a383dbe7486478376ad336fcdbd30b4d9da50ad264cb2e84d4e8ab80b"
+    },
+    {
+      "id": "prop_puja_thali",
+      "type": "prop",
+      "group": "religious",
+      "description": "पीतल की पूजा थाली, दीपक, कुमकुम, पुष्प",
+      "source": "extension",
+      "status": "approved",
+      "renderer": "static",
+      "file": "props/religious/prop_puja_thali.png",
+      "art_sha256": "2545d8fc5dc14aebd854b4d884b6d9a1459865604ac5dee13fa65d7815551e8b",
+      "art_batch": "v0.4.7-mythology-ritualprops-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "29e6c17a383dbe7486478376ad336fcdbd30b4d9da50ad264cb2e84d4e8ab80b"
+    },
+    {
+      "id": "prop_kalash",
+      "type": "prop",
+      "group": "religious",
+      "description": "तांबे का कलश, नारियल और आम के पत्ते",
+      "source": "extension",
+      "status": "approved",
+      "renderer": "static",
+      "file": "props/religious/prop_kalash.png",
+      "art_sha256": "6ef346f0d52f7118c1499341d9e439a5dd5f6b1afbd80dced021cf84ab90646e",
+      "art_batch": "v0.4.7-mythology-ritualprops-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "29e6c17a383dbe7486478376ad336fcdbd30b4d9da50ad264cb2e84d4e8ab80b"
+    },
+    {
+      "id": "prop_conch_shankh",
+      "type": "prop",
+      "group": "religious",
+      "description": "सफ़ेद शंख",
+      "source": "extension",
+      "status": "approved",
+      "renderer": "static",
+      "file": "props/religious/prop_conch_shankh.png",
+      "art_sha256": "edeb3761fe46c392943f58e6c43ed805597f80dfc7b0599d593e9431a3931fb6",
+      "art_batch": "v0.4.7-mythology-ritualprops-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "29e6c17a383dbe7486478376ad336fcdbd30b4d9da50ad264cb2e84d4e8ab80b"
+    },
+    {
+      "id": "prop_scripture_book",
+      "type": "prop",
+      "group": "religious",
+      "description": "लाल कपड़े में बंधी धार्मिक पुस्तक, बिना लिखावट",
+      "source": "extension",
+      "status": "approved",
+      "renderer": "static",
+      "file": "props/religious/prop_scripture_book.png",
+      "art_sha256": "345516ba9c3c9ba5e806ddada0f97ac0290a6eaa203e733d9fd44071f52dabd3",
+      "art_batch": "v0.4.7-mythology-ritualprops-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "29e6c17a383dbe7486478376ad336fcdbd30b4d9da50ad264cb2e84d4e8ab80b"
     }
   ]
 }

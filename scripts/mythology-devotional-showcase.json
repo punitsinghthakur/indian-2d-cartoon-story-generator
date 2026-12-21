@@ -1,0 +1,400 @@
+{
+  "title": "Mythology & devotional asset showcase",
+  "version": "0.4.7",
+  "scenes": [
+    {
+      "background": "bg_royal_palace_exterior",
+      "duration": 4,
+      "camera": {
+        "zoom": 1.045,
+        "pan": 0.008
+      },
+      "actors": [
+        {
+          "asset": "char_king",
+          "action": "idle",
+          "x": 0.36,
+          "y": 0.88,
+          "height": 0.53,
+          "facing": "right"
+        },
+        {
+          "asset": "char_queen",
+          "action": "idle",
+          "x": 0.64,
+          "y": 0.89,
+          "height": 0.51,
+          "facing": "left"
+        }
+      ],
+      "props": [],
+      "speech": []
+    },
+    {
+      "background": "bg_royal_court",
+      "duration": 4,
+      "camera": {
+        "zoom": 1.045,
+        "pan": -0.012
+      },
+      "actors": [
+        {
+          "asset": "char_king",
+          "action": "idle",
+          "x": 0.32,
+          "y": 0.88,
+          "height": 0.48,
+          "facing": "right"
+        },
+        {
+          "asset": "char_minister",
+          "action": "idle",
+          "x": 0.56,
+          "y": 0.89,
+          "height": 0.48,
+          "facing": "left"
+        },
+        {
+          "asset": "char_prince",
+          "action": "idle",
+          "x": 0.77,
+          "y": 0.88,
+          "height": 0.45,
+          "facing": "left"
+        }
+      ],
+      "props": [],
+      "speech": []
+    },
+    {
+      "background": "bg_royal_garden",
+      "duration": 4,
+      "camera": {
+        "zoom": 1.045,
+        "pan": 0.008
+      },
+      "actors": [
+        {
+          "asset": "char_prince",
+          "action": "idle",
+          "x": 0.34,
+          "y": 0.89,
+          "height": 0.48,
+          "facing": "right"
+        },
+        {
+          "asset": "char_princess",
+          "action": "idle",
+          "x": 0.65,
+          "y": 0.89,
+          "height": 0.48,
+          "facing": "left"
+        }
+      ],
+      "props": [],
+      "speech": []
+    },
+    {
+      "background": "bg_gurukul_ashram",
+      "duration": 4,
+      "camera": {
+        "zoom": 1.045,
+        "pan": -0.009
+      },
+      "actors": [
+        {
+          "asset": "char_sage_rishi",
+          "action": "idle",
+          "x": 0.29,
+          "y": 0.89,
+          "height": 0.53,
+          "facing": "right"
+        },
+        {
+          "asset": "char_prince",
+          "action": "idle",
+          "x": 0.68,
+          "y": 0.89,
+          "height": 0.47,
+          "facing": "left"
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_table",
+          "x": 0.48,
+          "y": 0.92,
+          "height": 0.22,
+          "layer": "behind"
+        },
+        {
+          "asset": "prop_scripture_book",
+          "x": 0.45,
+          "y": 0.73,
+          "height": 0.09,
+          "layer": "front"
+        },
+        {
+          "asset": "prop_musical_flute",
+          "x": 0.54,
+          "y": 0.73,
+          "height": 0.035,
+          "layer": "front"
+        }
+      ],
+      "speech": []
+    },
+    {
+      "background": "bg_forest_clearing",
+      "duration": 4,
+      "camera": {
+        "zoom": 1.045,
+        "pan": 0.008
+      },
+      "actors": [
+        {
+          "asset": "char_lord_ram",
+          "action": "idle",
+          "x": 0.26,
+          "y": 0.87,
+          "height": 0.53,
+          "facing": "right"
+        },
+        {
+          "asset": "char_goddess_sita",
+          "action": "idle",
+          "x": 0.49,
+          "y": 0.86,
+          "height": 0.5,
+          "facing": "right"
+        },
+        {
+          "asset": "char_lord_hanuman",
+          "action": "idle",
+          "x": 0.76,
+          "y": 0.9,
+          "height": 0.51,
+          "facing": "right"
+        }
+      ],
+      "props": [],
+      "speech": []
+    },
+    {
+      "background": "bg_royal_garden",
+      "duration": 4,
+      "camera": {
+        "zoom": 1.075,
+        "pan": -0.016
+      },
+      "actors": [
+        {
+          "asset": "char_lord_krishna",
+          "action": "idle",
+          "x": 0.5,
+          "y": 0.89,
+          "height": 0.56,
+          "facing": "right"
+        },
+        {
+          "asset": "cow",
+          "action": "idle",
+          "x": 0.25,
+          "y": 0.84,
+          "height": 0.29,
+          "facing": "right"
+        },
+        {
+          "asset": "calf",
+          "action": "idle",
+          "x": 0.79,
+          "y": 0.88,
+          "height": 0.2,
+          "facing": "left"
+        }
+      ],
+      "props": [],
+      "speech": []
+    },
+    {
+      "background": "bg_temple_garbhagriha",
+      "duration": 4,
+      "camera": {
+        "zoom": 1.045,
+        "pan": 0.008
+      },
+      "actors": [
+        {
+          "asset": "char_lord_shiva",
+          "action": "idle",
+          "x": 0.28,
+          "y": 0.89,
+          "height": 0.55,
+          "facing": "right"
+        },
+        {
+          "asset": "char_goddess_parvati",
+          "action": "idle",
+          "x": 0.54,
+          "y": 0.88,
+          "height": 0.51,
+          "facing": "right"
+        },
+        {
+          "asset": "char_lord_ganesha",
+          "action": "idle",
+          "x": 0.77,
+          "y": 0.9,
+          "height": 0.43,
+          "facing": "right"
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_clay_diya",
+          "x": 0.45,
+          "y": 0.93,
+          "height": 0.11,
+          "layer": "front"
+        }
+      ],
+      "speech": []
+    },
+    {
+      "background": "bg_heaven_swarg",
+      "duration": 4,
+      "camera": {
+        "zoom": 1.045,
+        "pan": 0.008
+      },
+      "actors": [
+        {
+          "asset": "char_lord_vishnu",
+          "action": "idle",
+          "x": 0.31,
+          "y": 0.88,
+          "height": 0.57,
+          "facing": "right"
+        },
+        {
+          "asset": "char_goddess_lakshmi",
+          "action": "idle",
+          "x": 0.68,
+          "y": 0.89,
+          "height": 0.52,
+          "facing": "right"
+        }
+      ],
+      "props": [],
+      "speech": []
+    },
+    {
+      "background": "bg_jagannath_sanctum",
+      "duration": 4,
+      "camera": {
+        "zoom": 1.035,
+        "pan": 0
+      },
+      "actors": [
+        {
+          "asset": "char_lord_balabhadra",
+          "action": "idle",
+          "x": 0.3,
+          "y": 0.535,
+          "height": 0.41,
+          "facing": "right"
+        },
+        {
+          "asset": "char_goddess_subhadra",
+          "action": "idle",
+          "x": 0.5,
+          "y": 0.535,
+          "height": 0.385,
+          "facing": "right"
+        },
+        {
+          "asset": "char_lord_jagannath",
+          "action": "idle",
+          "x": 0.7,
+          "y": 0.535,
+          "height": 0.41,
+          "facing": "right"
+        },
+        {
+          "asset": "char_pandit_pujari",
+          "action": "nod",
+          "x": 0.15,
+          "y": 0.93,
+          "height": 0.37,
+          "facing": "right"
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_puja_thali",
+          "x": 0.4,
+          "y": 0.92,
+          "height": 0.1,
+          "layer": "front"
+        },
+        {
+          "asset": "prop_kalash",
+          "x": 0.6,
+          "y": 0.91,
+          "height": 0.18,
+          "layer": "front"
+        }
+      ],
+      "speech": []
+    },
+    {
+      "background": "bg_river_ghat_aarti",
+      "duration": 4,
+      "camera": {
+        "zoom": 1.045,
+        "pan": -0.007
+      },
+      "actors": [
+        {
+          "asset": "char_pandit_pujari",
+          "action": "gesture",
+          "x": 0.5,
+          "y": 0.89,
+          "height": 0.52,
+          "facing": "right"
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_clay_diya",
+          "x": 0.31,
+          "y": 0.92,
+          "height": 0.095,
+          "layer": "front"
+        },
+        {
+          "asset": "prop_conch_shankh",
+          "x": 0.39,
+          "y": 0.93,
+          "height": 0.065,
+          "layer": "front"
+        },
+        {
+          "asset": "prop_puja_thali",
+          "x": 0.65,
+          "y": 0.93,
+          "height": 0.085,
+          "layer": "front"
+        },
+        {
+          "asset": "prop_kalash",
+          "x": 0.76,
+          "y": 0.91,
+          "height": 0.19,
+          "layer": "front"
+        }
+      ],
+      "speech": []
+    }
+  ]
+}

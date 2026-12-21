@@ -1,0 +1,48 @@
+name: Render 2D cartoon
+on:
+  workflow_dispatch:
+    inputs:
+      story:
+        description: JSON filename inside scripts
+        default: gaon-ki-neki.json
+        required: true
+      silent:
+        description: Visual-only render (no narration)
+        type: boolean
+        default: false
+  push:
+    paths:
+      - 'scripts/**'
+      - 'assets/**'
+      - 'render.py'
+      - 'tests/**'
+      - 'requirements.txt'
+      - '.github/workflows/render.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - name: Render
+        env:
+          STORY: ${{ inputs.story || 'gaon-ki-neki.json' }}
+          SILENT: ${{ inputs.silent || 'false' }}
+        run: |
+          [[ "$STORY" == *.json && "$STORY" != */* && "$STORY" != *..* ]] || exit 1
+          args=()
+          [[ "$SILENT" == true ]] && args+=(--silent)
+          python render.py "scripts/$STORY" --output output/cartoon.mp4 "${args[@]}"
+          ffprobe -v error -show_format -show_streams -of json output/cartoon.mp4 > output/qa.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: indian-cartoon-preview
+          path: output/

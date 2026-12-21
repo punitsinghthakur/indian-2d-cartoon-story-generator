@@ -1,0 +1,18 @@
+{
+  "title": "गाँव की नेकी",
+  "version": "0.1.0",
+  "scenes": [
+    {"background":"village","duration":15,"camera":{"zoom":1.08,"pan":0.03},
+     "actors":[{"asset":"farmer","action":"gesture","start":3,"x":0.35,"y":0.87,"height":0.51},{"asset":"woman","action":"nod","x":0.65,"y":0.87,"height":0.49,"facing":"left"}],
+     "speech":[{"start":0.5,"end":6,"text":"एक छोटे से गाँव में मोहन नाम का किसान रहता था।"},{"start":7,"end":14,"text":"एक दिन उसकी पत्नी ने कहा, आज खेत की ओर जाते समय किसी की मदद कर देना।"}]},
+    {"background":"path","duration":15,"camera":{"zoom":1.13,"pan":0.08},
+     "actors":[{"asset":"farmer","action":"walk","start":1,"x":0.18,"end_x":0.48,"move_seconds":8,"y":0.89,"height":0.49},{"asset":"calf","action":"idle","x":0.76,"y":0.86,"height":0.25,"facing":"left"},{"asset":"pigeon","action":"fly","x":0.12,"end_x":0.88,"move_seconds":11,"y":0.29,"height":0.085}],
+     "speech":[{"start":0.5,"end":7,"text":"मोहन रास्ते में चला। थोड़ी दूर उसे एक छोटा बछड़ा दिखाई दिया।"},{"start":8,"end":14,"text":"वह रुक गया और प्यार से बछड़े के पास पहुँचा।"}]},
+    {"background":"river","duration":15,"camera":{"zoom":1.1,"pan":-0.03},
+     "actors":[{"asset":"farmer","action":"gesture","start":4,"x":0.24,"y":0.86,"height":0.48},{"asset":"calf","action":"walk","x":0.50,"end_x":0.65,"start":6,"move_seconds":5,"y":0.87,"height":0.25},{"asset":"cow","action":"idle","x":0.81,"y":0.86,"height":0.38,"facing":"left"}],
+     "speech":[{"start":0.4,"end":6.5,"text":"नदी के किनारे बछड़े की माँ खड़ी थी। मोहन उसे वहीं ले आया।"},{"start":7.5,"end":14,"text":"बछड़ा अपनी माँ के पास पहुँचकर खुश हो गया। मोहन भी मुस्कुराया।"}]},
+    {"background":"well","duration":15,"camera":{"zoom":1.13,"pan":-0.06},
+     "actors":[{"asset":"elder","action":"nod","x":0.28,"y":0.86,"height":0.49},{"asset":"farmer","action":"gesture","x":0.51,"y":0.87,"height":0.5,"facing":"left"},{"asset":"woman","action":"idle","x":0.70,"y":0.85,"height":0.46,"facing":"left"}],
+     "speech":[{"start":0.5,"end":7,"text":"गाँव के बुजुर्ग ने मोहन से कहा, बेटा, नेकी के लिए धन की जरूरत नहीं।"},{"start":8,"end":14,"text":"सच्ची खुशी दूसरों की मदद करने से मिलती है।"}]}
+  ]
+}

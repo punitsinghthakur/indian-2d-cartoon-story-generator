@@ -1,0 +1,145 @@
+"""CPU-only 2D pose/sprite compositor. Coordinates are normalized to canvas."""
+import argparse, json, math, os, shutil, subprocess, tempfile, wave
+from functools import lru_cache
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageOps
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent
+ASSETS = ROOT / "assets"
+BACKGROUNDS = {"village", "path", "river", "well"}
+ACTORS = {"farmer", "woman", "elder", "cow", "calf", "pigeon"}
+ACTIONS = {"idle", "walk", "gesture", "talk", "nod", "fly"}
+RATE = 22050
+
+def read_story(path):
+    story = json.loads(Path(path).read_text(encoding="utf-8"))
+    scenes = story.get("scenes")
+    if not isinstance(scenes, list) or not scenes:
+        raise ValueError("scenes must be a nonempty array")
+    for s in scenes:
+        if s["background"] not in BACKGROUNDS or not 0 < s["duration"] <= 120:
+            raise ValueError("Unknown background or invalid duration")
+        for a in s.get("actors", []):
+            if a["asset"] not in ACTORS or a.get("action", "idle") not in ACTIONS:
+                raise ValueError("Unknown actor or action")
+            if not 0 < a["height"] <= 1 or not 0 <= a["x"] <= 1 or not 0 <= a["y"] <= 1:
+                raise ValueError("Actor positions/heights must be normalized")
+            if not 0 <= a.get("start", 0) <= s["duration"]:
+                raise ValueError("Actor start outside scene")
+            if not 0 <= a.get("end_x", a["x"]) <= 1:
+                raise ValueError("Actor end_x outside canvas")
+        for line in s.get("speech", []):
+            if not 0 <= line["start"] < line["end"] <= s["duration"] or not line.get("text", "").strip():
+                raise ValueError("Invalid speech interval or empty text")
+    return story
+
+@lru_cache(maxsize=32)
+def picture(name):
+    return Image.open(ASSETS / name).convert("RGBA")
+
+@lru_cache(maxsize=256)
+def pose(name, height, facing):
+    original = picture(name + ".png")
+    sprite = original.resize((round(original.width * height / original.height), height), Image.Resampling.LANCZOS)
+    return ImageOps.mirror(sprite) if facing == "left" else sprite
+
+def sample_actor(a, t, duration):
+    start = a.get("start", 0)
+    elapsed = max(0, t-start)
+    action = a.get("action", "idle") if t >= start else "idle"
+    progress = min(1, elapsed / max(.01, a.get("move_seconds", duration-start)))
+    moving = action in ("walk", "fly") and progress < 1
+    name = a["asset"]
+    if name == "farmer":
+        if action in ("gesture", "talk"): name = "farmer_gesture"
+        elif moving and int(elapsed*3) % 2: name = "farmer_walk"
+    x = a["x"] + (a.get("end_x", a["x"]) - a["x"]) * progress
+    bob = math.sin(elapsed*math.tau*2.2)*.006 if moving else math.sin(elapsed*2)*.0015
+    if action == "fly": bob += math.sin(elapsed*3)*.025
+    return name, x, bob, action
+
+def draw_frame(scene, t, width, height):
+    d=scene["duration"]
+    canvas=picture(scene["background"]+".jpg").resize((width,height), Image.Resampling.LANCZOS).copy()
+    actors=sorted(scene.get("actors",[]), key=lambda a:a["y"])
+    for a in actors:
+        name,x,bob,action=sample_actor(a,t,d)
+        hh=round(height*a["height"])
+        sprite=pose(name,hh,a.get("facing","right"))
+        if action=="nod": sprite=sprite.rotate(math.sin(t*3)*2, resample=Image.Resampling.BICUBIC)
+        # Draw a soft grounding shadow; flying birds have no ground shadow.
+        px=round(width*x); py=round(height*(a["y"]+bob))
+        if action!="fly":
+            shadow=Image.new("RGBA",canvas.size)
+            draw=ImageDraw.Draw(shadow)
+            sw=max(10,sprite.width*.34); sh=max(3,hh*.024)
+            draw.ellipse((px-sw,py-sh,px+sw,py+sh),fill=(42,33,18,70))
+            canvas=Image.alpha_composite(canvas,shadow)
+        canvas.alpha_composite(sprite,(px-sprite.width//2,py-sprite.height))
+    cam=scene.get("camera",{})
+    zoom=1+(cam.get("zoom",1)-1)*t/d
+    zoom=max(1, min(1.35, zoom))
+    cw,ch=width/zoom,height/zoom
+    cx=width*(.5+cam.get("pan",0)*t/d)
+    left=max(0,min(width-cw,cx-cw/2)); top=(height-ch)*.55
+    if zoom>1.0001:
+        canvas=canvas.crop((round(left),round(top),round(left+cw),round(top+ch))).resize((width,height),Image.Resampling.BICUBIC)
+    # Short dip-to-black at each cut.
+    fade=min(1,t/.22,(d-t)/.22)
+    if fade<1: canvas=Image.blend(Image.new("RGBA",canvas.size,"black"),canvas,max(0,fade))
+    return canvas.convert("RGB")
+
+def audio_for(story, out, silent, story_dir):
+    total=sum(s["duration"] for s in story["scenes"])
+    mix=np.zeros(round(total*RATE),dtype=np.float32); offset=0
+    for s in story["scenes"]:
+        for line in s.get("speech",[]):
+            if silent: continue
+            start=round((offset+line["start"])*RATE); length=round((line["end"]-line["start"])*RATE)
+            with tempfile.TemporaryDirectory() as td:
+                src=Path(td)/"voice.wav"
+                if line.get("audio"):
+                    src=(story_dir/line["audio"]).resolve()
+                    if not src.is_relative_to(story_dir.resolve()) or not src.is_file():
+                        raise ValueError("Invalid speech audio path")
+                else:
+                    if not shutil.which("espeak-ng"):
+                        raise RuntimeError("Install espeak-ng or provide recorded audio; --silent is visual-only")
+                    subprocess.run(["espeak-ng","-v","hi","-s",str(line.get("speed",145)),"-w",str(src),"--",line["text"]],check=True)
+                raw=subprocess.check_output(["ffmpeg","-v","error","-i",str(src),"-ar",str(RATE),"-ac","1","-f","s16le","-"])
+                data=np.frombuffer(raw,dtype="<i2").astype(np.float32)/32768
+                if len(data)>length:
+                    raise ValueError(f"Speech exceeds allotted time: {line['text']}")
+                mix[start:start+len(data)]+=data
+        offset+=s["duration"]
+    with wave.open(str(out),"wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE)
+        w.writeframes((np.clip(mix,-1,1)*32767).astype("<i2").tobytes())
+
+def render(story_path,output,width=1920,height=1080,fps=30,silent=False,work_width=960):
+    story=read_story(story_path)
+    output=Path(output); output.parent.mkdir(parents=True,exist_ok=True)
+    ww=min(work_width,width); wh=round(ww*height/width)
+    if width%2 or height%2 or fps<=0: raise ValueError("Dimensions must be even and fps positive")
+    with tempfile.TemporaryDirectory() as td:
+        wav=Path(td)/"sound.wav"; audio_for(story,wav,silent,Path(story_path).resolve().parent)
+        cmd=["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{ww}x{wh}","-r",str(fps),"-i","-","-i",str(wav),"-vf",f"scale={width}:{height}:flags=lanczos","-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p","-c:a","aac","-b:a","128k","-movflags","+faststart",str(output)]
+        proc=subprocess.Popen(cmd,stdin=subprocess.PIPE)
+        try:
+            for i,s in enumerate(story["scenes"]):
+                print(f"Rendering scene {i+1}: {s['background']}",flush=True)
+                for n in range(round(s["duration"]*fps)):
+                    proc.stdin.write(draw_frame(s,n/fps,ww,wh).tobytes())
+            proc.stdin.close()
+            if proc.wait()!=0: raise RuntimeError("FFmpeg failed")
+        except BaseException:
+            if proc.poll() is None: proc.kill()
+            proc.wait()
+            output.unlink(missing_ok=True)
+            raise
+    print(f"Created {output}",flush=True)
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(); p.add_argument("story",type=Path); p.add_argument("--output",type=Path,default=Path("output/preview.mp4")); p.add_argument("--width",type=int,default=1920); p.add_argument("--height",type=int,default=1080); p.add_argument("--fps",type=int,default=30); p.add_argument("--silent",action="store_true")
+    a=p.parse_args(); render(a.story,a.output,a.width,a.height,a.fps,a.silent)

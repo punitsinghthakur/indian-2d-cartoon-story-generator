@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "project_version": "0.4.0",
+  "project_version": "0.4.1",
   "source": "Master Cartoon & Horror Asset Registry (Mega Expanded), plus project extensions",
   "style": "Original Indian 2D story cartoon, painterly colorful backgrounds, clean outlined flat characters, no 3D, no existing copyrighted characters or art.",
   "assets": [
@@ -46,9 +46,11 @@
       "group": "rural",
       "description": "गाँव का हाट/बाज़ार, सब्ज़ी और फल के ठेले",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "background",
-      "file": "backgrounds/rural/bg_village_market.jpg"
+      "file": "backgrounds/rural/bg_village_market.jpg",
+      "art_batch": "v0.4.1-village-family-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile"
     },
     {
       "id": "bg_farm_field",
@@ -56,9 +58,11 @@
       "group": "rural",
       "description": "लहलहाते खेत, ट्रैक्टर, फसल",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "background",
-      "file": "backgrounds/rural/bg_farm_field.jpg"
+      "file": "backgrounds/rural/bg_farm_field.jpg",
+      "art_batch": "v0.4.1-village-family-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile"
     },
     {
       "id": "bg_farm_harvest_barn",
@@ -76,9 +80,11 @@
       "group": "rural",
       "description": "झोपड़ी के अंदर का दृश्य, चूल्हा, चारपाई",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "background",
-      "file": "backgrounds/rural/bg_hut_interior.jpg"
+      "file": "backgrounds/rural/bg_hut_interior.jpg",
+      "art_batch": "v0.4.1-village-family-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile"
     },
     {
       "id": "bg_pakka_house_veranda",
@@ -86,9 +92,11 @@
       "group": "rural",
       "description": "गाँव के पक्के घर का आंगन और बरामदा",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "background",
-      "file": "backgrounds/rural/bg_pakka_house_veranda.jpg"
+      "file": "backgrounds/rural/bg_pakka_house_veranda.jpg",
+      "art_batch": "v0.4.1-village-family-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile"
     },
     {
       "id": "bg_panchayat",
@@ -976,7 +984,7 @@
       "group": "family",
       "description": "छोटे बच्चे (6-10 साल, कैज़ुअल)",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/family/char_kid_boy.png",
       "rig_profile": "humanoid",
@@ -985,7 +993,10 @@
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_batch": "v0.4.1-village-family-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "idle_motion": "breathing"
     },
     {
       "id": "char_kid_girl",
@@ -993,7 +1004,7 @@
       "group": "family",
       "description": "छोटे बच्चे (6-10 साल, कैज़ुअल)",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/family/char_kid_girl.png",
       "rig_profile": "humanoid",
@@ -1003,7 +1014,10 @@
       "expressions": [
         "neutral"
       ],
-      "gender": "female"
+      "gender": "female",
+      "art_batch": "v0.4.1-village-family-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "idle_motion": "breathing"
     },
     {
       "id": "char_school_boy",
@@ -1098,7 +1112,7 @@
       "group": "family",
       "description": "पिता (शहरी और ग्रामीण)",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/family/char_father_village.png",
       "rig_profile": "humanoid",
@@ -1107,7 +1121,10 @@
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_batch": "v0.4.1-village-family-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "idle_motion": "breathing"
     },
     {
       "id": "char_mother_modern",
@@ -1205,7 +1222,7 @@
       "group": "family",
       "description": "दादीजी (साड़ी, सफेद बाल)",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/family/char_grandmother.png",
       "rig_profile": "humanoid",
@@ -1215,7 +1232,10 @@
       "expressions": [
         "neutral"
       ],
-      "gender": "female"
+      "gender": "female",
+      "art_batch": "v0.4.1-village-family-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "idle_motion": "breathing"
     },
     {
       "id": "char_bride_groom",
@@ -1309,7 +1329,7 @@
       "group": "villagers_prof",
       "description": "सब्ज़ी/फल बेचने वाला",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/villagers_prof/char_vegetable_seller.png",
       "rig_profile": "humanoid",
@@ -1318,7 +1338,10 @@
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_batch": "v0.4.1-village-family-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "idle_motion": "breathing"
     },
     {
       "id": "char_milkman",
@@ -1411,7 +1434,7 @@
       "group": "villagers_prof",
       "description": "शिक्षक/शिक्षिका",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/villagers_prof/char_teacher_female.png",
       "rig_profile": "humanoid",
@@ -1421,7 +1444,10 @@
       "expressions": [
         "neutral"
       ],
-      "gender": "female"
+      "gender": "female",
+      "art_batch": "v0.4.1-village-family-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "idle_motion": "breathing"
     },
     {
       "id": "char_doctor_male",
@@ -2376,7 +2402,7 @@
       "group": "domestic",
       "description": "dog",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "animals/domestic/ani_dog.png",
       "rig_profile": "species_specific",
@@ -2385,7 +2411,10 @@
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_batch": "v0.4.1-village-family-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "idle_motion": "breathing"
     },
     {
       "id": "ani_puppy",
@@ -2410,7 +2439,7 @@
       "group": "domestic",
       "description": "cat",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "animals/domestic/ani_cat.png",
       "rig_profile": "species_specific",
@@ -2419,7 +2448,10 @@
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_batch": "v0.4.1-village-family-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "idle_motion": "breathing"
     },
     {
       "id": "ani_kitten",
@@ -2498,7 +2530,7 @@
       "group": "domestic",
       "description": "buffalo",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "animals/domestic/ani_buffalo.png",
       "rig_profile": "species_specific",
@@ -2507,7 +2539,10 @@
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_batch": "v0.4.1-village-family-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "idle_motion": "breathing"
     },
     {
       "id": "ani_ox_bull",
@@ -2532,7 +2567,7 @@
       "group": "domestic",
       "description": "goat",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "animals/domestic/ani_goat.png",
       "rig_profile": "species_specific",
@@ -2541,7 +2576,10 @@
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_batch": "v0.4.1-village-family-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "idle_motion": "breathing"
     },
     {
       "id": "ani_sheep",
@@ -2549,7 +2587,7 @@
       "group": "domestic",
       "description": "sheep",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "animals/domestic/ani_sheep.png",
       "rig_profile": "species_specific",
@@ -2558,7 +2596,10 @@
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_batch": "v0.4.1-village-family-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "idle_motion": "breathing"
     },
     {
       "id": "ani_horse",
@@ -2583,7 +2624,7 @@
       "group": "domestic",
       "description": "donkey",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "animals/domestic/ani_donkey.png",
       "rig_profile": "species_specific",
@@ -2592,7 +2633,10 @@
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_batch": "v0.4.1-village-family-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "idle_motion": "breathing"
     },
     {
       "id": "ani_camel",
@@ -3967,9 +4011,11 @@
       "group": "general",
       "description": "matka",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
-      "file": "props/general/prop_matka.png"
+      "file": "props/general/prop_matka.png",
+      "art_batch": "v0.4.1-village-family-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile"
     },
     {
       "id": "prop_bucket_well",
@@ -3977,9 +4023,11 @@
       "group": "general",
       "description": "bucket well",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
-      "file": "props/general/prop_bucket_well.png"
+      "file": "props/general/prop_bucket_well.png",
+      "art_batch": "v0.4.1-village-family-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile"
     },
     {
       "id": "prop_food_thali",
@@ -3987,9 +4035,11 @@
       "group": "general",
       "description": "food thali",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
-      "file": "props/general/prop_food_thali.png"
+      "file": "props/general/prop_food_thali.png",
+      "art_batch": "v0.4.1-village-family-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile"
     },
     {
       "id": "prop_fruits_basket",
@@ -3997,9 +4047,11 @@
       "group": "general",
       "description": "fruits basket",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
-      "file": "props/general/prop_fruits_basket.png"
+      "file": "props/general/prop_fruits_basket.png",
+      "art_batch": "v0.4.1-village-family-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile"
     },
     {
       "id": "prop_water_bottle",
@@ -5303,9 +5355,11 @@
       "group": "general",
       "description": "ग्रामीण चारपाई",
       "source": "extension",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
-      "file": "props/general/prop_charpai.png"
+      "file": "props/general/prop_charpai.png",
+      "art_batch": "v0.4.1-village-family-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile"
     },
     {
       "id": "prop_stove",
@@ -5323,9 +5377,11 @@
       "group": "general",
       "description": "कुदाल",
       "source": "extension",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
-      "file": "props/general/prop_farming_hoe.png"
+      "file": "props/general/prop_farming_hoe.png",
+      "art_batch": "v0.4.1-village-family-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile"
     },
     {
       "id": "prop_cricket_bat",

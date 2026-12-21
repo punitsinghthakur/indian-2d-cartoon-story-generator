@@ -90,6 +90,14 @@ def resized_cutout(path,height,facing="right"):
     im=im.resize((max(1,round(im.width*height/im.height)),height),Image.Resampling.LANCZOS)
     return ImageOps.mirror(im) if facing=="left" else im
 
+def idle_cutout_height(height,t,identity,kind):
+    """Gentle whole-cutout breathing with the feet planted; NOT a limb rig.
+    Deterministic phase offsets avoid identical motion across a crowd.
+    """
+    phase=sum((i+1)*ord(c) for i,c in enumerate(identity)) % 360 * math.pi/180
+    amplitude=.009 if kind=="character" else .012
+    return max(1,round(height*(1+amplitude*math.sin(t*math.tau/3.4+phase))))
+
 def static_place(canvas,item,width,height,reg):
     entry=reg.entry(item["asset"]);hh=max(1,round(height*item["height"]))
     sprite=resized_cutout(str(reg.safe_path(entry["file"])),hh,item.get("facing","right"))
@@ -111,7 +119,10 @@ def draw_frame(scene, t, width, height):
             actor={**a,"asset":entry["legacy_actor"],"id":a.get("id",a["asset"])}
             sprite,anchor,foot,x,bob,action,sw=directed_actor(actor,t,scene,hh,width)
         elif entry["renderer"]=="static":
-            sprite=resized_cutout(str(reg.safe_path(entry["file"])),hh,a.get("facing","right"))
+            # Whole-sprite motion keeps every existing joint intact. Do not
+            # imply talking or walking capability without a tested rig.
+            idle_h=idle_cutout_height(hh,t,a.get("id",a["asset"]),entry["type"]) if entry.get("idle_motion")=="breathing" else hh
+            sprite=resized_cutout(str(reg.safe_path(entry["file"])),idle_h,a.get("facing","right"))
             anchor=sprite.width//2;foot=sprite.height;x=a["x"];bob=0;action="idle";sw=max(10,hh*.15)
         else:raise ValueError(f"Unsupported actor renderer: {entry['id']}")
         px=round(width*x); py=round(height*(a["y"]+bob))

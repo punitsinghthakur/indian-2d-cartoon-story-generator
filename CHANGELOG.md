@@ -1,4 +1,9 @@
 # Changelog
+## V0.4.1 — Village/family asset pack, phase 1
+- 22 usable original raster assets: 4 backgrounds, 6 people, 6 domestic animals, 6 props. 37/396 IDs ready; 359 planned.
+- Safe anchored whole-sprite breathing for new idle characters/animals; explicit preflight blocks unsupported articulated action/dialogue. No changes to the existing shoulder rig or voice.
+- Technical sheet extraction with clipping/alpha checks and explicit review, all-assets sample script, and same-narration village example.
+- Preserve prior V0.4.0 commit `7e863d371263404ed5ca2110bed253b523e64f21`.
 ## V0.4.0 — Asset management foundation
 - Full 360-ID supplied master registry plus 36 project extensions (396 total): 10 original visual IDs and 5 procedural effects ready; 381 planned entries explicitly tracked.
 - Dynamic canonical/legacy resolver, approved raster loading, path/decoding/alpha checks, static cutouts/prop/overlay rendering and manual review approval command.

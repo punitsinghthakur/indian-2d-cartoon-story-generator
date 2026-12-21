@@ -89,6 +89,8 @@ class AssetRegistry:
                     raise ValueError(f"{i}: invalid expressions")
                 if mode=="static" and (set(a["actions"])!={"idle"} or set(a["expressions"])!={"neutral"}):
                     raise ValueError(f"{i}: static actors support idle/neutral only; implement rig first")
+            if "idle_motion" in a and (a["idle_motion"]!="breathing" or kind not in ACTOR_TYPES or mode!="static"):
+                raise ValueError(f"{i}: unsupported whole-cutout idle motion")
             if a.get("gender") not in (None,"male","female"):raise ValueError(f"{i}: invalid voice gender")
             self.entries[i]=a
         for i,a in self.entries.items():

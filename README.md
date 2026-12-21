@@ -1,8 +1,8 @@
 # Indian 2D Cartoon Story Generator
 
-**Development milestone 0.4.0 — data-driven master asset registry, preflight, explicit approval, and environmental variants. Not production-ready V1.0.0.**
+**Development milestone 0.4.1 — first village/family production asset pack (37 ready IDs). Not production-ready V1.0.0.**
 
-Original painted environments and flat cartoon sprites. CPU/Pillow/FFmpeg, no paid API and no 3D models. Four environments, three human characters and three animals/birds. Farmer has idle, gesture and stride poses. V0.3.0 adds original-art layered 2D pose rigs, independent limbs and two-bone IK, timed character interactions, and an exact-audio reuse mode. The V0.2.0 mesh remains as a fallback for bird and idle animals. This is a partial 2D skeletal/cutout rig; it is not multi-view or phoneme-level lip sync.
+Original painted environments and flat cartoon sprites. CPU/Pillow/FFmpeg, no paid API and no 3D models. Eight environments, nine human characters, nine animals/birds and six prop assets. Farmer has idle, gesture and stride poses. V0.3.0 adds original-art layered 2D pose rigs, independent limbs and two-bone IK, timed character interactions, and an exact-audio reuse mode. The V0.2.0 mesh remains as a fallback for bird and idle animals. This is a partial 2D skeletal/cutout rig; it is not multi-view or phoneme-level lip sync.
 
 ## Voice: AI4Bharat Indic-TTS (default)
 
@@ -147,3 +147,27 @@ For a deliberately incomplete example, run `python asset_registry.py preflight e
 Time of day supports day/evening/night; weather supports clear/rain/fog/snow; theme normal/magical/horror. These are **procedural grades/overlays**, not newly painted time-of-day background plates. Effects supported at this stage: rain, snow, fog, lightning flash, and vignette. Explicit effects override an implicit weather effect by ID (no duplication). Approved static image props/vehicles use `props` with asset,x,y,height,layer (behind/front); approved branding assets use `overlays` with asset,x,y,height. Coordinates are normalized and use bottom-center anchor. The optional required_assets list declares additional required assets for preflight only; it does not place them in the scene. Planned audio entries in `sfx` block production until an audio renderer is implemented. The atmosphere example is at `examples/gaon-ki-neki-atmosphere.json` and exercises canonical IDs with four environment grades. Existing story JSON is unchanged.
 
 No paid API or new model required for this milestone; media are lazily loaded with bounded image caches. All prompt generation is text/data, not AI image inference. Existing approved Indic-TTS narration profiles/pacing and previous project snapshots remain intact. V0.4.1 will begin the actual village/family asset expansion.
+
+
+## V0.4.1 — village/family pack, phase 1
+
+22 distinct original 2D assets were extracted from newly created production art, visually inspected, installed in their registry paths and approved. Coverage is 37 of 396 IDs (32 raster assets and 5 procedural effects); 359 remain planned.
+
+- Backgrounds: house veranda, farm fields, hut interior, market.
+- Humans: boy, girl, father, grandmother, vegetable seller, female teacher.
+- Animals: dog, cat, buffalo, goat, sheep, donkey.
+- Props: matka, well bucket, fruit basket, charpai, thali, farming hoe.
+
+The new character and animal artwork has subtle deterministic breathing animation with the feet anchored. It is still a whole-cutout silhouette, **not a new skeletal rig or mouth rig**. Only idle/neutral is approved. Use the existing articulated farmer, woman, elder and animal rigs for their supported actions. The preflight blocks an unsupported walk or dialogue on new sprites until an appropriate rig has passed QA. Props are separate behind/front layers; carrying/holding a prop is still pending. Existing Indic-TTS configuration and V0.3.1 shoulder checks are unchanged.
+
+Visual-only showcase across all 22 new assets (no model download):
+
+```sh
+python render.py scripts/village-asset-showcase.json --silent --output output/village-asset-showcase.mp4 --width 1280 --height 720 --fps 24
+```
+
+`examples/gaon-ki-neki-village-pack.json` uses the same narration as the existing story, with new locations, supporting actors and props. `reuse_preview.py` can reuse the original approved Indic-TTS audio and timing. For a fresh synthesized render, use the normal CLI.
+
+Artwork authoring tool: `tools/import_asset_sheet.py` technically extracts raster tiles and rejects clipped/opaque cutouts. Its historical props extraction also uses scipy for foreground connected-component cleanup (`pip install scipy`, optional only for artwork importing). It never approves artwork; every installed tile must be individually reviewed. Runtime does not need scipy or image generation services. Original source sheets are not needed by the renderer.
+
+Prior milestone V0.4.0 preserved on main: `7e863d371263404ed5ca2110bed253b523e64f21`.

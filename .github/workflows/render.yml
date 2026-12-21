@@ -50,6 +50,7 @@ on:
       - 'channel.config.json'
       - 'prepare_indic.py'
       - 'tests/**'
+      - 'tools/**'
       - 'requirements*.txt'
       - '.github/workflows/render.yml'
 permissions:
@@ -88,7 +89,7 @@ jobs:
         run: pip install -r requirements.txt
       - name: Asset registry preflight
         env:
-          STORY: ${{ inputs.story || 'village-prop-dialogue.json' }}
+          STORY: ${{ inputs.story || 'school-forest-temple-dialogue.json' }}
         run: |
           [[ "$STORY" == *.json && "$STORY" != */* && "$STORY" != *..* ]] || exit 1
           python asset_registry.py stats --report output/asset-catalog-status.json
@@ -120,7 +121,7 @@ jobs:
       - name: Render
         if: env.PREFLIGHT_ONLY != 'true'
         env:
-          STORY: ${{ inputs.story || 'village-prop-dialogue.json' }}
+          STORY: ${{ inputs.story || 'school-forest-temple-dialogue.json' }}
         run: |
           [[ "$STORY" == *.json && "$STORY" != */* && "$STORY" != *..* ]] || exit 1
           args=()

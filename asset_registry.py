@@ -108,6 +108,8 @@ class AssetRegistry:
             if "idle_motion" in a and (a["idle_motion"]!="breathing" or kind not in ACTOR_TYPES or mode!="static"):
                 raise ValueError(f"{i}: unsupported whole-cutout idle motion")
             if a.get("gender") not in (None,"male","female"):raise ValueError(f"{i}: invalid voice gender")
+            if "art_sha256" in a and (not isinstance(a["art_sha256"],str) or not re.fullmatch(r"[0-9a-f]{64}",a["art_sha256"])):
+                raise ValueError(f"{i}: invalid reviewed artwork hash")
             self.entries[i]=a
         for i,a in self.entries.items():
             for alias in a.get("aliases",[]):
@@ -173,6 +175,8 @@ class AssetRegistry:
             for p in ([rel] if rel else [])+a.get("dependencies",[]):
                 issue=self._file_issue(p,a["type"]!="background")
                 if issue:issues.append(issue)
+            if a.get("art_sha256") and not issues and hashlib.sha256(self.safe_path(rel).read_bytes()).hexdigest()!=a["art_sha256"]:
+                issues.append("art changed; explicit visual review and approval required")
             if mode=="village_rig" and not issues:
                 from village_rig import ART_SHA256
                 if hashlib.sha256(self.safe_path(rel).read_bytes()).hexdigest()!=ART_SHA256[i]:
@@ -246,6 +250,10 @@ class AssetRegistry:
         if not entry.get("file"):raise ValueError("No registered media path")
         issues=[self._file_issue(p,entry["type"]!="background") for p in [entry["file"],*entry.get("dependencies",[])]]
         if any(issues):raise ValueError("; ".join(e for e in issues if e))
+        digest=hashlib.sha256(self.safe_path(entry["file"]).read_bytes()).hexdigest()
+        if entry["id"] in HAND_PROP_SHA256 and digest!=HAND_PROP_SHA256[entry["id"]]:
+            raise ValueError("Held prop art changed; measure and QA its grip first")
+        entry["art_sha256"]=digest
         entry["status"]="approved"
         # Write the same validated manifest without altering other entries.
         temp=self.manifest.with_suffix(self.manifest.suffix+".tmp")

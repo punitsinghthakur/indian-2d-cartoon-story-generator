@@ -1,4 +1,8 @@
 # Changelog
+## V0.4.5 — School, forest and temple expansion
+- 22 original approved raster files (4 backgrounds, 6 humans, 6 wildlife sprites, 6 props); actual catalog coverage rises from 37 to 59/396. New actors have breathing only; no unmeasured articulation or dialogue.
+- Reviewed-art hash pinning and staging importer that refuses replacing installed or approved assets. Existing rigs and source art are unchanged.
+- Five-scene visual showcase and new Hindi story, with unchanged Indic-TTS settings; previous version preserved at `6a572ec48c585f1bf2bb971ea4b4ec08e7a3b6ad`.
 ## V0.4.4 — Postures and single-owner prop lifecycle
 - All six village rigs support bounded bend/pick/give poses, with arms inheriting transformed cuff roots while retaining source bone lengths. Father and boy also support a bounded seated pose on authored furniture; other seated poses remain blocked. Grandmother and teacher have measured short sari-hem walk cycles.
 - Dynamic well-bucket track can remain grounded, attach to a named hand, transfer between two actors in give poses, then return to ground. One owner at a time, no duplicate bucket, schema checks and actual painted palm/ground contact gates before TTS and after pacing.

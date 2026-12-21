@@ -1,0 +1,223 @@
+{
+  "title": "School, forest and temple asset showcase",
+  "version": "0.4.5",
+  "scenes": [
+    {
+      "background": "bg_school_classroom",
+      "duration": 4.5,
+      "camera": {
+        "zoom": 1.045,
+        "pan": 0.012
+      },
+      "actors": [
+        {
+          "asset": "char_school_boy",
+          "action": "idle",
+          "x": 0.29,
+          "y": 0.88,
+          "height": 0.37,
+          "facing": "right"
+        },
+        {
+          "asset": "char_school_girl",
+          "action": "idle",
+          "x": 0.49,
+          "y": 0.9,
+          "height": 0.36,
+          "facing": "left"
+        },
+        {
+          "asset": "char_teacher_male",
+          "action": "idle",
+          "x": 0.73,
+          "y": 0.87,
+          "height": 0.52,
+          "facing": "left"
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_chair",
+          "x": 0.15,
+          "y": 0.8,
+          "height": 0.26,
+          "layer": "behind"
+        },
+        {
+          "asset": "prop_table",
+          "x": 0.86,
+          "y": 0.92,
+          "height": 0.29,
+          "layer": "behind"
+        },
+        {
+          "asset": "prop_books_bag",
+          "x": 0.37,
+          "y": 0.93,
+          "height": 0.15,
+          "layer": "front"
+        },
+        {
+          "asset": "prop_water_bottle",
+          "x": 0.865,
+          "y": 0.69,
+          "height": 0.1,
+          "layer": "front"
+        }
+      ],
+      "speech": []
+    },
+    {
+      "background": "bg_village_pond_ghat",
+      "duration": 4.5,
+      "camera": {
+        "zoom": 1.045,
+        "pan": -0.013
+      },
+      "actors": [
+        {
+          "asset": "char_milkman",
+          "action": "idle",
+          "x": 0.24,
+          "y": 0.87,
+          "height": 0.47,
+          "facing": "right"
+        },
+        {
+          "asset": "char_shopkeeper",
+          "action": "idle",
+          "x": 0.53,
+          "y": 0.88,
+          "height": 0.48,
+          "facing": "left"
+        },
+        {
+          "asset": "char_father_village",
+          "action": "nod",
+          "x": 0.7,
+          "y": 0.9,
+          "height": 0.49,
+          "facing": "left"
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_letter_envelope",
+          "x": 0.38,
+          "y": 0.93,
+          "height": 0.07,
+          "layer": "front"
+        }
+      ],
+      "speech": []
+    },
+    {
+      "background": "bg_forest_clearing",
+      "duration": 4.5,
+      "camera": {
+        "zoom": 1.045,
+        "pan": 0.015
+      },
+      "actors": [
+        {
+          "asset": "ani_elephant",
+          "action": "idle",
+          "x": 0.26,
+          "y": 0.84,
+          "height": 0.49,
+          "facing": "right"
+        },
+        {
+          "asset": "ani_deer",
+          "action": "idle",
+          "x": 0.6,
+          "y": 0.84,
+          "height": 0.4,
+          "facing": "left"
+        },
+        {
+          "asset": "ani_rabbit",
+          "action": "idle",
+          "x": 0.77,
+          "y": 0.93,
+          "height": 0.18,
+          "facing": "left"
+        }
+      ],
+      "props": [],
+      "speech": []
+    },
+    {
+      "background": "bg_forest_clearing",
+      "duration": 4.5,
+      "camera": {
+        "zoom": 1.08,
+        "pan": -0.015
+      },
+      "actors": [
+        {
+          "asset": "ani_lion",
+          "action": "idle",
+          "x": 0.25,
+          "y": 0.87,
+          "height": 0.39,
+          "facing": "right"
+        },
+        {
+          "asset": "ani_monkey",
+          "action": "idle",
+          "x": 0.53,
+          "y": 0.84,
+          "height": 0.28,
+          "facing": "left"
+        },
+        {
+          "asset": "ani_fox",
+          "action": "idle",
+          "x": 0.79,
+          "y": 0.9,
+          "height": 0.29,
+          "facing": "left"
+        }
+      ],
+      "props": [],
+      "speech": []
+    },
+    {
+      "background": "bg_temple_exterior",
+      "duration": 4.5,
+      "camera": {
+        "zoom": 1.045,
+        "pan": -0.008
+      },
+      "actors": [
+        {
+          "asset": "char_pandit_pujari",
+          "action": "idle",
+          "x": 0.38,
+          "y": 0.88,
+          "height": 0.5,
+          "facing": "right"
+        },
+        {
+          "asset": "char_teacher_female",
+          "action": "gesture",
+          "x": 0.65,
+          "y": 0.88,
+          "height": 0.49,
+          "facing": "left"
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_old_lantern",
+          "x": 0.52,
+          "y": 0.93,
+          "height": 0.16,
+          "layer": "front"
+        }
+      ],
+      "speech": []
+    }
+  ]
+}

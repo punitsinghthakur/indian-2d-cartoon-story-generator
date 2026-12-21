@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "project_version": "0.4.4",
+  "project_version": "0.4.5",
   "source": "Master Cartoon & Horror Asset Registry (Mega Expanded), plus project extensions",
   "style": "Original Indian 2D story cartoon, painterly colorful backgrounds, clean outlined flat characters, no 3D, no existing copyrighted characters or art.",
   "assets": [
@@ -114,9 +114,12 @@
       "group": "rural",
       "description": "गाँव का तालाब और नहाने का घाट",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "background",
-      "file": "backgrounds/rural/bg_village_pond_ghat.jpg"
+      "file": "backgrounds/rural/bg_village_pond_ghat.jpg",
+      "art_batch": "v0.4.5-school-forest-temple-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "art_sha256": "24358fc69776c2b0342544e1faf90eb472a61655cfbd530def9eeb2a5e8179bd"
     },
     {
       "id": "bg_village_bus_stop",
@@ -284,9 +287,12 @@
       "group": "city",
       "description": "स्कूल की क्लास, ब्लैकबोर्ड, डेस्क",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "background",
-      "file": "backgrounds/city/bg_school_classroom.jpg"
+      "file": "backgrounds/city/bg_school_classroom.jpg",
+      "art_batch": "v0.4.5-school-forest-temple-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "art_sha256": "03ab69d20df46cb112656bacb27f459aba7d2668c87de2e8ba97b3f04c44456b"
     },
     {
       "id": "bg_school_playground",
@@ -414,9 +420,12 @@
       "group": "nature",
       "description": "जंगल के बीच खुली घास की जगह",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "background",
-      "file": "backgrounds/nature/bg_forest_clearing.jpg"
+      "file": "backgrounds/nature/bg_forest_clearing.jpg",
+      "art_batch": "v0.4.5-school-forest-temple-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "art_sha256": "ecb16ffdbf2eafa6a38cf192fb63cea8ba6fe219e8865233797218b2beeb5e49"
     },
     {
       "id": "bg_forest_path_trail",
@@ -657,9 +666,12 @@
       "group": "palace_myth",
       "description": "प्राचीन मंदिर, घंटियाँ, सीढ़ियाँ",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "background",
-      "file": "backgrounds/palace_myth/bg_temple_exterior.jpg"
+      "file": "backgrounds/palace_myth/bg_temple_exterior.jpg",
+      "art_batch": "v0.4.5-school-forest-temple-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "art_sha256": "5cf093e278000497c14cec67ef029767a302c4f40dbbfba5ec0830b7b130f08d"
     },
     {
       "id": "bg_temple_garbhagriha",
@@ -1045,7 +1057,7 @@
       "group": "family",
       "description": "स्कूल यूनिफॉर्म और बैग में बच्चे",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/family/char_school_boy.png",
       "rig_profile": "humanoid",
@@ -1054,7 +1066,12 @@
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_batch": "v0.4.5-school-forest-temple-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "art_sha256": "34ae9e30c996d866d3051384fbbc308a463f96fcb1a0f8be14c567dc93cff0a8",
+      "idle_motion": "breathing",
+      "gender": "male"
     },
     {
       "id": "char_school_girl",
@@ -1062,7 +1079,7 @@
       "group": "family",
       "description": "स्कूल यूनिफॉर्म और बैग में बच्चे",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/family/char_school_girl.png",
       "rig_profile": "humanoid",
@@ -1072,7 +1089,11 @@
       "expressions": [
         "neutral"
       ],
-      "gender": "female"
+      "gender": "female",
+      "art_batch": "v0.4.5-school-forest-temple-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "art_sha256": "393d2dd72455f75a6ebcc94be4fe2cd49e0d6d0730a4d1fa87525343cca9661d",
+      "idle_motion": "breathing"
     },
     {
       "id": "char_teen_boy",
@@ -1348,7 +1369,7 @@
       "group": "villagers_prof",
       "description": "दुकानदार/लालाजी (बही-खाता के साथ)",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/villagers_prof/char_shopkeeper.png",
       "rig_profile": "humanoid",
@@ -1357,7 +1378,12 @@
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_batch": "v0.4.5-school-forest-temple-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "art_sha256": "6012abaac84ab6a8d15f252d1d20f015aad54d3cfd77db3dc9440fc45875dfde",
+      "idle_motion": "breathing",
+      "gender": "male"
     },
     {
       "id": "char_vegetable_seller",
@@ -1393,7 +1419,7 @@
       "group": "villagers_prof",
       "description": "दूधवाला (दूध के डिब्बे और साइकिल के साथ)",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/villagers_prof/char_milkman.png",
       "rig_profile": "humanoid",
@@ -1402,7 +1428,12 @@
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_batch": "v0.4.5-school-forest-temple-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "art_sha256": "3a9632b4d995d5bd7b9e0b112915e203164ff356e2627a8daf417eec2653951f",
+      "idle_motion": "breathing",
+      "gender": "male"
     },
     {
       "id": "char_potter",
@@ -1461,7 +1492,7 @@
       "group": "villagers_prof",
       "description": "शिक्षक/शिक्षिका",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/villagers_prof/char_teacher_male.png",
       "rig_profile": "humanoid",
@@ -1470,7 +1501,12 @@
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_batch": "v0.4.5-school-forest-temple-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "art_sha256": "b069bf1dbc12cf62387f34e746c6e05eb6eb39b975b957fe4d400c0b26d63a84",
+      "idle_motion": "breathing",
+      "gender": "male"
     },
     {
       "id": "char_teacher_female",
@@ -2040,7 +2076,7 @@
       "group": "myth_fantasy",
       "description": "पंडित जी / पुजारी",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/myth_fantasy/char_pandit_pujari.png",
       "rig_profile": "humanoid",
@@ -2049,7 +2085,12 @@
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_batch": "v0.4.5-school-forest-temple-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "art_sha256": "7660ad7c3b452f6defbb8d06f4cc0eca627ce44f2f2b71310593247e741a43b0",
+      "idle_motion": "breathing",
+      "gender": "male"
     },
     {
       "id": "char_magician_wizard",
@@ -2731,7 +2772,7 @@
       "group": "wild",
       "description": "lion",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "animals/wild/ani_lion.png",
       "rig_profile": "species_specific",
@@ -2740,7 +2781,11 @@
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_batch": "v0.4.5-school-forest-temple-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "art_sha256": "9cfd6cd881fbc2b0a64e6a13400dca0b4b24f85e8261ecfcde9dcc964392130b",
+      "idle_motion": "breathing"
     },
     {
       "id": "ani_lioness",
@@ -2816,7 +2861,7 @@
       "group": "wild",
       "description": "elephant",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "animals/wild/ani_elephant.png",
       "rig_profile": "species_specific",
@@ -2825,7 +2870,11 @@
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_batch": "v0.4.5-school-forest-temple-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "art_sha256": "da6e253fe3a37815126b2ab33759105902d587e328f9e468e652e368390d42ae",
+      "idle_motion": "breathing"
     },
     {
       "id": "ani_monkey",
@@ -2833,7 +2882,7 @@
       "group": "wild",
       "description": "monkey",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "animals/wild/ani_monkey.png",
       "rig_profile": "species_specific",
@@ -2842,7 +2891,11 @@
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_batch": "v0.4.5-school-forest-temple-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "art_sha256": "0572412df90618c05c2033fe4961bca80e208b933cc5a0f1535318dd87b34631",
+      "idle_motion": "breathing"
     },
     {
       "id": "ani_gorilla",
@@ -2867,7 +2920,7 @@
       "group": "wild",
       "description": "fox",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "animals/wild/ani_fox.png",
       "rig_profile": "species_specific",
@@ -2876,7 +2929,11 @@
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_batch": "v0.4.5-school-forest-temple-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "art_sha256": "9cf234bc0281bf6603f4b1468e084e6365a44b1a9c676bee12472e3bf34b782f",
+      "idle_motion": "breathing"
     },
     {
       "id": "ani_jackal",
@@ -2952,7 +3009,7 @@
       "group": "wild",
       "description": "deer",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "animals/wild/ani_deer.png",
       "rig_profile": "species_specific",
@@ -2961,7 +3018,11 @@
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_batch": "v0.4.5-school-forest-temple-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "art_sha256": "e59c8c037fec86caa2dbd1a914001732d5b5ce449a99f131410fecf0be25c986",
+      "idle_motion": "breathing"
     },
     {
       "id": "ani_stag",
@@ -2986,7 +3047,7 @@
       "group": "wild",
       "description": "rabbit",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "animals/wild/ani_rabbit.png",
       "rig_profile": "species_specific",
@@ -2995,7 +3056,11 @@
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_batch": "v0.4.5-school-forest-temple-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "art_sha256": "a3f124e251c61f4de700c6bb1fcf0637a8077aeca4f5a094d93f0d36c67cb362",
+      "idle_motion": "breathing"
     },
     {
       "id": "ani_squirrel",
@@ -4112,9 +4177,12 @@
       "group": "general",
       "description": "water bottle",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
-      "file": "props/general/prop_water_bottle.png"
+      "file": "props/general/prop_water_bottle.png",
+      "art_batch": "v0.4.5-school-forest-temple-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "art_sha256": "f540db3cad71b277f3f94b3c584d837775ef708dbc80ac6b55898a851b269863"
     },
     {
       "id": "prop_books_bag",
@@ -4122,9 +4190,12 @@
       "group": "general",
       "description": "books bag",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
-      "file": "props/general/prop_books_bag.png"
+      "file": "props/general/prop_books_bag.png",
+      "art_batch": "v0.4.5-school-forest-temple-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "art_sha256": "9e6128d96256f9f951f28e2cd52ad6d87284ff52978a14fcc66a31c85acd46ca"
     },
     {
       "id": "prop_newspaper",
@@ -4142,9 +4213,12 @@
       "group": "general",
       "description": "letter envelope",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
-      "file": "props/general/prop_letter_envelope.png"
+      "file": "props/general/prop_letter_envelope.png",
+      "art_batch": "v0.4.5-school-forest-temple-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "art_sha256": "1733dae1cff69473c45396261b0d699a0cb67fb6a974da8eb9ea6539a9580a26"
     },
     {
       "id": "prop_mobile_phone",
@@ -4272,9 +4346,12 @@
       "group": "horror",
       "description": "old lantern",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
-      "file": "props/horror/prop_old_lantern.png"
+      "file": "props/horror/prop_old_lantern.png",
+      "art_batch": "v0.4.5-school-forest-temple-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "art_sha256": "0fc360b90c0fa3b3da445edc5b67ab24b5f86b21ca45dcd92452f396fa17d29a"
     },
     {
       "id": "prop_flashlight_torch",
@@ -5388,9 +5465,12 @@
       "group": "general",
       "description": "लकड़ी की कुर्सी",
       "source": "extension",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
-      "file": "props/general/prop_chair.png"
+      "file": "props/general/prop_chair.png",
+      "art_batch": "v0.4.5-school-forest-temple-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "art_sha256": "4e8e722725d554ec71dea515e9e6c9ba80114a8d0b3e623927d25830cdc6f7eb"
     },
     {
       "id": "prop_table",
@@ -5398,9 +5478,12 @@
       "group": "general",
       "description": "मेज",
       "source": "extension",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
-      "file": "props/general/prop_table.png"
+      "file": "props/general/prop_table.png",
+      "art_batch": "v0.4.5-school-forest-temple-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "art_sha256": "b903c27b1afc681bdbe2b5802b684c8139aaf7cf307ed9131577e9f611a25788"
     },
     {
       "id": "prop_charpai",

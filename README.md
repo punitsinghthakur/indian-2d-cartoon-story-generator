@@ -1,6 +1,6 @@
 # Indian 2D Cartoon Story Generator
 
-**Development milestone 0.4.2 — six village/family character rigs and motion QA. 37 ready asset IDs. Not production-ready V1.0.0.**
+**Development milestone 0.4.5 — school, forest and temple asset expansion. 59 ready asset IDs. Not production-ready V1.0.0.**
 
 Original painted environments and flat cartoon sprites. CPU/Pillow/FFmpeg, no paid API and no 3D models. Eight environments, nine human characters, nine animals/birds and six prop assets. Farmer has idle, gesture and stride poses. V0.3.0 adds original-art layered 2D pose rigs, independent limbs and two-bone IK, timed character interactions, and an exact-audio reuse mode. The V0.2.0 mesh remains as a fallback for bird and idle animals. This is a partial 2D skeletal/cutout rig; it is not multi-view or phoneme-level lip sync.
 
@@ -266,3 +266,19 @@ python village_rig_qa.py --report output/village-rig-qa.json
 ```
 
 Push-triggered CI now exercises `village-prop-dialogue.json` via the unchanged auto Indic-TTS configuration. `examples/gaon-ki-neki-village-postures.json` retains the old approved story lines for exact audio reuse. V0.4.3 remains on main at `ae37cffe1c555062a993012934313fd241e4a65d`. The catalog remains 37/396 approved assets; this milestone extends capabilities rather than adding new art.
+
+
+## V0.4.5 — School, forest and temple expansion
+
+22 new original raster assets: four locations (pond ghat, school classroom, forest clearing, temple exterior), six humans (school boy/girl, shopkeeper, milkman, male teacher, priest), six wildlife sprites (lion, elephant, monkey, rabbit, deer, fox), six props (books bag, water bottle, chair, table, envelope, lantern). All are distinct artwork; 59 of 396 IDs are now ready, including five procedural effects. The remaining 337 are tracked, not placeholders.
+
+The twelve new people/animals are approved for **idle/neutral and gentle whole-cutout breathing only**. Articulated acting, speech, walking and grip profiles must be measured and tested in a later milestone. Existing V0.4.4 rigs and dialogue can be mixed with these assets. New raster approval stores a SHA-256 review fingerprint; replacement art fails fresh preflight until explicitly reviewed. The held bucket still requires its dedicated grip QA. All rendering remains offline after setup.
+
+```bash
+python asset_registry.py stats
+python asset_registry.py preflight scripts/school-forest-temple-showcase.json
+python render.py scripts/school-forest-temple-showcase.json --silent --output output/new-assets.mp4
+python render.py scripts/school-forest-temple-dialogue.json --voice auto --output output/cartoon.mp4
+```
+
+To stage a new sheet for review use `python tools/import_expansion_pack.py PACK SOURCE.png` for `locations`, `people`, `wildlife` or `schoolprops`. It verifies all tiles before staging and refuses to overwrite installed/approved assets. The extracted artwork is checked into the repository, so original source sheets and generator services are not needed at runtime. GitHub CI renders the Hindi dialogue test using the existing native Indic-TTS configuration. Prior V0.4.4 is preserved at `6a572ec48c585f1bf2bb971ea4b4ec08e7a3b6ad`.

@@ -1,6 +1,6 @@
 # Indian 2D Cartoon Story Generator
 
-**Development milestone 0.3.1 — shoulder/elbow alignment fix and mandatory raster joint quality gate. Not production-ready V1.0.0.**
+**Development milestone 0.4.0 — data-driven master asset registry, preflight, explicit approval, and environmental variants. Not production-ready V1.0.0.**
 
 Original painted environments and flat cartoon sprites. CPU/Pillow/FFmpeg, no paid API and no 3D models. Four environments, three human characters and three animals/birds. Farmer has idle, gesture and stride poses. V0.3.0 adds original-art layered 2D pose rigs, independent limbs and two-bone IK, timed character interactions, and an exact-audio reuse mode. The V0.2.0 mesh remains as a fallback for bird and idle animals. This is a partial 2D skeletal/cutout rig; it is not multi-view or phoneme-level lip sync.
 
@@ -104,3 +104,46 @@ Three automatic protections are now in place:
 For future character rigs: define joints in source art coordinates, transform child roots using `parent_point` with the exact parent's pivot/pose, ensure painted parts overlap at the joints, and use `require_joint_attachment`, `alpha_connected_fraction` and the pose audit pattern in `rig_qa.py` for each new articulated chain. Do not define an independent screen-space shoulder offset or rely only on a coincident numerical pivot. Extend the quality gate to new rigs before shipping; alpha checks cannot judge every possible visual defect (e.g. incorrect art, occlusion or natural hand posture). The current automated full sweep is for the farmer, not other character models.
 
 V0.3.1 retains the approved V0.3.0 audio track in the visual comparison preview. Prior version snapshot: `5c396c9988f5512a52160a389e37ed5010f0f9f9`, plus runner fix `2bc3c8b0393f11617862f17371ab962472ad2e39`.
+
+
+## V0.4.0 Master Asset Library
+
+The root `assetRegistry.json` imports all 360 unique IDs from the supplied Gemini master registry and adds 36 explicit project extensions (missing rural locations, mythological characters, separated combined roles/vehicles and interactive prop types). At this milestone only the original 10 visual asset IDs (four backgrounds, three people and three animals/bird) and five code-rendered effects are ready. The other 381 entries are planned, **not generated artwork**. Original sprite files and V0.3.1 farmer rig QA are preserved, including legacy ID aliases.
+
+The renderer resolves canonical IDs through the registry instead of using a fixed list of background/actor names. New approved backgrounds can load from registered paths without a renderer edit. New transparent character/animal PNGs can be approved as **static idle/neutral only**; new skeletal rig/action implementation and validation are required for walk/talk/etc. Existing legacy rigs retain supported actions and the old script IDs; the canonical IDs also work. Static approved props/vehicles and UI overlays are rendered as separate layers. SFX IDs are cataloged but the SFX mixer and many effects/behaviors are future work, hence not renderable. Some combined original IDs are intentionally preserved for backward catalog compatibility.
+
+### Asset workflow (run at repo root)
+
+```sh
+python asset_registry.py stats --report output/asset-catalog-status.json
+python asset_registry.py init-folders
+python asset_registry.py export-missing --output output/missing_assets_prompts.json
+python asset_registry.py preflight scripts/gaon-ki-neki.json --report output/asset-preflight.json --prompts output/missing_assets_prompts.json
+```
+
+Place new artwork at the registered expected path, review image quality, consistent character identity, rights/license and dimensions. Explicitly approve compatible raster media:
+
+```sh
+python asset_registry.py approve bg_royal_court --reviewed
+```
+
+Approval verifies media decoding, image size, transparency for cutouts and supported renderer. File presence alone does not authorize an asset. For a new ID not yet in the catalog, a valid prefixed ID in a story exports a registration-required prompt; add its reviewed registry entry before approval. A planned static character must not claim unsupported animations. For new rig designs, add the matching renderer and robust part/joint audit after creating the required source cutouts. Keep the assets folder paths relative; traversal and alias collisions are rejected.
+
+For a deliberately incomplete example, run `python asset_registry.py preflight examples/asset-planning-demo.json --report output/asset-preflight.json --prompts output/missing_assets_prompts.json`. The CLI writes missing prompts and returns exit code 2; unknown IDs and unsupported actions are recorded separately. The production renderer stops before invoking TTS if preflight fails. GitHub Actions exports reports before downloading the TTS model, supports `preflight_only` for stories in scripts/, and uploads diagnostics even when a render is blocked.
+
+### Scene fields
+
+```json
+{
+  "background": "bg_village_day",
+  "duration": 5,
+  "atmosphere": {"timeOfDay":"evening","weather":"rain","theme":"normal"},
+  "actors": [{"asset":"char_farmer_male","id":"mohan","action":"idle","x":0.4,"y":0.88,"height":0.5}],
+  "effects": [{"asset":"vfx_rain","intensity":0.6}],
+  "speech": [{"start":0.2,"end":3.5,"text":"एक गाँव में मोहन रहता था।"}]
+}
+```
+
+Time of day supports day/evening/night; weather supports clear/rain/fog/snow; theme normal/magical/horror. These are **procedural grades/overlays**, not newly painted time-of-day background plates. Effects supported at this stage: rain, snow, fog, lightning flash, and vignette. Explicit effects override an implicit weather effect by ID (no duplication). Approved static image props/vehicles use `props` with asset,x,y,height,layer (behind/front); approved branding assets use `overlays` with asset,x,y,height. Coordinates are normalized and use bottom-center anchor. The optional required_assets list declares additional required assets for preflight only; it does not place them in the scene. Planned audio entries in `sfx` block production until an audio renderer is implemented. The atmosphere example is at `examples/gaon-ki-neki-atmosphere.json` and exercises canonical IDs with four environment grades. Existing story JSON is unchanged.
+
+No paid API or new model required for this milestone; media are lazily loaded with bounded image caches. All prompt generation is text/data, not AI image inference. Existing approved Indic-TTS narration profiles/pacing and previous project snapshots remain intact. V0.4.1 will begin the actual village/family asset expansion.

@@ -9,6 +9,8 @@ from voice_settings import resolve_engine, voice_plan
 from pacing import compact_silences, pace_scene
 from animation import frame_actor
 from choreography import directed_actor, ACTIONS, EXPRESSIONS, cue_time
+from asset_registry import registry, write_json
+from atmosphere import scene_atmosphere
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = ROOT / "assets"
@@ -18,15 +20,16 @@ RATE = 22050
 
 def read_story(path):
     story = json.loads(Path(path).read_text(encoding="utf-8"))
+    registry().assert_ready(story)
     scenes = story.get("scenes")
     if not isinstance(scenes, list) or not scenes:
         raise ValueError("scenes must be a nonempty array")
     for s in scenes:
-        if s["background"] not in BACKGROUNDS or not 0 < s["duration"] <= 120:
-            raise ValueError("Unknown background or invalid duration")
+        if not 0 < s["duration"] <= 120:
+            raise ValueError("Invalid duration")
         for a in s.get("actors", []):
-            if a["asset"] not in ACTORS or a.get("action", "idle") not in ACTIONS:
-                raise ValueError("Unknown actor or action")
+            if a.get("action", "idle") not in ACTIONS:
+                raise ValueError("Unknown action")
             if not 0 < a["height"] <= 1 or not 0 <= a["x"] <= 1 or not 0 <= a["y"] <= 1:
                 raise ValueError("Actor positions/heights must be normalized")
             if not 0 <= a.get("start", 0) <= s["duration"]:
@@ -77,13 +80,40 @@ def sample_actor(a, t, duration):
     if action == "fly": bob += math.sin(elapsed*3)*.025
     return name, x, bob, action
 
+@lru_cache(maxsize=48)
+def registered_picture(path):
+    with Image.open(path) as im:return im.convert("RGBA")
+
+@lru_cache(maxsize=128)
+def resized_cutout(path,height,facing="right"):
+    im=registered_picture(path)
+    im=im.resize((max(1,round(im.width*height/im.height)),height),Image.Resampling.LANCZOS)
+    return ImageOps.mirror(im) if facing=="left" else im
+
+def static_place(canvas,item,width,height,reg):
+    entry=reg.entry(item["asset"]);hh=max(1,round(height*item["height"]))
+    sprite=resized_cutout(str(reg.safe_path(entry["file"])),hh,item.get("facing","right"))
+    px=round(width*item["x"]);py=round(height*item["y"])
+    canvas.alpha_composite(sprite,(px-sprite.width//2,py-sprite.height))
+
 def draw_frame(scene, t, width, height):
     d=scene["duration"]
-    canvas=picture(scene["background"]+".jpg").resize((width,height), Image.Resampling.LANCZOS).copy()
+    reg=registry();bg=reg.entry(scene["background"])
+    canvas=registered_picture(str(reg.safe_path(bg["file"]))).resize((width,height),Image.Resampling.LANCZOS).copy()
+    for item in scene.get("props",[]):
+        if item.get("layer","behind")=="behind":static_place(canvas,item,width,height,reg)
     actors=sorted(scene.get("actors",[]), key=lambda a:a["y"])
     for a in actors:
         hh=round(height*a["height"])
-        sprite,anchor,foot,x,bob,action,sw=directed_actor(a,t,scene,hh,width)
+        entry=reg.entry(a["asset"])
+        if entry["renderer"]=="legacy_actor":
+            # Preserve the script actor ID for mouth sync, including canonical IDs.
+            actor={**a,"asset":entry["legacy_actor"],"id":a.get("id",a["asset"])}
+            sprite,anchor,foot,x,bob,action,sw=directed_actor(actor,t,scene,hh,width)
+        elif entry["renderer"]=="static":
+            sprite=resized_cutout(str(reg.safe_path(entry["file"])),hh,a.get("facing","right"))
+            anchor=sprite.width//2;foot=sprite.height;x=a["x"];bob=0;action="idle";sw=max(10,hh*.15)
+        else:raise ValueError(f"Unsupported actor renderer: {entry['id']}")
         px=round(width*x); py=round(height*(a["y"]+bob))
         if action!="fly":
             shadow=Image.new("RGBA",canvas.size)
@@ -92,6 +122,8 @@ def draw_frame(scene, t, width, height):
             draw.ellipse((px-sw,py-sh,px+sw,py+sh),fill=(42,33,18,65))
             canvas=Image.alpha_composite(canvas,shadow)
         canvas.alpha_composite(sprite,(px-anchor,py-foot))
+    for item in scene.get("props",[]):
+        if item.get("layer","behind")=="front":static_place(canvas,item,width,height,reg)
     cam=scene.get("camera",{})
     progress=max(0,min(1,t/d)); smooth_progress=progress*progress*(3-2*progress)
     zoom=1+(cam.get("zoom",1)-1)*smooth_progress
@@ -101,6 +133,8 @@ def draw_frame(scene, t, width, height):
     left=max(0,min(width-cw,cx-cw/2)); top=(height-ch)*.55
     if zoom>1.0001:
         canvas=canvas.crop((round(left),round(top),round(left+cw),round(top+ch))).resize((width,height),Image.Resampling.BICUBIC)
+    canvas=scene_atmosphere(canvas,scene,t,reg)
+    for item in scene.get("overlays",[]):static_place(canvas,item,width,height,reg)
     # Short dip-to-black at each cut.
     fade=min(1,t/.22,(d-t)/.22)
     if fade<1: canvas=Image.blend(Image.new("RGBA",canvas.size,"black"),canvas,max(0,fade))
@@ -160,6 +194,10 @@ def audio_for(story, out, silent, story_dir, voice="auto", model_dir=DEFAULT_MOD
     return {**story,"scenes":runtime}
 
 def render(story_path,output,width=1920,height=1080,fps=30,silent=False,work_width=960,voice="auto",model_dir=DEFAULT_MODEL_DIR,narration_out=None,voice_plan_out=None):
+    authored=json.loads(Path(story_path).read_text(encoding="utf-8"))
+    report=registry().preflight(authored)
+    write_json(Path(output).parent/"asset-preflight.json",report)
+    write_json(Path(output).parent/"missing_assets_prompts.json",registry().missing_prompts(report))
     story=read_story(story_path)
     output=Path(output); output.parent.mkdir(parents=True,exist_ok=True)
     ww=min(work_width,width); wh=round(ww*height/width)

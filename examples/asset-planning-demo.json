@@ -1,0 +1,47 @@
+{
+  "title": "Asset planning example — palace scene (not render-ready)",
+  "version": "0.4.0",
+  "scenes": [
+    {
+      "background": "bg_royal_court",
+      "duration": 8,
+      "actors": [
+        {
+          "asset": "char_king",
+          "x": 0.35,
+          "y": 0.88,
+          "height": 0.55,
+          "action": "talk"
+        },
+        {
+          "asset": "char_minister",
+          "x": 0.65,
+          "y": 0.88,
+          "height": 0.5,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_treasure_chest",
+          "x": 0.5,
+          "y": 0.89,
+          "height": 0.15
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_magic_sparkles",
+          "intensity": 0.5
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.1,
+          "end": 6,
+          "text": "राजा ने अपने मंत्री से कहा कि प्रजा की सेवा सबसे बड़ा धर्म है।"
+        }
+      ]
+    }
+  ]
+}

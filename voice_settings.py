@@ -47,6 +47,7 @@ def _merge(p, extra):
     p.update(extra)
 
 def voice_plan(story, channel=None):
+    from asset_registry import registry
     if channel is None:
         channel=json.loads((ROOT/"channel.config.json").read_text(encoding="utf-8"))
     defaults=_settings(channel.get("settings", {}), "Channel")
@@ -65,7 +66,7 @@ def voice_plan(story, channel=None):
         actors={}
         for a in scene.get("actors",[]):
             name=a.get("id",a["asset"])
-            gender=a.get("gender",genders.get(name,genders.get(a["asset"],"male")))
+            gender=a.get("gender",genders.get(name,genders.get(a["asset"],registry().gender(a["asset"]))))
             if gender not in GENDERS:
                 raise ValueError(f"Actor {name}: invalid gender")
             if name in actors:

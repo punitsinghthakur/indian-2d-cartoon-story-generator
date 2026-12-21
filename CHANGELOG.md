@@ -1,4 +1,10 @@
 # Changelog
+## V0.4.0 — Asset management foundation
+- Full 360-ID supplied master registry plus 36 project extensions (396 total): 10 original visual IDs and 5 procedural effects ready; 381 planned entries explicitly tracked.
+- Dynamic canonical/legacy resolver, approved raster loading, path/decoding/alpha checks, static cutouts/prop/overlay rendering and manual review approval command.
+- Story preflight before TTS, missing asset production prompts (including valid unknown IDs needing registration), capabilities checks and GitHub diagnostic artifact on blocked render.
+- Time-of-day, weather, theme and five deterministic 2D effects; previous artwork, narration, scripts and rig gate preserved.
+- 48 local tests passed; actual new full-HD 27.9-second environment demo reuses the approved audio. Previous stable V0.3.1: 7677025977420657826af265ce1010073d8e4c5c.
 ## V0.3.1 — Farmer shoulder/elbow attachment patch
 - Both shoulder roots now inherit the exact torso transform. Replace incomplete sleeve joints with clean color-matched rounded sleeves; retain original forearm/hand art and shared elbow pivots.
 - Runtime checks reject insufficient painted joint overlap rather than exporting a broken pose.

@@ -1,0 +1,344 @@
+"""Data-driven asset catalog, strict preflight, and missing-art production queue.
+
+A registered ID is not a renderable asset: approval, installed media, compatible
+renderer and action/expressions are checked separately. No low-quality image
+placeholder or 3D render is substituted in a production export.
+"""
+import argparse
+import collections
+from functools import lru_cache
+import json
+import math
+from pathlib import Path
+import re
+import sys
+from PIL import Image
+
+ROOT=Path(__file__).resolve().parent
+DEFAULT_MANIFEST=ROOT/"assetRegistry.json"
+DEFAULT_ASSETS=ROOT/"assets"
+KINDS={"background","character","animal","vehicle","prop","effect","ui","audio"}
+ACTOR_TYPES={"character","animal"}
+ACTIONS={"idle","walk","run","talk","sit","jump","hide","tremble","float","fight","pray","eat",
+         "fly","swim","gesture","nod","bend","pet","crawl","fall","sleep","cry","laugh","chase",
+         "pick","hold","give","carry","hug","cook","feed","transform"}
+EXPRESSIONS={"neutral","happy","sad","angry","shocked","crying","thinking","scared","evil_smile","sleeping","concerned"}
+LEGACY_ACTORS={"farmer","woman","elder","calf","cow","pigeon"}
+PROCEDURAL_EFFECTS={"vfx_rain","vfx_snow","vfx_heavy_fog_scroll","vfx_lightning_flash","vfx_vignette_dark"}
+TIME_OF_DAY={"day","evening","night"}
+WEATHER={"clear","rain","fog","snow"}
+THEMES={"normal","magical","horror"}
+ID_RE=re.compile(r"^[a-z][a-z0-9_]*$")
+IMAGE_EXT={".png",".jpg",".jpeg",".webp"}
+PREFIX_KIND={"bg":"background","char":"character","ani":"animal","bird":"animal","insect":"animal","creature":"animal","veh":"vehicle","prop":"prop","vfx":"effect","ui":"ui","sfx":"audio"}
+KIND_FOLDER={"background":"backgrounds","character":"characters","animal":"animals","vehicle":"props","prop":"props","effect":"vfx","ui":"logos","audio":"audio"}
+SUPPORTED={"background":{"background"},"static":ACTOR_TYPES|{"prop","vehicle","ui"},
+           "legacy_actor":ACTOR_TYPES,"procedural_effect":{"effect"},"unsupported":KINDS}
+# Actual implemented capabilities, not the aspirational master action list.
+LEGACY_ACTIONS={
+ "farmer":{"idle","walk","talk","gesture","nod","bend","pet"},
+ "woman":{"idle","talk","gesture","nod"},"elder":{"idle","talk","nod"},
+ "cow":{"idle","walk","nod"},"calf":{"idle","walk","nod"},"pigeon":{"idle","fly"},
+}
+
+class AssetPreflightError(ValueError):
+    pass
+
+def read_json(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+def write_json(path,data):
+    p=Path(path);p.parent.mkdir(parents=True,exist_ok=True)
+    p.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+
+def finite_number(x,low,high):
+    return isinstance(x,(int,float)) and not isinstance(x,bool) and math.isfinite(x) and low<=x<=high
+
+class AssetRegistry:
+    def __init__(self,manifest=DEFAULT_MANIFEST,assets_root=DEFAULT_ASSETS):
+        self.manifest=Path(manifest);self.root=Path(assets_root).resolve()
+        self.data=read_json(manifest);self.entries={};self.aliases={}
+        if self.data.get("schema_version")!=1 or not isinstance(self.data.get("assets"),list):
+            raise ValueError("Unsupported or invalid asset registry schema")
+        for a in self.data["assets"]:
+            if not isinstance(a,dict):raise ValueError("Asset entry must be an object")
+            i=a.get("id");kind=a.get("type");mode=a.get("renderer")
+            if not isinstance(i,str) or not ID_RE.fullmatch(i) or i in self.entries:
+                raise ValueError(f"Invalid or duplicate asset ID: {i}")
+            if kind not in KINDS or mode not in SUPPORTED or kind not in SUPPORTED[mode]:
+                raise ValueError(f"{i}: invalid type/renderer")
+            if a.get("status") not in {"planned","approved"}:raise ValueError(f"{i}: invalid status")
+            if not isinstance(a.get("group"),str) or not ID_RE.fullmatch(a["group"]):
+                raise ValueError(f"{i}: invalid asset group")
+            for path in [a.get("file"),*a.get("dependencies",[])]:
+                if path is not None:self.safe_path(path)
+            if mode=="procedural_effect" and (i not in PROCEDURAL_EFFECTS or a.get("file") is not None):
+                raise ValueError(f"{i}: unimplemented procedural effect")
+            if mode=="legacy_actor":
+                if a.get("legacy_actor") not in LEGACY_ACTORS or a.get("status")!="approved":
+                    raise ValueError(f"{i}: invalid legacy actor")
+                # The old renderer opens these exact source filenames internally.
+                if a["file"]!=a["legacy_actor"]+".png":
+                    raise ValueError(f"{i}: legacy actor file cannot be redirected")
+                if not set(a.get("actions",[]))<=LEGACY_ACTIONS[a["legacy_actor"]]:
+                    raise ValueError(f"{i}: unsupported legacy action")
+            if kind in ACTOR_TYPES:
+                if not isinstance(a.get("actions"),list) or not a["actions"] or not set(a["actions"])<=ACTIONS:
+                    raise ValueError(f"{i}: invalid actions")
+                if not isinstance(a.get("expressions"),list) or not a["expressions"] or not set(a["expressions"])<=EXPRESSIONS:
+                    raise ValueError(f"{i}: invalid expressions")
+                if mode=="static" and (set(a["actions"])!={"idle"} or set(a["expressions"])!={"neutral"}):
+                    raise ValueError(f"{i}: static actors support idle/neutral only; implement rig first")
+            if a.get("gender") not in (None,"male","female"):raise ValueError(f"{i}: invalid voice gender")
+            self.entries[i]=a
+        for i,a in self.entries.items():
+            for alias in a.get("aliases",[]):
+                if not isinstance(alias,str) or not ID_RE.fullmatch(alias) or alias in self.entries or alias in self.aliases:
+                    raise ValueError(f"{i}: alias collision: {alias}")
+                self.aliases[alias]=i
+        self._checks={}
+
+    def safe_path(self,rel):
+        if not isinstance(rel,str) or not rel or "\\" in rel or Path(rel).is_absolute() or ".." in Path(rel).parts:
+            raise ValueError(f"Unsafe asset path: {rel}")
+        p=(self.root/rel).resolve()
+        if not p.is_relative_to(self.root):raise ValueError(f"Asset escapes root: {rel}")
+        return p
+
+    def resolve(self,name):
+        if not isinstance(name,str):return None
+        return self.entries.get(self.aliases.get(name,name))
+
+    def entry(self,name):
+        a=self.resolve(name)
+        if a is None:raise AssetPreflightError(f"Unknown asset ID: {name}")
+        return a
+
+    def gender(self,name):
+        return (self.resolve(name) or {}).get("gender","male")
+
+    def install_dirs(self):
+        dirs={self.safe_path(a["file"]).parent for a in self.entries.values() if a.get("file")}
+        for d in dirs:d.mkdir(parents=True,exist_ok=True)
+        return sorted(str(d.relative_to(self.root)) for d in dirs)
+
+    def _file_issue(self,rel,transparent):
+        path=self.safe_path(rel)
+        if not path.is_file():return f"missing file: {rel}"
+        if path.suffix.lower() not in IMAGE_EXT:return f"unsupported raster extension: {rel}"
+        try:
+            # verify full decoding, not just magic bytes; constrain dimensions.
+            with Image.open(path) as im:
+                if not 32<=im.width<=8192 or not 32<=im.height<=8192 or im.width*im.height>40_000_000:
+                    return f"invalid dimensions: {rel}"
+                im.verify()
+            with Image.open(path) as im:
+                im.load()
+                if transparent:
+                    lo,hi=im.convert("RGBA").getchannel("A").getextrema()
+                    if lo!=0 or hi<128:return f"transparent cutout required: {rel}"
+        except Exception as e:return f"invalid image: {rel} ({type(e).__name__})"
+        return None
+
+    def inspect(self,name):
+        a=self.entry(name);i=a["id"]
+        if i in self._checks:return self._checks[i]
+        mode=a["renderer"];rel=a.get("file")
+        if a["status"]!="approved":
+            state="present_unapproved" if rel and self.safe_path(rel).is_file() else "planned"
+            issues=["asset has not passed approval"]
+        elif mode=="unsupported":
+            state="not_implemented";issues=["renderer not implemented for this asset"]
+        elif mode=="procedural_effect":state="ready";issues=[]
+        else:
+            issues=["no registered file"] if not rel else []
+            for p in ([rel] if rel else [])+a.get("dependencies",[]):
+                issue=self._file_issue(p,a["type"]!="background")
+                if issue:issues.append(issue)
+            state="invalid" if issues else "ready"
+        result={"id":i,"type":a["type"],"status":state,"file":rel,"renderer":mode,"issues":issues}
+        self._checks[i]=result
+        return result
+
+    def stats(self):
+        by_type={}
+        for a in self.entries.values():
+            row=by_type.setdefault(a["type"],{"registered":0,"ready":0,"planned":0,"present_unapproved":0,"invalid":0,"not_implemented":0})
+            row["registered"]+=1
+            row[self.inspect(a["id"])["status"]]+=1
+        return {"project_version":self.data.get("project_version"),"registered":len(self.entries),
+                "ready":sum(v["ready"] for v in by_type.values()),"not_ready":len(self.entries)-sum(v["ready"] for v in by_type.values()),"by_type":by_type}
+
+    def prompt(self,a):
+        i=a["id"];kind=a["type"];subject=i.split("_",1)[1].replace("_"," ")
+        common=self.data["style"]
+        if kind=="background":
+            brief="Wide 16:9, detailed clean environment plate, no people/animals or text, grounded perspective, foreground/midground/background, leave room for story actors."
+        elif kind in ACTOR_TYPES:
+            brief="Original full-body isolated transparent PNG; neutral standing pose, all limbs visible, consistent 2D proportions, clean outlines, no text/no background. Also prepare separated body parts, reference views and correct rig joint anchors before approving non-idle actions."
+        elif kind in {"prop","vehicle","ui"}:
+            brief="Isolated transparent PNG, clean silhouette, perspective and palette consistent with the existing cartoon, no watermark or copyrighted logo; separate moving components if needed."
+        elif kind=="audio":
+            brief="Produce original or appropriately licensed WAV at a usable level; clean seamless ambience loop or isolated effect, no music/voice unless specified. Document license. Audio mixing is not implemented in V0.4.0."
+        else:
+            brief="Design a reusable 2D layer or deterministic procedural effect with transparent background and adjustable intensity; implement and validate renderer before approval."
+        return {"id":i,"type":kind,"group":a["group"],"expected_file":a.get("file"),"description":a.get("description",""),
+                "generation_prompt":f"{common} Subject: {subject}. {a.get('description','')} {brief}",
+                "requires_manual_approval":True,"rig_profile":a.get("rig_profile")}
+
+    def missing_prompts(self,report=None):
+        required=None if report is None else {r["id"] for r in report["requirements"]}
+        # Only emit actual artwork replacements for not-ready entries; capability
+        # gaps in existing assets are separate engineering tasks.
+        items=[self.prompt(a) for i,a in self.entries.items()
+                if (required is None or i in required) and self.inspect(i)["status"]!="ready"]
+        # A brand-new story request must not disappear from the production
+        # queue merely because it was not in the original master list.
+        if report:
+            seen=set()
+            for error in report["errors"]:
+                i=error.get("asset")
+                if error["code"]!="unknown_asset" or not isinstance(i,str) or not ID_RE.fullmatch(i) or i in seen:continue
+                kind=PREFIX_KIND.get(i.split("_",1)[0])
+                if not kind:continue
+                seen.add(i)
+                ext=".jpg" if kind=="background" else ".wav" if kind=="audio" else ".png"
+                a={"id":i,"type":kind,"group":"custom","description":i.split("_",1)[1].replace("_"," "),
+                   "file":f"{KIND_FOLDER[kind]}/custom/{i}{ext}"}
+                item=self.prompt(a);item["registration_required"]=True;items.append(item)
+        return items
+
+    def approve(self,name,reviewed=False):
+        """Explicit local approval for raster entries only after visual review.
+        It never invents a rig or approves an unsupported renderer."""
+        if not reviewed:raise ValueError("Manual asset review required; pass --reviewed after checking the artwork")
+        entry=self.entry(name)
+        if entry["renderer"] not in {"background","static"}:
+            raise ValueError("Only new compatible raster assets can be approved by this command; other renderers need code/rig QA")
+        if not entry.get("file"):raise ValueError("No registered media path")
+        issues=[self._file_issue(p,entry["type"]!="background") for p in [entry["file"],*entry.get("dependencies",[])]]
+        if any(issues):raise ValueError("; ".join(e for e in issues if e))
+        entry["status"]="approved"
+        # Write the same validated manifest without altering other entries.
+        temp=self.manifest.with_suffix(self.manifest.suffix+".tmp")
+        write_json(temp,self.data);temp.replace(self.manifest)
+        self._checks.pop(entry["id"],None)
+        return self.inspect(entry["id"])
+
+    def preflight(self,story):
+        if not isinstance(story,dict) or not isinstance(story.get("scenes"),list) or not story["scenes"]:
+            raise AssetPreflightError("Story scenes must be a nonempty list")
+        required={};errors=[];engineering=[]
+        def issue(code,where,message,asset=None):
+            e={"code":code,"location":where,"message":message}
+            if asset is not None:e["asset"]=asset
+            errors.append(e)
+            if code in {"unsupported_action","unsupported_expression","unsupported_renderer","not_implemented"}:engineering.append(e)
+        def need(name,kinds,where,action=None,expression=None):
+            a=self.resolve(name)
+            if a is None:
+                issue("unknown_asset",where,f"Unknown asset ID: {name}",name);return None
+            i=a["id"];r=required.setdefault(i,{**self.inspect(i),"uses":[]})
+            r["uses"].append(where)
+            if a["type"] not in kinds:issue("wrong_type",where,f"{i} is {a['type']}, expected {sorted(kinds)}",i)
+            if r["status"]!="ready":issue(r["status"],where,f"{i}: {'; '.join(r['issues'])}",i)
+            if action is not None and action not in a.get("actions",[]):
+                issue("unsupported_action",where,f"{i}: action {action!r} is not implemented/approved",i)
+            if expression is not None and expression not in a.get("expressions",[]):
+                issue("unsupported_expression",where,f"{i}: expression {expression!r} is not implemented/approved",i)
+            return a
+        def prereqs(items,where):
+            if not isinstance(items,list):issue("invalid_schema",where,"required_assets must be a list");return
+            for j,name in enumerate(items):need(name,KINDS,f"{where}[{j}]")
+        prereqs(story.get("required_assets",[]),"required_assets")
+        for si,s in enumerate(story["scenes"]):
+            loc=f"scene[{si+1}]"
+            if not isinstance(s,dict):issue("invalid_schema",loc,"Scene must be an object");continue
+            need(s.get("background"),{"background"},loc+".background")
+            prereqs(s.get("required_assets",[]),loc+".required_assets")
+            atmosphere=s.get("atmosphere",{})
+            if not isinstance(atmosphere,dict):
+                issue("invalid_atmosphere",loc+".atmosphere","Atmosphere must be an object")
+            else:
+                for key,values in (("timeOfDay",TIME_OF_DAY),("weather",WEATHER),("theme",THEMES)):
+                    if key in atmosphere and (not isinstance(atmosphere[key],str) or atmosphere[key] not in values):issue("invalid_atmosphere",loc+".atmosphere."+key,"Invalid value")
+                if set(atmosphere)-{"timeOfDay","weather","theme"}:issue("invalid_atmosphere",loc+".atmosphere","Unknown atmosphere fields")
+                weather=atmosphere.get("weather")
+                weather_effect={"rain":"vfx_rain","fog":"vfx_heavy_fog_scroll","snow":"vfx_snow"}.get(weather) if isinstance(weather,str) else None
+                if weather_effect:need(weather_effect,{"effect"},loc+".atmosphere.weather")
+                if atmosphere.get("theme")=="horror":need("vfx_vignette_dark",{"effect"},loc+".atmosphere.theme")
+            actors=s.get("actors",[])
+            if not isinstance(actors,list):issue("invalid_schema",loc+".actors","actors must be a list");actors=[]
+            for j,a in enumerate(actors):
+                where=f"{loc}.actors[{j}]"
+                if not isinstance(a,dict):issue("invalid_schema",where,"Actor must be an object");continue
+                ent=need(a.get("asset"),ACTOR_TYPES,where,a.get("action","idle"),a.get("expression","neutral"))
+                if ent and ent["renderer"]=="static":
+                    if a.get("end_x",a.get("x"))!=a.get("x"):issue("unsupported_action",where,"Static actor cannot translate as a walking rig",ent["id"])
+                    actor_id=a.get("id",a.get("asset"))
+                    for line in s.get("speech",[]):
+                        if isinstance(line,dict) and (line.get("speaker")==actor_id or line.get("character")==actor_id or line.get("actor")==actor_id):
+                            issue("unsupported_action",where,"Static actor cannot perform character dialogue",ent["id"])
+                beats=a.get("beats",[])
+                if not isinstance(beats,list):issue("invalid_schema",where+".beats","beats must be a list");continue
+                for k,b in enumerate(beats):
+                    if not isinstance(b,dict):issue("invalid_schema",where+".beats","Beat must be an object");continue
+                    if ent:
+                        p=f"{where}.beats[{k}]"
+                        if b.get("action","idle") not in ent.get("actions",[]):issue("unsupported_action",p,f"{ent['id']}: unsupported action {b.get('action')}",ent["id"])
+                        if b.get("expression","neutral") not in ent.get("expressions",[]):issue("unsupported_expression",p,f"{ent['id']}: unsupported expression {b.get('expression')}",ent["id"])
+                        if ent["renderer"]=="static" and b.get("end_x",a.get("x"))!=a.get("x"):issue("unsupported_action",p,"Static actor cannot move",ent["id"])
+            for field,kinds in (("props",{"prop","vehicle"}),("overlays",{"ui"}),("effects",{"effect"}),("sfx",{"audio"})):
+                items=s.get(field,[])
+                if not isinstance(items,list):issue("invalid_schema",loc+"."+field,field+" must be a list");continue
+                for j,item in enumerate(items):
+                    where=f"{loc}.{field}[{j}]"
+                    name=item if isinstance(item,str) else item.get("asset") if isinstance(item,dict) else None
+                    ent=need(name,kinds,where)
+                    if field in {"props","overlays"}:
+                        if not isinstance(item,dict) or not all(finite_number(item.get(k),0,1) for k in ("x","y","height")) or item.get("height",0)<=0 or item.get("layer","behind") not in {"behind","front"}:
+                            issue("invalid_placement",where,"x, y, height (0..1) required; layer behind/front")
+                    elif field=="effects" and isinstance(item,dict) and not finite_number(item.get("intensity",.6),0,1):
+                        issue("invalid_effect",where,"intensity must be 0..1")
+        return {"ready_to_render":not errors,"requirements":list(required.values()),"errors":errors,
+                "engineering_tasks":engineering,"summary":{"unique_assets":len(required),"errors":len(errors),
+                "ready_assets":sum(x["status"]=="ready" for x in required.values())}}
+
+    def assert_ready(self,story):
+        report=self.preflight(story)
+        if not report["ready_to_render"]:
+            messages=[f"{e['location']}: {e['message']}" for e in report["errors"]]
+            raise AssetPreflightError("Asset preflight blocked render:\n"+"\n".join(messages)+"\nRun python asset_registry.py preflight STORY --report output/asset-preflight.json --prompts output/missing_assets_prompts.json")
+        return report
+
+@lru_cache(maxsize=1)
+def registry():
+    return AssetRegistry()
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--manifest",type=Path,default=DEFAULT_MANIFEST);p.add_argument("--assets-root",type=Path,default=DEFAULT_ASSETS)
+    sub=p.add_subparsers(dest="cmd",required=True)
+    stats=sub.add_parser("stats");stats.add_argument("--report",type=Path)
+    sub.add_parser("init-folders")
+    approve=sub.add_parser("approve");approve.add_argument("asset");approve.add_argument("--reviewed",action="store_true")
+    pre=sub.add_parser("preflight");pre.add_argument("story",type=Path);pre.add_argument("--report",type=Path);pre.add_argument("--prompts",type=Path)
+    exp=sub.add_parser("export-missing");exp.add_argument("--output",type=Path,required=True);exp.add_argument("--story",type=Path)
+    args=p.parse_args();r=AssetRegistry(args.manifest,args.assets_root)
+    if args.cmd=="stats":
+        result=r.stats()
+        if args.report:write_json(args.report,result)
+    elif args.cmd=="init-folders":result={"directories":r.install_dirs()}
+    elif args.cmd=="approve":result=r.approve(args.asset,args.reviewed)
+    elif args.cmd=="preflight":
+        result=r.preflight(read_json(args.story))
+        if args.report:write_json(args.report,result)
+        if args.prompts:write_json(args.prompts,r.missing_prompts(result))
+    else:
+        report=r.preflight(read_json(args.story)) if args.story else None
+        items=r.missing_prompts(report);write_json(args.output,items);result={"exported":len(items),"output":str(args.output)}
+    print(json.dumps(result,ensure_ascii=False,indent=2))
+    if args.cmd=="preflight" and not result["ready_to_render"]:return 2
+    return 0
+
+if __name__=="__main__":sys.exit(main())

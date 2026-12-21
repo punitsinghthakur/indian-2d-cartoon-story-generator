@@ -1,0 +1,5351 @@
+{
+  "schema_version": 1,
+  "project_version": "0.4.0",
+  "source": "Master Cartoon & Horror Asset Registry (Mega Expanded), plus project extensions",
+  "style": "Original Indian 2D story cartoon, painterly colorful backgrounds, clean outlined flat characters, no 3D, no existing copyrighted characters or art.",
+  "assets": [
+    {
+      "id": "bg_village_day",
+      "type": "background",
+      "group": "rural",
+      "description": "हरा-भरा भारतीय गाँव, कच्चे घर, पगडंडी",
+      "source": "gemini",
+      "status": "approved",
+      "renderer": "background",
+      "file": "village.jpg",
+      "aliases": [
+        "village"
+      ]
+    },
+    {
+      "id": "bg_village_night",
+      "type": "background",
+      "group": "rural",
+      "description": "रात का गाँव, चांदनी, लालटेन की रोशनी",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/rural/bg_village_night.jpg"
+    },
+    {
+      "id": "bg_village_well",
+      "type": "background",
+      "group": "rural",
+      "description": "गाँव का कुआँ और बरगद का पेड़",
+      "source": "gemini",
+      "status": "approved",
+      "renderer": "background",
+      "file": "well.jpg",
+      "aliases": [
+        "well"
+      ]
+    },
+    {
+      "id": "bg_village_market",
+      "type": "background",
+      "group": "rural",
+      "description": "गाँव का हाट/बाज़ार, सब्ज़ी और फल के ठेले",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/rural/bg_village_market.jpg"
+    },
+    {
+      "id": "bg_farm_field",
+      "type": "background",
+      "group": "rural",
+      "description": "लहलहाते खेत, ट्रैक्टर, फसल",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/rural/bg_farm_field.jpg"
+    },
+    {
+      "id": "bg_farm_harvest_barn",
+      "type": "background",
+      "group": "rural",
+      "description": "खलिहान, भूसे का ढेर, अनाज की बोरियाँ",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/rural/bg_farm_harvest_barn.jpg"
+    },
+    {
+      "id": "bg_hut_interior",
+      "type": "background",
+      "group": "rural",
+      "description": "झोपड़ी के अंदर का दृश्य, चूल्हा, चारपाई",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/rural/bg_hut_interior.jpg"
+    },
+    {
+      "id": "bg_pakka_house_veranda",
+      "type": "background",
+      "group": "rural",
+      "description": "गाँव के पक्के घर का आंगन और बरामदा",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/rural/bg_pakka_house_veranda.jpg"
+    },
+    {
+      "id": "bg_panchayat",
+      "type": "background",
+      "group": "rural",
+      "description": "चौपाल, पेड़ के नीचे चबूतरा",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/rural/bg_panchayat.jpg"
+    },
+    {
+      "id": "bg_village_pond_ghat",
+      "type": "background",
+      "group": "rural",
+      "description": "गाँव का तालाब और नहाने का घाट",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/rural/bg_village_pond_ghat.jpg"
+    },
+    {
+      "id": "bg_village_bus_stop",
+      "type": "background",
+      "group": "rural",
+      "description": "गाँव के बाहर की सड़क और पुराना बस स्टॉप",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/rural/bg_village_bus_stop.jpg"
+    },
+    {
+      "id": "bg_village_school_ext",
+      "type": "background",
+      "group": "rural",
+      "description": "गाँव का छोटा प्राथमिक स्कूल (बाहरी दृश्य)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/rural/bg_village_school_ext.jpg"
+    },
+    {
+      "id": "bg_potter_area",
+      "type": "background",
+      "group": "rural",
+      "description": "कुम्हार का आंगन, मिट्टी का चाक और मटके",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/rural/bg_potter_area.jpg"
+    },
+    {
+      "id": "bg_dairy_cattle_shed",
+      "type": "background",
+      "group": "rural",
+      "description": "तबेला/गौशाला, गाय-भैंस बंधे हुए",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/rural/bg_dairy_cattle_shed.jpg"
+    },
+    {
+      "id": "bg_mango_orchard",
+      "type": "background",
+      "group": "rural",
+      "description": "आम का बगीचा (गर्मी की कहानियों के लिए)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/rural/bg_mango_orchard.jpg"
+    },
+    {
+      "id": "bg_village_fair_mela",
+      "type": "background",
+      "group": "rural",
+      "description": "गाँव का मेला, झूले, रंग-बिरंगी दुकानें",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/rural/bg_village_fair_mela.jpg"
+    },
+    {
+      "id": "bg_city_street",
+      "type": "background",
+      "group": "city",
+      "description": "व्यस्त शहर की सड़क, गाड़ियाँ, इमारतें",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/city/bg_city_street.jpg"
+    },
+    {
+      "id": "bg_city_highway_flyover",
+      "type": "background",
+      "group": "city",
+      "description": "शहर का फ्लाईओवर और ट्रैफिक सिग्नल",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/city/bg_city_highway_flyover.jpg"
+    },
+    {
+      "id": "bg_modern_house_exterior",
+      "type": "background",
+      "group": "city",
+      "description": "आधुनिक बंगला/घर का बाहरी गेट और गार्डन",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/city/bg_modern_house_exterior.jpg"
+    },
+    {
+      "id": "bg_modern_house_living",
+      "type": "background",
+      "group": "city",
+      "description": "आधुनिक घर का लिविंग रूम, सोफा, टीवी",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/city/bg_modern_house_living.jpg"
+    },
+    {
+      "id": "bg_modern_kitchen",
+      "type": "background",
+      "group": "city",
+      "description": "मॉड्यूलर किचन का दृश्य",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/city/bg_modern_kitchen.jpg"
+    },
+    {
+      "id": "bg_modern_dining_room",
+      "type": "background",
+      "group": "city",
+      "description": "डाइनिंग टेबल और परिवार के खाने का कमरा",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/city/bg_modern_dining_room.jpg"
+    },
+    {
+      "id": "bg_bedroom_adult",
+      "type": "background",
+      "group": "city",
+      "description": "बड़ों का बेडरूम, डबल बेड, अलमारी",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/city/bg_bedroom_adult.jpg"
+    },
+    {
+      "id": "bg_bedroom_kids",
+      "type": "background",
+      "group": "city",
+      "description": "बच्चों का बेडरूम, खिलौने, स्टडी टेबल",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/city/bg_bedroom_kids.jpg"
+    },
+    {
+      "id": "bg_bathroom",
+      "type": "background",
+      "group": "city",
+      "description": "साफ-सुथरा आधुनिक बाथरूम (मिरर, सिंक)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/city/bg_bathroom.jpg"
+    },
+    {
+      "id": "bg_balcony_terrace",
+      "type": "background",
+      "group": "city",
+      "description": "घर की छत/बालकनी (पतंग या शाम की चाय के लिए)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/city/bg_balcony_terrace.jpg"
+    },
+    {
+      "id": "bg_school_classroom",
+      "type": "background",
+      "group": "city",
+      "description": "स्कूल की क्लास, ब्लैकबोर्ड, डेस्क",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/city/bg_school_classroom.jpg"
+    },
+    {
+      "id": "bg_school_playground",
+      "type": "background",
+      "group": "city",
+      "description": "स्कूल का मैदान, झूले, फिसलपट्टी",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/city/bg_school_playground.jpg"
+    },
+    {
+      "id": "bg_school_library",
+      "type": "background",
+      "group": "city",
+      "description": "स्कूल/कॉलेज की लाइब्रेरी, किताबों की अलमारियाँ",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/city/bg_school_library.jpg"
+    },
+    {
+      "id": "bg_school_canteen",
+      "type": "background",
+      "group": "city",
+      "description": "स्कूल/कॉलेज की कैंटीन",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/city/bg_school_canteen.jpg"
+    },
+    {
+      "id": "bg_hospital_room",
+      "type": "background",
+      "group": "city",
+      "description": "अस्पताल का कमरा/वार्ड और मॉनिटर",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/city/bg_hospital_room.jpg"
+    },
+    {
+      "id": "bg_hospital_reception",
+      "type": "background",
+      "group": "city",
+      "description": "अस्पताल का रिसेप्शन और गलियारा",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/city/bg_hospital_reception.jpg"
+    },
+    {
+      "id": "bg_office_corporate",
+      "type": "background",
+      "group": "city",
+      "description": "दफ्तर, कंप्यूटर डेस्क, मीटिंग रूम",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/city/bg_office_corporate.jpg"
+    },
+    {
+      "id": "bg_police_station",
+      "type": "background",
+      "group": "city",
+      "description": "पुलिस स्टेशन का अंदरूनी दृश्य, लॉकअप",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/city/bg_police_station.jpg"
+    },
+    {
+      "id": "bg_courtroom",
+      "type": "background",
+      "group": "city",
+      "description": "कोर्ट रूम, जज की कुर्सी, कटघरा",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/city/bg_courtroom.jpg"
+    },
+    {
+      "id": "bg_shop_grocery",
+      "type": "background",
+      "group": "city",
+      "description": "किराने की दुकान / सुपरमार्केट",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/city/bg_shop_grocery.jpg"
+    },
+    {
+      "id": "bg_restaurant_cafe",
+      "type": "background",
+      "group": "city",
+      "description": "रेस्टोरेंट या चाय की दुकान/ढाबा",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/city/bg_restaurant_cafe.jpg"
+    },
+    {
+      "id": "bg_railway_station",
+      "type": "background",
+      "group": "city",
+      "description": "रेलवे स्टेशन, प्लेटफॉर्म और पटरी",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/city/bg_railway_station.jpg"
+    },
+    {
+      "id": "bg_dense_forest",
+      "type": "background",
+      "group": "nature",
+      "description": "घना जंगल, ऊँचे पेड़, झाड़ियाँ",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/nature/bg_dense_forest.jpg"
+    },
+    {
+      "id": "bg_forest_clearing",
+      "type": "background",
+      "group": "nature",
+      "description": "जंगल के बीच खुली घास की जगह",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/nature/bg_forest_clearing.jpg"
+    },
+    {
+      "id": "bg_forest_path_trail",
+      "type": "background",
+      "group": "nature",
+      "description": "जंगल से गुज़रने वाला कच्चा रास्ता",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/nature/bg_forest_path_trail.jpg"
+    },
+    {
+      "id": "bg_river_bank",
+      "type": "background",
+      "group": "nature",
+      "description": "नदी का किनारा, बहता पानी, पत्थर",
+      "source": "gemini",
+      "status": "approved",
+      "renderer": "background",
+      "file": "river.jpg",
+      "aliases": [
+        "river"
+      ]
+    },
+    {
+      "id": "bg_river_bridge_wood",
+      "type": "background",
+      "group": "nature",
+      "description": "नदी के ऊपर बना पुराना लकड़ी का पुल",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/nature/bg_river_bridge_wood.jpg"
+    },
+    {
+      "id": "bg_waterfall",
+      "type": "background",
+      "group": "nature",
+      "description": "पहाड़ों से गिरता झरना",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/nature/bg_waterfall.jpg"
+    },
+    {
+      "id": "bg_mountain_peak",
+      "type": "background",
+      "group": "nature",
+      "description": "हरे पहाड़ और घाटी (Hill Station)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/nature/bg_mountain_peak.jpg"
+    },
+    {
+      "id": "bg_snow_mountain",
+      "type": "background",
+      "group": "nature",
+      "description": "बर्फीले पहाड़ और बर्फ से ढके पेड़",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/nature/bg_snow_mountain.jpg"
+    },
+    {
+      "id": "bg_cave_entrance",
+      "type": "background",
+      "group": "nature",
+      "description": "शेर या राक्षस की गुफा का बाहरी द्वार",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/nature/bg_cave_entrance.jpg"
+    },
+    {
+      "id": "bg_cave_interior",
+      "type": "background",
+      "group": "nature",
+      "description": "अंधेरी गुफा का अंदरूनी हिस्सा",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/nature/bg_cave_interior.jpg"
+    },
+    {
+      "id": "bg_desert_dunes",
+      "type": "background",
+      "group": "nature",
+      "description": "रेगिस्तान, रेत के टीले, कैक्टस",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/nature/bg_desert_dunes.jpg"
+    },
+    {
+      "id": "bg_desert_oasis",
+      "type": "background",
+      "group": "nature",
+      "description": "रेगिस्तान के बीच छोटा तालाब और खजूर के पेड़",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/nature/bg_desert_oasis.jpg"
+    },
+    {
+      "id": "bg_pond_lake",
+      "type": "background",
+      "group": "nature",
+      "description": "शांत झील/तालाब, कमल के फूल",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/nature/bg_pond_lake.jpg"
+    },
+    {
+      "id": "bg_bamboo_forest",
+      "type": "background",
+      "group": "nature",
+      "description": "बांस का घना जंगल",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/nature/bg_bamboo_forest.jpg"
+    },
+    {
+      "id": "bg_flower_garden_park",
+      "type": "background",
+      "group": "nature",
+      "description": "फूलों से भरा शहर का पार्क, बेंच, फव्वारा",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/nature/bg_flower_garden_park.jpg"
+    },
+    {
+      "id": "bg_beach_sea_shore",
+      "type": "background",
+      "group": "nature",
+      "description": "समुद्र का किनारा, लहरें, नारियल के पेड़",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/nature/bg_beach_sea_shore.jpg"
+    },
+    {
+      "id": "bg_deep_ocean_underwater",
+      "type": "background",
+      "group": "nature",
+      "description": "समुद्र के नीचे की दुनिया (मछलियों की कहानियों के लिए)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/nature/bg_deep_ocean_underwater.jpg"
+    },
+    {
+      "id": "bg_cliff_edge",
+      "type": "background",
+      "group": "nature",
+      "description": "ऊँची पहाड़ी की चट्टान का किनारा",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/nature/bg_cliff_edge.jpg"
+    },
+    {
+      "id": "bg_royal_palace_exterior",
+      "type": "background",
+      "group": "palace_myth",
+      "description": "विशाल राजमहल का बाहरी दृश्य, बाग-बगीचे",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/palace_myth/bg_royal_palace_exterior.jpg"
+    },
+    {
+      "id": "bg_royal_court",
+      "type": "background",
+      "group": "palace_myth",
+      "description": "राजा का दरबार, सिंहासन, स्तंभ",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/palace_myth/bg_royal_court.jpg"
+    },
+    {
+      "id": "bg_royal_bedroom",
+      "type": "background",
+      "group": "palace_myth",
+      "description": "राजसी शयनकक्ष, मखमली पर्दे",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/palace_myth/bg_royal_bedroom.jpg"
+    },
+    {
+      "id": "bg_royal_garden",
+      "type": "background",
+      "group": "palace_myth",
+      "description": "महल का शाही उपवन/बगीचा और फव्वारा",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/palace_myth/bg_royal_garden.jpg"
+    },
+    {
+      "id": "bg_royal_dungeon",
+      "type": "background",
+      "group": "palace_myth",
+      "description": "महल का तहखाना/कारागार",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/palace_myth/bg_royal_dungeon.jpg"
+    },
+    {
+      "id": "bg_royal_treasury",
+      "type": "background",
+      "group": "palace_myth",
+      "description": "राजा का खजाना कक्ष, सोने-चांदी के ढेर",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/palace_myth/bg_royal_treasury.jpg"
+    },
+    {
+      "id": "bg_battlefield_war",
+      "type": "background",
+      "group": "palace_myth",
+      "description": "प्राचीन युद्ध का मैदान, रथ, झंडे",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/palace_myth/bg_battlefield_war.jpg"
+    },
+    {
+      "id": "bg_temple_exterior",
+      "type": "background",
+      "group": "palace_myth",
+      "description": "प्राचीन मंदिर, घंटियाँ, सीढ़ियाँ",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/palace_myth/bg_temple_exterior.jpg"
+    },
+    {
+      "id": "bg_temple_garbhagriha",
+      "type": "background",
+      "group": "palace_myth",
+      "description": "मंदिर के अंदर मूर्ति के सामने का दृश्य",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/palace_myth/bg_temple_garbhagriha.jpg"
+    },
+    {
+      "id": "bg_gurukul_ashram",
+      "type": "background",
+      "group": "palace_myth",
+      "description": "ऋषि का आश्रम, कुटिया, यज्ञ वेदी",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/palace_myth/bg_gurukul_ashram.jpg"
+    },
+    {
+      "id": "bg_river_ghat_aarti",
+      "type": "background",
+      "group": "palace_myth",
+      "description": "पवित्र नदी का घाट, दीये और आरती",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/palace_myth/bg_river_ghat_aarti.jpg"
+    },
+    {
+      "id": "bg_heaven_swarg",
+      "type": "background",
+      "group": "palace_myth",
+      "description": "बादलों के ऊपर स्वर्गलोक, सुनहरे महल",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/palace_myth/bg_heaven_swarg.jpg"
+    },
+    {
+      "id": "bg_magical_forest",
+      "type": "background",
+      "group": "palace_myth",
+      "description": "चमकते पेड़ों और मशरूम वाला जादुई जंगल",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/palace_myth/bg_magical_forest.jpg"
+    },
+    {
+      "id": "bg_fairy_castle",
+      "type": "background",
+      "group": "palace_myth",
+      "description": "परियों का गुलाबी/सफेद काल्पनिक महल",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/palace_myth/bg_fairy_castle.jpg"
+    },
+    {
+      "id": "bg_floating_islands",
+      "type": "background",
+      "group": "palace_myth",
+      "description": "हवा में तैरते हुए पहाड़ और द्वीप",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/palace_myth/bg_floating_islands.jpg"
+    },
+    {
+      "id": "bg_crystal_cave",
+      "type": "background",
+      "group": "palace_myth",
+      "description": "रंग-बिरंगे चमकते हीरों/क्रिस्टल की गुफा",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/palace_myth/bg_crystal_cave.jpg"
+    },
+    {
+      "id": "bg_ancient_ruins",
+      "type": "background",
+      "group": "palace_myth",
+      "description": "पुराने खंडहर, टूटी मूर्तियाँ और खंभे",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/palace_myth/bg_ancient_ruins.jpg"
+    },
+    {
+      "id": "bg_cosmos_space",
+      "type": "background",
+      "group": "palace_myth",
+      "description": "ब्रह्मांड, तारे, ग्रह, आकाशगंगा",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/palace_myth/bg_cosmos_space.jpg"
+    },
+    {
+      "id": "bg_moon_surface",
+      "type": "background",
+      "group": "palace_myth",
+      "description": "चाँद की सतह और वहाँ से दिखती पृथ्वी",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/palace_myth/bg_moon_surface.jpg"
+    },
+    {
+      "id": "bg_haunted_haveli_ext",
+      "type": "background",
+      "group": "horror",
+      "description": "पुरानी भूतिया हवेली का बाहरी दृश्य, टूटी खिड़कियां, सूखे पेड़",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/horror/bg_haunted_haveli_ext.jpg"
+    },
+    {
+      "id": "bg_haunted_haveli_hall",
+      "type": "background",
+      "group": "horror",
+      "description": "हवेली का अंधेरा मुख्य हॉल, टूटा झूमर, मकड़ी के जाले",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/horror/bg_haunted_haveli_hall.jpg"
+    },
+    {
+      "id": "bg_haunted_basement",
+      "type": "background",
+      "group": "horror",
+      "description": "सीलन भरा तहखाना, लोहे के दरवाज़े, टपकता पानी",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/horror/bg_haunted_basement.jpg"
+    },
+    {
+      "id": "bg_haunted_attic",
+      "type": "background",
+      "group": "horror",
+      "description": "धूल भरी अटारी, पुराने ढके हुए फर्नीचर",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/horror/bg_haunted_attic.jpg"
+    },
+    {
+      "id": "bg_graveyard_night",
+      "type": "background",
+      "group": "horror",
+      "description": "रात का कब्रिस्तान, कब्र के पत्थर, कोहरा, पूरा चाँद",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/horror/bg_graveyard_night.jpg"
+    },
+    {
+      "id": "bg_shamshan_ghat",
+      "type": "background",
+      "group": "horror",
+      "description": "सुनसान श्मशान घाट, जलती चिता के अंगारे, धुआँ",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/horror/bg_shamshan_ghat.jpg"
+    },
+    {
+      "id": "bg_dark_forest_fog",
+      "type": "background",
+      "group": "horror",
+      "description": "घना कोहरे वाला डरावना जंगल, टेढ़े-मेढ़े सूखे पेड़",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/horror/bg_dark_forest_fog.jpg"
+    },
+    {
+      "id": "bg_cursed_banyan_tree",
+      "type": "background",
+      "group": "horror",
+      "description": "शापित बरगद का पेड़, लटकती जड़ें और लाल चुनरी/धागे",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/horror/bg_cursed_banyan_tree.jpg"
+    },
+    {
+      "id": "bg_abandoned_railway",
+      "type": "background",
+      "group": "horror",
+      "description": "सुनसान भूतिया रेलवे ट्रैक और बंद सिग्नल",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/horror/bg_abandoned_railway.jpg"
+    },
+    {
+      "id": "bg_abandoned_hospital",
+      "type": "background",
+      "group": "horror",
+      "description": "बंद पड़ा पुराना अस्पताल, टूटे स्ट्रेचर, झिलमिलाती लाइट",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/horror/bg_abandoned_hospital.jpg"
+    },
+    {
+      "id": "bg_abandoned_school",
+      "type": "background",
+      "group": "horror",
+      "description": "वीरान भूतिया स्कूल का गलियारा",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/horror/bg_abandoned_school.jpg"
+    },
+    {
+      "id": "bg_lonely_highway_night",
+      "type": "background",
+      "group": "horror",
+      "description": "रात का सुनसान हाईवे, एक जलती स्ट्रीट लाइट, घना अंधेरा",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/horror/bg_lonely_highway_night.jpg"
+    },
+    {
+      "id": "bg_old_ruined_temple",
+      "type": "background",
+      "group": "horror",
+      "description": "खंडहर हो चुका प्राचीन रहस्यमयी मंदिर",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/horror/bg_old_ruined_temple.jpg"
+    },
+    {
+      "id": "bg_abandoned_well_night",
+      "type": "background",
+      "group": "horror",
+      "description": "रात में सूखा या काला पानी वाला भूतिया कुआँ",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/horror/bg_abandoned_well_night.jpg"
+    },
+    {
+      "id": "bg_tantrik_cave",
+      "type": "background",
+      "group": "horror",
+      "description": "तांत्रिक की रहस्यमयी गुफा, हवन कुंड, खोपड़ियां, दीये",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/horror/bg_tantrik_cave.jpg"
+    },
+    {
+      "id": "bg_creepy_village_alley",
+      "type": "background",
+      "group": "horror",
+      "description": "रात की सुनसान गाँव की तंग गली, बंद दरवाज़े",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/horror/bg_creepy_village_alley.jpg"
+    },
+    {
+      "id": "bg_mirror_room",
+      "type": "background",
+      "group": "horror",
+      "description": "पुराने धूल भरे शीशों से भरा रहस्यमयी कमरा",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/horror/bg_mirror_room.jpg"
+    },
+    {
+      "id": "bg_burning_building_ruin",
+      "type": "background",
+      "group": "horror",
+      "description": "जले हुए घर के अवशेष, धुआँ और राख",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/horror/bg_burning_building_ruin.jpg"
+    },
+    {
+      "id": "bg_underworld_paatal",
+      "type": "background",
+      "group": "horror",
+      "description": "पाताल लोक / नर्क, लाल आसमान, लावा और नुकीली चट्टानें",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/horror/bg_underworld_paatal.jpg"
+    },
+    {
+      "id": "char_baby_infant",
+      "type": "character",
+      "group": "family",
+      "description": "छोटा नवजात/घुटनों के बल चलने वाला बच्चा",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/family/char_baby_infant.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_kid_boy",
+      "type": "character",
+      "group": "family",
+      "description": "छोटे बच्चे (6-10 साल, कैज़ुअल)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/family/char_kid_boy.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_kid_girl",
+      "type": "character",
+      "group": "family",
+      "description": "छोटे बच्चे (6-10 साल, कैज़ुअल)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/family/char_kid_girl.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ],
+      "gender": "female"
+    },
+    {
+      "id": "char_school_boy",
+      "type": "character",
+      "group": "family",
+      "description": "स्कूल यूनिफॉर्म और बैग में बच्चे",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/family/char_school_boy.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_school_girl",
+      "type": "character",
+      "group": "family",
+      "description": "स्कूल यूनिफॉर्म और बैग में बच्चे",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/family/char_school_girl.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ],
+      "gender": "female"
+    },
+    {
+      "id": "char_teen_boy",
+      "type": "character",
+      "group": "family",
+      "description": "किशोर/कॉलेज स्टूडेंट",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/family/char_teen_boy.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_teen_girl",
+      "type": "character",
+      "group": "family",
+      "description": "किशोर/कॉलेज स्टूडेंट",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/family/char_teen_girl.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ],
+      "gender": "female"
+    },
+    {
+      "id": "char_father_modern",
+      "type": "character",
+      "group": "family",
+      "description": "पिता (शहरी और ग्रामीण)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/family/char_father_modern.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_father_village",
+      "type": "character",
+      "group": "family",
+      "description": "पिता (शहरी और ग्रामीण)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/family/char_father_village.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_mother_modern",
+      "type": "character",
+      "group": "family",
+      "description": "माँ (शहरी और ग्रामीण)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/family/char_mother_modern.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ],
+      "gender": "female"
+    },
+    {
+      "id": "char_mother_village",
+      "type": "character",
+      "group": "family",
+      "description": "माँ (शहरी और ग्रामीण)",
+      "source": "gemini",
+      "status": "approved",
+      "renderer": "legacy_actor",
+      "file": "woman.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle",
+        "talk",
+        "gesture",
+        "nod"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "concerned"
+      ],
+      "legacy_actor": "woman",
+      "dependencies": [],
+      "gender": "female",
+      "aliases": [
+        "woman"
+      ]
+    },
+    {
+      "id": "char_uncle_aunty_modern",
+      "type": "character",
+      "group": "family",
+      "description": "पड़ोसी/रिश्तेदार चाचा-चाची",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/family/char_uncle_aunty_modern.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_grandfather",
+      "type": "character",
+      "group": "family",
+      "description": "दादाजी (चश्मा, छड़ी, सफेद धोती/कुर्ता)",
+      "source": "gemini",
+      "status": "approved",
+      "renderer": "legacy_actor",
+      "file": "elder.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle",
+        "talk",
+        "nod"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "concerned"
+      ],
+      "legacy_actor": "elder",
+      "dependencies": [],
+      "gender": "male",
+      "aliases": [
+        "elder"
+      ]
+    },
+    {
+      "id": "char_grandmother",
+      "type": "character",
+      "group": "family",
+      "description": "दादीजी (साड़ी, सफेद बाल)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/family/char_grandmother.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ],
+      "gender": "female"
+    },
+    {
+      "id": "char_bride_groom",
+      "type": "character",
+      "group": "family",
+      "description": "भारतीय दूल्हा और दुल्हन (शादी की कहानियों के लिए)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/family/char_bride_groom.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_farmer_male",
+      "type": "character",
+      "group": "villagers_prof",
+      "description": "किसान (पगड़ी, गमछा, कुदाल)",
+      "source": "gemini",
+      "status": "approved",
+      "renderer": "legacy_actor",
+      "file": "farmer.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle",
+        "walk",
+        "talk",
+        "gesture",
+        "nod",
+        "bend",
+        "pet"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "concerned"
+      ],
+      "legacy_actor": "farmer",
+      "dependencies": [
+        "farmer_walk.png",
+        "farmer_gesture.png"
+      ],
+      "gender": "male",
+      "aliases": [
+        "farmer"
+      ]
+    },
+    {
+      "id": "char_farmer_female",
+      "type": "character",
+      "group": "villagers_prof",
+      "description": "किसान (पगड़ी, गमछा, कुदाल)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/villagers_prof/char_farmer_female.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ],
+      "gender": "female"
+    },
+    {
+      "id": "char_shopkeeper",
+      "type": "character",
+      "group": "villagers_prof",
+      "description": "दुकानदार/लालाजी (बही-खाता के साथ)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/villagers_prof/char_shopkeeper.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_vegetable_seller",
+      "type": "character",
+      "group": "villagers_prof",
+      "description": "सब्ज़ी/फल बेचने वाला",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/villagers_prof/char_vegetable_seller.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_milkman",
+      "type": "character",
+      "group": "villagers_prof",
+      "description": "दूधवाला (दूध के डिब्बे और साइकिल के साथ)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/villagers_prof/char_milkman.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_potter",
+      "type": "character",
+      "group": "villagers_prof",
+      "description": "कुम्हार",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/villagers_prof/char_potter.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_woodcutter",
+      "type": "character",
+      "group": "villagers_prof",
+      "description": "लकड़हारा (कुल्हाड़ी के साथ)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/villagers_prof/char_woodcutter.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_fisherman",
+      "type": "character",
+      "group": "villagers_prof",
+      "description": "मछुआरा (जाल और टोकरी)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/villagers_prof/char_fisherman.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_teacher_male",
+      "type": "character",
+      "group": "villagers_prof",
+      "description": "शिक्षक/शिक्षिका",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/villagers_prof/char_teacher_male.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_teacher_female",
+      "type": "character",
+      "group": "villagers_prof",
+      "description": "शिक्षक/शिक्षिका",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/villagers_prof/char_teacher_female.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ],
+      "gender": "female"
+    },
+    {
+      "id": "char_doctor_male",
+      "type": "character",
+      "group": "villagers_prof",
+      "description": "डॉक्टर (सफेद कोट, स्टेथोस्कोप)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/villagers_prof/char_doctor_male.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_doctor_female",
+      "type": "character",
+      "group": "villagers_prof",
+      "description": "डॉक्टर (सफेद कोट, स्टेथोस्कोप)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/villagers_prof/char_doctor_female.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ],
+      "gender": "female"
+    },
+    {
+      "id": "char_nurse",
+      "type": "character",
+      "group": "villagers_prof",
+      "description": "नर्स",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/villagers_prof/char_nurse.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ],
+      "gender": "female"
+    },
+    {
+      "id": "char_police_inspector",
+      "type": "character",
+      "group": "villagers_prof",
+      "description": "पुलिस ऑफिसर और सिपाही",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/villagers_prof/char_police_inspector.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_police_constable",
+      "type": "character",
+      "group": "villagers_prof",
+      "description": "पुलिस ऑफिसर और सिपाही",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/villagers_prof/char_police_constable.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_army_soldier",
+      "type": "character",
+      "group": "villagers_prof",
+      "description": "फौजी / सेना का जवान",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/villagers_prof/char_army_soldier.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_judge",
+      "type": "character",
+      "group": "villagers_prof",
+      "description": "जज (काले कोट और हथौड़े के साथ)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/villagers_prof/char_judge.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_lawyer",
+      "type": "character",
+      "group": "villagers_prof",
+      "description": "वकील (काला कोट और फाइल)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/villagers_prof/char_lawyer.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_postman",
+      "type": "character",
+      "group": "villagers_prof",
+      "description": "डाकिया (खाकी वर्दी, चिट्ठियों का थैला)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/villagers_prof/char_postman.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_chef_cook",
+      "type": "character",
+      "group": "villagers_prof",
+      "description": "बावर्ची / हलवाई (सफेद टोपी)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/villagers_prof/char_chef_cook.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_waiter",
+      "type": "character",
+      "group": "villagers_prof",
+      "description": "रेस्टोरेंट वेटर",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/villagers_prof/char_waiter.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_mechanic_worker",
+      "type": "character",
+      "group": "villagers_prof",
+      "description": "मैकेनिक / मिस्त्री / मज़दूर",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/villagers_prof/char_mechanic_worker.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_businessman_rich",
+      "type": "character",
+      "group": "villagers_prof",
+      "description": "अमीर सेठ/बिज़नेसमैन (सूट या गहनों में)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/villagers_prof/char_businessman_rich.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_office_employee",
+      "type": "character",
+      "group": "villagers_prof",
+      "description": "ऑफिस क्लर्क/कर्मचारी",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/villagers_prof/char_office_employee.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_scientist",
+      "type": "character",
+      "group": "villagers_prof",
+      "description": "वैज्ञानिक (चश्मा, लैब कोट, टेस्ट ट्यूब)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/villagers_prof/char_scientist.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_astronaut",
+      "type": "character",
+      "group": "villagers_prof",
+      "description": "अंतरिक्ष यात्री (स्पेस सूट)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/villagers_prof/char_astronaut.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_news_reporter",
+      "type": "character",
+      "group": "villagers_prof",
+      "description": "न्यूज़ रिपोर्टर (माइक के साथ)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/villagers_prof/char_news_reporter.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_auto_rickshaw_driver",
+      "type": "character",
+      "group": "villagers_prof",
+      "description": "ऑटो/रिक्शा चालक",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/villagers_prof/char_auto_rickshaw_driver.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_truck_driver",
+      "type": "character",
+      "group": "villagers_prof",
+      "description": "हाईवे ट्रक/टैक्सी ड्राइवर",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/villagers_prof/char_truck_driver.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_night_watchman",
+      "type": "character",
+      "group": "villagers_prof",
+      "description": "रात का चौकीदार (लाठी, सीटी, टॉर्च/लालटेन)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/villagers_prof/char_night_watchman.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_poor_beggar",
+      "type": "character",
+      "group": "villagers_prof",
+      "description": "गरीब व्यक्ति/भिखारी (फटे कपड़े)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/villagers_prof/char_poor_beggar.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_thief_robber",
+      "type": "character",
+      "group": "villagers_prof",
+      "description": "चोर/डाकू (काला नकाब, पोटली)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/villagers_prof/char_thief_robber.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_king",
+      "type": "character",
+      "group": "myth_fantasy",
+      "description": "राजा (मुकुट, शाही वस्त्र)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/myth_fantasy/char_king.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_queen",
+      "type": "character",
+      "group": "myth_fantasy",
+      "description": "रानी",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/myth_fantasy/char_queen.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ],
+      "gender": "female"
+    },
+    {
+      "id": "char_prince",
+      "type": "character",
+      "group": "myth_fantasy",
+      "description": "राजकुमार और राजकुमारी",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/myth_fantasy/char_prince.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_princess",
+      "type": "character",
+      "group": "myth_fantasy",
+      "description": "राजकुमार और राजकुमारी",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/myth_fantasy/char_princess.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ],
+      "gender": "female"
+    },
+    {
+      "id": "char_minister",
+      "type": "character",
+      "group": "myth_fantasy",
+      "description": "मंत्री/बीरबल जैसा बुद्धिमान पात्र",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/myth_fantasy/char_minister.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_royal_soldier",
+      "type": "character",
+      "group": "myth_fantasy",
+      "description": "सैनिक (भाला, तलवार और ढाल)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/myth_fantasy/char_royal_soldier.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_palace_guard",
+      "type": "character",
+      "group": "myth_fantasy",
+      "description": "द्वारपाल",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/myth_fantasy/char_palace_guard.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_maid_dasi",
+      "type": "character",
+      "group": "myth_fantasy",
+      "description": "महल की दासी",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/myth_fantasy/char_maid_dasi.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ],
+      "gender": "female"
+    },
+    {
+      "id": "char_sage_rishi",
+      "type": "character",
+      "group": "myth_fantasy",
+      "description": "ऋषि/मुनि (जटा, कमंडल, भगवा वस्त्र)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/myth_fantasy/char_sage_rishi.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_pandit_pujari",
+      "type": "character",
+      "group": "myth_fantasy",
+      "description": "पंडित जी / पुजारी",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/myth_fantasy/char_pandit_pujari.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_magician_wizard",
+      "type": "character",
+      "group": "myth_fantasy",
+      "description": "जादूगर (लंबी टोपी, छड़ी, लबादा)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/myth_fantasy/char_magician_wizard.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_angel_pari",
+      "type": "character",
+      "group": "myth_fantasy",
+      "description": "परी (पंख और जादुई छड़ी)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/myth_fantasy/char_angel_pari.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ],
+      "gender": "female"
+    },
+    {
+      "id": "char_genie_jinn",
+      "type": "character",
+      "group": "myth_fantasy",
+      "description": "चिराग का जिन्न (नीला/धुएं वाला शरीर)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/myth_fantasy/char_genie_jinn.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_dwarf_gnome",
+      "type": "character",
+      "group": "myth_fantasy",
+      "description": "बौना जादुई प्राणी",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/myth_fantasy/char_dwarf_gnome.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_giant_monster",
+      "type": "character",
+      "group": "myth_fantasy",
+      "description": "विशालकाय दैत्य",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/myth_fantasy/char_giant_monster.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_demon_rakshas",
+      "type": "character",
+      "group": "myth_fantasy",
+      "description": "राक्षस (सींग, गदा, डरावना चेहरा)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/myth_fantasy/char_demon_rakshas.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_mermaid",
+      "type": "character",
+      "group": "myth_fantasy",
+      "description": "जलपरी (समुद्र की कहानियों के लिए)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/myth_fantasy/char_mermaid.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ],
+      "gender": "female"
+    },
+    {
+      "id": "char_alien",
+      "type": "character",
+      "group": "myth_fantasy",
+      "description": "एलियन (हरी/नीली त्वचा, बड़े आँखें)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/myth_fantasy/char_alien.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_chudail_classic",
+      "type": "character",
+      "group": "horror",
+      "description": "चुड़ैल (उल्टे पैर, बिखरे लंबे बाल, सफेद साड़ी, लाल आँखें)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/horror/char_chudail_classic.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ],
+      "gender": "female"
+    },
+    {
+      "id": "char_chudail_bridal",
+      "type": "character",
+      "group": "horror",
+      "description": "दुल्हन के भेष में चुड़ैल (लाल जोड़ा, घूंघट, डरावना चेहरा)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/horror/char_chudail_bridal.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ],
+      "gender": "female"
+    },
+    {
+      "id": "char_bhoot_ghost_male",
+      "type": "character",
+      "group": "horror",
+      "description": "पारदर्शी उड़ता हुआ पुरुष भूत (धुएं जैसा शरीर)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/horror/char_bhoot_ghost_male.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_bhoot_ghost_female",
+      "type": "character",
+      "group": "horror",
+      "description": "पारदर्शी उड़ती हुई महिला आत्मा",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/horror/char_bhoot_ghost_female.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ],
+      "gender": "female"
+    },
+    {
+      "id": "char_shadow_entity",
+      "type": "character",
+      "group": "horror",
+      "description": "काली परछाई (Shadow Figure), सिर्फ चमकती लाल/सफेद आँखें",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/horror/char_shadow_entity.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_creepy_doll",
+      "type": "character",
+      "group": "horror",
+      "description": "शापित डरावनी गुड़िया (टूटी आँख, पुरानी फ्रॉक)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/horror/char_creepy_doll.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_possessed_person",
+      "type": "character",
+      "group": "horror",
+      "description": "भूतग्रस्त इंसान (अजीब मुड़ा हुआ शरीर, काली आँखें)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/horror/char_possessed_person.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_zombie_skeleton",
+      "type": "character",
+      "group": "horror",
+      "description": "कंकाल / ज़ॉम्बी (फटे कपड़े, हड्डियाँ)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/horror/char_zombie_skeleton.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_dayan",
+      "type": "character",
+      "group": "horror",
+      "description": "डायन (काली साड़ी, लंबे नाखून, डरावनी हँसी)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/horror/char_dayan.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ],
+      "gender": "female"
+    },
+    {
+      "id": "char_pishach_ghoul",
+      "type": "character",
+      "group": "horror",
+      "description": "पिशाच / नरभक्षी जीव (नुकीले दाँत, झुकी हुई कमर)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/horror/char_pishach_ghoul.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_headless_rider",
+      "type": "character",
+      "group": "horror",
+      "description": "बिना सिर वाला भूत/सवार",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/horror/char_headless_rider.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_tantrik_dark",
+      "type": "character",
+      "group": "horror",
+      "description": "अघोरी / काला तांत्रिक (काला चोगा, भस्म, खोपड़ी वाली छड़ी, रुद्राक्ष)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/horror/char_tantrik_dark.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_good_ojha_baba",
+      "type": "character",
+      "group": "horror",
+      "description": "भूत भगाने वाले अच्छे ओझा/पुजारी (भभूत/मंत्र)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/horror/char_good_ojha_baba.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_mysterious_old_woman",
+      "type": "character",
+      "group": "horror",
+      "description": "गाँव की रहस्यमयी बूढ़ी औरत (जो चेतावनी देती है)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/horror/char_mysterious_old_woman.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ],
+      "gender": "female"
+    },
+    {
+      "id": "char_faceless_man",
+      "type": "character",
+      "group": "horror",
+      "description": "बिना चेहरे वाला सूट-बूट वाला रहस्यमयी आदमी",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/horror/char_faceless_man.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_dog",
+      "type": "animal",
+      "group": "domestic",
+      "description": "dog",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/domestic/ani_dog.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_puppy",
+      "type": "animal",
+      "group": "domestic",
+      "description": "puppy",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/domestic/ani_puppy.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_cat",
+      "type": "animal",
+      "group": "domestic",
+      "description": "cat",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/domestic/ani_cat.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_kitten",
+      "type": "animal",
+      "group": "domestic",
+      "description": "kitten",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/domestic/ani_kitten.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_cow",
+      "type": "animal",
+      "group": "domestic",
+      "description": "cow",
+      "source": "gemini",
+      "status": "approved",
+      "renderer": "legacy_actor",
+      "file": "cow.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle",
+        "walk",
+        "nod"
+      ],
+      "expressions": [
+        "neutral",
+        "happy"
+      ],
+      "legacy_actor": "cow",
+      "dependencies": [],
+      "gender": "female",
+      "aliases": [
+        "cow"
+      ],
+      "notes": "Legacy happy story tag accepted for compatibility; expression does not add a separate facial rig."
+    },
+    {
+      "id": "ani_calf",
+      "type": "animal",
+      "group": "domestic",
+      "description": "calf",
+      "source": "gemini",
+      "status": "approved",
+      "renderer": "legacy_actor",
+      "file": "calf.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle",
+        "walk",
+        "nod"
+      ],
+      "expressions": [
+        "neutral",
+        "happy"
+      ],
+      "legacy_actor": "calf",
+      "dependencies": [],
+      "gender": "male",
+      "aliases": [
+        "calf"
+      ],
+      "notes": "Legacy happy story tag accepted for compatibility; expression does not add a separate facial rig."
+    },
+    {
+      "id": "ani_buffalo",
+      "type": "animal",
+      "group": "domestic",
+      "description": "buffalo",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/domestic/ani_buffalo.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_ox_bull",
+      "type": "animal",
+      "group": "domestic",
+      "description": "ox bull",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/domestic/ani_ox_bull.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_goat",
+      "type": "animal",
+      "group": "domestic",
+      "description": "goat",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/domestic/ani_goat.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_sheep",
+      "type": "animal",
+      "group": "domestic",
+      "description": "sheep",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/domestic/ani_sheep.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_horse",
+      "type": "animal",
+      "group": "domestic",
+      "description": "horse",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/domestic/ani_horse.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_donkey",
+      "type": "animal",
+      "group": "domestic",
+      "description": "donkey",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/domestic/ani_donkey.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_camel",
+      "type": "animal",
+      "group": "domestic",
+      "description": "camel",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/domestic/ani_camel.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_pig",
+      "type": "animal",
+      "group": "domestic",
+      "description": "pig",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/domestic/ani_pig.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_lion",
+      "type": "animal",
+      "group": "wild",
+      "description": "lion",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/wild/ani_lion.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_lioness",
+      "type": "animal",
+      "group": "wild",
+      "description": "lioness",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/wild/ani_lioness.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_cub",
+      "type": "animal",
+      "group": "wild",
+      "description": "cub",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/wild/ani_cub.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_tiger",
+      "type": "animal",
+      "group": "wild",
+      "description": "tiger",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/wild/ani_tiger.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_leopard_panther",
+      "type": "animal",
+      "group": "wild",
+      "description": "leopard panther",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/wild/ani_leopard_panther.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_elephant",
+      "type": "animal",
+      "group": "wild",
+      "description": "elephant",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/wild/ani_elephant.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_monkey",
+      "type": "animal",
+      "group": "wild",
+      "description": "monkey",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/wild/ani_monkey.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_gorilla",
+      "type": "animal",
+      "group": "wild",
+      "description": "gorilla",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/wild/ani_gorilla.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_fox",
+      "type": "animal",
+      "group": "wild",
+      "description": "fox",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/wild/ani_fox.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_jackal",
+      "type": "animal",
+      "group": "wild",
+      "description": "jackal",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/wild/ani_jackal.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_wolf",
+      "type": "animal",
+      "group": "wild",
+      "description": "wolf",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/wild/ani_wolf.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_hyena",
+      "type": "animal",
+      "group": "wild",
+      "description": "hyena",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/wild/ani_hyena.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_bear",
+      "type": "animal",
+      "group": "wild",
+      "description": "bear",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/wild/ani_bear.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_deer",
+      "type": "animal",
+      "group": "wild",
+      "description": "deer",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/wild/ani_deer.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_stag",
+      "type": "animal",
+      "group": "wild",
+      "description": "stag",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/wild/ani_stag.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_rabbit",
+      "type": "animal",
+      "group": "wild",
+      "description": "rabbit",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/wild/ani_rabbit.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_squirrel",
+      "type": "animal",
+      "group": "wild",
+      "description": "squirrel",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/wild/ani_squirrel.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_zebra",
+      "type": "animal",
+      "group": "wild",
+      "description": "zebra",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/wild/ani_zebra.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_giraffe",
+      "type": "animal",
+      "group": "wild",
+      "description": "giraffe",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/wild/ani_giraffe.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_rhino",
+      "type": "animal",
+      "group": "wild",
+      "description": "rhino",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/wild/ani_rhino.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_hippo",
+      "type": "animal",
+      "group": "wild",
+      "description": "hippo",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/wild/ani_hippo.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_kangaroo",
+      "type": "animal",
+      "group": "wild",
+      "description": "kangaroo",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/wild/ani_kangaroo.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_panda",
+      "type": "animal",
+      "group": "wild",
+      "description": "panda",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/wild/ani_panda.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_mongoose",
+      "type": "animal",
+      "group": "wild",
+      "description": "mongoose",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/wild/ani_mongoose.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_crocodile",
+      "type": "animal",
+      "group": "aquatic_reptiles",
+      "description": "crocodile",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/aquatic_reptiles/ani_crocodile.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_snake_cobra",
+      "type": "animal",
+      "group": "aquatic_reptiles",
+      "description": "snake cobra",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/aquatic_reptiles/ani_snake_cobra.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_python",
+      "type": "animal",
+      "group": "aquatic_reptiles",
+      "description": "python",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/aquatic_reptiles/ani_python.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_frog",
+      "type": "animal",
+      "group": "aquatic_reptiles",
+      "description": "frog",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/aquatic_reptiles/ani_frog.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_turtle_tortoise",
+      "type": "animal",
+      "group": "aquatic_reptiles",
+      "description": "turtle tortoise",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/aquatic_reptiles/ani_turtle_tortoise.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_lizard_chameleon",
+      "type": "animal",
+      "group": "aquatic_reptiles",
+      "description": "lizard chameleon",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/aquatic_reptiles/ani_lizard_chameleon.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_mouse_rat",
+      "type": "animal",
+      "group": "aquatic_reptiles",
+      "description": "mouse rat",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/aquatic_reptiles/ani_mouse_rat.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_goldfish",
+      "type": "animal",
+      "group": "aquatic_reptiles",
+      "description": "goldfish",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/aquatic_reptiles/ani_goldfish.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_shark",
+      "type": "animal",
+      "group": "aquatic_reptiles",
+      "description": "shark",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/aquatic_reptiles/ani_shark.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_whale",
+      "type": "animal",
+      "group": "aquatic_reptiles",
+      "description": "whale",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/aquatic_reptiles/ani_whale.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_dolphin",
+      "type": "animal",
+      "group": "aquatic_reptiles",
+      "description": "dolphin",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/aquatic_reptiles/ani_dolphin.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_octopus",
+      "type": "animal",
+      "group": "aquatic_reptiles",
+      "description": "octopus",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/aquatic_reptiles/ani_octopus.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "bird_crow",
+      "type": "animal",
+      "group": "birds_insects",
+      "description": "crow",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/birds_insects/bird_crow.png",
+      "rig_profile": "bird",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "bird_parrot",
+      "type": "animal",
+      "group": "birds_insects",
+      "description": "parrot",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/birds_insects/bird_parrot.png",
+      "rig_profile": "bird",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "bird_peacock",
+      "type": "animal",
+      "group": "birds_insects",
+      "description": "peacock",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/birds_insects/bird_peacock.png",
+      "rig_profile": "bird",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "bird_pigeon",
+      "type": "animal",
+      "group": "birds_insects",
+      "description": "pigeon",
+      "source": "gemini",
+      "status": "approved",
+      "renderer": "legacy_actor",
+      "file": "pigeon.png",
+      "rig_profile": "bird",
+      "actions": [
+        "idle",
+        "fly"
+      ],
+      "expressions": [
+        "neutral"
+      ],
+      "legacy_actor": "pigeon",
+      "dependencies": [],
+      "gender": "male",
+      "aliases": [
+        "pigeon"
+      ]
+    },
+    {
+      "id": "bird_sparrow",
+      "type": "animal",
+      "group": "birds_insects",
+      "description": "sparrow",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/birds_insects/bird_sparrow.png",
+      "rig_profile": "bird",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "bird_eagle",
+      "type": "animal",
+      "group": "birds_insects",
+      "description": "eagle",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/birds_insects/bird_eagle.png",
+      "rig_profile": "bird",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "bird_owl",
+      "type": "animal",
+      "group": "birds_insects",
+      "description": "owl",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/birds_insects/bird_owl.png",
+      "rig_profile": "bird",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "bird_hen_rooster",
+      "type": "animal",
+      "group": "birds_insects",
+      "description": "hen rooster",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/birds_insects/bird_hen_rooster.png",
+      "rig_profile": "bird",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "bird_duck",
+      "type": "animal",
+      "group": "birds_insects",
+      "description": "duck",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/birds_insects/bird_duck.png",
+      "rig_profile": "bird",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "bird_swan",
+      "type": "animal",
+      "group": "birds_insects",
+      "description": "swan",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/birds_insects/bird_swan.png",
+      "rig_profile": "bird",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "bird_stork_crane",
+      "type": "animal",
+      "group": "birds_insects",
+      "description": "stork crane",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/birds_insects/bird_stork_crane.png",
+      "rig_profile": "bird",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "bird_woodpecker",
+      "type": "animal",
+      "group": "birds_insects",
+      "description": "woodpecker",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/birds_insects/bird_woodpecker.png",
+      "rig_profile": "bird",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "bird_cuckoo",
+      "type": "animal",
+      "group": "birds_insects",
+      "description": "cuckoo",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/birds_insects/bird_cuckoo.png",
+      "rig_profile": "bird",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "insect_butterfly",
+      "type": "animal",
+      "group": "birds_insects",
+      "description": "butterfly",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/birds_insects/insect_butterfly.png",
+      "rig_profile": "insect",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "insect_honeybee",
+      "type": "animal",
+      "group": "birds_insects",
+      "description": "honeybee",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/birds_insects/insect_honeybee.png",
+      "rig_profile": "insect",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "insect_ant",
+      "type": "animal",
+      "group": "birds_insects",
+      "description": "ant",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/birds_insects/insect_ant.png",
+      "rig_profile": "insect",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "insect_grasshopper",
+      "type": "animal",
+      "group": "birds_insects",
+      "description": "grasshopper",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/birds_insects/insect_grasshopper.png",
+      "rig_profile": "insect",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "insect_mosquito_fly",
+      "type": "animal",
+      "group": "birds_insects",
+      "description": "mosquito fly",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/birds_insects/insect_mosquito_fly.png",
+      "rig_profile": "insect",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_black_cat_glow",
+      "type": "animal",
+      "group": "horror_creatures",
+      "description": "काली बिल्ली (चमकती हरी/लाल आँखें)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/horror_creatures/ani_black_cat_glow.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_howling_dog_night",
+      "type": "animal",
+      "group": "horror_creatures",
+      "description": "रात को रोने वाला काला कुत्ता",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/horror_creatures/ani_howling_dog_night.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_giant_bat",
+      "type": "animal",
+      "group": "horror_creatures",
+      "description": "विशाल चमगादड़",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/horror_creatures/ani_giant_bat.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_giant_spider",
+      "type": "animal",
+      "group": "horror_creatures",
+      "description": "बड़ा काला मकड़ा",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/horror_creatures/ani_giant_spider.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_creepy_crow_flock",
+      "type": "animal",
+      "group": "horror_creatures",
+      "description": "कब्रिस्तान के कौओं का झुंड",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/horror_creatures/ani_creepy_crow_flock.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_bloody_owl",
+      "type": "animal",
+      "group": "horror_creatures",
+      "description": "लाल आँखों वाला बड़ा उल्लू",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/horror_creatures/ani_bloody_owl.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_icchadhari_naag_dark",
+      "type": "animal",
+      "group": "horror_creatures",
+      "description": "काला रहस्यमयी नाग",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/horror_creatures/ani_icchadhari_naag_dark.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_black_wolf_demon",
+      "type": "animal",
+      "group": "horror_creatures",
+      "description": "राक्षसी काला भेड़िया",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/horror_creatures/ani_black_wolf_demon.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_vulture",
+      "type": "animal",
+      "group": "horror_creatures",
+      "description": "गिद्ध",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/horror_creatures/ani_vulture.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "ani_cockroach_beetle_swarm",
+      "type": "animal",
+      "group": "horror_creatures",
+      "description": "कीड़ों-मकोड़ों का झुंड",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/horror_creatures/ani_cockroach_beetle_swarm.png",
+      "rig_profile": "species_specific",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "creature_dragon",
+      "type": "animal",
+      "group": "horror_creatures",
+      "description": "आग उगलने वाला ड्रैगन",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/horror_creatures/creature_dragon.png",
+      "rig_profile": "custom",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "creature_unicorn",
+      "type": "animal",
+      "group": "horror_creatures",
+      "description": "एक सींग वाला जादुई घोड़ा",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/horror_creatures/creature_unicorn.png",
+      "rig_profile": "custom",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "creature_phoenix",
+      "type": "animal",
+      "group": "horror_creatures",
+      "description": "अग्निपक्षी",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/horror_creatures/creature_phoenix.png",
+      "rig_profile": "custom",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "creature_talking_tree",
+      "type": "animal",
+      "group": "horror_creatures",
+      "description": "बोलने वाला जादुई/डरावना पेड़",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "animals/horror_creatures/creature_talking_tree.png",
+      "rig_profile": "custom",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "veh_car_sedan",
+      "type": "vehicle",
+      "group": "vehicles",
+      "description": "car sedan",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/vehicles/veh_car_sedan.png"
+    },
+    {
+      "id": "veh_car_suv",
+      "type": "vehicle",
+      "group": "vehicles",
+      "description": "car suv",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/vehicles/veh_car_suv.png"
+    },
+    {
+      "id": "veh_bus_school",
+      "type": "vehicle",
+      "group": "vehicles",
+      "description": "bus school",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/vehicles/veh_bus_school.png"
+    },
+    {
+      "id": "veh_truck_highway",
+      "type": "vehicle",
+      "group": "vehicles",
+      "description": "truck highway",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/vehicles/veh_truck_highway.png"
+    },
+    {
+      "id": "veh_auto_rickshaw",
+      "type": "vehicle",
+      "group": "vehicles",
+      "description": "auto rickshaw",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/vehicles/veh_auto_rickshaw.png"
+    },
+    {
+      "id": "veh_motorcycle",
+      "type": "vehicle",
+      "group": "vehicles",
+      "description": "motorcycle",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/vehicles/veh_motorcycle.png"
+    },
+    {
+      "id": "veh_bicycle",
+      "type": "vehicle",
+      "group": "vehicles",
+      "description": "bicycle",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/vehicles/veh_bicycle.png"
+    },
+    {
+      "id": "veh_tractor",
+      "type": "vehicle",
+      "group": "vehicles",
+      "description": "tractor",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/vehicles/veh_tractor.png"
+    },
+    {
+      "id": "veh_bullock_cart",
+      "type": "vehicle",
+      "group": "vehicles",
+      "description": "bullock cart",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/vehicles/veh_bullock_cart.png"
+    },
+    {
+      "id": "veh_boat_row",
+      "type": "vehicle",
+      "group": "vehicles",
+      "description": "boat row",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/vehicles/veh_boat_row.png"
+    },
+    {
+      "id": "veh_train_engine",
+      "type": "vehicle",
+      "group": "vehicles",
+      "description": "train engine",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/vehicles/veh_train_engine.png"
+    },
+    {
+      "id": "veh_airplane_helicopter",
+      "type": "vehicle",
+      "group": "vehicles",
+      "description": "airplane helicopter",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/vehicles/veh_airplane_helicopter.png"
+    },
+    {
+      "id": "prop_treasure_chest",
+      "type": "prop",
+      "group": "general",
+      "description": "treasure chest",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_treasure_chest.png"
+    },
+    {
+      "id": "prop_gold_coins",
+      "type": "prop",
+      "group": "general",
+      "description": "gold coins",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_gold_coins.png"
+    },
+    {
+      "id": "prop_crown_jewels",
+      "type": "prop",
+      "group": "general",
+      "description": "crown jewels",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_crown_jewels.png"
+    },
+    {
+      "id": "prop_magic_lamp",
+      "type": "prop",
+      "group": "general",
+      "description": "magic lamp",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_magic_lamp.png"
+    },
+    {
+      "id": "prop_magic_wand",
+      "type": "prop",
+      "group": "general",
+      "description": "magic wand",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_magic_wand.png"
+    },
+    {
+      "id": "prop_matka",
+      "type": "prop",
+      "group": "general",
+      "description": "matka",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_matka.png"
+    },
+    {
+      "id": "prop_bucket_well",
+      "type": "prop",
+      "group": "general",
+      "description": "bucket well",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_bucket_well.png"
+    },
+    {
+      "id": "prop_food_thali",
+      "type": "prop",
+      "group": "general",
+      "description": "food thali",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_food_thali.png"
+    },
+    {
+      "id": "prop_fruits_basket",
+      "type": "prop",
+      "group": "general",
+      "description": "fruits basket",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_fruits_basket.png"
+    },
+    {
+      "id": "prop_water_bottle",
+      "type": "prop",
+      "group": "general",
+      "description": "water bottle",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_water_bottle.png"
+    },
+    {
+      "id": "prop_books_bag",
+      "type": "prop",
+      "group": "general",
+      "description": "books bag",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_books_bag.png"
+    },
+    {
+      "id": "prop_newspaper",
+      "type": "prop",
+      "group": "general",
+      "description": "newspaper",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_newspaper.png"
+    },
+    {
+      "id": "prop_letter_envelope",
+      "type": "prop",
+      "group": "general",
+      "description": "letter envelope",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_letter_envelope.png"
+    },
+    {
+      "id": "prop_mobile_phone",
+      "type": "prop",
+      "group": "general",
+      "description": "mobile phone",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_mobile_phone.png"
+    },
+    {
+      "id": "prop_laptop",
+      "type": "prop",
+      "group": "general",
+      "description": "laptop",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_laptop.png"
+    },
+    {
+      "id": "prop_television",
+      "type": "prop",
+      "group": "general",
+      "description": "television",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_television.png"
+    },
+    {
+      "id": "prop_money_bundle",
+      "type": "prop",
+      "group": "general",
+      "description": "money bundle",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_money_bundle.png"
+    },
+    {
+      "id": "prop_gift_box",
+      "type": "prop",
+      "group": "general",
+      "description": "gift box",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_gift_box.png"
+    },
+    {
+      "id": "prop_cake_birthday",
+      "type": "prop",
+      "group": "general",
+      "description": "cake birthday",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_cake_birthday.png"
+    },
+    {
+      "id": "prop_umbrella",
+      "type": "prop",
+      "group": "general",
+      "description": "umbrella",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_umbrella.png"
+    },
+    {
+      "id": "prop_axe_wood",
+      "type": "prop",
+      "group": "general",
+      "description": "axe wood",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_axe_wood.png"
+    },
+    {
+      "id": "prop_bow_arrow",
+      "type": "prop",
+      "group": "general",
+      "description": "bow arrow",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_bow_arrow.png"
+    },
+    {
+      "id": "prop_sword_shield",
+      "type": "prop",
+      "group": "general",
+      "description": "sword shield",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_sword_shield.png"
+    },
+    {
+      "id": "prop_musical_flute",
+      "type": "prop",
+      "group": "general",
+      "description": "musical flute",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_musical_flute.png"
+    },
+    {
+      "id": "prop_cricket_bat_ball",
+      "type": "prop",
+      "group": "general",
+      "description": "cricket bat ball",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_cricket_bat_ball.png"
+    },
+    {
+      "id": "prop_old_lantern",
+      "type": "prop",
+      "group": "horror",
+      "description": "old lantern",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/horror/prop_old_lantern.png"
+    },
+    {
+      "id": "prop_flashlight_torch",
+      "type": "prop",
+      "group": "horror",
+      "description": "flashlight torch",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/horror/prop_flashlight_torch.png"
+    },
+    {
+      "id": "prop_candle_stand",
+      "type": "prop",
+      "group": "horror",
+      "description": "candle stand",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/horror/prop_candle_stand.png"
+    },
+    {
+      "id": "prop_human_skull",
+      "type": "prop",
+      "group": "horror",
+      "description": "human skull",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/horror/prop_human_skull.png"
+    },
+    {
+      "id": "prop_cursed_mirror",
+      "type": "prop",
+      "group": "horror",
+      "description": "cursed mirror",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/horror/prop_cursed_mirror.png"
+    },
+    {
+      "id": "prop_wooden_coffin",
+      "type": "prop",
+      "group": "horror",
+      "description": "wooden coffin",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/horror/prop_wooden_coffin.png"
+    },
+    {
+      "id": "prop_tombstone",
+      "type": "prop",
+      "group": "horror",
+      "description": "tombstone",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/horror/prop_tombstone.png"
+    },
+    {
+      "id": "prop_broken_chair_rocking",
+      "type": "prop",
+      "group": "horror",
+      "description": "broken chair rocking",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/horror/prop_broken_chair_rocking.png"
+    },
+    {
+      "id": "prop_grandpa_clock",
+      "type": "prop",
+      "group": "horror",
+      "description": "grandpa clock",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/horror/prop_grandpa_clock.png"
+    },
+    {
+      "id": "prop_taveez_amulet",
+      "type": "prop",
+      "group": "horror",
+      "description": "taveez amulet",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/horror/prop_taveez_amulet.png"
+    },
+    {
+      "id": "prop_nimbu_mirchi_totka",
+      "type": "prop",
+      "group": "horror",
+      "description": "nimbu mirchi totka",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/horror/prop_nimbu_mirchi_totka.png"
+    },
+    {
+      "id": "prop_havan_kund_dark",
+      "type": "prop",
+      "group": "horror",
+      "description": "havan kund dark",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/horror/prop_havan_kund_dark.png"
+    },
+    {
+      "id": "prop_cursed_book_grimoire",
+      "type": "prop",
+      "group": "horror",
+      "description": "cursed book grimoire",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/horror/prop_cursed_book_grimoire.png"
+    },
+    {
+      "id": "prop_rusty_chains_lock",
+      "type": "prop",
+      "group": "horror",
+      "description": "rusty chains lock",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/horror/prop_rusty_chains_lock.png"
+    },
+    {
+      "id": "prop_old_bicycle_night",
+      "type": "prop",
+      "group": "horror",
+      "description": "old bicycle night",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/horror/prop_old_bicycle_night.png"
+    },
+    {
+      "id": "prop_hanging_rope",
+      "type": "prop",
+      "group": "horror",
+      "description": "hanging rope",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/horror/prop_hanging_rope.png"
+    },
+    {
+      "id": "prop_bloody_footprint",
+      "type": "prop",
+      "group": "horror",
+      "description": "bloody footprint",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/horror/prop_bloody_footprint.png"
+    },
+    {
+      "id": "prop_red_eyes_dark",
+      "type": "prop",
+      "group": "horror",
+      "description": "red eyes dark",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/horror/prop_red_eyes_dark.png"
+    },
+    {
+      "id": "vfx_rain",
+      "type": "effect",
+      "group": "atmosphere",
+      "description": "rain",
+      "source": "gemini",
+      "status": "approved",
+      "renderer": "procedural_effect",
+      "file": null
+    },
+    {
+      "id": "vfx_snow",
+      "type": "effect",
+      "group": "atmosphere",
+      "description": "snow",
+      "source": "gemini",
+      "status": "approved",
+      "renderer": "procedural_effect",
+      "file": null
+    },
+    {
+      "id": "vfx_fire",
+      "type": "effect",
+      "group": "atmosphere",
+      "description": "fire",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "unsupported",
+      "file": "vfx/atmosphere/vfx_fire.png"
+    },
+    {
+      "id": "vfx_smoke_dust",
+      "type": "effect",
+      "group": "atmosphere",
+      "description": "smoke dust",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "unsupported",
+      "file": "vfx/atmosphere/vfx_smoke_dust.png"
+    },
+    {
+      "id": "vfx_magic_sparkles",
+      "type": "effect",
+      "group": "atmosphere",
+      "description": "magic sparkles",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "unsupported",
+      "file": "vfx/atmosphere/vfx_magic_sparkles.png"
+    },
+    {
+      "id": "vfx_sunrays",
+      "type": "effect",
+      "group": "atmosphere",
+      "description": "sunrays",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "unsupported",
+      "file": "vfx/atmosphere/vfx_sunrays.png"
+    },
+    {
+      "id": "vfx_confetti_celebration",
+      "type": "effect",
+      "group": "atmosphere",
+      "description": "confetti celebration",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "unsupported",
+      "file": "vfx/atmosphere/vfx_confetti_celebration.png"
+    },
+    {
+      "id": "vfx_water_splash",
+      "type": "effect",
+      "group": "atmosphere",
+      "description": "water splash",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "unsupported",
+      "file": "vfx/atmosphere/vfx_water_splash.png"
+    },
+    {
+      "id": "vfx_falling_leaves",
+      "type": "effect",
+      "group": "atmosphere",
+      "description": "falling leaves",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "unsupported",
+      "file": "vfx/atmosphere/vfx_falling_leaves.png"
+    },
+    {
+      "id": "vfx_heavy_fog_scroll",
+      "type": "effect",
+      "group": "atmosphere",
+      "description": "heavy fog scroll",
+      "source": "gemini",
+      "status": "approved",
+      "renderer": "procedural_effect",
+      "file": null
+    },
+    {
+      "id": "vfx_lightning_flash",
+      "type": "effect",
+      "group": "atmosphere",
+      "description": "lightning flash",
+      "source": "gemini",
+      "status": "approved",
+      "renderer": "procedural_effect",
+      "file": null
+    },
+    {
+      "id": "vfx_flickering_light",
+      "type": "effect",
+      "group": "atmosphere",
+      "description": "flickering light",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "unsupported",
+      "file": "vfx/atmosphere/vfx_flickering_light.png"
+    },
+    {
+      "id": "vfx_vignette_dark",
+      "type": "effect",
+      "group": "atmosphere",
+      "description": "vignette dark",
+      "source": "gemini",
+      "status": "approved",
+      "renderer": "procedural_effect",
+      "file": null
+    },
+    {
+      "id": "vfx_glitch_distortion",
+      "type": "effect",
+      "group": "atmosphere",
+      "description": "glitch distortion",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "unsupported",
+      "file": "vfx/atmosphere/vfx_glitch_distortion.png"
+    },
+    {
+      "id": "vfx_floating_embers",
+      "type": "effect",
+      "group": "atmosphere",
+      "description": "floating embers",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "unsupported",
+      "file": "vfx/atmosphere/vfx_floating_embers.png"
+    },
+    {
+      "id": "vfx_ghost_aura_mist",
+      "type": "effect",
+      "group": "atmosphere",
+      "description": "ghost aura mist",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "unsupported",
+      "file": "vfx/atmosphere/vfx_ghost_aura_mist.png"
+    },
+    {
+      "id": "vfx_spider_webs_corner",
+      "type": "effect",
+      "group": "atmosphere",
+      "description": "spider webs corner",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "unsupported",
+      "file": "vfx/atmosphere/vfx_spider_webs_corner.png"
+    },
+    {
+      "id": "vfx_screen_shake",
+      "type": "effect",
+      "group": "atmosphere",
+      "description": "screen shake",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "unsupported",
+      "file": "vfx/atmosphere/vfx_screen_shake.png"
+    },
+    {
+      "id": "ui_channel_logo",
+      "type": "ui",
+      "group": "branding",
+      "description": "चैनल का गोल लोगो (टॉप कॉर्नर वॉटरमार्क)",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "logos/branding/ui_channel_logo.png"
+    },
+    {
+      "id": "ui_subscribe_bell",
+      "type": "ui",
+      "group": "branding",
+      "description": "सब्सक्राइब और बेल आइकन एनिमेशन",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "logos/branding/ui_subscribe_bell.png"
+    },
+    {
+      "id": "ui_like_share",
+      "type": "ui",
+      "group": "branding",
+      "description": "लाइक और शेयर आइकन",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "logos/branding/ui_like_share.png"
+    },
+    {
+      "id": "ui_speech_bubble_normal",
+      "type": "ui",
+      "group": "branding",
+      "description": "speech bubble normal",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "logos/branding/ui_speech_bubble_normal.png"
+    },
+    {
+      "id": "ui_speech_bubble_thought",
+      "type": "ui",
+      "group": "branding",
+      "description": "speech bubble thought",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "logos/branding/ui_speech_bubble_thought.png"
+    },
+    {
+      "id": "ui_speech_bubble_horror",
+      "type": "ui",
+      "group": "branding",
+      "description": "speech bubble horror",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "logos/branding/ui_speech_bubble_horror.png"
+    },
+    {
+      "id": "ui_title_banner_normal",
+      "type": "ui",
+      "group": "branding",
+      "description": "title banner normal",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "logos/branding/ui_title_banner_normal.png"
+    },
+    {
+      "id": "ui_title_banner_horror",
+      "type": "ui",
+      "group": "branding",
+      "description": "title banner horror",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "logos/branding/ui_title_banner_horror.png"
+    },
+    {
+      "id": "ui_title_banner_mythology",
+      "type": "ui",
+      "group": "branding",
+      "description": "title banner mythology",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "logos/branding/ui_title_banner_mythology.png"
+    },
+    {
+      "id": "ui_moral_card",
+      "type": "ui",
+      "group": "branding",
+      "description": "कहानी के अंत में \"सीख (Moral of the Story)\" दिखाने वाला कार्ड",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "logos/branding/ui_moral_card.png"
+    },
+    {
+      "id": "ui_warning_disclaimer",
+      "type": "ui",
+      "group": "branding",
+      "description": "हॉरर स्टोरी की शुरुआत के लिए डिस्क्लेमर कार्ड",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "static",
+      "file": "logos/branding/ui_warning_disclaimer.png"
+    },
+    {
+      "id": "sfx_birds_chirping",
+      "type": "audio",
+      "group": "general",
+      "description": "birds chirping",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "unsupported",
+      "file": "audio/general/sfx_birds_chirping.wav"
+    },
+    {
+      "id": "sfx_river_water",
+      "type": "audio",
+      "group": "general",
+      "description": "river water",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "unsupported",
+      "file": "audio/general/sfx_river_water.wav"
+    },
+    {
+      "id": "sfx_village_morning",
+      "type": "audio",
+      "group": "general",
+      "description": "village morning",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "unsupported",
+      "file": "audio/general/sfx_village_morning.wav"
+    },
+    {
+      "id": "sfx_city_traffic",
+      "type": "audio",
+      "group": "general",
+      "description": "city traffic",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "unsupported",
+      "file": "audio/general/sfx_city_traffic.wav"
+    },
+    {
+      "id": "sfx_rain_thunder",
+      "type": "audio",
+      "group": "general",
+      "description": "rain thunder",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "unsupported",
+      "file": "audio/general/sfx_rain_thunder.wav"
+    },
+    {
+      "id": "sfx_happy_chime",
+      "type": "audio",
+      "group": "general",
+      "description": "happy chime",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "unsupported",
+      "file": "audio/general/sfx_happy_chime.wav"
+    },
+    {
+      "id": "sfx_footsteps_walk",
+      "type": "audio",
+      "group": "general",
+      "description": "footsteps walk",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "unsupported",
+      "file": "audio/general/sfx_footsteps_walk.wav"
+    },
+    {
+      "id": "sfx_door_knock",
+      "type": "audio",
+      "group": "general",
+      "description": "door knock",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "unsupported",
+      "file": "audio/general/sfx_door_knock.wav"
+    },
+    {
+      "id": "sfx_wind_howl",
+      "type": "audio",
+      "group": "horror",
+      "description": "wind howl",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "unsupported",
+      "file": "audio/horror/sfx_wind_howl.wav"
+    },
+    {
+      "id": "sfx_cricket_night",
+      "type": "audio",
+      "group": "horror",
+      "description": "cricket night",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "unsupported",
+      "file": "audio/horror/sfx_cricket_night.wav"
+    },
+    {
+      "id": "sfx_owl_hoot",
+      "type": "audio",
+      "group": "horror",
+      "description": "owl hoot",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "unsupported",
+      "file": "audio/horror/sfx_owl_hoot.wav"
+    },
+    {
+      "id": "sfx_creaking_door",
+      "type": "audio",
+      "group": "horror",
+      "description": "creaking door",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "unsupported",
+      "file": "audio/horror/sfx_creaking_door.wav"
+    },
+    {
+      "id": "sfx_distant_dog_cry",
+      "type": "audio",
+      "group": "horror",
+      "description": "distant dog cry",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "unsupported",
+      "file": "audio/horror/sfx_distant_dog_cry.wav"
+    },
+    {
+      "id": "sfx_thunder_crack",
+      "type": "audio",
+      "group": "horror",
+      "description": "thunder crack",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "unsupported",
+      "file": "audio/horror/sfx_thunder_crack.wav"
+    },
+    {
+      "id": "sfx_heartbeat_fast",
+      "type": "audio",
+      "group": "horror",
+      "description": "heartbeat fast",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "unsupported",
+      "file": "audio/horror/sfx_heartbeat_fast.wav"
+    },
+    {
+      "id": "sfx_ghost_whisper",
+      "type": "audio",
+      "group": "horror",
+      "description": "ghost whisper",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "unsupported",
+      "file": "audio/horror/sfx_ghost_whisper.wav"
+    },
+    {
+      "id": "sfx_evil_laugh",
+      "type": "audio",
+      "group": "horror",
+      "description": "evil laugh",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "unsupported",
+      "file": "audio/horror/sfx_evil_laugh.wav"
+    },
+    {
+      "id": "sfx_ghungroo_anklet",
+      "type": "audio",
+      "group": "horror",
+      "description": "ghungroo anklet",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "unsupported",
+      "file": "audio/horror/sfx_ghungroo_anklet.wav"
+    },
+    {
+      "id": "sfx_glass_break",
+      "type": "audio",
+      "group": "horror",
+      "description": "glass break",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "unsupported",
+      "file": "audio/horror/sfx_glass_break.wav"
+    },
+    {
+      "id": "sfx_sudden_violin_screech",
+      "type": "audio",
+      "group": "horror",
+      "description": "sudden violin screech",
+      "source": "gemini",
+      "status": "planned",
+      "renderer": "unsupported",
+      "file": "audio/horror/sfx_sudden_violin_screech.wav"
+    },
+    {
+      "id": "bg_village_path",
+      "type": "background",
+      "group": "rural",
+      "description": "भारतीय गाँव की कच्ची पगडंडी और खेत",
+      "source": "extension",
+      "status": "approved",
+      "renderer": "background",
+      "file": "path.jpg",
+      "aliases": [
+        "path"
+      ]
+    },
+    {
+      "id": "bg_village_kitchen",
+      "type": "background",
+      "group": "rural",
+      "description": "ग्रामीण रसोई, चूल्हा और बर्तन",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/rural/bg_village_kitchen.jpg"
+    },
+    {
+      "id": "bg_village_bedroom",
+      "type": "background",
+      "group": "rural",
+      "description": "ग्रामीण घर का शयनकक्ष और चारपाई",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/rural/bg_village_bedroom.jpg"
+    },
+    {
+      "id": "bg_house_staircase",
+      "type": "background",
+      "group": "city",
+      "description": "घर की सीढ़ियाँ, दरवाजे और गलियारा",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "background",
+      "file": "backgrounds/city/bg_house_staircase.jpg"
+    },
+    {
+      "id": "char_lord_ram",
+      "type": "character",
+      "group": "myth_fantasy",
+      "description": "भगवान श्रीराम, सम्मानजनक स्वतंत्र 2D डिज़ाइन",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/myth_fantasy/char_lord_ram.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_lord_krishna",
+      "type": "character",
+      "group": "myth_fantasy",
+      "description": "भगवान श्रीकृष्ण, मोरपंख और बांसुरी",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/myth_fantasy/char_lord_krishna.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_lord_shiva",
+      "type": "character",
+      "group": "myth_fantasy",
+      "description": "भगवान शिव, जटाएँ और त्रिशूल",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/myth_fantasy/char_lord_shiva.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_lord_ganesha",
+      "type": "character",
+      "group": "myth_fantasy",
+      "description": "भगवान गणेश, गजमुख",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/myth_fantasy/char_lord_ganesha.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_lord_vishnu",
+      "type": "character",
+      "group": "myth_fantasy",
+      "description": "भगवान विष्णु, सम्मानजनक 2D डिज़ाइन",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/myth_fantasy/char_lord_vishnu.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_lord_hanuman",
+      "type": "character",
+      "group": "myth_fantasy",
+      "description": "भगवान हनुमान, वानर मुख और गदा",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/myth_fantasy/char_lord_hanuman.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_goddess_sita",
+      "type": "character",
+      "group": "myth_fantasy",
+      "description": "माता सीता",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/myth_fantasy/char_goddess_sita.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ],
+      "gender": "female"
+    },
+    {
+      "id": "char_goddess_parvati",
+      "type": "character",
+      "group": "myth_fantasy",
+      "description": "माता पार्वती",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/myth_fantasy/char_goddess_parvati.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ],
+      "gender": "female"
+    },
+    {
+      "id": "char_goddess_lakshmi",
+      "type": "character",
+      "group": "myth_fantasy",
+      "description": "माता लक्ष्मी",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/myth_fantasy/char_goddess_lakshmi.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ],
+      "gender": "female"
+    },
+    {
+      "id": "char_lord_jagannath",
+      "type": "character",
+      "group": "myth_fantasy",
+      "description": "श्री जगन्नाथ जी",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/myth_fantasy/char_lord_jagannath.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_lord_balabhadra",
+      "type": "character",
+      "group": "myth_fantasy",
+      "description": "बलभद्र जी",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/myth_fantasy/char_lord_balabhadra.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_goddess_subhadra",
+      "type": "character",
+      "group": "myth_fantasy",
+      "description": "देवी सुभद्रा",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/myth_fantasy/char_goddess_subhadra.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ],
+      "gender": "female"
+    },
+    {
+      "id": "char_narada",
+      "type": "character",
+      "group": "myth_fantasy",
+      "description": "नारद मुनि, वीणा",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/myth_fantasy/char_narada.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_ravana",
+      "type": "character",
+      "group": "myth_fantasy",
+      "description": "रावण का स्वतंत्र पौराणिक 2D डिज़ाइन",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/myth_fantasy/char_ravana.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_kansa",
+      "type": "character",
+      "group": "myth_fantasy",
+      "description": "कंस का स्वतंत्र पौराणिक 2D डिज़ाइन",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/myth_fantasy/char_kansa.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_uncle_modern",
+      "type": "character",
+      "group": "family",
+      "description": "शहरी चाचा/पड़ोसी",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/family/char_uncle_modern.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_aunt_modern",
+      "type": "character",
+      "group": "family",
+      "description": "शहरी चाची/पड़ोसन",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/family/char_aunt_modern.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ],
+      "gender": "female"
+    },
+    {
+      "id": "char_bride",
+      "type": "character",
+      "group": "family",
+      "description": "भारतीय दुल्हन, स्वतंत्र किरदार",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/family/char_bride.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ],
+      "gender": "female"
+    },
+    {
+      "id": "char_groom",
+      "type": "character",
+      "group": "family",
+      "description": "भारतीय दूल्हा, स्वतंत्र किरदार",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/family/char_groom.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_zombie",
+      "type": "character",
+      "group": "horror",
+      "description": "ज़ॉम्बी, स्वतंत्र चरित्र",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/horror/char_zombie.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "char_skeleton",
+      "type": "character",
+      "group": "horror",
+      "description": "एनिमेटेड कंकाल",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "static",
+      "file": "characters/horror/char_skeleton.png",
+      "rig_profile": "humanoid",
+      "actions": [
+        "idle"
+      ],
+      "expressions": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "veh_airplane",
+      "type": "vehicle",
+      "group": "vehicles",
+      "description": "हवाई जहाज़",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/vehicles/veh_airplane.png"
+    },
+    {
+      "id": "veh_helicopter",
+      "type": "vehicle",
+      "group": "vehicles",
+      "description": "हेलीकॉप्टर",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/vehicles/veh_helicopter.png"
+    },
+    {
+      "id": "prop_door",
+      "type": "prop",
+      "group": "general",
+      "description": "खुलने बंद होने योग्य दरवाज़ा",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_door.png"
+    },
+    {
+      "id": "prop_window",
+      "type": "prop",
+      "group": "general",
+      "description": "खुलने बंद होने योग्य खिड़की",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_window.png"
+    },
+    {
+      "id": "prop_chair",
+      "type": "prop",
+      "group": "general",
+      "description": "लकड़ी की कुर्सी",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_chair.png"
+    },
+    {
+      "id": "prop_table",
+      "type": "prop",
+      "group": "general",
+      "description": "मेज",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_table.png"
+    },
+    {
+      "id": "prop_charpai",
+      "type": "prop",
+      "group": "general",
+      "description": "ग्रामीण चारपाई",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_charpai.png"
+    },
+    {
+      "id": "prop_stove",
+      "type": "prop",
+      "group": "general",
+      "description": "चूल्हा",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_stove.png"
+    },
+    {
+      "id": "prop_farming_hoe",
+      "type": "prop",
+      "group": "general",
+      "description": "कुदाल",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_farming_hoe.png"
+    },
+    {
+      "id": "prop_cricket_bat",
+      "type": "prop",
+      "group": "general",
+      "description": "क्रिकेट बैट",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_cricket_bat.png"
+    },
+    {
+      "id": "prop_cricket_ball",
+      "type": "prop",
+      "group": "general",
+      "description": "क्रिकेट गेंद",
+      "source": "extension",
+      "status": "planned",
+      "renderer": "static",
+      "file": "props/general/prop_cricket_ball.png"
+    }
+  ]
+}

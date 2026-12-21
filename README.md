@@ -1,8 +1,8 @@
 # Indian 2D Cartoon Story Generator
 
-**Development milestone 0.1.2 — Sanatan-style automatic Indic-TTS voice selection with the existing pose-based prototype. Not production-ready V1.0.0.**
+**Development milestone 0.2.0 — duration-driven narration and continuous 2D motion with the existing pose-based prototype. Not production-ready V1.0.0.**
 
-Original painted environments and flat cartoon sprites. CPU/Pillow/FFmpeg, no paid API and no 3D models. Four environments, three human characters and three animals/birds. Farmer has idle, gesture and stride poses. This prototype uses pose swapping and translation, not a full skeletal rig or true lip sync.
+Original painted environments and flat cartoon sprites. CPU/Pillow/FFmpeg, no paid API and no 3D models. Four environments, three human characters and three animals/birds. Farmer has idle, gesture and stride poses. V0.2.0 uses continuous raster mesh deformation, alternating foot/arm zones, head/body movement, a procedural articulated bird wing, and audio-envelope mouth cues. It is not yet a full skeletal rig or phoneme-level lip sync.
 
 ## Voice: AI4Bharat Indic-TTS (default)
 
@@ -30,7 +30,7 @@ Run "Render 2D cartoon" with the desired JSON filename. Voice defaults to auto �
 
 ## Script
 
-Each scene has background, duration, actors, camera and speech. Actor x/y are normalized center-of-feet position; height is normalized. Actions: idle, walk, talk, gesture, nod, fly. Optional start, end_x and move_seconds schedule movement; facing is left/right. Speech has start, end, text, optional speaker and optional recorded audio. See automatic voice configuration below. Short overlong Indic lines may use bounded pitch-preserving tempo adjustment; long lines fail with instructions to lengthen their interval, never cut narration. Use Devanagari Hindi text; write numbers as words for better pronunciation.
+Each scene has background, duration, actors, camera and speech. Actor x/y are normalized center-of-feet position; height is normalized. Actions: idle, walk, talk, gesture, nod, fly. Optional start, end_x and move_seconds schedule movement; facing is left/right. Speech has start, end, text, optional speaker and optional recorded audio. See automatic voice configuration below. The default duration-driven scheduler uses actual synthesized line duration, removes prolonged silence without speeding up speech, and retimes the scene and its actions. Explicit fixed timing remains available. Use Devanagari Hindi text; write numbers as words for better pronunciation.
 
 ## Roadmap
 
@@ -55,3 +55,15 @@ Example speech (same timing schema):
   {"start":5,"end":10,"speaker":"woman","text":"मोहन, जल्दी घर आ जाना।"}
 ]
 ```
+
+## V0.2.0 audio pacing and animation
+
+`channel.config.json` sets automatic pacing for new and existing stories. Per-story `settings.pacing` can override:
+- `timing: "auto"` uses measured speech length rather than authored time slots; `"fixed"` preserves authored slots and validates that speech fits.
+- `dialogueGap: 0.24` seconds between consecutive lines.
+- `maxSentencePause: 0.23` seconds: trims only prolonged low-energy runs, preserving short natural pauses and voiced audio.
+- `sceneLead: 0.19`, `sceneTail: 0.19` seconds. A scene without speech retains its authored duration.
+- Auto timing proportionally remaps action times and movement durations; an actor may use `"start_on":{"line":1,"edge":"end","offset":0.04}` for an exact relative speech cue. Frame-aligned scene durations keep audio/video in sync.
+- `voice-plan.json` reports actual line start, end, gap, trimmed/removed seconds and final scene durations. The story may be shorter after dead air removal.
+
+Continuous animation preserves the original art. Human legs/arms have alternating mesh zones, camera motion is eased, head/body motion and blinks are subtle, calf/cow legs and tail move, the bird has an independently animated wing, and speaking actors get an envelope-based mouth opening. This is an intermediate cutout/mesh technique: mouth cues are **not phoneme-level** and characters do not yet have independent reusable bone layers or fully natural 3D-like foot contact.

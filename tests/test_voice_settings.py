@@ -43,7 +43,7 @@ class AutoVoiceTests(unittest.TestCase):
         with self.assertRaises(ValueError):pick_speaker(["male"],"male","typo")
         self.assertEqual(normalize_speech("जय हो। ॐ॥"),"जय हो. ॐ.")
     def test_character_plan_reaches_synthesizer(self):
-        s=story([{"start":0,"end":1,"text":"नमस्ते"},{"start":1,"end":2,"text":"स्वागत","speaker":"woman"}])
+        s=story([{"start":0,"end":1,"text":"नमस्ते"},{"start":1,"end":2,"text":"स्वागत","speaker":"woman"}],{"pacing":{"timing":"fixed"}})
         with tempfile.TemporaryDirectory() as td, patch("render.IndicVoice") as factory:
             def audio(text,path,gender):
                 with wave.open(str(path),"wb") as w:

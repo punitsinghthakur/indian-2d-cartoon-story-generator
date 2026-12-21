@@ -1,4 +1,10 @@
 # Changelog
+## V0.2.0 — Pacing and animation improvements
+- Trim prolonged internal and leading/trailing silence while preserving short natural pauses; actual audio determines scene duration and actions.
+- Default 0.24s inter-line gap, 0.23s cap on detected prolonged pauses, optional fixed timing.
+- Continuous mesh walk/arm/head motion, corrected gesture anchor, wing articulation, audio-envelope mouth cues and eased camera.
+- 18 local tests including timing, speech cue, and animation-phase tests; 16s silent smoke preview passed.
+- V0.1.2 prior snapshot: 0965ac3ccb9913aab4c5875da33e8906f7846d15.
 ## V0.1.2 — Sanatan automatic voice settings
 - Port latest fix branch Indic-TTS defaults, central narrator/character gender configuration, story/scene/line overrides and automatic character speakers.
 - Native speaker lookup, Hindi punctuation handling, release checksum validation; resolved voice-plan.json in artifact.

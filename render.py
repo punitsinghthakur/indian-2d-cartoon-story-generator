@@ -6,6 +6,8 @@ from PIL import Image, ImageDraw, ImageOps
 import numpy as np
 from voice import DEFAULT_MODEL_DIR, IndicVoice
 from voice_settings import resolve_engine, voice_plan
+from pacing import compact_silences, pace_scene
+from animation import frame_actor
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = ROOT / "assets"
@@ -67,24 +69,22 @@ def draw_frame(scene, t, width, height):
     canvas=picture(scene["background"]+".jpg").resize((width,height), Image.Resampling.LANCZOS).copy()
     actors=sorted(scene.get("actors",[]), key=lambda a:a["y"])
     for a in actors:
-        name,x,bob,action=sample_actor(a,t,d)
         hh=round(height*a["height"])
-        sprite=pose(name,hh,a.get("facing","right"))
-        if action=="nod": sprite=sprite.rotate(math.sin(t*3)*2, resample=Image.Resampling.BICUBIC)
-        # Draw a soft grounding shadow; flying birds have no ground shadow.
+        sprite,pad,x,bob,action,anchor=frame_actor(a,t,d,scene,hh)
         px=round(width*x); py=round(height*(a["y"]+bob))
         if action!="fly":
             shadow=Image.new("RGBA",canvas.size)
             draw=ImageDraw.Draw(shadow)
-            sw=max(10,sprite.width*.34); sh=max(3,hh*.024)
-            draw.ellipse((px-sw,py-sh,px+sw,py+sh),fill=(42,33,18,70))
+            sw=max(10,(sprite.width-2*pad)*.30); sh=max(3,hh*.024)
+            draw.ellipse((px-sw,py-sh,px+sw,py+sh),fill=(42,33,18,65))
             canvas=Image.alpha_composite(canvas,shadow)
-        canvas.alpha_composite(sprite,(px-sprite.width//2,py-sprite.height))
+        canvas.alpha_composite(sprite,(px-anchor,py-sprite.height+pad))
     cam=scene.get("camera",{})
-    zoom=1+(cam.get("zoom",1)-1)*t/d
+    progress=max(0,min(1,t/d)); smooth_progress=progress*progress*(3-2*progress)
+    zoom=1+(cam.get("zoom",1)-1)*smooth_progress
     zoom=max(1, min(1.35, zoom))
     cw,ch=width/zoom,height/zoom
-    cx=width*(.5+cam.get("pan",0)*t/d)
+    cx=width*(.5+cam.get("pan",0)*smooth_progress)
     left=max(0,min(width-cw,cx-cw/2)); top=(height-ch)*.55
     if zoom>1.0001:
         canvas=canvas.crop((round(left),round(top),round(left+cw),round(top+ch))).resize((width,height),Image.Resampling.BICUBIC)
@@ -93,56 +93,58 @@ def draw_frame(scene, t, width, height):
     if fade<1: canvas=Image.blend(Image.new("RGBA",canvas.size,"black"),canvas,max(0,fade))
     return canvas.convert("RGB")
 
-def audio_for(story, out, silent, story_dir, voice="auto", model_dir=DEFAULT_MODEL_DIR, voice_plan_out=None):
-    total=sum(s["duration"] for s in story["scenes"])
-    mix=np.zeros(round(total*RATE),dtype=np.float32); offset=0
-    generator = None
+def audio_for(story, out, silent, story_dir, voice="auto", model_dir=DEFAULT_MODEL_DIR, voice_plan_out=None, fps=30):
     voice=resolve_engine(voice)
     silent=silent or voice=="none"
     plan=voice_plan(story)
-    if voice_plan_out is not None:
-        p=Path(voice_plan_out); p.parent.mkdir(parents=True,exist_ok=True)
-        p.write_text(json.dumps({"engine":"none" if silent else voice,"scenes":plan},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    for i,s in enumerate(story["scenes"]):
-        for j,line in enumerate(s.get("speech",[])):
-            opts=plan[i][j]
-            if silent: continue
-            start=round((offset+line["start"])*RATE); length=round((line["end"]-line["start"])*RATE)
-            with tempfile.TemporaryDirectory() as td:
-                src=Path(td)/"voice.wav"
-                if line.get("audio"):
-                    src=(story_dir/line["audio"]).resolve()
-                    if not src.is_relative_to(story_dir.resolve()) or not src.is_file():
-                        raise ValueError("Invalid speech audio path")
-                elif voice == "indictts":
-                    if generator is None:
-                        generator=IndicVoice(model_dir)
-                    print(f'{opts["id"]}: {opts["character"]} → {opts["gender"]}',flush=True)
-                    if opts["speaker"] is not None:
-                        generator.synthesize(line["text"], src, opts["gender"], opts["speaker"])
+    defaults=json.loads((ROOT/"channel.config.json").read_text(encoding="utf-8")).get("settings",{}).get("pacing",{})
+    cfg={**defaults,**story.get("settings",{}).get("pacing",{})}
+    generator=None;runtime=[];scene_clips=[];report=[]
+    for i,scene in enumerate(story["scenes"]):
+        clips=[]
+        if not silent:
+            for j,line in enumerate(scene.get("speech",[])):
+                opts=plan[i][j]
+                with tempfile.TemporaryDirectory() as td:
+                    src=Path(td)/"voice.wav"
+                    if line.get("audio"):
+                        src=(story_dir/line["audio"]).resolve()
+                        if not src.is_relative_to(story_dir.resolve()) or not src.is_file():
+                            raise ValueError("Invalid speech audio path")
+                    elif voice=="indictts":
+                        if generator is None:generator=IndicVoice(model_dir)
+                        print(f'{opts["id"]}: {opts["character"]} → {opts["gender"]}',flush=True)
+                        if opts["speaker"] is not None:generator.synthesize(line["text"],src,opts["gender"],opts["speaker"])
+                        else:generator.synthesize(line["text"],src,opts["gender"])
                     else:
-                        generator.synthesize(line["text"], src, opts["gender"])
-                else:
-                    if not shutil.which("espeak-ng"):
-                        raise RuntimeError("Install espeak-ng or provide recorded audio; --silent is visual-only")
-                    subprocess.run(["espeak-ng","-v","hi+f3" if opts["gender"]=="female" else "hi","-s",str(line.get("speed",145)),"-w",str(src),"--",line["text"]],check=True)
-                raw=subprocess.check_output(["ffmpeg","-v","error","-i",str(src),"-ar",str(RATE),"-ac","1","-f","s16le","-"])
-                data=np.frombuffer(raw,dtype="<i2").astype(np.float32)/32768
-                if not len(data) or np.max(np.abs(data)) < 1e-5:
-                    raise RuntimeError("Generated/recorded speech is silent or empty")
-                if len(data)>length and voice=="indictts" and not line.get("audio"):
-                    # Bounded pitch-preserving tempo adjustment for modest overruns.
-                    ratio=len(data)/length*1.02
-                    if ratio <= 1.30:
-                        raw=subprocess.check_output(["ffmpeg","-v","error","-i",str(src),"-af",f"atempo={ratio:.5f}","-ar",str(RATE),"-ac","1","-f","s16le","-"])
-                        data=np.frombuffer(raw,dtype="<i2").astype(np.float32)/32768
-                if len(data)>length:
-                    raise ValueError(f"Speech exceeds allotted time: {line['text']}; increase speech.end or shorten the line")
-                mix[start:start+len(data)]+=data
-        offset+=s["duration"]
+                        if not shutil.which("espeak-ng"):raise RuntimeError("Install espeak-ng or choose Indic-TTS")
+                        subprocess.run(["espeak-ng","-v","hi+f3" if opts["gender"]=="female" else "hi","-s",str(line.get("speed",145)),"-w",str(src),"--",line["text"]],check=True)
+                    raw=subprocess.check_output(["ffmpeg","-v","error","-i",str(src),"-ar",str(RATE),"-ac","1","-f","s16le","-"])
+                    data=np.frombuffer(raw,dtype="<i2").astype(np.float32)/32768
+                    if not len(data) or np.max(np.abs(data))<1e-5:raise RuntimeError("Generated/recorded speech is silent or empty")
+                    data,stats=compact_silences(data,RATE,max_pause=float(cfg.get("maxSentencePause",.23)))
+                    clips.append((data,stats))
+        if silent:
+            runtime.append(dict(scene));scene_clips.append([]);report.append(plan[i])
+        else:
+            paced,chunks,lines=pace_scene(scene,clips,plan[i],cfg,fps)
+            runtime.append(paced);scene_clips.append(chunks);report.append(lines)
+            print(f"Scene {i+1}: {scene['duration']:.2f}s authored → {paced['duration']:.2f}s actual",flush=True)
+    total=sum(s["duration"] for s in runtime)
+    mix=np.zeros(round(total*RATE),dtype=np.float32);offset=0
+    for scene,chunks in zip(runtime,scene_clips):
+        base=round(offset*RATE)
+        for start,data in chunks:
+            mix[base+start:base+start+len(data)]+=data
+        offset+=scene["duration"]
     with wave.open(str(out),"wb") as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE)
+        w.setnchannels(1);w.setsampwidth(2);w.setframerate(RATE)
         w.writeframes((np.clip(mix,-1,1)*32767).astype("<i2").tobytes())
+    if voice_plan_out is not None:
+        p=Path(voice_plan_out);p.parent.mkdir(parents=True,exist_ok=True)
+        p.write_text(json.dumps({"engine":"none" if silent else voice,"pacing":cfg,"total_duration":round(total,4),
+                                 "scene_durations":[s["duration"] for s in runtime],"scenes":report},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    return {**story,"scenes":runtime}
 
 def render(story_path,output,width=1920,height=1080,fps=30,silent=False,work_width=960,voice="auto",model_dir=DEFAULT_MODEL_DIR,narration_out=None,voice_plan_out=None):
     story=read_story(story_path)
@@ -150,7 +152,7 @@ def render(story_path,output,width=1920,height=1080,fps=30,silent=False,work_wid
     ww=min(work_width,width); wh=round(ww*height/width)
     if width%2 or height%2 or fps<=0: raise ValueError("Dimensions must be even and fps positive")
     with tempfile.TemporaryDirectory() as td:
-        wav=Path(td)/"sound.wav"; audio_for(story,wav,silent,Path(story_path).resolve().parent,voice,model_dir,voice_plan_out)
+        wav=Path(td)/"sound.wav"; story=audio_for(story,wav,silent,Path(story_path).resolve().parent,voice,model_dir,voice_plan_out,fps)
         if narration_out is not None:
             narration_out=Path(narration_out); narration_out.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(wav,narration_out)
         cmd=["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{ww}x{wh}","-r",str(fps),"-i","-","-i",str(wav),"-vf",f"scale={width}:{height}:flags=lanczos","-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p","-c:a","aac","-b:a","128k","-movflags","+faststart",str(output)]

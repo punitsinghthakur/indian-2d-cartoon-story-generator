@@ -1,4 +1,10 @@
 # Changelog
+## V0.3.0 — Articulated 2D character acting
+- Layered original-art farmer arms/legs/head, two-bone IK, forward triangular skinning, distance-based walk phase, and calf/cow locomotion chains.
+- Independent head, blinking, mouth cues and women's forearm gesture; previous idle animal/bird mesh preserved.
+- Speech-relative acting beats choreograph reaching the calf, reuniting it with its mother and conversational reactions.
+- Exact approved-audio reuse CLI; all Indic-TTS and pacing defaults unchanged.
+- 26 local tests passed; V0.2.0 commit preserved: 1b19e6d38c0e4aee3b975644c0c36e56a85571d2.
 ## V0.2.0 — Pacing and animation improvements
 - Trim prolonged internal and leading/trailing silence while preserving short natural pauses; actual audio determines scene duration and actions.
 - Default 0.24s inter-line gap, 0.23s cap on detected prolonged pauses, optional fixed timing.

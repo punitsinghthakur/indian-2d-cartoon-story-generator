@@ -8,12 +8,12 @@ from voice import DEFAULT_MODEL_DIR, IndicVoice
 from voice_settings import resolve_engine, voice_plan
 from pacing import compact_silences, pace_scene
 from animation import frame_actor
+from choreography import directed_actor, ACTIONS, EXPRESSIONS, cue_time
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = ROOT / "assets"
 BACKGROUNDS = {"village", "path", "river", "well"}
 ACTORS = {"farmer", "woman", "elder", "cow", "calf", "pigeon"}
-ACTIONS = {"idle", "walk", "gesture", "talk", "nod", "fly"}
 RATE = 22050
 
 def read_story(path):
@@ -33,6 +33,19 @@ def read_story(path):
                 raise ValueError("Actor start outside scene")
             if not 0 <= a.get("end_x", a["x"]) <= 1:
                 raise ValueError("Actor end_x outside canvas")
+            beats=a.get("beats",[])
+            if not isinstance(beats,list):raise ValueError("beats must be a list")
+            for b in beats:
+                if b.get("action","idle") not in ACTIONS or b.get("expression","neutral") not in EXPRESSIONS:
+                    raise ValueError("Invalid beat action/expression")
+                if not 0<=b.get("end_x",a["x"])<=1:raise ValueError("Invalid beat end_x")
+                at=b.get("at")
+                if isinstance(at,(int,float)):
+                    if not 0<=at<=1:raise ValueError("Beat fraction must be 0..1")
+                elif not isinstance(at,dict) or not isinstance(at.get("line"),int) or not 1<=at["line"]<=len(s.get("speech",[])) or at.get("edge","start") not in ("start","end"):
+                    raise ValueError("Invalid beat speech anchor")
+            times=[cue_time(b["at"],s) for b in beats]
+            if any(n<p for p,n in zip(times,times[1:])):raise ValueError("Beats must be ordered")
         for line in s.get("speech", []):
             if not 0 <= line["start"] < line["end"] <= s["duration"] or not line.get("text", "").strip():
                 raise ValueError("Invalid speech interval or empty text")
@@ -70,15 +83,15 @@ def draw_frame(scene, t, width, height):
     actors=sorted(scene.get("actors",[]), key=lambda a:a["y"])
     for a in actors:
         hh=round(height*a["height"])
-        sprite,pad,x,bob,action,anchor=frame_actor(a,t,d,scene,hh)
+        sprite,anchor,foot,x,bob,action,sw=directed_actor(a,t,scene,hh,width)
         px=round(width*x); py=round(height*(a["y"]+bob))
         if action!="fly":
             shadow=Image.new("RGBA",canvas.size)
             draw=ImageDraw.Draw(shadow)
-            sw=max(10,(sprite.width-2*pad)*.30); sh=max(3,hh*.024)
+            sh=max(3,hh*.024)
             draw.ellipse((px-sw,py-sh,px+sw,py+sh),fill=(42,33,18,65))
             canvas=Image.alpha_composite(canvas,shadow)
-        canvas.alpha_composite(sprite,(px-anchor,py-sprite.height+pad))
+        canvas.alpha_composite(sprite,(px-anchor,py-foot))
     cam=scene.get("camera",{})
     progress=max(0,min(1,t/d)); smooth_progress=progress*progress*(3-2*progress)
     zoom=1+(cam.get("zoom",1)-1)*smooth_progress

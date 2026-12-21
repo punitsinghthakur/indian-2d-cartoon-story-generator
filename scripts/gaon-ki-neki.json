@@ -1,6 +1,6 @@
 {
   "title": "गाँव की नेकी",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "scenes": [
     {
       "background": "village",
@@ -20,7 +20,30 @@
           "start_on": {
             "line": 2,
             "edge": "start"
-          }
+          },
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": {
+                "line": 2,
+                "edge": "start",
+                "offset": 0
+              },
+              "action": "nod"
+            },
+            {
+              "at": {
+                "line": 2,
+                "edge": "end",
+                "offset": -0.75
+              },
+              "action": "gesture",
+              "expression": "happy"
+            }
+          ]
         },
         {
           "asset": "woman",
@@ -28,7 +51,30 @@
           "x": 0.65,
           "y": 0.87,
           "height": 0.49,
-          "facing": "left"
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": {
+                "line": 2,
+                "edge": "start",
+                "offset": 0
+              },
+              "action": "talk"
+            },
+            {
+              "at": {
+                "line": 2,
+                "edge": "end",
+                "offset": -0.1
+              },
+              "action": "idle",
+              "expression": "happy"
+            }
+          ]
         }
       ],
       "speech": [
@@ -57,11 +103,36 @@
           "asset": "farmer",
           "action": "walk",
           "start": 0,
-          "x": 0.18,
-          "end_x": 0.48,
+          "x": 0.2,
+          "end_x": 0.62,
           "move_seconds": 12,
           "y": 0.89,
-          "height": 0.49
+          "height": 0.49,
+          "beats": [
+            {
+              "at": 0,
+              "action": "walk",
+              "end_x": 0.56
+            },
+            {
+              "at": {
+                "line": 1,
+                "edge": "end",
+                "offset": 0
+              },
+              "action": "walk",
+              "end_x": 0.635
+            },
+            {
+              "at": {
+                "line": 2,
+                "edge": "start",
+                "offset": 0.7
+              },
+              "action": "pet",
+              "expression": "happy"
+            }
+          ]
         },
         {
           "asset": "calf",
@@ -69,7 +140,22 @@
           "x": 0.76,
           "y": 0.86,
           "height": 0.25,
-          "facing": "left"
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": {
+                "line": 2,
+                "edge": "start",
+                "offset": 0.6
+              },
+              "action": "nod",
+              "expression": "happy"
+            }
+          ]
         },
         {
           "asset": "pigeon",
@@ -78,7 +164,14 @@
           "end_x": 0.88,
           "move_seconds": 11,
           "y": 0.29,
-          "height": 0.085
+          "height": 0.085,
+          "beats": [
+            {
+              "at": 0,
+              "action": "fly",
+              "end_x": 0.88
+            }
+          ]
         }
       ],
       "speech": [
@@ -106,15 +199,39 @@
           "asset": "farmer",
           "action": "gesture",
           "start": 4,
-          "x": 0.24,
+          "x": 0.36,
           "y": 0.86,
-          "height": 0.48
+          "height": 0.48,
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": {
+                "line": 1,
+                "edge": "end",
+                "offset": 0
+              },
+              "action": "gesture",
+              "expression": "happy"
+            },
+            {
+              "at": {
+                "line": 2,
+                "edge": "start",
+                "offset": 0.6
+              },
+              "action": "nod",
+              "expression": "happy"
+            }
+          ]
         },
         {
           "asset": "calf",
           "action": "walk",
-          "x": 0.5,
-          "end_x": 0.65,
+          "x": 0.53,
+          "end_x": 0.685,
           "start": 6,
           "move_seconds": 5,
           "y": 0.87,
@@ -123,7 +240,31 @@
             "line": 1,
             "edge": "end",
             "offset": 0.04
-          }
+          },
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": {
+                "line": 1,
+                "edge": "end",
+                "offset": 0
+              },
+              "action": "walk",
+              "end_x": 0.685
+            },
+            {
+              "at": {
+                "line": 2,
+                "edge": "start",
+                "offset": 1.45
+              },
+              "action": "nod",
+              "expression": "happy"
+            }
+          ]
         },
         {
           "asset": "cow",
@@ -131,7 +272,22 @@
           "x": 0.81,
           "y": 0.86,
           "height": 0.38,
-          "facing": "left"
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": {
+                "line": 2,
+                "edge": "start",
+                "offset": 1.1
+              },
+              "action": "nod",
+              "expression": "happy"
+            }
+          ]
         }
       ],
       "speech": [
@@ -160,7 +316,30 @@
           "action": "nod",
           "x": 0.28,
           "y": 0.86,
-          "height": 0.49
+          "height": 0.49,
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": {
+                "line": 1,
+                "edge": "start",
+                "offset": 0
+              },
+              "action": "talk"
+            },
+            {
+              "at": {
+                "line": 1,
+                "edge": "end",
+                "offset": 0
+              },
+              "action": "nod",
+              "expression": "happy"
+            }
+          ]
         },
         {
           "asset": "farmer",
@@ -168,7 +347,30 @@
           "x": 0.51,
           "y": 0.87,
           "height": 0.5,
-          "facing": "left"
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": {
+                "line": 1,
+                "edge": "start",
+                "offset": 0.5
+              },
+              "action": "nod"
+            },
+            {
+              "at": {
+                "line": 2,
+                "edge": "start",
+                "offset": 0
+              },
+              "action": "gesture",
+              "expression": "happy"
+            }
+          ]
         },
         {
           "asset": "woman",
@@ -176,7 +378,22 @@
           "x": 0.7,
           "y": 0.85,
           "height": 0.46,
-          "facing": "left"
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": {
+                "line": 1,
+                "edge": "end",
+                "offset": 0
+              },
+              "action": "nod",
+              "expression": "happy"
+            }
+          ]
         }
       ],
       "speech": [

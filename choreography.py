@@ -1,0 +1,66 @@
+"""Story-aware acting and layered 2D rigs. Voice pacing remains unchanged."""
+import math
+from animation import actor_motion, frame_actor, smooth, HUMANS
+from pacing import active_voice, is_speaking
+from rigging import rig_sprite, animal_sprite
+
+ACTIONS={"idle","walk","fly","gesture","talk","nod","bend","pet"}
+EXPRESSIONS={"neutral","happy","concerned"}
+
+def cue_time(cue,scene):
+    if isinstance(cue,(int,float)):return cue*scene["duration"]
+    index=cue["line"]-1
+    acts=scene.get("_speech_activity",scene.get("speech",[]))
+    if not 0<=index<len(acts):raise ValueError("Beat line outside scene speech")
+    return max(0,min(scene["duration"],acts[index][cue.get("edge","start")]+cue.get("offset",0)))
+
+def beat_pose(actor,t,scene):
+    d=scene["duration"];beats=actor.get("beats")
+    if not beats:
+        x,act,elapsed,weight,mouth=actor_motion(actor,t,d,scene)
+        if act in ("talk","gesture","nod","pet","bend"):
+            weight=smooth(min(1,elapsed/.35))
+        distance=abs(x-actor["x"])
+        return x,act,elapsed,weight,mouth,distance,actor.get("expression","neutral")
+    times=[cue_time(b["at"],scene) for b in beats]
+    if any(b<a for a,b in zip(times,times[1:])):raise ValueError("Beat times must be ordered")
+    # Positions advance only on motion beats, never during stationary acting.
+    x=actor["x"];ident=actor.get("id",actor["asset"]);mouth=active_voice(scene,ident,t)
+    for i,(b,start) in enumerate(zip(beats,times)):
+        if t<start:break
+        end=times[i+1] if i+1<len(times) else d
+        p=max(0,min(1,(t-start)/max(.001,end-start)))
+        dest=b.get("end_x",x);action=b.get("action","idle")
+        if t<end or i==len(beats)-1:
+            elapsed=max(0,t-start)
+            # Finite gesture: ease into/out of the pose, hold briefly.
+            attack=smooth(min(1,elapsed/.32)); release=smooth(min(1,max(0,end-t)/.32))
+            amt=attack*release
+            if action=="idle" and is_speaking(scene,ident,t):action="talk";amt=.65
+            movement=smooth(p) if action in ("walk","fly") else 0
+            return x+(dest-x)*movement,action,elapsed,amt,mouth,abs(dest-x)*movement,b.get("expression",actor.get("expression","neutral"))
+        x=dest
+    return x,"idle",0,0,mouth,0,actor.get("expression","neutral")
+
+def directed_actor(actor,t,scene,height,width):
+    x,act,elapsed,amount,mouth,distance,expression=beat_pose(actor,t,scene)
+    name=actor["asset"];ident=actor.get("id",name);facing=actor.get("facing","right")
+    # Distinct breathing/idle cycles avoid everyone nodding in unison.
+    offset=(sum(ord(c) for c in ident)%19)/19
+    if act=="walk":
+        stride=max(8,height*(.23 if name=="farmer" else .21))
+        phase=(distance*width/stride)%1
+    else:phase=(elapsed*(.85 if act in ("gesture","talk","nod") else .52)+offset)%1
+    blink=max(0,1-abs(((t+offset*3)%4.1)-.10)/.10)
+    if name in ("farmer","woman","elder"):
+        sprite,ax,ay=rig_sprite(name,height,facing,act,round(phase*36)%36,round(amount*12),round(mouth*6),round(blink*4),expression)
+        return sprite,ax,ay,x,0,act,max(10,height*.15)
+    if name in ("calf","cow") and act=="walk":
+        sprite,ax,ay=animal_sprite(name,height,facing,act,round(phase*36)%36,round(amount*12),expression)
+        return sprite,ax,ay,x,0,act,max(10,height*.33)
+    # Existing pigeon wing animation and idle animal tail/head mesh remain
+    # available; beat-aware position and time still drive their motion.
+    old={**actor,"x":x,"end_x":x,"action":act,"start":0}
+    old.pop("beats",None)
+    sprite,pad,_,bob,_,ax=frame_actor(old,elapsed,max(.2,scene["duration"]),scene,height)
+    return sprite,ax,sprite.height-pad,x,bob,act,max(10,(sprite.width-2*pad)*.30)

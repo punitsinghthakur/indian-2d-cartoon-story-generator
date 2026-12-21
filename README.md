@@ -1,8 +1,8 @@
 # Indian 2D Cartoon Story Generator
 
-**Development milestone 0.2.0 — duration-driven narration and continuous 2D motion with the existing pose-based prototype. Not production-ready V1.0.0.**
+**Development milestone 0.3.0 — articulated 2D cutout rigs and narration-directed acting. Not production-ready V1.0.0.**
 
-Original painted environments and flat cartoon sprites. CPU/Pillow/FFmpeg, no paid API and no 3D models. Four environments, three human characters and three animals/birds. Farmer has idle, gesture and stride poses. V0.2.0 uses continuous raster mesh deformation, alternating foot/arm zones, head/body movement, a procedural articulated bird wing, and audio-envelope mouth cues. It is not yet a full skeletal rig or phoneme-level lip sync.
+Original painted environments and flat cartoon sprites. CPU/Pillow/FFmpeg, no paid API and no 3D models. Four environments, three human characters and three animals/birds. Farmer has idle, gesture and stride poses. V0.3.0 adds original-art layered 2D pose rigs, independent limbs and two-bone IK, timed character interactions, and an exact-audio reuse mode. The V0.2.0 mesh remains as a fallback for bird and idle animals. This is a partial 2D skeletal/cutout rig; it is not multi-view or phoneme-level lip sync.
 
 ## Voice: AI4Bharat Indic-TTS (default)
 
@@ -30,11 +30,11 @@ Run "Render 2D cartoon" with the desired JSON filename. Voice defaults to auto �
 
 ## Script
 
-Each scene has background, duration, actors, camera and speech. Actor x/y are normalized center-of-feet position; height is normalized. Actions: idle, walk, talk, gesture, nod, fly. Optional start, end_x and move_seconds schedule movement; facing is left/right. Speech has start, end, text, optional speaker and optional recorded audio. See automatic voice configuration below. The default duration-driven scheduler uses actual synthesized line duration, removes prolonged silence without speeding up speech, and retimes the scene and its actions. Explicit fixed timing remains available. Use Devanagari Hindi text; write numbers as words for better pronunciation.
+Each scene has background, duration, actors, camera and speech. Actor x/y are normalized center-of-feet position; height is normalized. Actions: idle, walk, talk, gesture, nod, fly, bend, pet. Optional start, end_x and move_seconds schedule movement; facing is left/right. Speech has start, end, text, optional speaker and optional recorded audio. See automatic voice configuration below. The default duration-driven scheduler uses actual synthesized line duration, removes prolonged silence without speeding up speech, and retimes the scene and its actions. Explicit fixed timing remains available. Use Devanagari Hindi text; write numbers as words for better pronunciation.
 
 ## Roadmap
 
-Original artwork generated specifically for this project. Reference video files are not committed. Next: fuller articulated multi-view rigs, proper walk cycles, verification of native Hindi narration quality, phoneme-based lip sync, transitions, prop interaction and better occlusion. Keep main branch and previous commit snapshots intact.
+Original artwork generated specifically for this project. Reference video files are not committed. Next: full multi-view rigs, precise foot locking and foot orientation, improved cutout seam artwork, phoneme-based lip sync, transitions, prop interaction and better occlusion. Keep main branch and previous commit snapshots intact.
 
 ## Automatic voice selection (ported from Sanatan V4.2.3)
 
@@ -67,3 +67,26 @@ Example speech (same timing schema):
 - `voice-plan.json` reports actual line start, end, gap, trimmed/removed seconds and final scene durations. The story may be shorter after dead air removal.
 
 Continuous animation preserves the original art. Human legs/arms have alternating mesh zones, camera motion is eased, head/body motion and blinks are subtle, calf/cow legs and tail move, the bird has an independently animated wing, and speaking actors get an envelope-based mouth opening. This is an intermediate cutout/mesh technique: mouth cues are **not phoneme-level** and characters do not yet have independent reusable bone layers or fully natural 3D-like foot contact.
+
+
+## V0.3.0 articulated animation and directed acting
+
+- Original PNG/JPG assets are unmodified. `rigging.py` defines measured body-part masks and joint positions on the existing art: independent farmer arms/legs/head, calf/cow locomotion chains, woman's near-stationary body with a moving forearm and head, elder head gestures. Two-bone inverse kinematics and triangular skinning permit knee/elbow bends. This remains cutout-based; some limb overlaps/foot sliding and small mask seams can occur, and idle animals/bird use the previous raster animation.
+- Walk phase depends on world travel distance relative to sprite height; the stance and lifted swing alternate. Fixed registration avoids shifting the whole actor as the arm extends. Speech activity drives mouth shapes; expressions support neutral/happy/concerned. No phoneme aligner is included.
+- `beats` on an actor are optional. Each `at` is a fraction of scene duration (0–1) or a speech-relative cue. A beat lasts until the next beat or the scene end. `end_x` controls a walk/fly destination; subsequent beats hold that destination. Numeric offsets on line cues are seconds, not fractions.
+- Example: a farmer walks to the calf during narration, then reaches toward it:
+```json
+{
+  "asset": "farmer", "x": 0.20, "y": 0.89, "height": 0.49,
+  "beats": [
+    {"at": 0, "action": "walk", "end_x": 0.63},
+    {"at": {"line": 2, "edge": "start"}, "action": "pet", "expression": "happy"}
+  ]
+}
+```
+- Prior speech settings and the Indic-TTS voice pipeline are unmodified. For an animation-only revision of the same narration, use the previous approved MP4 and its `voice-plan.json`:
+```sh
+python reuse_preview.py scripts/gaon-ki-neki.json old/cartoon.mp4 old/voice-plan.json output/visual-revision.mp4
+```
+The audio stream is copied with FFmpeg, preserving the voice and pacing exactly. This tool assumes unchanged speech text and scene order; line counts, durations and report intervals are checked, but semantic text equality is the caller's responsibility.
+- Test suite: 26 tests, including articulation, pose registration, stance/swing, speech-relative acting, and reused timing. Previous stable snapshot: `1b19e6d38c0e4aee3b975644c0c36e56a85571d2`.

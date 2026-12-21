@@ -40,7 +40,7 @@ permissions:
   contents: read
 jobs:
   render:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
       REQUESTED_VOICE: ${{ inputs.voice || 'auto' }}
@@ -57,7 +57,16 @@ jobs:
           VOICE=$(python -c 'import os; from voice_settings import resolve_engine; print(resolve_engine(os.environ["REQUESTED_VOICE"]))')
           echo "VOICE=$VOICE" >> "$GITHUB_ENV"
           echo "Voice engine: $VOICE"
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng libsndfile1
+      - name: Install system dependencies
+        run: |
+          # Only Ubuntu's signed package sources are required for this job.
+          # Avoid unrelated preinstalled third-party repositories on runners.
+          if [[ -f /etc/apt/sources.list.d/ubuntu.sources ]]; then
+            sudo apt-get update -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-
+          else
+            sudo apt-get update
+          fi
+          sudo apt-get install -y ffmpeg espeak-ng libsndfile1
       - name: Install base dependencies
         run: pip install -r requirements.txt
       - name: Install Indic-TTS CPU dependencies

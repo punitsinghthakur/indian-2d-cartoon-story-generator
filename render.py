@@ -8,7 +8,7 @@ from voice import DEFAULT_MODEL_DIR, IndicVoice
 from voice_settings import resolve_engine, voice_plan
 from pacing import compact_silences, pace_scene
 from animation import frame_actor
-from choreography import directed_actor, ACTIONS, EXPRESSIONS, cue_time
+from choreography import directed_actor, directed_village_actor, ACTIONS, EXPRESSIONS, cue_time
 from asset_registry import registry, write_json
 from atmosphere import scene_atmosphere
 
@@ -118,6 +118,9 @@ def draw_frame(scene, t, width, height):
             # Preserve the script actor ID for mouth sync, including canonical IDs.
             actor={**a,"asset":entry["legacy_actor"],"id":a.get("id",a["asset"])}
             sprite,anchor,foot,x,bob,action,sw=directed_actor(actor,t,scene,hh,width)
+        elif entry["renderer"]=="village_rig":
+            actor={**a,"asset":entry["id"],"id":a.get("id",a["asset"])}
+            sprite,anchor,foot,x,bob,action,sw=directed_village_actor(actor,t,scene,hh,width)
         elif entry["renderer"]=="static":
             # Whole-sprite motion keeps every existing joint intact. Do not
             # imply talking or walking capability without a tested rig.

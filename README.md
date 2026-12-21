@@ -1,6 +1,6 @@
 # Indian 2D Cartoon Story Generator
 
-**Development milestone 0.4.1 — first village/family production asset pack (37 ready IDs). Not production-ready V1.0.0.**
+**Development milestone 0.4.2 — six village/family character rigs and motion QA. 37 ready asset IDs. Not production-ready V1.0.0.**
 
 Original painted environments and flat cartoon sprites. CPU/Pillow/FFmpeg, no paid API and no 3D models. Eight environments, nine human characters, nine animals/birds and six prop assets. Farmer has idle, gesture and stride poses. V0.3.0 adds original-art layered 2D pose rigs, independent limbs and two-bone IK, timed character interactions, and an exact-audio reuse mode. The V0.2.0 mesh remains as a fallback for bird and idle animals. This is a partial 2D skeletal/cutout rig; it is not multi-view or phoneme-level lip sync.
 
@@ -171,3 +171,36 @@ python render.py scripts/village-asset-showcase.json --silent --output output/vi
 Artwork authoring tool: `tools/import_asset_sheet.py` technically extracts raster tiles and rejects clipped/opaque cutouts. Its historical props extraction also uses scipy for foreground connected-component cleanup (`pip install scipy`, optional only for artwork importing). It never approves artwork; every installed tile must be individually reviewed. Runtime does not need scipy or image generation services. Original source sheets are not needed by the renderer.
 
 Prior milestone V0.4.0 preserved on main: `7e863d371263404ed5ca2110bed253b523e64f21`.
+
+
+## V0.4.2 — village/family animated characters
+
+The 22 original V0.4.1 asset files are unchanged; this milestone upgrades six already-approved people from static sprites to measured single-view 2D articulated cutout/mesh profiles. The catalog remains 37/396 ready.
+
+| Character | Implemented actions |
+|---|---|
+| Boy, girl, father, vegetable seller | idle, walk, talk, gesture, nod |
+| Grandmother, female teacher | idle, talk, gesture, nod |
+
+- Each profile pins an original PNG SHA-256 and dimensions to measured cuff, elbow, wrist, neck, eyes, mouth and (where appropriate) lower-body coordinates. If the artwork changes, preflight blocks the use of the old profile.
+- The visible arm uses independent two-bone rotations about the garment cuff, retaining the source-painted hand and a fixed garment overlap. The head nod and gait use a continuous inverse mesh; one source foot is in stance during the alternating gait. No 3D model, paid API, external runtime assets, or additional dependencies.
+- New validation: runtime tests actual alpha overlap at each cuff, rejects a folded mesh or disconnected silhouette, and discards only tiny isolated antialias fragments. CI executes `village_rig_qa.py` in addition to the unchanged farmer rig QA. Source-pixel checks do not replace visual review or guarantee world-space foot locking.
+- Narration and voice profiles are unchanged; audio-envelope mouth cues attach to the actual speaking actor ID. Boy and girl use the existing adult male/female model voices, not a special child TTS model. Expressions are kept neutral pending separately validated expression poses.
+- Limitations: only one visible arm is articulated per new profile; head/mouth cues and gait are limited single-view techniques, not phoneme-level lips, full-body two-arm or full IK animation. Long-sari walking remains blocked until a suitable leg/garment rig has been authored. Domestic animals added in V0.4.1 remain idle-only. Prop holding/carrying is not yet implemented.
+
+New examples:
+
+```sh
+# Silent visual motion showcase (all six new profiles)
+python render.py scripts/village-acting-showcase.json --silent --width 1280 --height 720 --fps 24 --output output/acting.mp4
+# Actual native Hindi dialogue using the same automatic Indic-TTS pipeline
+python render.py scripts/village-family-dialogue.json --output output/dialogue.mp4
+# Reused approved voice can be applied to the new version of the original story
+python reuse_preview.py examples/gaon-ki-neki-village-rig.json old/cartoon.mp4 old/voice-plan.json output/village-rig.mp4
+# Independent source-space rig verification
+python village_rig_qa.py --report output/village-rig-qa.json
+```
+
+V0.4.1 preserved at `3a27e631fba01716ef2e0ff4cf27171f99acd02a`.
+
+For V0.4.2, push-triggered CI renders `village-family-dialogue.json` to exercise the new named voices and village rigs end-to-end. The manual workflow input continues to default to `gaon-ki-neki.json` and may select any script.

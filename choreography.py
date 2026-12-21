@@ -3,6 +3,7 @@ import math
 from animation import actor_motion, frame_actor, smooth, HUMANS
 from pacing import active_voice, is_speaking
 from rigging import rig_sprite, animal_sprite
+from village_rig import village_sprite,PROFILES
 
 ACTIONS={"idle","walk","fly","gesture","talk","nod","bend","pet"}
 EXPRESSIONS={"neutral","happy","concerned"}
@@ -64,3 +65,19 @@ def directed_actor(actor,t,scene,height,width):
     old.pop("beats",None)
     sprite,pad,_,bob,_,ax=frame_actor(old,elapsed,max(.2,scene["duration"]),scene,height)
     return sprite,ax,sprite.height-pad,x,bob,act,max(10,(sprite.width-2*pad)*.30)
+
+
+def directed_village_actor(actor,t,scene,height,width):
+    """Reuse story/speech cues with measured village profiles, not legacy IDs."""
+    x,act,elapsed,amount,mouth,distance,expression=beat_pose(actor,t,scene)
+    name=actor['asset'];ident=actor.get('id',name);facing=actor.get('facing','right')
+    # actor_motion only auto-talks for legacy IDs; route village speakers here.
+    if act=='idle' and is_speaking(scene,ident,t):act='talk';amount=.65
+    if act=='talk' and amount==0:amount=.65
+    offset=(sum((i+1)*ord(c) for i,c in enumerate(ident))%29)/29
+    if act=='walk':
+        stride=max(8,height*.12);phase=(distance*width/stride)%1
+    else:phase=(elapsed*(.75 if act in ('talk','gesture','nod') else .48)+offset)%1
+    blink=max(0,1-abs(((t+offset*3)%4.1)-.1)/.1)
+    sprite,ax,ay=village_sprite(name,height,facing,act,round(phase*36)%36,round(amount*12),round(mouth*6),round(blink*4),expression)
+    return sprite,ax,ay,x,0,act,max(10,height*.15)

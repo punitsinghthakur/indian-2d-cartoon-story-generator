@@ -1,4 +1,9 @@
 # Changelog
+## V0.4.2 — Village character acting profiles
+- Six measured original-art single-view cuff/mesh rigs: all six idle/talk/gesture/nod; boy, girl, village father and vegetable vendor also have bounded alternating walk cycles.
+- Per-art SHA-256 and dimensions pinning, actual alpha cuff attachment, connected-silhouette checks, foldover prevention, deterministic source foot registration, mirrored anchor, speech-linked mouth and automatic gender routing.
+- Run separate village rig QA in CI alongside unchanged farmer gate. New motion showcase, Hindi dialogue sample, and same-voice narrated example. The 22 V0.4.1 assets, existing voice defaults and older stories remain unchanged.
+- Previous milestone: `3a27e631fba01716ef2e0ff4cf27171f99acd02a`.
 ## V0.4.1 — Village/family asset pack, phase 1
 - 22 usable original raster assets: 4 backgrounds, 6 people, 6 domestic animals, 6 props. 37/396 IDs ready; 359 planned.
 - Safe anchored whole-sprite breathing for new idle characters/animals; explicit preflight blocks unsupported articulated action/dialogue. No changes to the existing shoulder rig or voice.

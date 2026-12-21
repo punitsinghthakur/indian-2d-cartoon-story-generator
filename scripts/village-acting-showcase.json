@@ -1,0 +1,178 @@
+{
+  "title": "Village character motion tests",
+  "version": "0.4.2",
+  "scenes": [
+    {
+      "background": "bg_pakka_house_veranda",
+      "actors": [
+        {
+          "asset": "char_kid_boy",
+          "x": 0.24,
+          "y": 0.88,
+          "height": 0.56,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "walk",
+              "end_x": 0.44
+            },
+            {
+              "at": 0.58,
+              "action": "gesture"
+            },
+            {
+              "at": 0.85,
+              "action": "nod"
+            }
+          ]
+        },
+        {
+          "asset": "char_kid_girl",
+          "x": 0.8,
+          "y": 0.88,
+          "height": 0.54,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "walk",
+              "end_x": 0.62
+            },
+            {
+              "at": 0.58,
+              "action": "gesture"
+            },
+            {
+              "at": 0.85,
+              "action": "nod"
+            }
+          ]
+        }
+      ],
+      "duration": 4.5,
+      "camera": {
+        "zoom": 1.035,
+        "pan": 0
+      },
+      "speech": []
+    },
+    {
+      "background": "bg_village_market",
+      "actors": [
+        {
+          "asset": "char_vegetable_seller",
+          "x": 0.23,
+          "y": 0.88,
+          "height": 0.67,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "walk",
+              "end_x": 0.43
+            },
+            {
+              "at": 0.58,
+              "action": "gesture"
+            },
+            {
+              "at": 0.85,
+              "action": "nod"
+            }
+          ]
+        },
+        {
+          "asset": "char_father_village",
+          "x": 0.81,
+          "y": 0.88,
+          "height": 0.65,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "walk",
+              "end_x": 0.62
+            },
+            {
+              "at": 0.58,
+              "action": "gesture"
+            },
+            {
+              "at": 0.85,
+              "action": "nod"
+            }
+          ]
+        }
+      ],
+      "duration": 4.5,
+      "camera": {
+        "zoom": 1.035,
+        "pan": 0
+      },
+      "speech": []
+    },
+    {
+      "background": "bg_hut_interior",
+      "actors": [
+        {
+          "asset": "char_grandmother",
+          "x": 0.3,
+          "y": 0.9,
+          "height": 0.66,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": 0.15,
+              "action": "gesture"
+            },
+            {
+              "at": 0.68,
+              "action": "nod"
+            }
+          ]
+        },
+        {
+          "asset": "char_teacher_female",
+          "x": 0.7,
+          "y": 0.9,
+          "height": 0.67,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": 0.15,
+              "action": "gesture"
+            },
+            {
+              "at": 0.68,
+              "action": "nod"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_fruits_basket",
+          "x": 0.5,
+          "y": 0.94,
+          "height": 0.15,
+          "layer": "front"
+        }
+      ],
+      "duration": 4.5,
+      "camera": {
+        "zoom": 1.035,
+        "pan": 0
+      },
+      "speech": []
+    }
+  ]
+}

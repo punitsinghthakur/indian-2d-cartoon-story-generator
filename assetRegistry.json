@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "project_version": "0.4.1",
+  "project_version": "0.4.2",
   "source": "Master Cartoon & Horror Asset Registry (Mega Expanded), plus project extensions",
   "style": "Original Indian 2D story cartoon, painterly colorful backgrounds, clean outlined flat characters, no 3D, no existing copyrighted characters or art.",
   "assets": [
@@ -985,18 +985,22 @@
       "description": "छोटे बच्चे (6-10 साल, कैज़ुअल)",
       "source": "gemini",
       "status": "approved",
-      "renderer": "static",
+      "renderer": "village_rig",
       "file": "characters/family/char_kid_boy.png",
-      "rig_profile": "humanoid",
+      "rig_profile": "village_cuff_v1",
       "actions": [
-        "idle"
+        "gesture",
+        "idle",
+        "nod",
+        "talk",
+        "walk"
       ],
       "expressions": [
         "neutral"
       ],
       "art_batch": "v0.4.1-village-family-01",
       "art_origin": "original generated 2D production art; reviewed extracted tile",
-      "idle_motion": "breathing"
+      "gender": "male"
     },
     {
       "id": "char_kid_girl",
@@ -1005,19 +1009,22 @@
       "description": "छोटे बच्चे (6-10 साल, कैज़ुअल)",
       "source": "gemini",
       "status": "approved",
-      "renderer": "static",
+      "renderer": "village_rig",
       "file": "characters/family/char_kid_girl.png",
-      "rig_profile": "humanoid",
+      "rig_profile": "village_cuff_v1",
       "actions": [
-        "idle"
+        "gesture",
+        "idle",
+        "nod",
+        "talk",
+        "walk"
       ],
       "expressions": [
         "neutral"
       ],
       "gender": "female",
       "art_batch": "v0.4.1-village-family-01",
-      "art_origin": "original generated 2D production art; reviewed extracted tile",
-      "idle_motion": "breathing"
+      "art_origin": "original generated 2D production art; reviewed extracted tile"
     },
     {
       "id": "char_school_boy",
@@ -1113,18 +1120,22 @@
       "description": "पिता (शहरी और ग्रामीण)",
       "source": "gemini",
       "status": "approved",
-      "renderer": "static",
+      "renderer": "village_rig",
       "file": "characters/family/char_father_village.png",
-      "rig_profile": "humanoid",
+      "rig_profile": "village_cuff_v1",
       "actions": [
-        "idle"
+        "gesture",
+        "idle",
+        "nod",
+        "talk",
+        "walk"
       ],
       "expressions": [
         "neutral"
       ],
       "art_batch": "v0.4.1-village-family-01",
       "art_origin": "original generated 2D production art; reviewed extracted tile",
-      "idle_motion": "breathing"
+      "gender": "male"
     },
     {
       "id": "char_mother_modern",
@@ -1223,19 +1234,21 @@
       "description": "दादीजी (साड़ी, सफेद बाल)",
       "source": "gemini",
       "status": "approved",
-      "renderer": "static",
+      "renderer": "village_rig",
       "file": "characters/family/char_grandmother.png",
-      "rig_profile": "humanoid",
+      "rig_profile": "village_cuff_v1",
       "actions": [
-        "idle"
+        "gesture",
+        "idle",
+        "nod",
+        "talk"
       ],
       "expressions": [
         "neutral"
       ],
       "gender": "female",
       "art_batch": "v0.4.1-village-family-01",
-      "art_origin": "original generated 2D production art; reviewed extracted tile",
-      "idle_motion": "breathing"
+      "art_origin": "original generated 2D production art; reviewed extracted tile"
     },
     {
       "id": "char_bride_groom",
@@ -1330,18 +1343,22 @@
       "description": "सब्ज़ी/फल बेचने वाला",
       "source": "gemini",
       "status": "approved",
-      "renderer": "static",
+      "renderer": "village_rig",
       "file": "characters/villagers_prof/char_vegetable_seller.png",
-      "rig_profile": "humanoid",
+      "rig_profile": "village_cuff_v1",
       "actions": [
-        "idle"
+        "gesture",
+        "idle",
+        "nod",
+        "talk",
+        "walk"
       ],
       "expressions": [
         "neutral"
       ],
       "art_batch": "v0.4.1-village-family-01",
       "art_origin": "original generated 2D production art; reviewed extracted tile",
-      "idle_motion": "breathing"
+      "gender": "male"
     },
     {
       "id": "char_milkman",
@@ -1435,19 +1452,21 @@
       "description": "शिक्षक/शिक्षिका",
       "source": "gemini",
       "status": "approved",
-      "renderer": "static",
+      "renderer": "village_rig",
       "file": "characters/villagers_prof/char_teacher_female.png",
-      "rig_profile": "humanoid",
+      "rig_profile": "village_cuff_v1",
       "actions": [
-        "idle"
+        "gesture",
+        "idle",
+        "nod",
+        "talk"
       ],
       "expressions": [
         "neutral"
       ],
       "gender": "female",
       "art_batch": "v0.4.1-village-family-01",
-      "art_origin": "original generated 2D production art; reviewed extracted tile",
-      "idle_motion": "breathing"
+      "art_origin": "original generated 2D production art; reviewed extracted tile"
     },
     {
       "id": "char_doctor_male",

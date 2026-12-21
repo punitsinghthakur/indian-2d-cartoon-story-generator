@@ -6,6 +6,7 @@ placeholder or 3D render is substituted in a production export.
 """
 import argparse
 import collections
+import hashlib
 from functools import lru_cache
 import json
 import math
@@ -33,7 +34,7 @@ IMAGE_EXT={".png",".jpg",".jpeg",".webp"}
 PREFIX_KIND={"bg":"background","char":"character","ani":"animal","bird":"animal","insect":"animal","creature":"animal","veh":"vehicle","prop":"prop","vfx":"effect","ui":"ui","sfx":"audio"}
 KIND_FOLDER={"background":"backgrounds","character":"characters","animal":"animals","vehicle":"props","prop":"props","effect":"vfx","ui":"logos","audio":"audio"}
 SUPPORTED={"background":{"background"},"static":ACTOR_TYPES|{"prop","vehicle","ui"},
-           "legacy_actor":ACTOR_TYPES,"procedural_effect":{"effect"},"unsupported":KINDS}
+           "legacy_actor":ACTOR_TYPES,"village_rig":{"character"},"procedural_effect":{"effect"},"unsupported":KINDS}
 # Actual implemented capabilities, not the aspirational master action list.
 LEGACY_ACTIONS={
  "farmer":{"idle","walk","talk","gesture","nod","bend","pet"},
@@ -82,6 +83,12 @@ class AssetRegistry:
                     raise ValueError(f"{i}: legacy actor file cannot be redirected")
                 if not set(a.get("actions",[]))<=LEGACY_ACTIONS[a["legacy_actor"]]:
                     raise ValueError(f"{i}: unsupported legacy action")
+            if mode=="village_rig":
+                from village_rig import PROFILES,capabilities
+                if i not in PROFILES or a.get("status")!="approved" or a.get("file")!=PROFILES[i]["file"]:
+                    raise ValueError(f"{i}: unknown or redirected village rig")
+                if not set(a.get("actions",[]))<=capabilities(i) or set(a.get("expressions",[]))!={"neutral"}:
+                    raise ValueError(f"{i}: unsupported village rig capabilities")
             if kind in ACTOR_TYPES:
                 if not isinstance(a.get("actions"),list) or not a["actions"] or not set(a["actions"])<=ACTIONS:
                     raise ValueError(f"{i}: invalid actions")
@@ -157,6 +164,10 @@ class AssetRegistry:
             for p in ([rel] if rel else [])+a.get("dependencies",[]):
                 issue=self._file_issue(p,a["type"]!="background")
                 if issue:issues.append(issue)
+            if mode=="village_rig" and not issues:
+                from village_rig import ART_SHA256
+                if hashlib.sha256(self.safe_path(rel).read_bytes()).hexdigest()!=ART_SHA256[i]:
+                    issues.append("art changed; measured rig must be re-registered and tested")
             state="invalid" if issues else "ready"
         result={"id":i,"type":a["type"],"status":state,"file":rel,"renderer":mode,"issues":issues}
         self._checks[i]=result
@@ -281,6 +292,8 @@ class AssetRegistry:
                     for line in s.get("speech",[]):
                         if isinstance(line,dict) and (line.get("speaker")==actor_id or line.get("character")==actor_id or line.get("actor")==actor_id):
                             issue("unsupported_action",where,"Static actor cannot perform character dialogue",ent["id"])
+                if ent and ent["renderer"]=="village_rig" and a.get("end_x",a.get("x"))!=a.get("x") and a.get("action","idle")!="walk":
+                    issue("unsupported_action",where,"Village rig translation requires a walk action",ent["id"])
                 beats=a.get("beats",[])
                 if not isinstance(beats,list):issue("invalid_schema",where+".beats","beats must be a list");continue
                 for k,b in enumerate(beats):
@@ -290,6 +303,7 @@ class AssetRegistry:
                         if b.get("action","idle") not in ent.get("actions",[]):issue("unsupported_action",p,f"{ent['id']}: unsupported action {b.get('action')}",ent["id"])
                         if b.get("expression","neutral") not in ent.get("expressions",[]):issue("unsupported_expression",p,f"{ent['id']}: unsupported expression {b.get('expression')}",ent["id"])
                         if ent["renderer"]=="static" and b.get("end_x",a.get("x"))!=a.get("x"):issue("unsupported_action",p,"Static actor cannot move",ent["id"])
+                        if ent["renderer"]=="village_rig" and "end_x" in b and b.get("action","idle")!="walk":issue("unsupported_action",p,"Village rig beat destination requires walk",ent["id"])
             for field,kinds in (("props",{"prop","vehicle"}),("overlays",{"ui"}),("effects",{"effect"}),("sfx",{"audio"})):
                 items=s.get(field,[])
                 if not isinstance(items,list):issue("invalid_schema",loc+"."+field,field+" must be a list");continue

@@ -39,7 +39,7 @@ class VillagePackTests(unittest.TestCase):
             self.assertEqual(values,[idle_cutout_height(480,n/24,'example',kind) for n in range(100)])
     def test_new_cutouts_do_not_claim_unimplemented_actions(self):
         s=read_json(ROOT/'scripts/village-asset-showcase.json');s=copy.deepcopy(s)
-        s['scenes'][0]['actors'][0]['action']='walk'
+        s['scenes'][0]['actors'][-1]['action']='walk'
         errors=registry().preflight(s)['errors'];self.assertIn('unsupported_action',{e['code'] for e in errors})
     def test_extract_rejects_clipped_or_opaque_source(self):
         with self.assertRaises(ValueError):extract_cutout(Image.new('RGB',(100,100),'red'))

@@ -4,7 +4,8 @@ from functools import lru_cache
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageOps
 import numpy as np
-from voice import DEFAULT_MODEL_DIR, IndicVoice, SPEAKERS
+from voice import DEFAULT_MODEL_DIR, IndicVoice
+from voice_settings import resolve_engine, voice_plan
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = ROOT / "assets"
@@ -33,8 +34,7 @@ def read_story(path):
         for line in s.get("speech", []):
             if not 0 <= line["start"] < line["end"] <= s["duration"] or not line.get("text", "").strip():
                 raise ValueError("Invalid speech interval or empty text")
-            if line.get("speaker", "male") not in SPEAKERS:
-                raise ValueError("Speech speaker must be male or female")
+    voice_plan(story)
     return story
 
 @lru_cache(maxsize=32)
@@ -93,14 +93,19 @@ def draw_frame(scene, t, width, height):
     if fade<1: canvas=Image.blend(Image.new("RGBA",canvas.size,"black"),canvas,max(0,fade))
     return canvas.convert("RGB")
 
-def audio_for(story, out, silent, story_dir, voice="indic", model_dir=DEFAULT_MODEL_DIR):
+def audio_for(story, out, silent, story_dir, voice="auto", model_dir=DEFAULT_MODEL_DIR, voice_plan_out=None):
     total=sum(s["duration"] for s in story["scenes"])
     mix=np.zeros(round(total*RATE),dtype=np.float32); offset=0
     generator = None
-    if voice not in ("indic", "espeak"):
-        raise ValueError("Unknown voice engine")
-    for s in story["scenes"]:
-        for line in s.get("speech",[]):
+    voice=resolve_engine(voice)
+    silent=silent or voice=="none"
+    plan=voice_plan(story)
+    if voice_plan_out is not None:
+        p=Path(voice_plan_out); p.parent.mkdir(parents=True,exist_ok=True)
+        p.write_text(json.dumps({"engine":"none" if silent else voice,"scenes":plan},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    for i,s in enumerate(story["scenes"]):
+        for j,line in enumerate(s.get("speech",[])):
+            opts=plan[i][j]
             if silent: continue
             start=round((offset+line["start"])*RATE); length=round((line["end"]-line["start"])*RATE)
             with tempfile.TemporaryDirectory() as td:
@@ -109,19 +114,23 @@ def audio_for(story, out, silent, story_dir, voice="indic", model_dir=DEFAULT_MO
                     src=(story_dir/line["audio"]).resolve()
                     if not src.is_relative_to(story_dir.resolve()) or not src.is_file():
                         raise ValueError("Invalid speech audio path")
-                elif voice == "indic":
+                elif voice == "indictts":
                     if generator is None:
                         generator=IndicVoice(model_dir)
-                    generator.synthesize(line["text"], src, line.get("speaker", "male"))
+                    print(f'{opts["id"]}: {opts["character"]} → {opts["gender"]}',flush=True)
+                    if opts["speaker"] is not None:
+                        generator.synthesize(line["text"], src, opts["gender"], opts["speaker"])
+                    else:
+                        generator.synthesize(line["text"], src, opts["gender"])
                 else:
                     if not shutil.which("espeak-ng"):
                         raise RuntimeError("Install espeak-ng or provide recorded audio; --silent is visual-only")
-                    subprocess.run(["espeak-ng","-v","hi","-s",str(line.get("speed",145)),"-w",str(src),"--",line["text"]],check=True)
+                    subprocess.run(["espeak-ng","-v","hi+f3" if opts["gender"]=="female" else "hi","-s",str(line.get("speed",145)),"-w",str(src),"--",line["text"]],check=True)
                 raw=subprocess.check_output(["ffmpeg","-v","error","-i",str(src),"-ar",str(RATE),"-ac","1","-f","s16le","-"])
                 data=np.frombuffer(raw,dtype="<i2").astype(np.float32)/32768
                 if not len(data) or np.max(np.abs(data)) < 1e-5:
                     raise RuntimeError("Generated/recorded speech is silent or empty")
-                if len(data)>length and voice=="indic" and not line.get("audio"):
+                if len(data)>length and voice=="indictts" and not line.get("audio"):
                     # Bounded pitch-preserving tempo adjustment for modest overruns.
                     ratio=len(data)/length*1.02
                     if ratio <= 1.30:
@@ -135,13 +144,13 @@ def audio_for(story, out, silent, story_dir, voice="indic", model_dir=DEFAULT_MO
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE)
         w.writeframes((np.clip(mix,-1,1)*32767).astype("<i2").tobytes())
 
-def render(story_path,output,width=1920,height=1080,fps=30,silent=False,work_width=960,voice="indic",model_dir=DEFAULT_MODEL_DIR,narration_out=None):
+def render(story_path,output,width=1920,height=1080,fps=30,silent=False,work_width=960,voice="auto",model_dir=DEFAULT_MODEL_DIR,narration_out=None,voice_plan_out=None):
     story=read_story(story_path)
     output=Path(output); output.parent.mkdir(parents=True,exist_ok=True)
     ww=min(work_width,width); wh=round(ww*height/width)
     if width%2 or height%2 or fps<=0: raise ValueError("Dimensions must be even and fps positive")
     with tempfile.TemporaryDirectory() as td:
-        wav=Path(td)/"sound.wav"; audio_for(story,wav,silent,Path(story_path).resolve().parent,voice,model_dir)
+        wav=Path(td)/"sound.wav"; audio_for(story,wav,silent,Path(story_path).resolve().parent,voice,model_dir,voice_plan_out)
         if narration_out is not None:
             narration_out=Path(narration_out); narration_out.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(wav,narration_out)
         cmd=["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{ww}x{wh}","-r",str(fps),"-i","-","-i",str(wav),"-vf",f"scale={width}:{height}:flags=lanczos","-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p","-c:a","aac","-b:a","128k","-movflags","+faststart",str(output)]
@@ -162,5 +171,5 @@ def render(story_path,output,width=1920,height=1080,fps=30,silent=False,work_wid
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(); p.add_argument("story",type=Path); p.add_argument("--output",type=Path,default=Path("output/preview.mp4")); p.add_argument("--width",type=int,default=1920); p.add_argument("--height",type=int,default=1080); p.add_argument("--fps",type=int,default=30); p.add_argument("--silent",action="store_true")
-    p.add_argument("--voice",choices=["indic","espeak"],default="indic"); p.add_argument("--model-dir",type=Path,default=DEFAULT_MODEL_DIR); p.add_argument("--narration-out",type=Path)
-    a=p.parse_args(); render(a.story,a.output,a.width,a.height,a.fps,a.silent,voice=a.voice,model_dir=a.model_dir,narration_out=a.narration_out)
+    p.add_argument("--voice",choices=["auto","indic","indictts","espeak","none"],default="auto"); p.add_argument("--model-dir",type=Path,default=DEFAULT_MODEL_DIR); p.add_argument("--narration-out",type=Path); p.add_argument("--voice-plan-out",type=Path)
+    a=p.parse_args(); render(a.story,a.output,a.width,a.height,a.fps,a.silent,voice=a.voice,model_dir=a.model_dir,narration_out=a.narration_out,voice_plan_out=a.voice_plan_out)

@@ -1,0 +1,14 @@
+{
+  "settings": {
+    "narrator": "male",
+    "voiceProfiles": {},
+    "characterGenders": {
+      "farmer": "male",
+      "woman": "female",
+      "elder": "male",
+      "cow": "female",
+      "calf": "male",
+      "pigeon": "male"
+    }
+  }
+}

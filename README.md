@@ -1,6 +1,6 @@
 # Indian 2D Cartoon Story Generator
 
-**Development milestone 0.1.1 — Indic-TTS Hindi voice integration with the existing pose-based prototype. Not production-ready V1.0.0.**
+**Development milestone 0.1.2 — Sanatan-style automatic Indic-TTS voice selection with the existing pose-based prototype. Not production-ready V1.0.0.**
 
 Original painted environments and flat cartoon sprites. CPU/Pillow/FFmpeg, no paid API and no 3D models. Four environments, three human characters and three animals/birds. Farmer has idle, gesture and stride poses. This prototype uses pose swapping and translation, not a full skeletal rig or true lip sync.
 
@@ -26,12 +26,32 @@ If the Hindi archive was downloaded manually, use `python prepare_indic.py --arc
 
 ## GitHub Actions
 
-Run "Render 2D cartoon" with the desired JSON filename. Voice defaults to indic; select espeak or silent only if needed. The workflow runs CPU inference, unit tests, and renders a 1080p/30 fps MP4 plus narration.wav and QA metadata. The internal raster is 960x540 upscaled to target output. No model weights are committed. GitHub Actions runner, cache, and download quotas still apply.
+Run "Render 2D cartoon" with the desired JSON filename. Voice defaults to auto → indictts unless the repository Actions variable VOICE_ENGINE explicitly selects a supported alternative. Select espeak or none only if needed. Old indic alias is accepted by CLI. The artifact includes voice-plan.json, documenting the resolved voices per scene. The workflow runs CPU inference, unit tests, and renders a 1080p/30 fps MP4 plus narration.wav and QA metadata. The internal raster is 960x540 upscaled to target output. No model weights are committed. GitHub Actions runner, cache, and download quotas still apply.
 
 ## Script
 
-Each scene has background, duration, actors, camera and speech. Actor x/y are normalized center-of-feet position; height is normalized. Actions: idle, walk, talk, gesture, nod, fly. Optional start, end_x and move_seconds schedule movement; facing is left/right. Speech has start, end, text, optional speaker (male/female; default male) and optional recorded audio. Short overlong Indic lines may use bounded pitch-preserving tempo adjustment; long lines fail with instructions to lengthen their interval, never cut narration. Use Devanagari Hindi text; write numbers as words for better pronunciation.
+Each scene has background, duration, actors, camera and speech. Actor x/y are normalized center-of-feet position; height is normalized. Actions: idle, walk, talk, gesture, nod, fly. Optional start, end_x and move_seconds schedule movement; facing is left/right. Speech has start, end, text, optional speaker and optional recorded audio. See automatic voice configuration below. Short overlong Indic lines may use bounded pitch-preserving tempo adjustment; long lines fail with instructions to lengthen their interval, never cut narration. Use Devanagari Hindi text; write numbers as words for better pronunciation.
 
 ## Roadmap
 
 Original artwork generated specifically for this project. Reference video files are not committed. Next: fuller articulated multi-view rigs, proper walk cycles, verification of native Hindi narration quality, phoneme-based lip sync, transitions, prop interaction and better occlusion. Keep main branch and previous commit snapshots intact.
+
+## Automatic voice selection (ported from Sanatan V4.2.3)
+
+The logic follows `fix/indictts-default-v4.2.3` in the separate Sanatan project (commit `07984fc9d691dbb85d30ffe810bc7093ba31d474`): default Hindi Indic-TTS engine, male narrator, character-derived gender, named/custom voice profiles, and explicit overrides. The 2D renderer stays independent and does not import Sanatan code or assets.
+
+- Change the narrator and asset genders in `channel.config.json` once, or override them under `settings` in a story.
+- Narration: omit speaker, or use `"speaker":"narrator"`.
+- Dialogue: `"speaker":"woman"` or `"speaker":"auto","character":"woman"` automatically resolves the character's gender. Character must exist in that scene. Optional actor `id` and `gender` allow custom instances.
+- Global/story `voiceProfiles` can map actor IDs or named profiles to `{"gender":"female","speaker":"female"}`. The latter speaker is the model's exact speaker name.
+- A scene `voiceProfile` overrides narration only; a speech line `voiceProfile` overrides its resolved voice. Legacy male/female line speakers still work. Only Indic-TTS profile fields (gender, speaker) are implemented, not Edge/Piper/Parler settings.
+- Voice engine precedence: explicit CLI/workflow selection > Actions variable/environment VOICE_ENGINE > indictts.
+- Hindi punctuation is normalized as in Sanatan; official download size and release SHA-256 are checked. A wrong-gender voice is never substituted silently.
+
+Example speech (same timing schema):
+```json
+[
+  {"start":0,"end":5,"text":"एक दिन मोहन खेत गया।"},
+  {"start":5,"end":10,"speaker":"woman","text":"मोहन, जल्दी घर आ जाना।"}
+]
+```

@@ -7,12 +7,14 @@ on:
         default: gaon-ki-neki.json
         required: true
       voice:
-        description: Voice engine
+        description: Voice engine (auto uses repository variable or Indic-TTS)
         type: choice
         options:
-          - indic
+          - auto
+          - indictts
           - espeak
-        default: indic
+          - none
+        default: auto
       silent:
         description: Visual-only render (no narration)
         type: boolean
@@ -23,6 +25,8 @@ on:
       - 'assets/**'
       - 'render.py'
       - 'voice.py'
+      - 'voice_settings.py'
+      - 'channel.config.json'
       - 'prepare_indic.py'
       - 'tests/**'
       - 'requirements*.txt'
@@ -34,7 +38,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      VOICE: ${{ inputs.voice || 'indic' }}
+      REQUESTED_VOICE: ${{ inputs.voice || 'auto' }}
+      VOICE_ENGINE: ${{ vars.VOICE_ENGINE || 'indictts' }}
       SILENT: ${{ inputs.silent || 'false' }}
       INDIC_THREADS: '2'
     steps:
@@ -42,22 +47,27 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Resolve voice engine (Sanatan-style auto)
+        run: |
+          VOICE=$(python -c 'import os; from voice_settings import resolve_engine; print(resolve_engine(os.environ["REQUESTED_VOICE"]))')
+          echo "VOICE=$VOICE" >> "$GITHUB_ENV"
+          echo "Voice engine: $VOICE"
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng libsndfile1
       - name: Install base dependencies
         run: pip install -r requirements.txt
       - name: Install Indic-TTS CPU dependencies
-        if: env.VOICE == 'indic' && env.SILENT != 'true'
+        if: env.VOICE == 'indictts' && env.SILENT != 'true'
         run: |
           pip install --index-url https://download.pytorch.org/whl/cpu torch==2.5.1 torchaudio==2.5.1
           pip install -r requirements-indic.txt
       - name: Restore Hindi checkpoint
-        if: env.VOICE == 'indic' && env.SILENT != 'true'
+        if: env.VOICE == 'indictts' && env.SILENT != 'true'
         uses: actions/cache@v4
         with:
           path: models/v1/hi
           key: indic-tts-hi-v1-checkpoints-release
       - name: Prepare official Indic-TTS model
-        if: env.VOICE == 'indic' && env.SILENT != 'true'
+        if: env.VOICE == 'indictts' && env.SILENT != 'true'
         run: python prepare_indic.py
       - run: python -m unittest discover -s tests -v
       - name: Render
@@ -67,7 +77,7 @@ jobs:
           [[ "$STORY" == *.json && "$STORY" != */* && "$STORY" != *..* ]] || exit 1
           args=()
           [[ "$SILENT" == true ]] && args+=(--silent)
-          python render.py "scripts/$STORY" --output output/cartoon.mp4 --voice "$VOICE" --narration-out output/narration.wav "${args[@]}"
+          python render.py "scripts/$STORY" --output output/cartoon.mp4 --voice "$VOICE" --narration-out output/narration.wav --voice-plan-out output/voice-plan.json "${args[@]}"
           ffprobe -v error -show_format -show_streams -of json output/cartoon.mp4 > output/qa.json
       - uses: actions/upload-artifact@v4
         with:

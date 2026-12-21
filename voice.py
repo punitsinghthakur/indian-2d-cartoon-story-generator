@@ -12,6 +12,26 @@ MODEL_FILES = (
     "hifigan/config.json", "hifigan/best_model.pth",
 )
 
+def pick_speaker(names, gender, explicit=None, env=None):
+    """Prefer the configured/native gender speaker; never silently cross genders."""
+    if gender not in SPEAKERS:
+        raise ValueError("Indic-TTS gender must be male or female")
+    env = os.environ if env is None else env
+    if explicit is not None:
+        if names and explicit not in names:
+            raise ValueError(f"Unknown Indic-TTS speaker: {explicit}; available: {names}")
+        return explicit
+    want=env.get("INDICTTS_MALE" if gender=="male" else "INDICTTS_FEMALE",gender)
+    if not names or want in names:
+        return want
+    candidates=[name for name in names if gender in name.lower() and not (gender=="male" and "female" in name.lower())]
+    if not candidates:
+        raise RuntimeError(f"No {gender} Indic-TTS speaker available: {names}")
+    return candidates[0]
+
+def normalize_speech(text):
+    return unicodedata.normalize("NFC", text).replace("॥", ".").replace("।", ".").strip()
+
 def missing_files(model_dir):
     return [name for name in MODEL_FILES if not (Path(model_dir)/name).is_file()]
 
@@ -49,16 +69,20 @@ class IndicVoice:
                 vocoder_config=str(root / "hifigan/config.json"),
                 use_cuda=False,
             )
-        print("AI4Bharat Indic-TTS Hindi model loaded (CPU)", flush=True)
+        manager=getattr(self.model.tts_model,"speaker_manager",None)
+        self.names=list(getattr(manager,"name_to_id",{}))
+        print(f"AI4Bharat Indic-TTS Hindi model loaded (CPU); speakers={self.names}", flush=True)
 
-    def synthesize(self, text, output, speaker="male"):
+    def synthesize(self, text, output, speaker="male", voice_name=None):
         if speaker not in SPEAKERS:
             raise ValueError("Indic-TTS Hindi speaker must be male or female")
-        text = unicodedata.normalize("NFC", text).strip()
+        text = normalize_speech(text)
+        selected = pick_speaker(self.names, speaker, voice_name)
+        print(f"Indic-TTS speaker: {selected}",flush=True)
         if not text:
             raise ValueError("Empty speech text")
         with self.torch.inference_mode():
-            samples = self.model.tts(text=text, speaker_name=speaker, split_sentences=False)
+            samples = self.model.tts(text=text, speaker_name=selected)
         import numpy as np
         wave = np.asarray(samples, dtype=np.float32)
         if not wave.size or not np.isfinite(wave).all() or np.max(np.abs(wave)) < 1e-5:

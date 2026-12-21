@@ -1,0 +1,1108 @@
+{
+  "title": "राजा का अहंकार और प्रभु जगन्नाथ की सीख",
+  "version": "0.4.8",
+  "scenes": [
+    {
+      "background": "bg_jagannath_sanctum",
+      "duration": 5.11,
+      "camera": {
+        "zoom": 1.035,
+        "pan": 0.005
+      },
+      "actors": [
+        {
+          "asset": "char_lord_jagannath",
+          "x": 0.3,
+          "y": 0.535,
+          "height": 0.4,
+          "action": "idle",
+          "facing": "right"
+        },
+        {
+          "asset": "char_lord_balabhadra",
+          "x": 0.5,
+          "y": 0.535,
+          "height": 0.4,
+          "action": "idle",
+          "facing": "right"
+        },
+        {
+          "asset": "char_goddess_subhadra",
+          "x": 0.7,
+          "y": 0.535,
+          "height": 0.4,
+          "action": "idle",
+          "facing": "right"
+        },
+        {
+          "asset": "char_king",
+          "x": 0.15,
+          "y": 0.93,
+          "height": 0.36,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "asset": "char_pandit_pujari",
+          "x": 0.85,
+          "y": 0.93,
+          "height": 0.36,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_clay_diya",
+          "x": 0.43,
+          "y": 0.92,
+          "height": 0.13,
+          "layer": "front"
+        },
+        {
+          "asset": "prop_puja_thali",
+          "x": 0.59,
+          "y": 0.92,
+          "height": 0.13,
+          "layer": "front"
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.15,
+          "end": 4.85,
+          "text": "एक राजा का घमंड कैसे टूटा? आइए सुनते हैं।"
+        }
+      ]
+    },
+    {
+      "background": "bg_royal_palace_exterior",
+      "duration": 29.49,
+      "camera": {
+        "zoom": 1.035,
+        "pan": 0.005
+      },
+      "actors": [
+        {
+          "asset": "char_king",
+          "x": 0.21,
+          "y": 0.89,
+          "height": 0.5,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "walk",
+              "end_x": 0.36
+            },
+            {
+              "at": {
+                "line": 1,
+                "edge": "end"
+              },
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "asset": "char_queen",
+          "x": 0.7,
+          "y": 0.89,
+          "height": 0.49,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": {
+                "line": 2,
+                "edge": "start"
+              },
+              "action": "nod",
+              "expression": "concerned"
+            },
+            {
+              "at": {
+                "line": 2,
+                "edge": "end"
+              },
+              "action": "idle"
+            }
+          ]
+        }
+      ],
+      "props": [],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.15,
+          "end": 14.18,
+          "text": "बहुत समय पहले एक समृद्ध राज्य में राजा वीरेंद्र अपनी रानी के साथ रहता था। महल में हर सुख था, लेकिन राजा को अपनी धन संपत्ति पर बहुत अभिमान था।"
+        },
+        {
+          "speaker": "char_king",
+          "start": 14.34,
+          "end": 21.26,
+          "text": "देखो रानी, मेरे जैसा धनवान और शक्तिशाली राजा इस संसार में कोई नहीं होगा।"
+        },
+        {
+          "speaker": "char_queen",
+          "start": 21.42,
+          "end": 29.23,
+          "text": "महाराज, धन होने से कोई महान नहीं बनता। महान वही है, जो दूसरों के काम आए।"
+        }
+      ]
+    },
+    {
+      "background": "bg_royal_court",
+      "duration": 23.71,
+      "camera": {
+        "zoom": 1.035,
+        "pan": 0.005
+      },
+      "actors": [
+        {
+          "asset": "char_minister",
+          "x": 0.22,
+          "y": 0.89,
+          "height": 0.49,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "walk",
+              "end_x": 0.36
+            },
+            {
+              "at": {
+                "line": 1,
+                "edge": "end"
+              },
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "asset": "char_king",
+          "x": 0.7,
+          "y": 0.89,
+          "height": 0.54,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": {
+                "line": 2,
+                "edge": "start"
+              },
+              "action": "gesture"
+            },
+            {
+              "at": {
+                "line": 2,
+                "edge": "end"
+              },
+              "action": "idle"
+            }
+          ]
+        }
+      ],
+      "props": [],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.15,
+          "end": 5.29,
+          "text": "एक दिन मंत्री दरबार में एक गंभीर समाचार लेकर आया।"
+        },
+        {
+          "speaker": "char_minister",
+          "start": 5.45,
+          "end": 15.48,
+          "text": "महाराज, गाँव में फसल खराब हुई है। कई परिवारों के पास भोजन तक नहीं बचा। कृपया राजकोष से उनकी सहायता कीजिए।"
+        },
+        {
+          "speaker": "char_king",
+          "start": 15.64,
+          "end": 23.45,
+          "text": "अभी नहीं, मंत्री जी। मैं जगन्नाथ मंदिर के लिए एक भव्य भेंट तैयार कर रहा हूँ।"
+        }
+      ]
+    },
+    {
+      "background": "bg_royal_garden",
+      "duration": 21.94,
+      "camera": {
+        "zoom": 1.035,
+        "pan": 0.005
+      },
+      "actors": [
+        {
+          "asset": "char_prince",
+          "x": 0.2,
+          "y": 0.89,
+          "height": 0.45,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "walk",
+              "end_x": 0.36
+            },
+            {
+              "at": {
+                "line": 1,
+                "edge": "end"
+              },
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "asset": "char_princess",
+          "x": 0.72,
+          "y": 0.89,
+          "height": 0.45,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": {
+                "line": 2,
+                "edge": "start"
+              },
+              "action": "nod",
+              "expression": "concerned"
+            },
+            {
+              "at": {
+                "line": 2,
+                "edge": "end"
+              },
+              "action": "idle"
+            }
+          ]
+        }
+      ],
+      "props": [],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.15,
+          "end": 7.96,
+          "text": "राजकुमार और राजकुमारी ने पिता का निर्णय सुना। उन्हें गाँव के बच्चों की चिंता होने लगी।"
+        },
+        {
+          "speaker": "char_prince",
+          "start": 8.12,
+          "end": 16.38,
+          "text": "बहन, यदि किसी बच्चे को भूख लगी हो, तो क्या उसे महल की भव्यता से खुशी मिलेगी?"
+        },
+        {
+          "speaker": "char_princess",
+          "start": 16.54,
+          "end": 21.68,
+          "text": "नहीं भैया। हमें पिताजी को गाँव की सच्चाई दिखानी चाहिए।"
+        }
+      ]
+    },
+    {
+      "background": "bg_village_day",
+      "duration": 23.28,
+      "camera": {
+        "zoom": 1.035,
+        "pan": 0.005
+      },
+      "actors": [
+        {
+          "asset": "char_farmer_male",
+          "x": 0.57,
+          "y": 0.89,
+          "height": 0.48,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "asset": "char_kid_boy",
+          "x": 0.76,
+          "y": 0.89,
+          "height": 0.31,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": {
+                "line": 2,
+                "edge": "start"
+              },
+              "action": "nod",
+              "expression": "concerned"
+            },
+            {
+              "at": {
+                "line": 2,
+                "edge": "end"
+              },
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "asset": "char_prince",
+          "x": 0.13,
+          "y": 0.89,
+          "height": 0.45,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "walk",
+              "end_x": 0.32
+            },
+            {
+              "at": {
+                "line": 1,
+                "edge": "end"
+              },
+              "action": "idle"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_matka",
+          "x": 0.88,
+          "y": 0.92,
+          "height": 0.13,
+          "layer": "front"
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.15,
+          "end": 8.85,
+          "text": "अगली सुबह राजकुमार गाँव पहुँचा। वहाँ उसने एक किसान को अपने छोटे बेटे के साथ उदास खड़े देखा।"
+        },
+        {
+          "speaker": "char_farmer_male",
+          "start": 9.01,
+          "end": 18.6,
+          "text": "राजकुमार जी, मेहनत तो बहुत की, लेकिन इस बार फसल नहीं बची। बच्चों का पेट भरना कठिन हो गया है।"
+        },
+        {
+          "speaker": "char_prince",
+          "start": 18.76,
+          "end": 23.02,
+          "text": "चाचा, मैं आपकी बात महाराज तक अवश्य पहुँचाऊँगा।"
+        }
+      ]
+    },
+    {
+      "background": "bg_gurukul_ashram",
+      "duration": 26.38,
+      "camera": {
+        "zoom": 1.035,
+        "pan": 0.005
+      },
+      "actors": [
+        {
+          "asset": "char_sage_rishi",
+          "x": 0.66,
+          "y": 0.89,
+          "height": 0.53,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "asset": "char_prince",
+          "x": 0.21,
+          "y": 0.89,
+          "height": 0.45,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "walk",
+              "end_x": 0.37
+            },
+            {
+              "at": {
+                "line": 1,
+                "edge": "end"
+              },
+              "action": "idle"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_scripture_book",
+          "x": 0.5,
+          "y": 0.92,
+          "height": 0.1,
+          "layer": "front"
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.15,
+          "end": 7.07,
+          "text": "लौटते समय राजकुमार एक आश्रम में रुका। वहाँ एक ऋषि ने उसकी परेशानी सुनी।"
+        },
+        {
+          "speaker": "char_prince",
+          "start": 7.23,
+          "end": 16.82,
+          "text": "गुरुदेव, मेरे पिता प्रभु को भव्य भेंट देना चाहते हैं, लेकिन गाँव के लोग भूखे हैं। मैं उन्हें कैसे समझाऊँ?"
+        },
+        {
+          "speaker": "char_sage_rishi",
+          "start": 16.98,
+          "end": 26.12,
+          "text": "बेटा, भक्ति केवल भेंट चढ़ाने का नाम नहीं है। करुणा, सेवा और विनम्रता से ही मन पवित्र होता है।"
+        }
+      ]
+    },
+    {
+      "background": "bg_royal_court",
+      "duration": 27.25,
+      "camera": {
+        "zoom": 1.035,
+        "pan": 0.005
+      },
+      "actors": [
+        {
+          "asset": "char_prince",
+          "x": 0.23,
+          "y": 0.89,
+          "height": 0.45,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "walk",
+              "end_x": 0.36
+            },
+            {
+              "at": {
+                "line": 1,
+                "edge": "end"
+              },
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "asset": "char_king",
+          "x": 0.69,
+          "y": 0.89,
+          "height": 0.54,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "asset": "char_queen",
+          "x": 0.85,
+          "y": 0.89,
+          "height": 0.47,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            }
+          ]
+        }
+      ],
+      "props": [],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.15,
+          "end": 5.74,
+          "text": "राजकुमार महल लौटा और अपने पिता को ऋषि की सीख बताई।"
+        },
+        {
+          "speaker": "char_prince",
+          "start": 5.9,
+          "end": 13.71,
+          "text": "पिताजी, क्या हम मंदिर जाने से पहले गाँव के भूखे लोगों की मदद नहीं कर सकते?"
+        },
+        {
+          "speaker": "char_king",
+          "start": 13.87,
+          "end": 21.24,
+          "text": "तुम अभी छोटे हो। मेरे पास प्रभु को प्रसन्न करने के लिए पर्याप्त धन है।"
+        },
+        {
+          "speaker": "char_queen",
+          "start": 21.4,
+          "end": 26.99,
+          "text": "महाराज, कभी कभी सच्ची बात हमें बच्चों से भी सीखनी चाहिए।"
+        }
+      ]
+    },
+    {
+      "background": "bg_temple_exterior",
+      "duration": 27.27,
+      "camera": {
+        "zoom": 1.035,
+        "pan": 0.005
+      },
+      "actors": [
+        {
+          "asset": "char_king",
+          "x": 0.18,
+          "y": 0.89,
+          "height": 0.49,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "walk",
+              "end_x": 0.35
+            },
+            {
+              "at": {
+                "line": 1,
+                "edge": "end"
+              },
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "asset": "char_pandit_pujari",
+          "x": 0.63,
+          "y": 0.89,
+          "height": 0.48,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": {
+                "line": 2,
+                "edge": "start"
+              },
+              "action": "nod"
+            },
+            {
+              "at": {
+                "line": 2,
+                "edge": "end"
+              },
+              "action": "idle"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_kalash",
+          "x": 0.8,
+          "y": 0.92,
+          "height": 0.15,
+          "layer": "front"
+        },
+        {
+          "asset": "prop_puja_thali",
+          "x": 0.49,
+          "y": 0.92,
+          "height": 0.14,
+          "layer": "front"
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.15,
+          "end": 9.74,
+          "text": "राजा मंदिर पहुँचा। वहाँ पुजारी ने उसका स्वागत किया। राजा ने अपनी महंगी भेंट के बारे में गर्व से बताया।"
+        },
+        {
+          "speaker": "char_king",
+          "start": 9.9,
+          "end": 16.82,
+          "text": "पुजारी जी, मैंने इतनी बड़ी भेंट तैयार की है कि प्रभु अवश्य प्रसन्न होंगे।"
+        },
+        {
+          "speaker": "char_pandit_pujari",
+          "start": 16.98,
+          "end": 27.01,
+          "text": "महाराज, प्रभु के सामने अमीर और गरीब सभी समान हैं। क्या आपके राज्य में हर व्यक्ति को भोजन मिल रहा है?"
+        }
+      ]
+    },
+    {
+      "background": "bg_jagannath_sanctum",
+      "duration": 28.16,
+      "camera": {
+        "zoom": 1.035,
+        "pan": 0.005
+      },
+      "actors": [
+        {
+          "asset": "char_lord_jagannath",
+          "x": 0.3,
+          "y": 0.535,
+          "height": 0.4,
+          "action": "idle",
+          "facing": "right"
+        },
+        {
+          "asset": "char_lord_balabhadra",
+          "x": 0.5,
+          "y": 0.535,
+          "height": 0.4,
+          "action": "idle",
+          "facing": "right"
+        },
+        {
+          "asset": "char_goddess_subhadra",
+          "x": 0.7,
+          "y": 0.535,
+          "height": 0.4,
+          "action": "idle",
+          "facing": "right"
+        },
+        {
+          "asset": "char_king",
+          "x": 0.15,
+          "y": 0.93,
+          "height": 0.36,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": {
+                "line": 2,
+                "edge": "start"
+              },
+              "action": "nod"
+            },
+            {
+              "at": {
+                "line": 2,
+                "edge": "end"
+              },
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "asset": "char_pandit_pujari",
+          "x": 0.85,
+          "y": 0.93,
+          "height": 0.36,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_clay_diya",
+          "x": 0.42,
+          "y": 0.92,
+          "height": 0.14,
+          "layer": "front"
+        },
+        {
+          "asset": "prop_puja_thali",
+          "x": 0.6,
+          "y": 0.92,
+          "height": 0.15,
+          "layer": "front"
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.15,
+          "end": 10.18,
+          "text": "राजा कुछ देर चुप रहा। श्री जगन्नाथ जी के दर्शन करते हुए उसे किसान और उसके भूखे बच्चे की याद आई।"
+        },
+        {
+          "speaker": "char_king",
+          "start": 10.34,
+          "end": 22.15,
+          "text": "हे प्रभु, मैं धन का घमंड करता रहा। मैंने अपनी प्रजा का दुख तक नहीं समझा। अब मुझे मेरी भूल का एहसास हो गया है।"
+        },
+        {
+          "speaker": "narrator",
+          "start": 22.31,
+          "end": 27.9,
+          "text": "राजा ने मन ही मन सेवा और करुणा का संकल्प लिया।"
+        }
+      ]
+    },
+    {
+      "background": "bg_royal_court",
+      "duration": 21.49,
+      "camera": {
+        "zoom": 1.035,
+        "pan": 0.005
+      },
+      "actors": [
+        {
+          "asset": "char_king",
+          "x": 0.69,
+          "y": 0.89,
+          "height": 0.54,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": {
+                "line": 2,
+                "edge": "start"
+              },
+              "action": "gesture"
+            },
+            {
+              "at": {
+                "line": 2,
+                "edge": "end"
+              },
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "asset": "char_minister",
+          "x": 0.3,
+          "y": 0.89,
+          "height": 0.49,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": {
+                "line": 3,
+                "edge": "start"
+              },
+              "action": "nod"
+            },
+            {
+              "at": {
+                "line": 3,
+                "edge": "end"
+              },
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "asset": "char_queen",
+          "x": 0.85,
+          "y": 0.89,
+          "height": 0.46,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            }
+          ]
+        }
+      ],
+      "props": [],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.15,
+          "end": 5.29,
+          "text": "महल लौटते ही राजा ने मंत्री को दरबार में बुलाया।"
+        },
+        {
+          "speaker": "char_king",
+          "start": 5.45,
+          "end": 15.48,
+          "text": "आज से राजकोष का उपयोग जरूरतमंदों की सहायता के लिए किया जाए। गाँव में भोजन, बीज और पानी का प्रबंध करो।"
+        },
+        {
+          "speaker": "char_minister",
+          "start": 15.64,
+          "end": 21.23,
+          "text": "जैसी आपकी आज्ञा, महाराज। मैं अभी से इसकी व्यवस्था करता हूँ।"
+        }
+      ]
+    },
+    {
+      "background": "bg_village_day",
+      "duration": 22.83,
+      "camera": {
+        "zoom": 1.035,
+        "pan": 0.005
+      },
+      "actors": [
+        {
+          "asset": "char_minister",
+          "x": 0.21,
+          "y": 0.89,
+          "height": 0.49,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "walk",
+              "end_x": 0.34
+            },
+            {
+              "at": {
+                "line": 1,
+                "edge": "end"
+              },
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "asset": "char_farmer_male",
+          "x": 0.66,
+          "y": 0.89,
+          "height": 0.48,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "asset": "char_kid_boy",
+          "x": 0.83,
+          "y": 0.89,
+          "height": 0.31,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": {
+                "line": 3,
+                "edge": "start"
+              },
+              "action": "gesture",
+              "expression": "happy"
+            },
+            {
+              "at": {
+                "line": 3,
+                "edge": "end"
+              },
+              "action": "idle"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_food_thali",
+          "x": 0.49,
+          "y": 0.92,
+          "height": 0.11,
+          "layer": "front"
+        },
+        {
+          "asset": "prop_fruits_basket",
+          "x": 0.56,
+          "y": 0.92,
+          "height": 0.13,
+          "layer": "front"
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.15,
+          "end": 10.63,
+          "text": "कुछ ही दिनों में गाँव में अनाज पहुँच गया। जरूरतमंद परिवारों को भोजन और किसानों को अगली फसल के लिए बीज मिले।"
+        },
+        {
+          "speaker": "char_farmer_male",
+          "start": 10.79,
+          "end": 18.6,
+          "text": "मंत्री जी, अब हम फिर से मेहनत करके अपनी फसल उगा सकेंगे। महाराज का बहुत धन्यवाद।"
+        },
+        {
+          "speaker": "char_kid_boy",
+          "start": 18.76,
+          "end": 22.57,
+          "text": "अब मैं भी रोज स्कूल जा सकूँगा।"
+        }
+      ]
+    },
+    {
+      "background": "bg_jagannath_sanctum",
+      "duration": 29.94,
+      "camera": {
+        "zoom": 1.035,
+        "pan": 0.005
+      },
+      "actors": [
+        {
+          "asset": "char_lord_jagannath",
+          "x": 0.3,
+          "y": 0.535,
+          "height": 0.4,
+          "action": "idle",
+          "facing": "right"
+        },
+        {
+          "asset": "char_lord_balabhadra",
+          "x": 0.5,
+          "y": 0.535,
+          "height": 0.4,
+          "action": "idle",
+          "facing": "right"
+        },
+        {
+          "asset": "char_goddess_subhadra",
+          "x": 0.7,
+          "y": 0.535,
+          "height": 0.4,
+          "action": "idle",
+          "facing": "right"
+        },
+        {
+          "asset": "char_king",
+          "x": 0.14,
+          "y": 0.93,
+          "height": 0.36,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "asset": "char_queen",
+          "x": 0.86,
+          "y": 0.93,
+          "height": 0.35,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": {
+                "line": 2,
+                "edge": "start"
+              },
+              "action": "nod",
+              "expression": "happy"
+            },
+            {
+              "at": {
+                "line": 2,
+                "edge": "end"
+              },
+              "action": "idle"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_clay_diya",
+          "x": 0.42,
+          "y": 0.92,
+          "height": 0.14,
+          "layer": "front"
+        },
+        {
+          "asset": "prop_puja_thali",
+          "x": 0.59,
+          "y": 0.92,
+          "height": 0.15,
+          "layer": "front"
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.15,
+          "end": 10.63,
+          "text": "राजा और रानी फिर श्री जगन्नाथ जी के दर्शन करने पहुँचे। इस बार राजा के मन में अभिमान नहीं, बल्कि कृतज्ञता थी।"
+        },
+        {
+          "speaker": "char_king",
+          "start": 10.79,
+          "end": 19.93,
+          "text": "रानी, आज समझ आया कि राजा की सबसे बड़ी संपत्ति उसका धन नहीं, बल्कि उसकी प्रजा का विश्वास है।"
+        },
+        {
+          "speaker": "narrator",
+          "start": 20.09,
+          "end": 29.68,
+          "text": "इस काल्पनिक भक्ति कथा की सीख है कि घमंड त्यागकर जरूरतमंदों की सहायता करना ही सच्ची मानवता है। जय जगन्नाथ!"
+        }
+      ]
+    }
+  ]
+}

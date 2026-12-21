@@ -1,4 +1,10 @@
 # Changelog
+## V0.3.1 — Farmer shoulder/elbow attachment patch
+- Both shoulder roots now inherit the exact torso transform. Replace incomplete sleeve joints with clean color-matched rounded sleeves; retain original forearm/hand art and shared elbow pivots.
+- Runtime checks reject insufficient painted joint overlap rather than exporting a broken pose.
+- Mandatory CI quality gate sweeps 252 pose combinations and 504 arm chains, including source-resolution joint contact and disconnected pixel detection.
+- 31 local unit tests passed; quality sweep measured zero shoulder-coordinate/bone-length error, minimum shoulder disk overlap 100%, elbow disk overlap 89%, and arm alpha connectivity 100% across sampled poses.
+- Original backgrounds, other character art and Indic-TTS voice configuration unchanged. Previous V0.3.0 preserved: 5c396c9988f5512a52160a389e37ed5010f0f9f9.
 ## V0.3.0 — Articulated 2D character acting
 - Layered original-art farmer arms/legs/head, two-bone IK, forward triangular skinning, distance-based walk phase, and calf/cow locomotion chains.
 - Independent head, blinking, mouth cues and women's forearm gesture; previous idle animal/bird mesh preserved.

@@ -27,6 +27,7 @@ on:
       - 'pacing.py'
       - 'animation.py'
       - 'rigging.py'
+      - 'rig_qa.py'
       - 'choreography.py'
       - 'reuse_preview.py'
       - 'voice.py'
@@ -69,6 +70,10 @@ jobs:
           sudo apt-get install -y ffmpeg espeak-ng libsndfile1
       - name: Install base dependencies
         run: pip install -r requirements.txt
+      - name: Run regression tests
+        run: python -m unittest discover -s tests -v
+      - name: Rig attachment quality gate
+        run: python rig_qa.py --report output/rig-qa.json
       - name: Install Indic-TTS CPU dependencies
         if: env.VOICE == 'indictts' && env.SILENT != 'true'
         run: |
@@ -83,7 +88,6 @@ jobs:
       - name: Prepare official Indic-TTS model
         if: env.VOICE == 'indictts' && env.SILENT != 'true'
         run: python prepare_indic.py
-      - run: python -m unittest discover -s tests -v
       - name: Render
         env:
           STORY: ${{ inputs.story || 'gaon-ki-neki.json' }}

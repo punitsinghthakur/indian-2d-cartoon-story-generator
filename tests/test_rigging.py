@@ -55,5 +55,5 @@ class RiggingTests(unittest.TestCase):
     def test_story_has_directed_beats(self):
         story=read_story(ROOT/"scripts/gaon-ki-neki.json")
         self.assertTrue(any(b["action"]=="pet" for s in story["scenes"] for a in s["actors"] for b in a.get("beats",[])))
-        self.assertEqual(story["version"],"0.3.0")
+        self.assertEqual(story["version"],"0.3.1")
 if __name__=="__main__":unittest.main()

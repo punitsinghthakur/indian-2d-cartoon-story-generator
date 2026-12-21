@@ -39,8 +39,6 @@ def ik(root,target,l1,l2,bend=1):
 FARMER={
  "rear_leg": ([(54,249),(101,247),(103,285),(108,304),(119,318),(108,329),(81,346),(63,349),(56,368),(63,403),(60,424),(0,424),(0,351),(40,330),(47,294)],((80,249),(65,320),(29,377))),
  "front_leg": ([(101,247),(171,247),(181,290),(187,325),(200,358),(212,375),(258,369),(258,424),(182,424),(177,376),(143,352),(117,322),(103,295),(95,270)],((130,251),(151,327),(197,388))),
- "rear_arm": ([(75,96),(91,98),(101,115),(100,137),(82,147),(69,162),(49,189),(43,222),(50,253),(31,268),(10,266),(5,238),(16,208),(27,174),(38,139)],((85,119),(46,174),(31,231))),
- "front_arm": ([(151,106),(172,111),(179,148),(191,165),(197,177),(213,190),(248,202),(258,230),(240,242),(223,228),(205,216),(176,202),(169,187),(169,169),(155,148)],((164,133),(183,184),(230,214))),
  "torso": ([(76,85),(157,88),(173,109),(174,145),(169,170),(168,200),(180,252),(176,263),(116,264),(105,248),(98,259),(72,263),(60,251),(72,213),(81,190),(86,155),(93,140),(102,136),(96,106),(80,98)],None),
  "head": ([(82,0),(177,0),(190,68),(164,85),(151,101),(118,108),(94,90),(75,72)],None),
 }
@@ -168,17 +166,176 @@ def foot_target(phase,ground=390,stride=53):
     q=(p-.60)/.40
     return stride*(-.5+smooth(q)),ground-27*math.sin(math.pi*q)
 
+# The sleeve cutouts from the single walking reference have incomplete
+# shoulder silhouettes. Use a clean, color-matched sleeve and the original
+# painted forearm/hand. Both joints are registered in the torso's coordinate
+# system, not in independently approximated screen coordinates.
+FARMER_ARMS={
+    "rear_arm": ((90,117),(46,177),(31,231)),
+    "front_arm": ((156,121),(183,183),(229,214)),
+}
+FARMER_HIP=(113,252)
+ARM_OUTLINE=(59,45,24,255)
+ARM_GOLD=(240,179,13,255)
+ARM_SKIN=(251,169,100,255)
+
+def parent_point(point,pivot,dst,rotation):
+    """Use the exact same parent transform as rigid(), before padding."""
+    return add(dst,rot(sub(point,pivot),rotation))
+
+def joint_overlap(parent,child,joint,radius=10):
+    """Fraction of the joint disk where the two painted layers overlap.
+    This checks actual alpha coverage, not just matching numerical pivots.
+    """
+    if parent.size!=child.size:raise ValueError("Joint layers must share a canvas")
+    x,y=add(joint,(PAD,PAD));r=radius
+    l,t=max(0,math.floor(x-r)),max(0,math.floor(y-r))
+    rr,bb=min(parent.width,math.ceil(x+r+1)),min(parent.height,math.ceil(y+r+1))
+    if rr<=l or bb<=t:return 0.0
+    yy,xx=np.ogrid[t:bb,l:rr];disk=(xx-x)**2+(yy-y)**2<=r*r
+    a=np.asarray(parent.crop((l,t,rr,bb)).getchannel("A"))
+    b=np.asarray(child.crop((l,t,rr,bb)).getchannel("A"))
+    return float(np.count_nonzero((a>=128)&(b>=128)&disk))/max(1,np.count_nonzero(disk))
+
+def require_joint_attachment(parent,child,joint,label,radius=10,minimum=.28):
+    overlap=joint_overlap(parent,child,joint,radius)
+    if overlap<minimum:
+        raise ValueError(f"Rig attachment failed: {label} overlap {overlap:.3f} below {minimum:.3f}")
+    return overlap
+
+def alpha_connected_fraction(im,root,threshold=128):
+    """Return the fraction of opaque pixels connected to a joint seed.
+    Intended for regression tests and rig authoring, not the 30 FPS loop.
+    """
+    p=tuple(round(v) for v in add(root,(PAD,PAD)))
+    mask=im.getchannel("A").point(lambda v:255 if v>=threshold else 0)
+    total=mask.histogram()[255]
+    if total==0 or not (0<=p[0]<im.width and 0<=p[1]<im.height) or mask.getpixel(p)==0:return 0.
+    ImageDraw.floodfill(mask,p,128,thresh=0)
+    return mask.histogram()[128]/total
+
+@lru_cache(maxsize=2)
+def farmer_forearm(key):
+    """Keep the original hand shape, skin shading and finger outlines."""
+    im=source("farmer_walk").copy()
+    poly={
+        "rear_arm":[(25,170),(63,174),(65,185),(55,202),(48,222),(52,247),(47,259),(38,269),(8,269),(3,247),(13,216),(20,188)],
+        "front_arm":[(173,177),(195,174),(208,188),(222,196),(250,198),(258,213),(254,234),(226,239),(213,217),(193,207),(173,197)],
+    }[key]
+    from PIL import ImageChops,ImageFilter
+    mask=Image.new("L",im.size);ImageDraw.Draw(mask).polygon(poly,fill=255)
+    ar=np.asarray(im,dtype=np.int16);r,g,b=ar[:,:,0],ar[:,:,1],ar[:,:,2]
+    skin=(r>80)&(r>g+25)&(g>b+20)&(b>39)&(ar[:,:,3]>0)
+    # Include two pixels of the original black linework, but not unrelated
+    # sleeve or tunic fabric inside the hand cutout polygon.
+    color=Image.fromarray(np.uint8(skin)*255,"L").filter(ImageFilter.MaxFilter(5))
+    mask=ImageChops.multiply(mask,color)
+    im.putalpha(ImageChops.multiply(im.getchannel("A"),mask))
+    return im
+
+@lru_cache(maxsize=2)
+def farmer_sleeve(key):
+    """An antialiased local upper-arm sleeve with a closed rounded root.
+    Draw only the previously missing joint garment; the palette comes from
+    the original farmer illustration. Local +Y points to the elbow.
+    """
+    a,b,_=FARMER_ARMS[key];L=length(sub(b,a))
+    # Near upper arm is slightly wider than the occluded far arm.
+    wide=17 if key=="rear_arm" else 15
+    pivot=(29,23);x,y=pivot;S=3
+    size=(58,round(L+42));im=Image.new("RGBA",(size[0]*S,size[1]*S))
+    d=ImageDraw.Draw(im); outline=ARM_OUTLINE
+    def poly(points,fill,stroke=outline,width=1.8):
+        points=[(round((x+i)*S),round((y+j)*S)) for i,j in points]
+        d.polygon(points,fill=fill)
+        if stroke:d.line(points+[points[0]],fill=stroke,width=max(1,round(width*S)),joint="curve")
+    # Smooth closed shoulder cap: a semicircle, then a subtly tapered sleeve.
+    cap=[(wide*math.cos(math.pi+i*math.pi/16),wide*.83*math.sin(math.pi+i*math.pi/16)) for i in range(17)]
+    main=cap+[(wide-1,L*.32),(wide-3,L-12),(wide-3,L-4),
+              (-wide+2,L-4),(-wide+1,L*.35),(-wide,0)]
+    poly(main,ARM_GOLD)
+    # Original-style shaded fabric and folded sleeve cuff.
+    poly([(-wide+3,5),(-wide+7,12),(-wide+6,L-13),(-wide+4,L-9),(-wide+2,L-13)],
+         (222,155,13,255),None)
+    cuff=wide-1
+    poly([(-cuff,L-16),(-cuff-1,L-12),(-cuff-1,L+2),(-cuff+2,L+6),
+          (cuff-2,L+6),(cuff+1,L+3),(cuff+1,L-12),(cuff-2,L-16)],
+         (244,186,20,255),outline,1.7)
+    poly([(-cuff+3,L-12),(cuff-4,L-12),(cuff-3,L-9),(-cuff+3,L-9)],(255,199,38,255),None)
+    return im.resize(size,Image.Resampling.LANCZOS),pivot
+
+@lru_cache(maxsize=1)
+def farmer_torso():
+    # Reconstruct the small obscured shoulder/tunic area behind the old
+    # sleeve. The original scarf, buttons and tunic remain on top.
+    im=Image.new("RGBA",source("farmer_walk").size)
+    d=ImageDraw.Draw(im)
+    d.rounded_rectangle((77,101,110,164),radius=15,fill=ARM_GOLD,outline=ARM_OUTLINE,width=2)
+    d.polygon([(83,145),(111,140),(111,179),(83,165)],fill=ARM_GOLD)
+    im.alpha_composite(layer("farmer_walk","torso"))
+    return im
+
+@lru_cache(maxsize=1)
+def shoulder_scarf():
+    # Only the top of the original scarf overlays the near shoulder. This
+    # avoids painting a rectangular patch/stroke on a rotating sleeve.
+    im=source("farmer_walk").copy();ar=np.asarray(im,dtype=np.int16)
+    r,g,b=ar[:,:,0],ar[:,:,1],ar[:,:,2]
+    cream=(r>135)&(g>125)&(b>85)&(abs(r-g)<50)&(g-b<90)
+    from PIL import ImageChops,ImageFilter
+    mask=Image.new("L",im.size);ImageDraw.Draw(mask).polygon([(77,84),(117,85),(138,104),(143,150),(102,154),(101,119),(86,102)],fill=255)
+    color=Image.fromarray(np.uint8(cream)*255,"L").filter(ImageFilter.MaxFilter(3))
+    im.putalpha(ImageChops.multiply(im.getchannel("A"),ImageChops.multiply(mask,color)))
+    return im
+
+def farmer_kinematics(action,phase,amount):
+    """Parent-local shoulder transform is shared by all actions."""
+    walk=amount if action=="walk" else 0.
+    bob=2.8*walk*math.cos(phase*TAU*2)
+    lean=20*amount if action in ("bend","pet") else 3*amount if action=="gesture" else 0.
+    hip=add(FARMER_HIP,(0,bob));tilt=math.radians(lean*.55)
+    arms={}
+    for key,bones in FARMER_ARMS.items():
+        root=parent_point(bones[0],FARMER_HIP,hip,tilt)
+        wave=math.sin(phase*TAU+(math.pi if key=="rear_arm" else 0))
+        if key=="front_arm":
+            normal=(root[0]+13+walk*48*wave,root[1]+110-walk*8*abs(wave))
+            if action in ("gesture","talk","pet","bend"):
+                reach=(root[0]+73+7*math.sin(phase*TAU),root[1]+27+12*math.cos(phase*TAU))
+                if action in ("pet","bend"):reach=(root[0]+70,root[1]+76)
+                target=(lerp(normal[0],reach[0],amount),lerp(normal[1],reach[1],amount))
+            else:target=normal
+            bend=1
+        else:
+            target=(root[0]-12+walk*49*wave,root[1]+114-walk*8*abs(wave));bend=-1
+        arms[key]=solve(bones,root,target,bend)
+    return hip,tilt,arms
+
+def farmer_arm_layers(key,size,pose):
+    """Joint-centered rigid parts: sleeve -> elbow -> original forearm.
+    The elbow is the exact same destination pivot in both layers.
+    """
+    root,elbow,wrist=pose
+    sleeve,pivot=farmer_sleeve(key)
+    upper=rigid(sleeve,size,pivot,root,angle(sub(elbow,root))-math.pi/2)
+    bones=FARMER_ARMS[key]
+    lower=rigid(farmer_forearm(key),size,bones[1],elbow,angle(sub(wrist,elbow))-angle(sub(bones[2],bones[1])))
+    # A skin-colored joint socket covers the small portion originally
+    # concealed under the painted cuff, then the original forearm sits above.
+    elbow_layer=Image.new("RGBA",size);ex,ey=add(elbow,(PAD,PAD))
+    ImageDraw.Draw(elbow_layer).ellipse((ex-10,ey-10,ex+10,ey+10),fill=ARM_SKIN)
+    # Check the *painted forearm* reaches this socket, not merely the two
+    # artificial joint layers: a bad source mask must also stop a render.
+    require_joint_attachment(elbow_layer,lower,elbow,f"{key} painted forearm",10,.12)
+    elbow_layer.alpha_composite(lower)
+    return upper,elbow_layer
+
 def farmer_pose(action,phase,amount,mouth,blink,expression):
     name="farmer_walk";w,h=source(name).size;size=(w+PAD*2,h+PAD*2)
     pic=Image.new("RGBA",size)
-    # Feet planted for idle, opposing swing/stance for walking. Hip bob is
-    # tiny; the feet are the anchor rather than translating the whole bitmap.
     walk=amount if action=="walk" else 0
-    bob=2.8*walk*math.cos(phase*TAU*2)
-    pelvis=(0,bob); lean=0
-    if action in ("bend","pet"):lean=20*amount
-    elif action=="gesture":lean=3*amount
-    # Arms/legs are separately posed from authored bone lengths.
+    hip,torso_angle,arms=farmer_kinematics(action,phase,amount)
+    bob=hip[1]-FARMER_HIP[1];pelvis=(0,bob)
     for idx,key in enumerate(("rear_leg","front_leg")):
         poly,bones=FARMER[key];root=add(bones[0],pelvis)
         q=phase+idx*.5
@@ -187,38 +344,23 @@ def farmer_pose(action,phase,amount,mouth,blink,expression):
         target=(lerp(rest[0],root[0]+dx,walk),lerp(rest[1],fy,walk))
         dst=solve(bones,root,target,-1 if idx==0 else 1)
         pic.alpha_composite(chain(layer(name,key),size,bones,dst,soft=23))
-    # Far arm underneath the shirt.
-    for key in ("front_arm","rear_arm"):
-        poly,bones=FARMER[key];root=add(bones[0],(lean*.36,bob+lean*.09))
-        wave=math.sin(phase*TAU+(math.pi if key=="rear_arm" else 0))
-        if key=="front_arm":
-            normal=(root[0]+13+walk*48*wave,root[1]+110-walk*8*abs(wave))
-            if action in ("gesture","talk","pet","bend"):
-                q=amount
-                reach=(root[0]+73+7*math.sin(phase*TAU),root[1]+27+12*math.cos(phase*TAU))
-                if action in ("pet","bend"):reach=(root[0]+70,root[1]+76)
-                target=(lerp(normal[0],reach[0],q),lerp(normal[1],reach[1],q))
-            else:target=normal
-            bend=1
-        else:
-            target=(root[0]-12+walk*49*wave,root[1]+114-walk*8*abs(wave));bend=-1
-        dst=solve(bones,root,target,bend)
-        part=chain(layer(name,key),size,bones,dst,soft=17)
-        if key=="front_arm":pic.alpha_composite(part)
-        else:rear=part
-    # Rotate torso about the hip; bend only when the action requires it.
-    torso_angle=math.radians(lean*.55)
-    pic.alpha_composite(rigid(layer(name,"torso"),size,(113,252),(113,252+bob),torso_angle))
-    # The near sleeve is pinned at a round shoulder cap. A small cutout of
-    # the original curved sleeve covers the seam when the upper arm rotates.
-    cap=source(name).copy();mask=Image.new("L",cap.size)
-    ImageDraw.Draw(mask).ellipse((67,98,98,131),fill=255)
-    from PIL import ImageChops
-    cap.putalpha(ImageChops.multiply(cap.getchannel("A"),mask))
-    pic.alpha_composite(rear)
-    pic.alpha_composite(rigid(cap,size,(81,115),(81+lean*.36,115+bob+lean*.09),0))
-    # Isolated head with a restrained neck turn/nod; eyes and lips stay attached.
-    neck=(130,89); neckdst=add((113,252+bob),rot(sub(neck,(113,252)),torso_angle))
+    torso=rigid(farmer_torso(),size,FARMER_HIP,hip,torso_angle)
+    rendered={}
+    for key,pose in arms.items():
+        root,elbow,wrist=pose
+        upper,lower=farmer_arm_layers(key,size,pose)
+        # Fail fast on any transparent gap at either connection, even in a
+        # new pose that was not explicitly authored in the preview story.
+        require_joint_attachment(torso,upper,root,f"{key} shoulder/{action}",11,.36)
+        require_joint_attachment(upper,lower,elbow,f"{key} elbow/{action}",9,.32)
+        arm=lower.copy();arm.alpha_composite(upper);rendered[key]=arm
+    # Far limb behind the torso; near limb above the tunic. No loose cap
+    # sprite with an independent rotation/position remains.
+    pic.alpha_composite(rendered["front_arm"])
+    pic.alpha_composite(torso)
+    pic.alpha_composite(rendered["rear_arm"])
+    pic.alpha_composite(rigid(shoulder_scarf(),size,FARMER_HIP,hip,torso_angle))
+    neck=(130,89);neckdst=parent_point(neck,FARMER_HIP,hip,torso_angle)
     nod=math.radians((4 if action in ("talk","nod","gesture") else 1.4)*math.sin(phase*TAU))
     pic.alpha_composite(rigid(face(layer(name,"head"),name,mouth,blink,expression),size,neck,neckdst,nod+torso_angle*.65))
     return pic,(PAD+113,PAD+421)

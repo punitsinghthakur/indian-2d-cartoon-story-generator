@@ -1,6 +1,6 @@
 # Indian 2D Cartoon Story Generator
 
-**Development milestone 0.3.0 — articulated 2D cutout rigs and narration-directed acting. Not production-ready V1.0.0.**
+**Development milestone 0.3.1 — shoulder/elbow alignment fix and mandatory raster joint quality gate. Not production-ready V1.0.0.**
 
 Original painted environments and flat cartoon sprites. CPU/Pillow/FFmpeg, no paid API and no 3D models. Four environments, three human characters and three animals/birds. Farmer has idle, gesture and stride poses. V0.3.0 adds original-art layered 2D pose rigs, independent limbs and two-bone IK, timed character interactions, and an exact-audio reuse mode. The V0.2.0 mesh remains as a fallback for bird and idle animals. This is a partial 2D skeletal/cutout rig; it is not multi-view or phoneme-level lip sync.
 
@@ -90,3 +90,17 @@ python reuse_preview.py scripts/gaon-ki-neki.json old/cartoon.mp4 old/voice-plan
 ```
 The audio stream is copied with FFmpeg, preserving the voice and pacing exactly. This tool assumes unchanged speech text and scene order; line counts, durations and report intervals are checked, but semantic text equality is the caller's responsibility.
 - Test suite: 26 tests, including articulation, pose registration, stance/swing, speech-relative acting, and reused timing. Previous stable snapshot: `1b19e6d38c0e4aee3b975644c0c36e56a85571d2`.
+
+
+## V0.3.1 shoulder attachment and rig regression prevention
+
+In V0.3.0, the farmer's shoulder offset was estimated separately from torso rotation; the incomplete walking-sprite sleeves could expose a jagged shoulder, especially when leaning or swinging an arm. V0.3.1 uses the actual torso parent transform for both shoulder pivots and a shared elbow pivot for the sleeve and original painted forearm/hand. An antialiased, palette-matched sleeve closes the previously obscured shoulder region. The underlying tunic/scarf, face, original hand artwork, other characters, backgrounds and voice timing remain unchanged.
+
+Three automatic protections are now in place:
+1. On every newly generated farmer pose, the renderer checks real alpha overlap between torso and sleeve, sleeve and elbow/forearm, and the original painted forearm and elbow socket. An invalid connection raises a descriptive error instead of silently exporting the broken pose.
+2. Before rendering in GitHub Actions, `python rig_qa.py --report output/rig-qa.json` sweeps idle/walk/talk/gesture/nod/bend/pet at 12 animation phases and three intensities: 252 pose cases, 504 arm chains. It checks parent-relative shoulder anchors, bone lengths, joint alpha coverage, and the connected opaque component of each arm. The audit blocks the render on failure; the report is included in successful artifacts.
+3. Regression unit tests intentionally displace the shoulder, introduce a transparent joint gap and floating pixels, and check left/right mirroring. These run alongside existing tests before model download/render.
+
+For future character rigs: define joints in source art coordinates, transform child roots using `parent_point` with the exact parent's pivot/pose, ensure painted parts overlap at the joints, and use `require_joint_attachment`, `alpha_connected_fraction` and the pose audit pattern in `rig_qa.py` for each new articulated chain. Do not define an independent screen-space shoulder offset or rely only on a coincident numerical pivot. Extend the quality gate to new rigs before shipping; alpha checks cannot judge every possible visual defect (e.g. incorrect art, occlusion or natural hand posture). The current automated full sweep is for the farmer, not other character models.
+
+V0.3.1 retains the approved V0.3.0 audio track in the visual comparison preview. Prior version snapshot: `5c396c9988f5512a52160a389e37ed5010f0f9f9`, plus runner fix `2bc3c8b0393f11617862f17371ab962472ad2e39`.

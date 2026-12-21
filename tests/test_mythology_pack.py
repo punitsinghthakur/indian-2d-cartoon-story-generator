@@ -36,11 +36,11 @@ class MythologyPackTests(unittest.TestCase):
             self.assertEqual(report['errors'],[])
             for sc in s['scenes']:
                 self.assertIsNotNone(ImageChops.difference(draw_frame(sc,1.,640,360),draw_frame(sc,2.,640,360)).getbbox())
-    def test_unrigged_deity_and_royalty_cannot_claim_talk_or_walk(self):
+    def test_unrigged_deities_cannot_claim_talk_or_walk(self):
         r=registry()
         for i in IDS:
             a=r.entry(i)
-            if a['type']!='character':continue
+            if a['type']!='character' or i not in DEVOTIONAL_ORIENTATION_LOCKED:continue
             self.assertEqual(a['renderer'],'static');self.assertEqual(a['actions'],['idle']);self.assertEqual(a['expressions'],['neutral'])
             scene={'background':'bg_royal_court','duration':3,'actors':[{'asset':i,'x':.5,'y':.9,'height':.5,'action':'walk'}],'speech':[]}
             self.assertIn('unsupported_action',{e['code'] for e in r.preflight({'scenes':[scene]})['errors']})

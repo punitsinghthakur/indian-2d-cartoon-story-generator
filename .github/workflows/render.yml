@@ -39,6 +39,9 @@ on:
       - 'village_rig.py'
       - 'expansion_rig_profiles.py'
       - 'expansion_rig_qa.py'
+      - 'royal_rig_profiles.py'
+      - 'royal_rig_qa.py'
+      - 'ritual_prop_motion.py'
       - 'rabbit_rig.py'
       - 'posture.py'
       - 'prop_tracks.py'
@@ -92,7 +95,7 @@ jobs:
         run: pip install -r requirements.txt
       - name: Asset registry preflight
         env:
-          STORY: ${{ inputs.story || 'mythology-devotional-dialogue.json' }}
+          STORY: ${{ inputs.story || 'royal-devotional-dialogue.json' }}
         run: |
           [[ "$STORY" == *.json && "$STORY" != */* && "$STORY" != *..* ]] || exit 1
           python asset_registry.py stats --report output/asset-catalog-status.json
@@ -107,6 +110,8 @@ jobs:
         run: python animal_rig_qa.py --report output/animal-rig-qa.json
       - name: School and wildlife rig quality gate
         run: python expansion_rig_qa.py --report output/expansion-rig-qa.json
+      - name: Royal rig and ritual flame quality gate
+        run: python royal_rig_qa.py --report output/royal-rig-qa.json
       - name: Prop lifecycle contact gate
         run: python prop_track_qa.py --report output/prop-contact-qa.json
       - name: Install Indic-TTS CPU dependencies
@@ -126,7 +131,7 @@ jobs:
       - name: Render
         if: env.PREFLIGHT_ONLY != 'true'
         env:
-          STORY: ${{ inputs.story || 'mythology-devotional-dialogue.json' }}
+          STORY: ${{ inputs.story || 'royal-devotional-dialogue.json' }}
         run: |
           [[ "$STORY" == *.json && "$STORY" != */* && "$STORY" != *..* ]] || exit 1
           args=()

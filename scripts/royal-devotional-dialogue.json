@@ -1,0 +1,308 @@
+{
+  "title": "राजा का सेवा संकल्प — एक काल्पनिक भक्ति कथा",
+  "version": "0.4.8",
+  "scenes": [
+    {
+      "background": "bg_royal_palace_exterior",
+      "duration": 12.2,
+      "camera": {
+        "zoom": 1.035,
+        "pan": 0.006
+      },
+      "actors": [
+        {
+          "asset": "char_king",
+          "x": 0.22,
+          "y": 0.89,
+          "height": 0.52,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "asset": "char_queen",
+          "x": 0.77,
+          "y": 0.89,
+          "height": 0.51,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            }
+          ]
+        }
+      ],
+      "props": [],
+      "speech": [
+        {
+          "speaker": "char_king",
+          "start": 0.2,
+          "end": 6.1,
+          "text": "रानी जी, मैं आज मंदिर जाकर प्रभु के दर्शन करना चाहता हूँ।"
+        },
+        {
+          "speaker": "char_queen",
+          "start": 6.2,
+          "end": 12.1,
+          "text": "महाराज, आइए प्रजा की भलाई का संकल्प भी लें।"
+        }
+      ]
+    },
+    {
+      "background": "bg_royal_court",
+      "duration": 12.2,
+      "camera": {
+        "zoom": 1.035,
+        "pan": 0.006
+      },
+      "actors": [
+        {
+          "asset": "char_minister",
+          "x": 0.27,
+          "y": 0.89,
+          "height": 0.51,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "asset": "char_king",
+          "x": 0.7,
+          "y": 0.89,
+          "height": 0.51,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            }
+          ]
+        }
+      ],
+      "props": [],
+      "speech": [
+        {
+          "speaker": "char_minister",
+          "start": 0.2,
+          "end": 6.1,
+          "text": "राजन, भूखे लोगों के भोजन का प्रबंध करना भी सेवा है।"
+        },
+        {
+          "speaker": "char_king",
+          "start": 6.2,
+          "end": 12.1,
+          "text": "आप ठीक कहते हैं, मंत्री जी।"
+        }
+      ]
+    },
+    {
+      "background": "bg_royal_garden",
+      "duration": 12.2,
+      "camera": {
+        "zoom": 1.035,
+        "pan": 0.006
+      },
+      "actors": [
+        {
+          "asset": "char_prince",
+          "x": 0.2,
+          "y": 0.89,
+          "height": 0.47,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "asset": "char_princess",
+          "x": 0.8,
+          "y": 0.89,
+          "height": 0.46,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            }
+          ]
+        }
+      ],
+      "props": [],
+      "speech": [
+        {
+          "speaker": "char_prince",
+          "start": 0.2,
+          "end": 6.1,
+          "text": "बहन, हम अपनी प्रजा की सेवा कैसे कर सकते हैं?"
+        },
+        {
+          "speaker": "char_princess",
+          "start": 6.2,
+          "end": 12.1,
+          "text": "हम बच्चों की पढ़ाई में सहायता करेंगे।"
+        }
+      ]
+    },
+    {
+      "background": "bg_gurukul_ashram",
+      "duration": 12.2,
+      "camera": {
+        "zoom": 1.035,
+        "pan": 0.006
+      },
+      "actors": [
+        {
+          "asset": "char_sage_rishi",
+          "x": 0.65,
+          "y": 0.89,
+          "height": 0.52,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "asset": "char_princess",
+          "x": 0.23,
+          "y": 0.89,
+          "height": 0.45,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_scripture_book",
+          "x": 0.48,
+          "y": 0.92,
+          "height": 0.12,
+          "layer": "front"
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "char_sage_rishi",
+          "start": 0.2,
+          "end": 6.1,
+          "text": "बेटी, दया और सेवा का भाव ही सच्ची भक्ति है।"
+        },
+        {
+          "speaker": "char_princess",
+          "start": 6.2,
+          "end": 12.1,
+          "text": "गुरुदेव, आपकी सीख मुझे हमेशा याद रहेगी।"
+        }
+      ]
+    },
+    {
+      "background": "bg_jagannath_sanctum",
+      "duration": 12.2,
+      "camera": {
+        "zoom": 1.035,
+        "pan": 0.006
+      },
+      "actors": [
+        {
+          "asset": "char_lord_jagannath",
+          "x": 0.3,
+          "y": 0.535,
+          "height": 0.4,
+          "action": "idle",
+          "facing": "right"
+        },
+        {
+          "asset": "char_lord_balabhadra",
+          "x": 0.5,
+          "y": 0.535,
+          "height": 0.4,
+          "action": "idle",
+          "facing": "right"
+        },
+        {
+          "asset": "char_goddess_subhadra",
+          "x": 0.7,
+          "y": 0.535,
+          "height": 0.4,
+          "action": "idle",
+          "facing": "right"
+        },
+        {
+          "asset": "char_king",
+          "x": 0.15,
+          "y": 0.93,
+          "height": 0.36,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "asset": "char_pandit_pujari",
+          "x": 0.84,
+          "y": 0.93,
+          "height": 0.36,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_clay_diya",
+          "x": 0.4,
+          "y": 0.91,
+          "height": 0.14,
+          "layer": "front"
+        },
+        {
+          "asset": "prop_puja_thali",
+          "x": 0.59,
+          "y": 0.92,
+          "height": 0.15,
+          "layer": "front"
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "char_pandit_pujari",
+          "start": 0.2,
+          "end": 6.1,
+          "text": "प्रभु जगन्नाथ सबका कल्याण करें।"
+        },
+        {
+          "speaker": "char_king",
+          "start": 6.2,
+          "end": 12.1,
+          "text": "आज से हम हर जरूरतमंद की सहायता करेंगे।"
+        }
+      ]
+    }
+  ]
+}

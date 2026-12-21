@@ -1,4 +1,8 @@
 # Changelog
+## V0.4.8 — Royal acting and ritual flame animation
+- Six independently measured, hash-pinned royalty and sage profiles support bounded idle, walk, nod, gesture and audio-amplitude mouth motion using the continuous silhouette mesh; no untested grip, seated or run capabilities. Queen, prince and princess support happy/concerned expressions. Long robes use modest hem sway, not separated foot IK.
+- Clay diya and puja thali upper flames sway within the registered art. The wick, base and lower plate remain unchanged; the three devotional icons remain fixed.
+- Five-scene visual showcase and original fictional Hindi dialogue story; automatic Indic-TTS and previous voice pacing unchanged. New royal rig + protected lamp QA gate. All 91 approved IDs retained; no new art. Previous V0.4.7: `88fc979cd5de3e8ebff0b631ba620e4e55271b42`.
 ## V0.4.7 — Mythology, royalty and devotional asset expansion
 - Install 32 distinct reviewed original 2D files: 8 environments, 18 characters/devotional figures, 6 ritual props. Add six missing domain-specific catalog IDs; coverage is 91/402, versus 59/396.
 - Source-sheet and reviewed raster hashes, strict non-overwriting sheet importer, fixed Jagannath/Balabhadra/Subhadra icons and original orientation protection for all 12 devotional figures. New characters are idle-only; no false grip/acting claims.

@@ -1,0 +1,355 @@
+{
+  "title": "Royal acting and devotional lamp showcase",
+  "version": "0.4.8",
+  "scenes": [
+    {
+      "background": "bg_royal_palace_exterior",
+      "duration": 4.5,
+      "camera": {
+        "zoom": 1.035,
+        "pan": 0.006
+      },
+      "actors": [
+        {
+          "asset": "char_king",
+          "x": 0.22,
+          "y": 0.89,
+          "height": 0.52,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": 0.08,
+              "action": "walk",
+              "end_x": 0.35
+            },
+            {
+              "at": 0.58,
+              "action": "gesture"
+            },
+            {
+              "at": 0.82,
+              "action": "nod"
+            }
+          ]
+        },
+        {
+          "asset": "char_queen",
+          "x": 0.77,
+          "y": 0.89,
+          "height": 0.51,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": 0.08,
+              "action": "walk",
+              "end_x": 0.65
+            },
+            {
+              "at": 0.58,
+              "action": "gesture",
+              "expression": "happy"
+            },
+            {
+              "at": 0.82,
+              "action": "nod",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "props": [],
+      "speech": []
+    },
+    {
+      "background": "bg_royal_court",
+      "duration": 4.5,
+      "camera": {
+        "zoom": 1.035,
+        "pan": 0.006
+      },
+      "actors": [
+        {
+          "asset": "char_minister",
+          "x": 0.27,
+          "y": 0.89,
+          "height": 0.51,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": 0.08,
+              "action": "walk",
+              "end_x": 0.39
+            },
+            {
+              "at": 0.58,
+              "action": "gesture"
+            },
+            {
+              "at": 0.82,
+              "action": "nod"
+            }
+          ]
+        },
+        {
+          "asset": "char_king",
+          "x": 0.7,
+          "y": 0.89,
+          "height": 0.51,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": 0.32,
+              "action": "gesture"
+            },
+            {
+              "at": 0.68,
+              "action": "nod"
+            }
+          ]
+        }
+      ],
+      "props": [],
+      "speech": []
+    },
+    {
+      "background": "bg_royal_garden",
+      "duration": 4.5,
+      "camera": {
+        "zoom": 1.035,
+        "pan": 0.006
+      },
+      "actors": [
+        {
+          "asset": "char_prince",
+          "x": 0.2,
+          "y": 0.89,
+          "height": 0.47,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": 0.08,
+              "action": "walk",
+              "end_x": 0.36
+            },
+            {
+              "at": 0.58,
+              "action": "gesture",
+              "expression": "happy"
+            },
+            {
+              "at": 0.82,
+              "action": "nod",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "asset": "char_princess",
+          "x": 0.8,
+          "y": 0.89,
+          "height": 0.46,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": 0.08,
+              "action": "walk",
+              "end_x": 0.64
+            },
+            {
+              "at": 0.58,
+              "action": "gesture",
+              "expression": "happy"
+            },
+            {
+              "at": 0.82,
+              "action": "nod",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "props": [],
+      "speech": []
+    },
+    {
+      "background": "bg_gurukul_ashram",
+      "duration": 4.5,
+      "camera": {
+        "zoom": 1.035,
+        "pan": 0.006
+      },
+      "actors": [
+        {
+          "asset": "char_sage_rishi",
+          "x": 0.65,
+          "y": 0.89,
+          "height": 0.52,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": 0.32,
+              "action": "gesture"
+            },
+            {
+              "at": 0.68,
+              "action": "nod"
+            }
+          ]
+        },
+        {
+          "asset": "char_princess",
+          "x": 0.23,
+          "y": 0.89,
+          "height": 0.45,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": 0.08,
+              "action": "walk",
+              "end_x": 0.34
+            },
+            {
+              "at": 0.58,
+              "action": "gesture"
+            },
+            {
+              "at": 0.82,
+              "action": "nod"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_scripture_book",
+          "x": 0.48,
+          "y": 0.92,
+          "height": 0.12,
+          "layer": "front"
+        }
+      ],
+      "speech": []
+    },
+    {
+      "background": "bg_jagannath_sanctum",
+      "duration": 4.5,
+      "camera": {
+        "zoom": 1.035,
+        "pan": 0.006
+      },
+      "actors": [
+        {
+          "asset": "char_lord_jagannath",
+          "x": 0.3,
+          "y": 0.535,
+          "height": 0.4,
+          "action": "idle",
+          "facing": "right"
+        },
+        {
+          "asset": "char_lord_balabhadra",
+          "x": 0.5,
+          "y": 0.535,
+          "height": 0.4,
+          "action": "idle",
+          "facing": "right"
+        },
+        {
+          "asset": "char_goddess_subhadra",
+          "x": 0.7,
+          "y": 0.535,
+          "height": 0.4,
+          "action": "idle",
+          "facing": "right"
+        },
+        {
+          "asset": "char_king",
+          "x": 0.15,
+          "y": 0.93,
+          "height": 0.36,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": 0.3,
+              "action": "nod"
+            }
+          ]
+        },
+        {
+          "asset": "char_pandit_pujari",
+          "x": 0.84,
+          "y": 0.93,
+          "height": 0.36,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": 0.32,
+              "action": "gesture"
+            },
+            {
+              "at": 0.68,
+              "action": "nod"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_clay_diya",
+          "x": 0.4,
+          "y": 0.91,
+          "height": 0.14,
+          "layer": "front"
+        },
+        {
+          "asset": "prop_puja_thali",
+          "x": 0.59,
+          "y": 0.92,
+          "height": 0.15,
+          "layer": "front"
+        }
+      ],
+      "speech": []
+    }
+  ]
+}

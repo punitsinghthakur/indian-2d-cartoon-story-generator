@@ -1,6 +1,6 @@
 # Indian 2D Cartoon Story Generator
 
-**Development milestone 0.4.7 — mythology, royalty and devotional asset expansion. 91 ready asset IDs. Not production-ready V1.0.0.**
+**Development milestone 0.4.8 — royal acting and ritual flame animation. 91 ready asset IDs. Not production-ready V1.0.0.**
 
 Original painted environments and flat cartoon sprites. CPU/Pillow/FFmpeg, no paid API and no 3D models. Eight environments, nine human characters, nine animals/birds and six prop assets. Farmer has idle, gesture and stride poses. V0.3.0 adds original-art layered 2D pose rigs, independent limbs and two-bone IK, timed character interactions, and an exact-audio reuse mode. The V0.2.0 mesh remains as a fallback for bird and idle animals. This is a partial 2D skeletal/cutout rig; it is not multi-view or phoneme-level lip sync.
 
@@ -298,6 +298,18 @@ python render.py scripts/school-forest-temple-acting-dialogue.json --voice auto 
 
 CI exercises the new dialogue script with the unchanged native Indic-TTS CPU settings and runs the original human, domestic animal and prop quality gates in addition to the new expansion rig gate. Previous V0.4.5 is preserved at `ea8d34592c5e74acc8df2dd147b03d4ad59eb32b`. Total assets remain 59/396; this release makes 12 existing actors animated rather than adding art.
 
+
+## V0.4.8 — Royal acting and ritual flame animation
+
+- King, queen, prince, princess, minister and sage have independently measured arm roots, elbow/wrist joints, head and garment profiles for the existing 2D continuous mesh. Each supports idle/talk/gesture/nod/walk; only queen, prince and princess support happy/concerned. Unsupported grips, running and seated poses still fail preflight.
+- The upper flames of clay diya and puja thali animate without moving their bases or wicks. All 12 deity figures retain their source orientation and idle-only status; the Jagannath trio remains fixed.
+- No new asset or voice model required. The fictional sample story uses the existing automatic Hindi Indic-TTS gender routing and pacing.
+
+```bash
+python royal_rig_qa.py --report output/royal-rig-qa.json
+python render.py scripts/royal-devotional-acting.json --silent --output output/royal-preview.mp4
+python render.py scripts/royal-devotional-dialogue.json --voice auto --output output/royal-story.mp4
+```
 
 ## V0.4.7 — Mythology, royalty and devotional artwork
 

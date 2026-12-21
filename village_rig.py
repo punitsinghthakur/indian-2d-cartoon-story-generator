@@ -14,6 +14,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageOps, ImageChops, ImageFilter
 from animation import smooth
 from expansion_rig_profiles import HUMANS,ARM_SCALE,HUMAN_SHA256
+from royal_rig_profiles import ROYAL_HUMANS,ROYAL_ARM_SCALE,ROYAL_SHA256
 from posture import POSTURE_ACTIONS,SEATED,forward_point,warp
 from rigging import PAD, chain, rigid, add, sub, rot, length, require_joint_attachment, alpha_connected_fraction
 
@@ -40,7 +41,9 @@ LEFT_ARMS={
 }
 for name,(joints,poly) in LEFT_ARMS.items():
     PROFILES[name]['left_arm']=joints;PROFILES[name]['left_poly']=poly
-ALL_PROFILES={**PROFILES,**HUMANS}
+CONTINUOUS_HUMANS={**HUMANS,**ROYAL_HUMANS}
+CONTINUOUS_ARM_SCALE={**ARM_SCALE,**ROYAL_ARM_SCALE}
+ALL_PROFILES={**PROFILES,**CONTINUOUS_HUMANS}
 
 # Measured torso edge under the exposed forearm; reconstruct only the small
 # newly uncovered garment strip using adjacent pixels of the same image row.
@@ -55,10 +58,11 @@ def arm_joints(name,side):
 
 ART_SHA256={'char_kid_boy': '49538debb0d0a589ddc2b57c89db5642dd0e40b0e1a45f8c14994162d75bd13d', 'char_kid_girl': 'a6144426f4907f3ca5bdb5b4aa7aaba9b444fe6af5f932d7ba3cc5d28da64282', 'char_father_village': '5be9080e8410e4958ef7931bcf0335a0fab369fd7d33217e442ff68ed3ae5f51', 'char_grandmother': 'fe508edf53fd364226a5408d65efc9c6cf6fdc9db75a2a68ca57a5c1c3337821', 'char_vegetable_seller': 'cb1b479d43c2227cc6a9dc8235bd2879b653e4998f37180b84147a111c5de266', 'char_teacher_female': 'eec5ad03552da52952e255d9925f29842a4a0de9090a2b002681b987bd43fada'}
 ART_SHA256.update(HUMAN_SHA256)
+ART_SHA256.update(ROYAL_SHA256)
 BASE_ACTIONS={'idle','talk','gesture','nod','hold','bend','pick','give'}
 
 def capabilities(name):
-    p=ALL_PROFILES[name];base={'idle','talk','gesture','nod'} if name in HUMANS else BASE_ACTIONS;return base|({'walk'} if 'legs' in p else set())|({'sit'} if name in SEATED else set())
+    p=ALL_PROFILES[name];base={'idle','talk','gesture','nod'} if name in CONTINUOUS_HUMANS else BASE_ACTIONS;return base|({'walk'} if 'legs' in p else set())|({'sit'} if name in SEATED else set())
 
 @lru_cache(maxsize=6)
 def source(name):
@@ -71,7 +75,7 @@ def source(name):
 
 @lru_cache(maxsize=12)
 def split_arm(name,side='right'):
-    if name in HUMANS:raise ValueError(f'{name}: continuous arm mesh, not cutout')
+    if name in CONTINUOUS_HUMANS:raise ValueError(f'{name}: continuous arm mesh, not cutout')
     p=ALL_PROFILES[name];img=source(name);mask=Image.new('L',img.size);ImageDraw.Draw(mask).polygon(p['left_poly' if side=='left' else 'poly'],fill=255)
     if side=='left':mask=mask.filter(ImageFilter.MaxFilter(7))
     arm=img.copy();arm.putalpha(ImageChops.multiply(img.getchannel('A'),mask))
@@ -112,7 +116,7 @@ def arm_pose(name,action,phase,amount,side='right',holding=False):
     elif action=='walk': upper=.105*wave*amount;lower=.18*wave*amount
     else:upper=lower=0
     if side=='left' and not holding and action not in ('hold','pick','bend','give','sit'):upper*=.72;lower*=.78
-    upper*=sign*ARM_SCALE.get(name,1.);lower*=sign*ARM_SCALE.get(name,1.)
+    upper*=sign*CONTINUOUS_ARM_SCALE.get(name,1.);lower*=sign*CONTINUOUS_ARM_SCALE.get(name,1.)
     B=add(a,rot(sub(b,a),upper));C=add(B,rot(sub(c,b),upper+lower));return (a,B,C)
 
 def postured_arm_pose(name,action,phase,amount,side='right',holding=False):
@@ -124,12 +128,12 @@ def postured_arm_pose(name,action,phase,amount,side='right',holding=False):
 
 # Only faces with unobstructed mouth/cheeks are approved for the expression
 # overlay. Moustaches and glasses retain their original neutral face.
-EXPRESSIVE={'char_kid_boy','char_kid_girl','char_teacher_female','char_school_boy','char_school_girl','char_pandit_pujari'}
+EXPRESSIVE={'char_kid_boy','char_kid_girl','char_teacher_female','char_school_boy','char_school_girl','char_pandit_pujari','char_queen','char_prince','char_princess'}
 def expressions(name):
     return {'neutral','happy','concerned'} if name in EXPRESSIVE else {'neutral'}
 
 def expressive_face(img,name,expression,mouth):
-    if name in HUMANS:return expansion_face(img,name,mouth,0,expression,draw_mouth=False)
+    if name in CONTINUOUS_HUMANS:return expansion_face(img,name,mouth,0,expression,draw_mouth=False)
     if expression=='neutral':return img
     p=ALL_PROFILES[name];x,y,w,h=p['mouth'];im=img.copy()
     if expression=='happy':
@@ -159,7 +163,7 @@ def expansion_face(img,name,mouth,blink,expression,draw_mouth=True):
     """Small registered face patches; never warp the eyes/moustache/hair.
     Mouth width/opening are proportional to the actual original smile.
     """
-    p=HUMANS[name];im=img.copy();x,y,w,h=p['mouth'];l,t,r,b=p['mouth_box']
+    p=CONTINUOUS_HUMANS[name];im=img.copy();x,y,w,h=p['mouth'];l,t,r,b=p['mouth_box']
     if draw_mouth and (mouth>.12 or expression=='concerned'):
         # Fill the old mouth in the measured mouth-only region with adjacent
         # cheek/chin colour; keep the moustache above the lower-lip boundary.
@@ -167,8 +171,11 @@ def expansion_face(img,name,mouth,blink,expression,draw_mouth=True):
         d.rounded_rectangle((l,t,r,b),radius=3,fill=255)
         mask=ImageChops.multiply(mask.filter(ImageFilter.GaussianBlur(.8)),img.getchannel('A'))
         arr=np.array(im);patch=arr.copy()
-        c1=arr[min(img.height-1,b+2),max(0,l-2),:3].astype(float)
-        c2=arr[min(img.height-1,b+2),min(img.width-1,r+2),:3].astype(float)
+        # Explicit cheek samples are used when the default patch touches
+        # a painted jaw outline (e.g. the royal prince).
+        (sx1,sy1),(sx2,sy2)=p.get('mouth_samples',((max(0,l-2),min(img.height-1,b+2)),(min(img.width-1,r+2),min(img.height-1,b+2))))
+        c1=arr[sy1,sx1,:3].astype(float)
+        c2=arr[sy2,sx2,:3].astype(float)
         for xx in range(l-2,r+3):
             if 0<=xx<img.width:
                 z=(xx-l+2)/(r-l+4);patch[max(0,t-2):b+3,xx,:3]=np.uint8(np.clip(c1*(1-z)+c2*z,0,255))
@@ -199,7 +206,7 @@ def expansion_face(img,name,mouth,blink,expression,draw_mouth=True):
 
 def facial_patch(img,name,mouth,blink,expression='neutral'):
     # Mouth coordinates are independently registered, not shared across faces.
-    if name in HUMANS:return expansion_face(img,name,mouth,blink,expression)
+    if name in CONTINUOUS_HUMANS:return expansion_face(img,name,mouth,blink,expression)
     p=ALL_PROFILES[name];x,y,w,h=p['mouth'];im=expressive_face(img,name,expression,mouth);d=ImageDraw.Draw(im)
     if mouth>.10:
         hh=max(2,round(h*(.55+.95*mouth)));ww=max(4,round(w*(.66+.16*mouth)))
@@ -269,7 +276,7 @@ def expansion_arm_mesh(image,name,action,phase,amount):
     mesh; no holes are erased or reconstructed. Small garment deformation
     is intentional, and every mesh cell must retain positive area.
     """
-    p=HUMANS[name];width,height=image.size
+    p=CONTINUOUS_HUMANS[name];width,height=image.size
     targets={side:arm_pose(name,action,phase,amount,side) for side in ('left','right')}
     def ease(v):
         v=np.clip(v,0,1);return v*v*(3-2*v)
@@ -319,12 +326,12 @@ def expansion_pose(name,action,phase,amount,mouth,blink,expression):
     body=facial_patch(source(name),name,mouth,blink,expression)
     body,area=body_mesh(body,name,action,phase,amount)
     body,coverage,arm_area,dst=expansion_arm_mesh(body,name,action,phase,amount)
-    conn=alpha_connected_fraction(body,HUMANS[name]['neck'])
+    conn=alpha_connected_fraction(body,CONTINUOUS_HUMANS[name]['neck'])
     if conn<.9975:raise ValueError(f'{name}: disconnected continuous arm mesh {conn:.5f}')
     # Clean only negligible, isolated antialias fringe after warp.
     if conn<1.:
         mask=body.getchannel('A').point(lambda v:255 if v>=128 else 0)
-        ImageDraw.floodfill(mask,tuple(round(v+PAD) for v in HUMANS[name]['neck']),128,thresh=0)
+        ImageDraw.floodfill(mask,tuple(round(v+PAD) for v in CONTINUOUS_HUMANS[name]['neck']),128,thresh=0)
         keep=mask.point(lambda v:255 if v==128 else 0).filter(ImageFilter.MaxFilter(5))
         body.putalpha(ImageChops.multiply(body.getchannel('A'),keep))
     return body,coverage,min(area,arm_area),dst
@@ -332,10 +339,10 @@ def expansion_pose(name,action,phase,amount,mouth,blink,expression):
 @lru_cache(maxsize=128)
 def pose_source(name,action,phase_idx,amount_idx,mouth_idx,blink_idx,expression='neutral',held=()):
     p=ALL_PROFILES[name];phase=phase_idx/36;amount=amount_idx/12;mouth=mouth_idx/6;blink=blink_idx/4
-    if held and name in HUMANS:raise ValueError(f'{name}: grip has not been registered')
+    if held and name in CONTINUOUS_HUMANS:raise ValueError(f'{name}: grip has not been registered')
     if action not in capabilities(name):raise ValueError(f'{name}: unimplemented {action}')
     if expression not in expressions(name):raise ValueError(f'{name}: unimplemented expression {expression}')
-    if name in HUMANS:return expansion_pose(name,action,phase,amount,mouth,blink,expression)
+    if name in CONTINUOUS_HUMANS:return expansion_pose(name,action,phase,amount,mouth,blink,expression)
     body,arm=split_arm(name);left_body,left_arm=split_arm(name,'left')
     right_alpha=body.getchannel('A');body=left_body.copy();body.putalpha(ImageChops.darker(right_alpha,left_body.getchannel('A')))
     body=facial_patch(body,name,mouth,blink,expression)
@@ -373,7 +380,7 @@ def village_sprite(name,height,facing,action,phase_idx,amount_idx,mouth_idx,blin
 
 def grip_socket(name,height,facing,action,phase_idx,amount_idx,side,held=()):
     """Palm socket in resized sprite pixel coordinates, following the distal bone."""
-    if name in HUMANS:raise ValueError(f'{name}: grip has not been registered')
+    if name in CONTINUOUS_HUMANS:raise ValueError(f'{name}: grip has not been registered')
     a,b,c=postured_arm_pose(name,action,phase_idx/36,amount_idx/12,side,side in held)
     v=sub(c,b);l=length(v);p=add(c,(v[0]*8/l,v[1]*8/l))
     w,h=ALL_PROFILES[name]['size'];scale=height/h;ww=round((w+2*PAD)*scale)

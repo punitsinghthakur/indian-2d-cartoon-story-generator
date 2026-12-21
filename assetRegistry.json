@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "project_version": "0.4.7",
+  "project_version": "0.4.8",
   "source": "Master Cartoon & Horror Asset Registry (Mega Expanded), plus project extensions",
   "style": "Original Indian 2D story cartoon, painterly colorful backgrounds, clean outlined flat characters, no 3D, no existing copyrighted characters or art.",
   "assets": [
@@ -1968,11 +1968,15 @@
       "description": "राजा (मुकुट, शाही वस्त्र)",
       "source": "gemini",
       "status": "approved",
-      "renderer": "static",
+      "renderer": "village_rig",
       "file": "characters/myth_fantasy/char_king.png",
-      "rig_profile": "unrigged_original_art",
+      "rig_profile": "v0.4.8-royal-continuous-mesh",
       "actions": [
-        "idle"
+        "gesture",
+        "idle",
+        "nod",
+        "talk",
+        "walk"
       ],
       "expressions": [
         "neutral"
@@ -1981,8 +1985,7 @@
       "art_batch": "v0.4.7-mythology-royalty-01",
       "art_origin": "original generated 2D production art; reviewed extracted tile",
       "source_sheet_sha256": "ade12d87735fa536402ecaef6bafc513921770bf40bde5c360c20d99e6ebd47a",
-      "gender": "male",
-      "idle_motion": "breathing"
+      "gender": "male"
     },
     {
       "id": "char_queen",
@@ -1991,21 +1994,26 @@
       "description": "रानी",
       "source": "gemini",
       "status": "approved",
-      "renderer": "static",
+      "renderer": "village_rig",
       "file": "characters/myth_fantasy/char_queen.png",
-      "rig_profile": "unrigged_original_art",
+      "rig_profile": "v0.4.8-royal-continuous-mesh",
       "actions": [
-        "idle"
+        "gesture",
+        "idle",
+        "nod",
+        "talk",
+        "walk"
       ],
       "expressions": [
+        "concerned",
+        "happy",
         "neutral"
       ],
       "gender": "female",
       "art_sha256": "92a73900f3b59674abacd9419eca5f6bee63612fac8dea0d55d9acdfcb1cedd9",
       "art_batch": "v0.4.7-mythology-royalty-01",
       "art_origin": "original generated 2D production art; reviewed extracted tile",
-      "source_sheet_sha256": "ade12d87735fa536402ecaef6bafc513921770bf40bde5c360c20d99e6ebd47a",
-      "idle_motion": "breathing"
+      "source_sheet_sha256": "ade12d87735fa536402ecaef6bafc513921770bf40bde5c360c20d99e6ebd47a"
     },
     {
       "id": "char_prince",
@@ -2014,21 +2022,26 @@
       "description": "राजकुमार और राजकुमारी",
       "source": "gemini",
       "status": "approved",
-      "renderer": "static",
+      "renderer": "village_rig",
       "file": "characters/myth_fantasy/char_prince.png",
-      "rig_profile": "unrigged_original_art",
+      "rig_profile": "v0.4.8-royal-continuous-mesh",
       "actions": [
-        "idle"
+        "gesture",
+        "idle",
+        "nod",
+        "talk",
+        "walk"
       ],
       "expressions": [
+        "concerned",
+        "happy",
         "neutral"
       ],
       "art_sha256": "27b075ea7244f96f2cc9caaaa8e9eee29ca5925b4074b588363bbd0f9fe4a782",
       "art_batch": "v0.4.7-mythology-royalty-01",
       "art_origin": "original generated 2D production art; reviewed extracted tile",
       "source_sheet_sha256": "ade12d87735fa536402ecaef6bafc513921770bf40bde5c360c20d99e6ebd47a",
-      "gender": "male",
-      "idle_motion": "breathing"
+      "gender": "male"
     },
     {
       "id": "char_princess",
@@ -2037,21 +2050,26 @@
       "description": "राजकुमार और राजकुमारी",
       "source": "gemini",
       "status": "approved",
-      "renderer": "static",
+      "renderer": "village_rig",
       "file": "characters/myth_fantasy/char_princess.png",
-      "rig_profile": "unrigged_original_art",
+      "rig_profile": "v0.4.8-royal-continuous-mesh",
       "actions": [
-        "idle"
+        "gesture",
+        "idle",
+        "nod",
+        "talk",
+        "walk"
       ],
       "expressions": [
+        "concerned",
+        "happy",
         "neutral"
       ],
       "gender": "female",
       "art_sha256": "743ebb3e553662d800ecd9409dfff9c71351e47dee7266efc98d6f40fd65f027",
       "art_batch": "v0.4.7-mythology-royalty-01",
       "art_origin": "original generated 2D production art; reviewed extracted tile",
-      "source_sheet_sha256": "ade12d87735fa536402ecaef6bafc513921770bf40bde5c360c20d99e6ebd47a",
-      "idle_motion": "breathing"
+      "source_sheet_sha256": "ade12d87735fa536402ecaef6bafc513921770bf40bde5c360c20d99e6ebd47a"
     },
     {
       "id": "char_minister",
@@ -2060,11 +2078,15 @@
       "description": "मंत्री/बीरबल जैसा बुद्धिमान पात्र",
       "source": "gemini",
       "status": "approved",
-      "renderer": "static",
+      "renderer": "village_rig",
       "file": "characters/myth_fantasy/char_minister.png",
-      "rig_profile": "unrigged_original_art",
+      "rig_profile": "v0.4.8-royal-continuous-mesh",
       "actions": [
-        "idle"
+        "gesture",
+        "idle",
+        "nod",
+        "talk",
+        "walk"
       ],
       "expressions": [
         "neutral"
@@ -2073,8 +2095,7 @@
       "art_batch": "v0.4.7-mythology-royalty-01",
       "art_origin": "original generated 2D production art; reviewed extracted tile",
       "source_sheet_sha256": "ade12d87735fa536402ecaef6bafc513921770bf40bde5c360c20d99e6ebd47a",
-      "gender": "male",
-      "idle_motion": "breathing"
+      "gender": "male"
     },
     {
       "id": "char_royal_soldier",
@@ -2135,11 +2156,15 @@
       "description": "ऋषि/मुनि (जटा, कमंडल, भगवा वस्त्र)",
       "source": "gemini",
       "status": "approved",
-      "renderer": "static",
+      "renderer": "village_rig",
       "file": "characters/myth_fantasy/char_sage_rishi.png",
-      "rig_profile": "unrigged_original_art",
+      "rig_profile": "v0.4.8-royal-continuous-mesh",
       "actions": [
-        "idle"
+        "gesture",
+        "idle",
+        "nod",
+        "talk",
+        "walk"
       ],
       "expressions": [
         "neutral"
@@ -2148,8 +2173,7 @@
       "art_batch": "v0.4.7-mythology-royalty-01",
       "art_origin": "original generated 2D production art; reviewed extracted tile",
       "source_sheet_sha256": "ade12d87735fa536402ecaef6bafc513921770bf40bde5c360c20d99e6ebd47a",
-      "gender": "male",
-      "idle_motion": "breathing"
+      "gender": "male"
     },
     {
       "id": "char_pandit_pujari",
@@ -5720,7 +5744,8 @@
       "art_sha256": "a8497670b5b46741257068b72f51ae10d36755c6fe4736919c03ac76ff968dfa",
       "art_batch": "v0.4.7-mythology-ritualprops-01",
       "art_origin": "original generated 2D production art; reviewed extracted tile",
-      "source_sheet_sha256": "29e6c17a383dbe7486478376ad336fcdbd30b4d9da50ad264cb2e84d4e8ab80b"
+      "source_sheet_sha256": "29e6c17a383dbe7486478376ad336fcdbd30b4d9da50ad264cb2e84d4e8ab80b",
+      "prop_motion": "flame_flicker"
     },
     {
       "id": "prop_puja_thali",
@@ -5734,7 +5759,8 @@
       "art_sha256": "2545d8fc5dc14aebd854b4d884b6d9a1459865604ac5dee13fa65d7815551e8b",
       "art_batch": "v0.4.7-mythology-ritualprops-01",
       "art_origin": "original generated 2D production art; reviewed extracted tile",
-      "source_sheet_sha256": "29e6c17a383dbe7486478376ad336fcdbd30b4d9da50ad264cb2e84d4e8ab80b"
+      "source_sheet_sha256": "29e6c17a383dbe7486478376ad336fcdbd30b4d9da50ad264cb2e84d4e8ab80b",
+      "prop_motion": "flame_flicker"
     },
     {
       "id": "prop_kalash",

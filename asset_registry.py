@@ -121,6 +121,10 @@ class AssetRegistry:
                 raise ValueError(f"{i}: devotional statue/icon must stay fixed")
             if "idle_motion" in a and (a["idle_motion"]!="breathing" or kind not in ACTOR_TYPES or mode!="static"):
                 raise ValueError(f"{i}: unsupported whole-cutout idle motion")
+            if "prop_motion" in a:
+                from ritual_prop_motion import PROFILES as MOTION_PROFILES
+                if (a["prop_motion"]!="flame_flicker" or kind!="prop" or mode!="static" or a["status"]!="approved" or i not in MOTION_PROFILES or a.get("file")!=MOTION_PROFILES[i][0] or a.get("art_sha256")!=MOTION_PROFILES[i][-1]):
+                    raise ValueError(f"{i}: unsupported or redirected prop motion")
             if a.get("gender") not in (None,"male","female"):raise ValueError(f"{i}: invalid voice gender")
             if "art_sha256" in a and (not isinstance(a["art_sha256"],str) or not re.fullmatch(r"[0-9a-f]{64}",a["art_sha256"])):
                 raise ValueError(f"{i}: invalid reviewed artwork hash")

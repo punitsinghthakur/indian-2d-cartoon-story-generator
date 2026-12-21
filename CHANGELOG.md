@@ -1,4 +1,10 @@
 # Changelog
+## V0.4.4 — Postures and single-owner prop lifecycle
+- All six village rigs support bounded bend/pick/give poses, with arms inheriting transformed cuff roots while retaining source bone lengths. Father and boy also support a bounded seated pose on authored furniture; other seated poses remain blocked. Grandmother and teacher have measured short sari-hem walk cycles.
+- Dynamic well-bucket track can remain grounded, attach to a named hand, transfer between two actors in give poses, then return to ground. One owner at a time, no duplicate bucket, schema checks and actual painted palm/ground contact gates before TTS and after pacing.
+- Boy, girl and teacher support happy/concerned expression overlays beside neutral, while moustache/glasses profiles remain unchanged.
+- New visual and Hindi dialogue samples, contact QA across four 16:9 resolutions and five scene durations; exact old-audio comparison example. Native Indic-TTS and pacing settings unchanged.
+- Existing artwork retained; 37/396 catalog IDs ready. Previous V0.4.3: `ae37cffe1c555062a993012934313fd241e4a65d`.
 ## V0.4.3 — Two-arm acting, held props and domestic animal gait
 - Six existing village people now have independent measured source-left and source-right cuff/elbow/wrist profiles; garment reconstruction is limited to small newly uncovered strips. Both roots and both bone lengths must pass QA.
 - A registered well bucket can be attached to either or both hands with a measured palm/handle socket, mirrored with the character and kept upright while walking. Unsupported props, duplicate hands and invalid sizes are blocked. No ground pickup/release yet.

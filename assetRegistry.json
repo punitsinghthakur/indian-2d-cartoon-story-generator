@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "project_version": "0.4.3",
+  "project_version": "0.4.4",
   "source": "Master Cartoon & Horror Asset Registry (Mega Expanded), plus project extensions",
   "style": "Original Indian 2D story cartoon, painterly colorful backgrounds, clean outlined flat characters, no 3D, no existing copyrighted characters or art.",
   "assets": [
@@ -989,14 +989,20 @@
       "file": "characters/family/char_kid_boy.png",
       "rig_profile": "village_cuff_v1",
       "actions": [
+        "bend",
         "gesture",
+        "give",
         "hold",
         "idle",
         "nod",
+        "pick",
+        "sit",
         "talk",
         "walk"
       ],
       "expressions": [
+        "concerned",
+        "happy",
         "neutral"
       ],
       "art_batch": "v0.4.1-village-family-01",
@@ -1014,14 +1020,19 @@
       "file": "characters/family/char_kid_girl.png",
       "rig_profile": "village_cuff_v1",
       "actions": [
+        "bend",
         "gesture",
+        "give",
         "hold",
         "idle",
         "nod",
+        "pick",
         "talk",
         "walk"
       ],
       "expressions": [
+        "concerned",
+        "happy",
         "neutral"
       ],
       "gender": "female",
@@ -1126,10 +1137,14 @@
       "file": "characters/family/char_father_village.png",
       "rig_profile": "village_cuff_v1",
       "actions": [
+        "bend",
         "gesture",
+        "give",
         "hold",
         "idle",
         "nod",
+        "pick",
+        "sit",
         "talk",
         "walk"
       ],
@@ -1241,11 +1256,15 @@
       "file": "characters/family/char_grandmother.png",
       "rig_profile": "village_cuff_v1",
       "actions": [
+        "bend",
         "gesture",
+        "give",
         "hold",
         "idle",
         "nod",
-        "talk"
+        "pick",
+        "talk",
+        "walk"
       ],
       "expressions": [
         "neutral"
@@ -1351,10 +1370,13 @@
       "file": "characters/villagers_prof/char_vegetable_seller.png",
       "rig_profile": "village_cuff_v1",
       "actions": [
+        "bend",
         "gesture",
+        "give",
         "hold",
         "idle",
         "nod",
+        "pick",
         "talk",
         "walk"
       ],
@@ -1461,13 +1483,19 @@
       "file": "characters/villagers_prof/char_teacher_female.png",
       "rig_profile": "village_cuff_v1",
       "actions": [
+        "bend",
         "gesture",
+        "give",
         "hold",
         "idle",
         "nod",
-        "talk"
+        "pick",
+        "talk",
+        "walk"
       ],
       "expressions": [
+        "concerned",
+        "happy",
         "neutral"
       ],
       "gender": "female",

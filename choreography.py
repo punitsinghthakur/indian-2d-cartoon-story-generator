@@ -6,7 +6,7 @@ from rigging import rig_sprite, animal_sprite
 from village_rig import village_sprite,PROFILES,grip_socket
 from animal_rig import animal_sprite as domestic_sprite
 
-ACTIONS={"idle","walk","fly","gesture","talk","nod","bend","pet","hold"}
+ACTIONS={"idle","walk","fly","gesture","talk","nod","bend","pet","hold","pick","give","sit"}
 EXPRESSIONS={"neutral","happy","concerned"}
 
 def cue_time(cue,scene):
@@ -20,7 +20,7 @@ def beat_pose(actor,t,scene):
     d=scene["duration"];beats=actor.get("beats")
     if not beats:
         x,act,elapsed,weight,mouth=actor_motion(actor,t,d,scene)
-        if act in ("talk","gesture","nod","pet","bend"):
+        if act in ("talk","gesture","nod","pet","bend","pick","give","sit"):
             weight=smooth(min(1,elapsed/.35))
         distance=abs(x-actor["x"])
         return x,act,elapsed,weight,mouth,distance,actor.get("expression","neutral")
@@ -36,7 +36,8 @@ def beat_pose(actor,t,scene):
         if t<end or i==len(beats)-1:
             elapsed=max(0,t-start)
             # Finite gesture: ease into/out of the pose, hold briefly.
-            attack=smooth(min(1,elapsed/.32)); release=smooth(min(1,max(0,end-t)/.32))
+            ramp=min(.32,max(.001,(end-start)*.20)) if action in ('bend','pick','sit','give') else .32
+            attack=smooth(min(1,elapsed/ramp)); release=smooth(min(1,max(0,end-t)/ramp))
             amt=attack*release
             if action=="idle" and is_speaking(scene,ident,t):action="talk";amt=.65
             movement=smooth(p) if action in ("walk","fly") else 0
@@ -78,6 +79,7 @@ def village_parameters(actor,t,scene,height,width):
     offset=(sum((i+1)*ord(c) for i,c in enumerate(ident))%29)/29
     if act=='walk':
         stride=max(8,height*.12);phase=(distance*width/stride)%1
+    elif act in ('bend','pick','sit','give'):phase=0.
     else:phase=(elapsed*(.75 if act in ('talk','gesture','nod') else .48)+offset)%1
     blink=max(0,1-abs(((t+offset*3)%4.1)-.1)/.1)
     held=tuple(sorted(p['hand'] for p in actor.get('held_props',[])))

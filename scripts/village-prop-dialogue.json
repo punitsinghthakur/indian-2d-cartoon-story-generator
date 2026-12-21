@@ -1,0 +1,194 @@
+{
+  "title": "पानी की जिम्मेदारी",
+  "version": "0.4.4",
+  "scenes": [
+    {
+      "background": "well",
+      "duration": 12,
+      "actors": [
+        {
+          "asset": "char_father_village",
+          "id": "mohan",
+          "x": 0.18,
+          "y": 0.89,
+          "height": 0.55,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": 0.08,
+              "action": "pick"
+            },
+            {
+              "at": 0.3,
+              "action": "walk",
+              "end_x": 0.44
+            },
+            {
+              "at": 0.5,
+              "action": "give"
+            },
+            {
+              "at": 0.7,
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "asset": "char_teacher_female",
+          "id": "meera",
+          "x": 0.60625,
+          "y": 0.914074074074074,
+          "height": 0.54,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": 0.5,
+              "action": "give"
+            },
+            {
+              "at": 0.7,
+              "action": "walk",
+              "end_x": 0.84
+            },
+            {
+              "at": 0.88,
+              "action": "pick"
+            }
+          ]
+        }
+      ],
+      "prop_tracks": [
+        {
+          "asset": "prop_bucket_well",
+          "height": 0.14200729226635964,
+          "states": [
+            {
+              "at": 0,
+              "ground": {
+                "x": 0.259375,
+                "y": 0.8907407407407407
+              }
+            },
+            {
+              "at": 0.19,
+              "actor": "mohan",
+              "hand": "right"
+            },
+            {
+              "at": 0.6,
+              "actor": "meera",
+              "hand": "right"
+            },
+            {
+              "at": 0.94,
+              "ground": {
+                "x": 0.759375,
+                "y": 0.9055555555555556
+              }
+            }
+          ]
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.3,
+          "end": 2.7,
+          "text": "सुबह मोहन ने कुएँ के पास रखी बाल्टी उठाई।"
+        },
+        {
+          "start": 3,
+          "end": 5.6,
+          "text": "मीरा, मैं पानी लाया हूँ। इसे संभाल लेना।",
+          "speaker": "mohan"
+        },
+        {
+          "start": 6,
+          "end": 8.7,
+          "text": "धन्यवाद, मैं इसे घर के पास रख देती हूँ।",
+          "speaker": "meera"
+        },
+        {
+          "start": 9,
+          "end": 11.8,
+          "text": "मीरा ने बाल्टी ली और सावधानी से जमीन पर रख दी।"
+        }
+      ]
+    },
+    {
+      "background": "bg_pakka_house_veranda",
+      "duration": 5,
+      "actors": [
+        {
+          "asset": "char_kid_boy",
+          "id": "rohan",
+          "x": 0.4,
+          "y": 0.88,
+          "height": 0.48,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle",
+              "expression": "concerned"
+            },
+            {
+              "at": 0.16,
+              "action": "sit",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "asset": "char_grandmother",
+          "id": "dadi",
+          "x": 0.8,
+          "y": 0.89,
+          "height": 0.52,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "walk",
+              "end_x": 0.69
+            },
+            {
+              "at": 0.68,
+              "action": "nod"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_charpai",
+          "x": 0.38,
+          "y": 0.88,
+          "height": 0.16,
+          "layer": "behind"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 2.4,
+          "text": "दादी, आज मैंने पानी बचाने की बात सीखी।",
+          "speaker": "rohan"
+        },
+        {
+          "start": 2.7,
+          "end": 4.8,
+          "text": "बहुत अच्छे बेटा, पानी अनमोल है।",
+          "speaker": "dadi"
+        }
+      ]
+    }
+  ]
+}

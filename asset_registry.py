@@ -87,10 +87,10 @@ class AssetRegistry:
                 if not set(a.get("actions",[]))<=LEGACY_ACTIONS[a["legacy_actor"]]:
                     raise ValueError(f"{i}: unsupported legacy action")
             if mode=="village_rig":
-                from village_rig import PROFILES,capabilities
+                from village_rig import PROFILES,capabilities,expressions
                 if i not in PROFILES or a.get("status")!="approved" or a.get("file")!=PROFILES[i]["file"]:
                     raise ValueError(f"{i}: unknown or redirected village rig")
-                if not set(a.get("actions",[]))<=capabilities(i) or set(a.get("expressions",[]))!={"neutral"}:
+                if not set(a.get("actions",[]))<=capabilities(i) or not set(a.get("expressions",[]))<=expressions(i):
                     raise ValueError(f"{i}: unsupported village rig capabilities")
             if mode=="domestic_rig":
                 from animal_rig import PROFILES,file
@@ -333,6 +333,17 @@ class AssetRegistry:
                         if b.get("expression","neutral") not in ent.get("expressions",[]):issue("unsupported_expression",p,f"{ent['id']}: unsupported expression {b.get('expression')}",ent["id"])
                         if ent["renderer"]=="static" and b.get("end_x",a.get("x"))!=a.get("x"):issue("unsupported_action",p,"Static actor cannot move",ent["id"])
                         if ent["renderer"] in {"village_rig","domestic_rig"} and "end_x" in b and b.get("action","idle")!="walk":issue("unsupported_action",p,"Village rig beat destination requires walk",ent["id"])
+            # Dynamic props are independently registered, not duplicated in
+            # ordinary static/held props. Validate ownership and stage schema.
+            from prop_tracks import schema_errors,validate_contacts
+            for field,message in schema_errors(s,self):issue("invalid_prop_track",loc+"."+field,message)
+            tracks=s.get("prop_tracks",[])
+            if isinstance(tracks,list):
+                for j,tr in enumerate(tracks):
+                    if isinstance(tr,dict):need(tr.get("asset"),{"prop"},f"{loc}.prop_tracks[{j}]")
+            if tracks and not errors:
+                try:validate_contacts(s,960,540,self)
+                except (ValueError,KeyError,TypeError,IndexError) as exc:issue("prop_contact_mismatch",loc+".prop_tracks",str(exc))
             for field,kinds in (("props",{"prop","vehicle"}),("overlays",{"ui"}),("effects",{"effect"}),("sfx",{"audio"})):
                 items=s.get(field,[])
                 if not isinstance(items,list):issue("invalid_schema",loc+"."+field,field+" must be a list");continue

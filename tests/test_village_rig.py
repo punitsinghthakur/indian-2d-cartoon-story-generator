@@ -15,7 +15,7 @@ class VillageRigTests(unittest.TestCase):
         for name,p in PROFILES.items():
             a=r.entry(name);self.assertEqual(a['renderer'],'village_rig');self.assertEqual(set(a['actions']),capabilities(name));self.assertEqual(r.inspect(name)['status'],'ready')
             self.assertEqual(hashlib.sha256(r.safe_path(a['file']).read_bytes()).hexdigest(),ART_SHA256[name])
-        self.assertEqual(sum('walk' in capabilities(n) for n in PROFILES),4)
+        self.assertEqual(sum('walk' in capabilities(n) for n in PROFILES),6)
     def test_gesture_cuff_connected_and_bones_preserved(self):
         for name,p in PROFILES.items():
             im,ov,area,dst=pose_source(name,'gesture',9,12,0,0)

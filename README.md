@@ -232,3 +232,37 @@ python animal_rig_qa.py --report output/animal-rig-qa.json
 ```
 
 The default push-triggered workflow now exercises `village-water-dialogue.json`; manual story selection is unchanged. `examples/gaon-ki-neki-village-interaction.json` retains the original story's exact dialogue for visual-only comparison with approved audio via `reuse_preview.py`. No change to Indic-TTS models, configuration or pause handling. Prior version V0.4.2 remains on main at `8f253473a75218c0f28215b69fdef3e4d6d1a08b`.
+
+## V0.4.4 — grounded prop lifecycle, poses and sari walking
+
+- All six village people now support **bend, pick and give** motion. Body postures use a monotone source-row map to shift the torso, lower the hips and keep feet planted; the independently articulated cuff roots inherit the same parent mapping. The skin/arm chain lengths do not change.
+- Village father and boy support a bounded **sit** pose on authored furniture; this is a single-view cutout seated/crouched approximation, not a new side-view skeletal model or automatic chair placement. Other seated characters remain blocked. Grandmother and teacher now walk with restrained measured hem/foot gait (not full leg IK under the sari).
+- Boy, girl and female teacher support neutral, happy and concerned expression overlays; other profiles intentionally retain neutral.
+- **Dynamic bucket track**: ground → hand → receiving hand → ground. The prop remains a single object; every stage must identify a valid owner or a normalized ground bottom-center point. Height is a fraction of scene height, unlike the older `held_props` relative-to-actor size. Track hands cannot also have static attachments or be assigned to another track. Only the approved bucket has a registered grip.
+- Contact validation uses actual painted grip pixels, the same quantized pose and mirror transform as the renderer, and the same world coordinates. Ground contact requires a bend/pick pose; a handoff requires give poses on both actors. Contact distance must fit the resolution-dependent tolerance. Invalid tracks are blocked in preflight; the check repeats after narration retiming before video encoding. The same contact gate covers the approved-audio reuse renderer.
+
+Example (the complete calibrated positions and beats are in `scripts/village-prop-story.json`):
+
+```json
+"prop_tracks": [{
+  "asset": "prop_bucket_well",
+  "height": 0.14200729226635964,
+  "states": [
+    {"at": 0, "ground": {"x": 0.259375, "y": 0.890741}},
+    {"at": 0.19, "actor": "mohan", "hand": "right"},
+    {"at": 0.60, "actor": "meera", "hand": "right"},
+    {"at": 0.94, "ground": {"x": 0.759375, "y": 0.905556}}
+  ]
+}]
+```
+
+State times are strictly increasing fractions of the scene beginning at zero. The original scene uses 16:9 coordinates; custom aspect ratios require re-authoring/calibration. Contact points are explicitly authored, not automatically solved for arbitrary actor placement. New actions use a bounded proportional attack/release so a matched contact remains matched when Indic-TTS shortens or lengthens a scene. The prop-contact gate samples four 16:9 resolutions and five scene durations.
+
+```sh
+python render.py scripts/village-prop-story.json --silent --width 1280 --height 720 --fps 24 --output output/prop-story.mp4
+python render.py scripts/village-prop-dialogue.json --output output/prop-dialogue.mp4
+python prop_track_qa.py --report output/prop-contact-qa.json
+python village_rig_qa.py --report output/village-rig-qa.json
+```
+
+Push-triggered CI now exercises `village-prop-dialogue.json` via the unchanged auto Indic-TTS configuration. `examples/gaon-ki-neki-village-postures.json` retains the old approved story lines for exact audio reuse. V0.4.3 remains on main at `ae37cffe1c555062a993012934313fd241e4a65d`. The catalog remains 37/396 approved assets; this milestone extends capabilities rather than adding new art.

@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 from pacing import RATE,envelope
 from render import read_story,draw_frame
+from prop_tracks import validate_contacts
 
 def runtime(story,report,samples,fps=30):
     if len(story["scenes"])!=len(report["scenes"]) or len(report["scenes"])!=len(report["scene_durations"]):
@@ -31,6 +32,7 @@ def reuse(story_path,old_video,report_path,output,width=1920,height=1080,fps=30,
     samples=np.frombuffer(raw,dtype="<i2").astype(np.float32)/32768
     scenes=runtime(story,report,samples,fps)
     ww=min(work_width,width);hh=round(ww*height/width)
+    for scene in scenes:validate_contacts(scene,ww,hh)
     output=Path(output);output.parent.mkdir(parents=True,exist_ok=True)
     cmd=["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{ww}x{hh}","-r",str(fps),"-i","-","-i",str(old_video),"-map","0:v:0","-map","1:a:0","-vf",f"scale={width}:{height}:flags=lanczos","-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p","-c:a","copy","-movflags","+faststart",str(output)]
     proc=subprocess.Popen(cmd,stdin=subprocess.PIPE)

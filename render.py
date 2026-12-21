@@ -11,6 +11,7 @@ from animation import frame_actor
 from choreography import directed_actor, directed_village_actor, directed_domestic_actor, village_sockets, ACTIONS, EXPRESSIONS, cue_time
 from asset_registry import registry, write_json, HAND_PROPS
 from atmosphere import scene_atmosphere
+from prop_tracks import active_state,actor_with_tracks,track_dimensions,validate_contacts
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = ROOT / "assets"
@@ -52,6 +53,7 @@ def read_story(path):
         for line in s.get("speech", []):
             if not 0 <= line["start"] < line["end"] <= s["duration"] or not line.get("text", "").strip():
                 raise ValueError("Invalid speech interval or empty text")
+    for s in scenes:validate_contacts(s,960,540)
     voice_plan(story)
     return story
 
@@ -110,8 +112,13 @@ def draw_frame(scene, t, width, height):
     canvas=registered_picture(str(reg.safe_path(bg["file"]))).resize((width,height),Image.Resampling.LANCZOS).copy()
     for item in scene.get("props",[]):
         if item.get("layer","behind")=="behind":static_place(canvas,item,width,height,reg)
+    for track in scene.get("prop_tracks",[]):
+        st=active_state(track,t,d)
+        if "ground" in st:
+            static_place(canvas,{"asset":track["asset"],"height":track["height"],**st["ground"]},width,height,reg)
     actors=sorted(scene.get("actors",[]), key=lambda a:a["y"])
     for a in actors:
+        a=actor_with_tracks(a,scene,t)
         hh=round(height*a["height"])
         entry=reg.entry(a["asset"])
         if entry["renderer"]=="legacy_actor":
@@ -142,7 +149,7 @@ def draw_frame(scene, t, width, height):
             sockets=village_sockets(actor,t,scene,hh,width)
             for item in a["held_props"]:
                 prop=reg.entry(item["asset"]);grip=HAND_PROPS[prop["id"]]
-                cutout=resized_cutout(str(reg.safe_path(prop["file"])),max(1,round(hh*item["height"])))
+                cutout=resized_cutout(str(reg.safe_path(prop["file"])),max(1,round((height if item.get("_track") else hh)*item["height"])))
                 gx,gy=sockets[item["hand"]]
                 # Prop behind hand, palm drawn above handle; gravity keeps bucket vertical.
                 canvas.alpha_composite(cutout,(px-anchor+gx-round(cutout.width*grip[0]),py-foot+gy-round(cutout.height*grip[1])))
@@ -229,6 +236,11 @@ def render(story_path,output,width=1920,height=1080,fps=30,silent=False,work_wid
     if width%2 or height%2 or fps<=0: raise ValueError("Dimensions must be even and fps positive")
     with tempfile.TemporaryDirectory() as td:
         wav=Path(td)/"sound.wav"; story=audio_for(story,wav,silent,Path(story_path).resolve().parent,voice,model_dir,voice_plan_out,fps)
+        # Post-pacing geometry check: do not create a video with a teleporting prop.
+        contact_rows=[]
+        for i,s in enumerate(story["scenes"]):
+            contact_rows.extend({"scene":i+1,**row} for row in validate_contacts(s,ww,wh))
+        if contact_rows:write_json(output.parent/"prop-render-contact-qa.json",{"status":"passed","contacts":contact_rows})
         if narration_out is not None:
             narration_out=Path(narration_out); narration_out.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(wav,narration_out)
         cmd=["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{ww}x{wh}","-r",str(fps),"-i","-","-i",str(wav),"-vf",f"scale={width}:{height}:flags=lanczos","-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p","-c:a","aac","-b:a","128k","-movflags","+faststart",str(output)]

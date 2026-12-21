@@ -42,16 +42,15 @@ class ExpansionPackTests(unittest.TestCase):
             self.assertTrue(IDS<={x['id'] for x in result['requirements']})
         for scene in read_json(ROOT/'scripts/school-forest-temple-showcase.json')['scenes']:
             self.assertIsNotNone(ImageChops.difference(draw_frame(scene,1.,640,360),draw_frame(scene,2.,640,360)).getbbox())
-    def test_static_actor_cannot_claim_unmeasured_action(self):
+    def test_expansion_actor_cannot_claim_unmeasured_action(self):
         r=registry()
         for i in IDS:
             entry=r.entry(i)
             if entry['type'] not in ('character','animal'):continue
-            self.assertEqual(entry['renderer'],'static')
-            self.assertEqual(entry['actions'],['idle'])
-            self.assertEqual(entry['expressions'],['neutral'])
-            self.assertEqual(entry['idle_motion'],'breathing')
-            s={'scenes':[{'background':'bg_forest_clearing','duration':4,'actors':[{'asset':i,'action':'walk','x':.5,'y':.9,'height':.3}],'speech':[]}]}
+            self.assertEqual(entry['renderer'],'village_rig' if entry['type']=='character' else 'wild_rig')
+            self.assertIn('idle',entry['actions'])
+            self.assertNotIn('run',entry['actions'])
+            s={'scenes':[{'background':'bg_forest_clearing','duration':4,'actors':[{'asset':i,'action':'run','x':.5,'y':.9,'height':.3}],'speech':[]}]}
             self.assertIn('unsupported_action',{e['code'] for e in r.preflight(s)['errors']})
     def test_art_changed_requires_new_review(self):
         r=registry();entry=copy.deepcopy(r.entry('bg_school_classroom'))

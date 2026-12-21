@@ -3,10 +3,13 @@ import math
 from animation import actor_motion, frame_actor, smooth, HUMANS
 from pacing import active_voice, is_speaking
 from rigging import rig_sprite, animal_sprite
-from village_rig import village_sprite,PROFILES,grip_socket
+from village_rig import village_sprite,grip_socket
 from animal_rig import animal_sprite as domestic_sprite
+from rabbit_rig import pose_source as rabbit_pose,hop_height,SIZE as RABBIT_SIZE
+from rigging import PAD
+from PIL import Image,ImageOps
 
-ACTIONS={"idle","walk","fly","gesture","talk","nod","bend","pet","hold","pick","give","sit"}
+ACTIONS={"idle","walk","fly","gesture","talk","nod","bend","pet","hold","pick","give","sit","jump"}
 EXPRESSIONS={"neutral","happy","concerned"}
 
 def cue_time(cue,scene):
@@ -97,6 +100,20 @@ def village_sockets(actor,t,scene,height,width):
 def directed_domestic_actor(actor,t,scene,height,width):
     x,act,elapsed,amount,mouth,distance,expression=beat_pose(actor,t,scene)
     name=actor['asset'];facing=actor.get('facing','right')
+    if name=='ani_rabbit':
+        # Stationary hop; scene fractions ease the first/last cycle.
+        offset=sum(map(ord,actor.get('id',name)))%17/17
+        if act=='jump':
+            if not actor.get('beats'):amount=smooth(min(1,elapsed/.25))*smooth(min(1,max(0,scene['duration']-t)/.25))
+            phase=(elapsed/.98)%1
+        else:phase=(elapsed*.48+offset)%1
+        q=round(phase*36)%36;amt=round(amount*12)
+        im,_,_=rabbit_pose(act,q,amt)
+        scale=height/RABBIT_SIZE[1];sprite=im.resize((round(im.width*scale),round(im.height*scale)),Image.Resampling.LANCZOS)
+        ax=round((PAD+RABBIT_SIZE[0]*.5)*scale);ay=round((PAD+RABBIT_SIZE[1])*scale)
+        if facing=='left':sprite=ImageOps.mirror(sprite);ax=sprite.width-ax
+        bob=-hop_height(q/36,amt/12)*actor['height'] if act=='jump' else 0.
+        return sprite,ax,ay,x,bob,act,max(10,height*.22)
     phase=(distance*width/max(8,height*.16))%1 if act=='walk' else (elapsed*.4+sum(map(ord,actor.get('id',name)))%17/17)%1
     sprite,ax,ay=domestic_sprite(name,height,facing,act,round(phase*36)%36,round(amount*12))
     return sprite,ax,ay,x,0,act,max(10,sprite.width*.24)

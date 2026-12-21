@@ -1,6 +1,6 @@
 # Indian 2D Cartoon Story Generator
 
-**Development milestone 0.4.5 — school, forest and temple asset expansion. 59 ready asset IDs. Not production-ready V1.0.0.**
+**Development milestone 0.4.6 — school/temple character acting and wildlife motion. 59 ready asset IDs. Not production-ready V1.0.0.**
 
 Original painted environments and flat cartoon sprites. CPU/Pillow/FFmpeg, no paid API and no 3D models. Eight environments, nine human characters, nine animals/birds and six prop assets. Farmer has idle, gesture and stride poses. V0.3.0 adds original-art layered 2D pose rigs, independent limbs and two-bone IK, timed character interactions, and an exact-audio reuse mode. The V0.2.0 mesh remains as a fallback for bird and idle animals. This is a partial 2D skeletal/cutout rig; it is not multi-view or phoneme-level lip sync.
 
@@ -282,3 +282,18 @@ python render.py scripts/school-forest-temple-dialogue.json --voice auto --outpu
 ```
 
 To stage a new sheet for review use `python tools/import_expansion_pack.py PACK SOURCE.png` for `locations`, `people`, `wildlife` or `schoolprops`. It verifies all tiles before staging and refuses to overwrite installed/approved assets. The extracted artwork is checked into the repository, so original source sheets and generator services are not needed at runtime. GitHub CI renders the Hindi dialogue test using the existing native Indic-TTS configuration. Prior V0.4.4 is preserved at `6a572ec48c585f1bf2bb971ea4b4ec08e7a3b6ad`.
+
+
+## V0.4.6 — School/temple actors and wild animals
+
+The V0.4.5 artwork is unchanged. Six new people (school boy, school girl, shopkeeper, milkman, male teacher and priest) now support idle, bounded walk, gesture, nod and speech-linked talk. All six use individually measured cuff/elbow/wrist targets, source neck/foot landmarks and an inverse continuous silhouette mesh (rather than cutting away occluded garment pixels). A per-pose gate checks positive mesh cell area, actual alpha at the cuff/elbow/wrist and whole-silhouette connectivity. Target rotations preserve the registered bone lengths; the painted garment is intentionally elastic, not an exact skeletal deformation. School children and priest also support happy and concerned expression patches; moustache/glasses profiles retain neutral expressions. Speech-linked mouth opening is amplitude-based, not phoneme-level lip sync.
+
+Lion, elephant, monkey, deer and fox now have bounded source-view four-limb gait with measured lower-leg landmarks and alternating stance/swing. The seated rabbit has an independent stationary squash/hop and ear twitch, not a fake walking pose. Run, new hand-grip actions, pickup/handoff, other poses, different views and full world-space foot IK are not implemented. Preflight rejects these instead of substituting a poor pose. New actor art is hash-pinned and existing artwork/legacy rigs/voice settings are preserved.
+
+```bash
+python expansion_rig_qa.py --report output/expansion-rig-qa.json
+python render.py scripts/school-forest-temple-acting.json --silent --output output/acting-showcase.mp4
+python render.py scripts/school-forest-temple-acting-dialogue.json --voice auto --output output/dialogue.mp4
+```
+
+CI exercises the new dialogue script with the unchanged native Indic-TTS CPU settings and runs the original human, domestic animal and prop quality gates in addition to the new expansion rig gate. Previous V0.4.5 is preserved at `ea8d34592c5e74acc8df2dd147b03d4ad59eb32b`. Total assets remain 59/396; this release makes 12 existing actors animated rather than adding art.

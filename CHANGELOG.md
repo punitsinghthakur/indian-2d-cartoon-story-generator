@@ -1,4 +1,8 @@
 # Changelog
+## V0.4.6 — School/temple character acting and wildlife motion
+- Six original V0.4.5 characters receive individually measured continuous two-arm/leg/head mesh profiles, bounded walking, nod/gesture/talk, amplitude-linked mouth motion and selected expressions. No garment cutout holes or unmeasured grip/pose claims.
+- Five wildlife sprites receive bounded measured gait; the seated rabbit receives a stationary hop and ear twitch. Original artwork and audio settings are unchanged.
+- New source-pixel pose QA gate, capability/preflight and speech routing regressions, five-scene showcase and a native Hindi dialogue sample. Catalog remains 59/396; previous version: `ea8d34592c5e74acc8df2dd147b03d4ad59eb32b`.
 ## V0.4.5 — School, forest and temple expansion
 - 22 original approved raster files (4 backgrounds, 6 humans, 6 wildlife sprites, 6 props); actual catalog coverage rises from 37 to 59/396. New actors have breathing only; no unmeasured articulation or dialogue.
 - Reviewed-art hash pinning and staging importer that refuses replacing installed or approved assets. Existing rigs and source art are unchanged.

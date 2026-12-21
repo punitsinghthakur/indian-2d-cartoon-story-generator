@@ -37,7 +37,7 @@ IMAGE_EXT={".png",".jpg",".jpeg",".webp"}
 PREFIX_KIND={"bg":"background","char":"character","ani":"animal","bird":"animal","insect":"animal","creature":"animal","veh":"vehicle","prop":"prop","vfx":"effect","ui":"ui","sfx":"audio"}
 KIND_FOLDER={"background":"backgrounds","character":"characters","animal":"animals","vehicle":"props","prop":"props","effect":"vfx","ui":"logos","audio":"audio"}
 SUPPORTED={"background":{"background"},"static":ACTOR_TYPES|{"prop","vehicle","ui"},
-           "legacy_actor":ACTOR_TYPES,"village_rig":{"character"},"domestic_rig":{"animal"},"procedural_effect":{"effect"},"unsupported":KINDS}
+           "legacy_actor":ACTOR_TYPES,"village_rig":{"character"},"domestic_rig":{"animal"},"wild_rig":{"animal"},"procedural_effect":{"effect"},"unsupported":KINDS}
 # Actual implemented capabilities, not the aspirational master action list.
 LEGACY_ACTIONS={
  "farmer":{"idle","walk","talk","gesture","nod","bend","pet"},
@@ -87,7 +87,7 @@ class AssetRegistry:
                 if not set(a.get("actions",[]))<=LEGACY_ACTIONS[a["legacy_actor"]]:
                     raise ValueError(f"{i}: unsupported legacy action")
             if mode=="village_rig":
-                from village_rig import PROFILES,capabilities,expressions
+                from village_rig import ALL_PROFILES as PROFILES,capabilities,expressions
                 if i not in PROFILES or a.get("status")!="approved" or a.get("file")!=PROFILES[i]["file"]:
                     raise ValueError(f"{i}: unknown or redirected village rig")
                 if not set(a.get("actions",[]))<=capabilities(i) or not set(a.get("expressions",[]))<=expressions(i):
@@ -98,6 +98,14 @@ class AssetRegistry:
                     raise ValueError(f"{i}: unknown or redirected domestic rig")
                 if not set(a.get("actions",[]))<={"idle","walk"} or set(a.get("expressions",[]))!={"neutral"}:
                     raise ValueError(f"{i}: unsupported domestic rig capabilities")
+            if mode=="wild_rig":
+                from animal_rig import WILDLIFE,file
+                from rabbit_rig import FILE
+                expected=({"idle","jump"} if i=="ani_rabbit" else {"idle","walk"})
+                if (i not in WILDLIFE and i!="ani_rabbit") or a.get("status")!="approved" or a.get("file")!=(FILE if i=="ani_rabbit" else file(i)):
+                    raise ValueError(f"{i}: unknown or redirected wildlife rig")
+                if not set(a.get("actions",[]))<=expected or set(a.get("expressions",[]))!={"neutral"}:
+                    raise ValueError(f"{i}: unsupported wildlife capabilities")
             if kind in ACTOR_TYPES:
                 if not isinstance(a.get("actions"),list) or not a["actions"] or not set(a["actions"])<=ACTIONS:
                     raise ValueError(f"{i}: invalid actions")
@@ -185,6 +193,12 @@ class AssetRegistry:
                 from animal_rig import ART_SHA256
                 if hashlib.sha256(self.safe_path(rel).read_bytes()).hexdigest()!=ART_SHA256[i]:
                     issues.append("art changed; measured animal gait must be re-registered")
+            if mode=="wild_rig" and not issues:
+                from animal_rig import ART_SHA256
+                from rabbit_rig import ART_SHA256 as RABBIT_SHA256
+                expected=RABBIT_SHA256 if i=="ani_rabbit" else ART_SHA256[i]
+                if hashlib.sha256(self.safe_path(rel).read_bytes()).hexdigest()!=expected:
+                    issues.append("art changed; wildlife motion must be re-registered")
             if i in HAND_PROP_SHA256 and not issues and hashlib.sha256(self.safe_path(rel).read_bytes()).hexdigest()!=HAND_PROP_SHA256[i]:
                 issues.append("held prop art changed; grip socket must be re-registered")
             state="invalid" if issues else "ready"
@@ -309,18 +323,18 @@ class AssetRegistry:
                 where=f"{loc}.actors[{j}]"
                 if not isinstance(a,dict):issue("invalid_schema",where,"Actor must be an object");continue
                 ent=need(a.get("asset"),ACTOR_TYPES,where,a.get("action","idle"),a.get("expression","neutral"))
-                if ent and ent["renderer"] in {"static","domestic_rig"}:
+                if ent and ent["renderer"] in {"static","domestic_rig","wild_rig"}:
                     if ent["renderer"]=="static" and a.get("end_x",a.get("x"))!=a.get("x"):issue("unsupported_action",where,"Static actor cannot translate as a walking rig",ent["id"])
                     actor_id=a.get("id",a.get("asset"))
                     for line in s.get("speech",[]):
                         if isinstance(line,dict) and (line.get("speaker")==actor_id or line.get("character")==actor_id or line.get("actor")==actor_id):
                             issue("unsupported_action",where,"Non-speaking actor cannot perform character dialogue",ent["id"])
-                if ent and ent["renderer"] in {"village_rig","domestic_rig"} and a.get("end_x",a.get("x"))!=a.get("x") and a.get("action","idle")!="walk":
+                if ent and ent["renderer"] in {"village_rig","domestic_rig","wild_rig"} and a.get("end_x",a.get("x"))!=a.get("x") and a.get("action","idle")!="walk":
                     issue("unsupported_action",where,"Village rig translation requires a walk action",ent["id"])
                 held=a.get("held_props",[])
                 if not isinstance(held,list):issue("invalid_schema",where+".held_props","held_props must be a list");held=[]
-                if held and (not ent or ent["renderer"]!="village_rig"):
-                    issue("unsupported_action",where,"Hand attachments require a village rig",a.get("asset"))
+                if held and (not ent or ent["renderer"]!="village_rig" or "hold" not in ent.get("actions",[])):
+                    issue("unsupported_action",where,"Hand attachments require an approved grip-capable village rig",a.get("asset"))
                 used=set()
                 for k,item in enumerate(held):
                     hp=f"{where}.held_props[{k}]"
@@ -340,7 +354,7 @@ class AssetRegistry:
                         if b.get("action","idle") not in ent.get("actions",[]):issue("unsupported_action",p,f"{ent['id']}: unsupported action {b.get('action')}",ent["id"])
                         if b.get("expression","neutral") not in ent.get("expressions",[]):issue("unsupported_expression",p,f"{ent['id']}: unsupported expression {b.get('expression')}",ent["id"])
                         if ent["renderer"]=="static" and b.get("end_x",a.get("x"))!=a.get("x"):issue("unsupported_action",p,"Static actor cannot move",ent["id"])
-                        if ent["renderer"] in {"village_rig","domestic_rig"} and "end_x" in b and b.get("action","idle")!="walk":issue("unsupported_action",p,"Village rig beat destination requires walk",ent["id"])
+                        if ent["renderer"] in {"village_rig","domestic_rig","wild_rig"} and "end_x" in b and b.get("action","idle")!="walk":issue("unsupported_action",p,"Village rig beat destination requires walk",ent["id"])
             # Dynamic props are independently registered, not duplicated in
             # ordinary static/held props. Validate ownership and stage schema.
             from prop_tracks import schema_errors,validate_contacts

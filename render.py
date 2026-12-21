@@ -128,7 +128,7 @@ def draw_frame(scene, t, width, height):
         elif entry["renderer"]=="village_rig":
             actor={**a,"asset":entry["id"],"id":a.get("id",a["asset"])}
             sprite,anchor,foot,x,bob,action,sw=directed_village_actor(actor,t,scene,hh,width)
-        elif entry["renderer"]=="domestic_rig":
+        elif entry["renderer"] in ("domestic_rig","wild_rig"):
             actor={**a,"asset":entry["id"],"id":a.get("id",a["asset"])}
             sprite,anchor,foot,x,bob,action,sw=directed_domestic_actor(actor,t,scene,hh,width)
         elif entry["renderer"]=="static":
@@ -143,7 +143,9 @@ def draw_frame(scene, t, width, height):
             shadow=Image.new("RGBA",canvas.size)
             draw=ImageDraw.Draw(shadow)
             sh=max(3,hh*.024)
-            draw.ellipse((px-sw,py-sh,px+sw,py+sh),fill=(42,33,18,65))
+            # Hopping actor keeps its shadow on the ground, rather than in the air.
+            shadow_y=round(height*a["y"]) if action=="jump" else py
+            draw.ellipse((px-sw,shadow_y-sh,px+sw,shadow_y+sh),fill=(42,33,18,65))
             canvas=Image.alpha_composite(canvas,shadow)
         if a.get("held_props"):
             sockets=village_sockets(actor,t,scene,hh,width)

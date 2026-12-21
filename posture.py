@@ -25,8 +25,9 @@ SEATED={'char_kid_boy','char_father_village'}
 @lru_cache(maxsize=256)
 def row_map(name,h,action,amount_idx):
     """(source rows, target rows, lateral translation) in source coordinates."""
-    neck,hip,knee=LANDMARKS[name];a=amount_idx/12
+    a=amount_idx/12
     if action not in POSTURE_ACTIONS or a==0:return (-PAD,h+PAD),(-PAD,h+PAD),(0.,0.)
+    neck,hip,knee=LANDMARKS[name]
     src=(-PAD,neck,hip,knee,h,h+PAD)
     if action=='sit':
         # Hips sink, thighs rotate forward in the flat view and calves slope

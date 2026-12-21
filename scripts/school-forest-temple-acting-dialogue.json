@@ -1,0 +1,410 @@
+{
+  "title": "प्रकृति की रक्षा",
+  "version": "0.4.6",
+  "scenes": [
+    {
+      "background": "bg_school_classroom",
+      "duration": 16.5,
+      "camera": {
+        "zoom": 1.045,
+        "pan": 0.012
+      },
+      "actors": [
+        {
+          "asset": "char_school_boy",
+          "x": 0.2,
+          "y": 0.88,
+          "height": 0.37,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "asset": "char_school_girl",
+          "x": 0.56,
+          "y": 0.9,
+          "height": 0.36,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "asset": "char_teacher_male",
+          "x": 0.73,
+          "y": 0.87,
+          "height": 0.52,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle",
+              "expression": "neutral"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_chair",
+          "x": 0.15,
+          "y": 0.8,
+          "height": 0.26,
+          "layer": "behind"
+        },
+        {
+          "asset": "prop_table",
+          "x": 0.86,
+          "y": 0.92,
+          "height": 0.29,
+          "layer": "behind"
+        },
+        {
+          "asset": "prop_books_bag",
+          "x": 0.37,
+          "y": 0.93,
+          "height": 0.15,
+          "layer": "front"
+        },
+        {
+          "asset": "prop_water_bottle",
+          "x": 0.865,
+          "y": 0.69,
+          "height": 0.1,
+          "layer": "front"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.15,
+          "end": 5.35,
+          "text": "बच्चों, आज हम सीखेंगे कि जंगल और तालाब की रक्षा क्यों जरूरी है।",
+          "speaker": "char_teacher_male"
+        },
+        {
+          "start": 5.65,
+          "end": 10.85,
+          "text": "गुरुजी, हम तालाब के किनारे कचरा बिल्कुल नहीं फेंकेंगे।",
+          "speaker": "char_school_boy"
+        },
+        {
+          "start": 11.15,
+          "end": 16.35,
+          "text": "और हम अपने दोस्तों को भी पानी बचाने के लिए कहेंगे।",
+          "speaker": "char_school_girl"
+        }
+      ]
+    },
+    {
+      "background": "bg_village_pond_ghat",
+      "duration": 11.0,
+      "camera": {
+        "zoom": 1.045,
+        "pan": -0.013
+      },
+      "actors": [
+        {
+          "asset": "char_milkman",
+          "x": 0.17,
+          "y": 0.87,
+          "height": 0.47,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle",
+              "expression": "neutral"
+            }
+          ]
+        },
+        {
+          "asset": "char_shopkeeper",
+          "x": 0.58,
+          "y": 0.88,
+          "height": 0.48,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle",
+              "expression": "neutral"
+            }
+          ]
+        },
+        {
+          "asset": "char_father_village",
+          "x": 0.78,
+          "y": 0.9,
+          "height": 0.49,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_letter_envelope",
+          "x": 0.38,
+          "y": 0.93,
+          "height": 0.07,
+          "layer": "front"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.15,
+          "end": 5.35,
+          "text": "अरे भाई, गाँव का तालाब कितना साफ और सुंदर है!",
+          "speaker": "char_milkman"
+        },
+        {
+          "start": 5.65,
+          "end": 10.85,
+          "text": "हाँ, हमें इसे हमेशा ऐसा ही रखना चाहिए।",
+          "speaker": "char_shopkeeper"
+        }
+      ]
+    },
+    {
+      "background": "bg_forest_clearing",
+      "duration": 6,
+      "camera": {
+        "zoom": 1.045,
+        "pan": 0.015
+      },
+      "actors": [
+        {
+          "asset": "ani_elephant",
+          "x": 0.18,
+          "y": 0.84,
+          "height": 0.49,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": 0.06,
+              "action": "walk",
+              "end_x": 0.35
+            },
+            {
+              "at": 0.84,
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "asset": "ani_deer",
+          "x": 0.7,
+          "y": 0.84,
+          "height": 0.4,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": 0.11,
+              "action": "walk",
+              "end_x": 0.61
+            },
+            {
+              "at": 0.8,
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "asset": "ani_rabbit",
+          "x": 0.81,
+          "y": 0.93,
+          "height": 0.18,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": 0.12,
+              "action": "jump"
+            },
+            {
+              "at": 0.86,
+              "action": "idle"
+            }
+          ]
+        }
+      ],
+      "props": [],
+      "speech": [
+        {
+          "start": 0.15,
+          "end": 5.35,
+          "text": "जंगल में हाथी और हिरन शांति से चल रहे थे। पास ही एक खरगोश उछलने लगा।"
+        }
+      ]
+    },
+    {
+      "background": "bg_forest_clearing",
+      "duration": 6,
+      "camera": {
+        "zoom": 1.08,
+        "pan": -0.015
+      },
+      "actors": [
+        {
+          "asset": "ani_lion",
+          "x": 0.16,
+          "y": 0.87,
+          "height": 0.39,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": 0.08,
+              "action": "walk",
+              "end_x": 0.3
+            },
+            {
+              "at": 0.82,
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "asset": "ani_monkey",
+          "x": 0.53,
+          "y": 0.84,
+          "height": 0.28,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": 0.15,
+              "action": "walk",
+              "end_x": 0.45
+            },
+            {
+              "at": 0.82,
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "asset": "ani_fox",
+          "x": 0.88,
+          "y": 0.9,
+          "height": 0.29,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": 0.05,
+              "action": "walk",
+              "end_x": 0.69
+            },
+            {
+              "at": 0.86,
+              "action": "idle"
+            }
+          ]
+        }
+      ],
+      "props": [],
+      "speech": [
+        {
+          "start": 0.15,
+          "end": 5.35,
+          "text": "शेर, बंदर और लोमड़ी भी अपने घर की ओर बढ़ रहे थे।"
+        }
+      ]
+    },
+    {
+      "background": "bg_temple_exterior",
+      "duration": 11.0,
+      "camera": {
+        "zoom": 1.045,
+        "pan": -0.008
+      },
+      "actors": [
+        {
+          "asset": "char_pandit_pujari",
+          "x": 0.24,
+          "y": 0.88,
+          "height": 0.5,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "asset": "char_teacher_female",
+          "x": 0.69,
+          "y": 0.88,
+          "height": 0.49,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle",
+              "expression": "neutral"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_old_lantern",
+          "x": 0.52,
+          "y": 0.93,
+          "height": 0.16,
+          "layer": "front"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.15,
+          "end": 5.35,
+          "text": "बच्चों, प्रकृति की सेवा भी एक नेक काम है।",
+          "speaker": "char_pandit_pujari"
+        },
+        {
+          "start": 5.65,
+          "end": 10.85,
+          "text": "बिल्कुल, पेड़ और पानी हैं तो जीवन है।",
+          "speaker": "char_teacher_female"
+        }
+      ]
+    }
+  ]
+}

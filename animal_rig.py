@@ -4,6 +4,7 @@ from functools import lru_cache
 from pathlib import Path
 from PIL import Image,ImageOps,ImageDraw,ImageChops,ImageFilter
 from animation import smooth
+from expansion_rig_profiles import WILDLIFE,WILDLIFE_SHA256
 from rigging import PAD,alpha_connected_fraction
 
 ASSETS=Path(__file__).resolve().parent/'assets'
@@ -18,18 +19,20 @@ PROFILES={
  'ani_dog':((430,452),((37,281,440),(154,282,427),(263,285,450),(322,281,434)),(210,220),20),
 }
 ART_SHA256={'ani_cat': '604ef8630811f7665dce820c3b7f4f1cf9ca70ec7245100816f270466fa38518', 'ani_sheep': 'b52e2f72fd98cf8a448ecdf76c4619150b80f97d7fe410cc16394daec769538c', 'ani_goat': 'bd83a82264e9f28ed5683d1812f6187634ac12533192f03bb3a218cec630eee1', 'ani_buffalo': 'e879b70dba429bfc462213090e83944b7c76d5869c7f4e980f3afda1eeccc47c', 'ani_donkey': '7b086d8114bb1f6fda8b0c145a19481d9af13ca15f33d2ce9ccc6e78515c3659', 'ani_dog': '8c490ff675715e44fe47b8c5ac579e2f7a3ae3d50cb6d8a915ceebf332eb0b5a'}
-def file(name):return f'animals/domestic/{name}.png'
+ALL_PROFILES={**PROFILES,**WILDLIFE}
+ART_SHA256.update(WILDLIFE_SHA256)
+def file(name):return f'animals/{"wild" if name in WILDLIFE else "domestic"}/{name}.png'
 
 @lru_cache(maxsize=6)
 def source(name):
  p=ASSETS/file(name)
  if hashlib.sha256(p.read_bytes()).hexdigest()!=ART_SHA256[name]:raise ValueError(f'{name}: artwork changed, gait needs re-registration')
  with Image.open(p) as im:out=im.convert('RGBA')
- if out.size!=PROFILES[name][0]:raise ValueError(f'{name}: dimensions changed')
+ if out.size!=ALL_PROFILES[name][0]:raise ValueError(f'{name}: dimensions changed')
  return out
 
 def foot_offsets(name,phase,amount):
- stride=PROFILES[name][3];moves=[]
+ stride=ALL_PROFILES[name][3];moves=[]
  for offset in (0,.5,.5,0):
   q=(phase+offset)%1
   if q<.62:dx=stride*(.5-q/.62);dy=0.
@@ -41,7 +44,7 @@ def foot_offsets(name,phase,amount):
 @lru_cache(maxsize=160)
 def pose_source(name,action,phase_idx,amount_idx):
  if action not in ('idle','walk'):raise ValueError(f'{name}: unsupported action {action}')
- orig=source(name);(w,h),feet,seed,stride=PROFILES[name];phase=phase_idx/36;amount=amount_idx/12
+ orig=source(name);(w,h),feet,seed,stride=ALL_PROFILES[name];phase=phase_idx/36;amount=amount_idx/12
  ow,oh=w+2*PAD,h+2*PAD;canvas=Image.new('RGBA',(ow,oh));canvas.alpha_composite(orig,(PAD,PAD))
  moves=foot_offsets(name,phase,amount) if action=='walk' else [(0,0)]*4
  def inv(x,y):
@@ -76,7 +79,7 @@ def pose_source(name,action,phase_idx,amount_idx):
 
 @lru_cache(maxsize=240)
 def animal_sprite(name,height,facing,action,phase_idx,amount_idx):
- im,_,_=pose_source(name,action,phase_idx,amount_idx);w,h=PROFILES[name][0];s=height/h
+ im,_,_=pose_source(name,action,phase_idx,amount_idx);w,h=ALL_PROFILES[name][0];s=height/h
  out=im.resize((round(im.width*s),round(im.height*s)),Image.Resampling.LANCZOS);ax=round((PAD+w*.5)*s);ay=round((PAD+h)*s)
  if facing=='left':out=ImageOps.mirror(out);ax=out.width-ax
  return out,ax,ay

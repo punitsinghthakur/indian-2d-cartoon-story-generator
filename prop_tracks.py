@@ -49,7 +49,7 @@ def schema_errors(scene,reg):
             else:
                 ident=state.get('actor');side=state.get('hand');a=actors.get(ident) if isinstance(ident,str) else None
                 e=reg.resolve(a.get('asset')) if a else None
-                if set(state)!={'at','actor','hand'} or not e or e['renderer']!='village_rig' or side not in ('left','right'):
+                if set(state)!={'at','actor','hand'} or not e or e['renderer']!='village_rig' or 'hold' not in e.get('actions',[]) or side not in ('left','right'):
                     errors.append((p,'Owner must identify an existing village rig and left/right hand'))
                 else:
                     pair=(ident,side)

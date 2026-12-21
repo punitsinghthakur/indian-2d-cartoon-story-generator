@@ -6,6 +6,13 @@ on:
         description: JSON filename inside scripts
         default: gaon-ki-neki.json
         required: true
+      voice:
+        description: Voice engine
+        type: choice
+        options:
+          - indic
+          - espeak
+        default: indic
       silent:
         description: Visual-only render (no narration)
         type: boolean
@@ -15,32 +22,52 @@ on:
       - 'scripts/**'
       - 'assets/**'
       - 'render.py'
+      - 'voice.py'
+      - 'prepare_indic.py'
       - 'tests/**'
-      - 'requirements.txt'
+      - 'requirements*.txt'
       - '.github/workflows/render.yml'
 permissions:
   contents: read
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
+    env:
+      VOICE: ${{ inputs.voice || 'indic' }}
+      SILENT: ${{ inputs.silent || 'false' }}
+      INDIC_THREADS: '2'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng
-      - run: pip install -r requirements.txt
+          python-version: '3.11'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng libsndfile1
+      - name: Install base dependencies
+        run: pip install -r requirements.txt
+      - name: Install Indic-TTS CPU dependencies
+        if: env.VOICE == 'indic' && env.SILENT != 'true'
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.5.1 torchaudio==2.5.1
+          pip install -r requirements-indic.txt
+      - name: Restore Hindi checkpoint
+        if: env.VOICE == 'indic' && env.SILENT != 'true'
+        uses: actions/cache@v4
+        with:
+          path: models/v1/hi
+          key: indic-tts-hi-v1-checkpoints-release
+      - name: Prepare official Indic-TTS model
+        if: env.VOICE == 'indic' && env.SILENT != 'true'
+        run: python prepare_indic.py
       - run: python -m unittest discover -s tests -v
       - name: Render
         env:
           STORY: ${{ inputs.story || 'gaon-ki-neki.json' }}
-          SILENT: ${{ inputs.silent || 'false' }}
         run: |
           [[ "$STORY" == *.json && "$STORY" != */* && "$STORY" != *..* ]] || exit 1
           args=()
           [[ "$SILENT" == true ]] && args+=(--silent)
-          python render.py "scripts/$STORY" --output output/cartoon.mp4 "${args[@]}"
+          python render.py "scripts/$STORY" --output output/cartoon.mp4 --voice "$VOICE" --narration-out output/narration.wav "${args[@]}"
           ffprobe -v error -show_format -show_streams -of json output/cartoon.mp4 > output/qa.json
       - uses: actions/upload-artifact@v4
         with:

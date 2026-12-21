@@ -1,0 +1,9 @@
+# Python 3.11. Install matching CPU torch/torchaudio before this file.
+-r requirements.txt
+TTS==0.22.0
+numpy==1.26.4
+scipy==1.11.4
+numba==0.59.1
+librosa==0.10.2.post1
+transformers==4.40.2
+coqpit==0.0.17

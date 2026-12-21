@@ -8,8 +8,8 @@ from voice import DEFAULT_MODEL_DIR, IndicVoice
 from voice_settings import resolve_engine, voice_plan
 from pacing import compact_silences, pace_scene
 from animation import frame_actor
-from choreography import directed_actor, directed_village_actor, ACTIONS, EXPRESSIONS, cue_time
-from asset_registry import registry, write_json
+from choreography import directed_actor, directed_village_actor, directed_domestic_actor, village_sockets, ACTIONS, EXPRESSIONS, cue_time
+from asset_registry import registry, write_json, HAND_PROPS
 from atmosphere import scene_atmosphere
 
 ROOT = Path(__file__).resolve().parent
@@ -121,6 +121,9 @@ def draw_frame(scene, t, width, height):
         elif entry["renderer"]=="village_rig":
             actor={**a,"asset":entry["id"],"id":a.get("id",a["asset"])}
             sprite,anchor,foot,x,bob,action,sw=directed_village_actor(actor,t,scene,hh,width)
+        elif entry["renderer"]=="domestic_rig":
+            actor={**a,"asset":entry["id"],"id":a.get("id",a["asset"])}
+            sprite,anchor,foot,x,bob,action,sw=directed_domestic_actor(actor,t,scene,hh,width)
         elif entry["renderer"]=="static":
             # Whole-sprite motion keeps every existing joint intact. Do not
             # imply talking or walking capability without a tested rig.
@@ -135,6 +138,14 @@ def draw_frame(scene, t, width, height):
             sh=max(3,hh*.024)
             draw.ellipse((px-sw,py-sh,px+sw,py+sh),fill=(42,33,18,65))
             canvas=Image.alpha_composite(canvas,shadow)
+        if a.get("held_props"):
+            sockets=village_sockets(actor,t,scene,hh,width)
+            for item in a["held_props"]:
+                prop=reg.entry(item["asset"]);grip=HAND_PROPS[prop["id"]]
+                cutout=resized_cutout(str(reg.safe_path(prop["file"])),max(1,round(hh*item["height"])))
+                gx,gy=sockets[item["hand"]]
+                # Prop behind hand, palm drawn above handle; gravity keeps bucket vertical.
+                canvas.alpha_composite(cutout,(px-anchor+gx-round(cutout.width*grip[0]),py-foot+gy-round(cutout.height*grip[1])))
         canvas.alpha_composite(sprite,(px-anchor,py-foot))
     for item in scene.get("props",[]):
         if item.get("layer","behind")=="front":static_place(canvas,item,width,height,reg)

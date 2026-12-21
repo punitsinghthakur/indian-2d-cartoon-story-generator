@@ -1,6 +1,6 @@
-"""V0.4.2: original-art village character rigs with pinned garment roots.
+"""V0.4.3: original-art village character rigs with pinned garment roots.
 
-Each profile is measured on its original PNG. One visible arm is articulated
+Each profile is measured on its original PNG. Both exposed arms are articulated
 with two bones from the garment cuff, the head/face uses a continuous mesh,
 and exposed-leg profiles have an alternating lower-body pose. No limb is
 fabricated by the renderer; a sleeve root stays painted beneath the moving arm.
@@ -27,8 +27,31 @@ PROFILES={
  'char_vegetable_seller':dict(file='characters/villagers_prof/char_vegetable_seller.png',size=(319,511),arm=((286,243),(295,284),(298,321)),poly=[(276,235),(295,234),(302,261),(306,283),(316,310),(319,330),(310,345),(294,348),(279,339),(278,323),(279,310),(277,291),(274,270),(271,248)],mouth=(223,110,15,4),neck=(208,137),eye=((194,73),(233,70)),legs=(199,362,485,20),radius=6),
  'char_teacher_female':dict(file='characters/villagers_prof/char_teacher_female.png',size=(184,505),arm=((148,207),(157,251),(166,304)),poly=[(141,199),(156,198),(158,219),(163,240),(169,270),(175,284),(180,304),(181,320),(176,340),(165,344),(151,335),(150,318),(150,305),(148,284),(141,264),(137,245),(132,226),(136,211)],mouth=(103,104,13,4),neck=(88,139),eye=((81,79),(118,78)),radius=6),
 }
+# Source-left means the left side of the unmirrored PNG, not anatomical left.
+LEFT_ARMS={
+ 'char_kid_boy':(((43,225),(28,267),(22,299)),[(31,216),(58,228),(50,247),(47,261),(42,276),(38,290),(42,304),(40,318),(31,333),(14,332),(0,318),(0,302),(9,285),(13,269),(20,248)]),
+ 'char_kid_girl':(((47,215),(34,259),(26,295)),[(37,209),(64,216),(58,234),(52,250),(47,267),(43,279),(42,291),(43,305),(38,318),(34,326),(15,330),(7,319),(7,300),(12,284),(19,266),(26,241)]),
+ 'char_father_village':(((26,234),(25,266),(25,302)),[(11,228),(39,229),(38,250),(37,270),(39,290),(47,305),(45,320),(34,333),(18,334),(7,322),(5,302),(10,283),(10,258)]),
+ 'char_grandmother':(((34,225),(21,269),(20,305)),[(18,215),(56,225),(48,244),(43,260),(39,282),(42,296),(45,316),(40,325),(33,329),(30,344),(12,345),(3,332),(3,308),(8,288),(10,267),(15,244)]),
+ 'char_vegetable_seller':(((111,244),(110,284),(112,320)),[(90,234),(132,240),(130,259),(128,280),(126,298),(131,311),(135,326),(129,337),(120,350),(102,348),(92,337),(89,320),(94,302),(98,284),(97,264)]),
+ 'char_teacher_female':(((31,220),(22,268),(17,304)),[(19,209),(49,218),(43,240),(37,261),(32,280),(33,292),(37,307),(37,327),(29,337),(17,341),(6,329),(3,311),(8,290),(11,269),(15,239)]),
+}
+for name,(joints,poly) in LEFT_ARMS.items():
+    PROFILES[name]['left_arm']=joints;PROFILES[name]['left_poly']=poly
+
+# Measured torso edge under the exposed forearm; reconstruct only the small
+# newly uncovered garment strip using adjacent pixels of the same image row.
+OCCLUDED_GARMENT={
+ 'char_kid_girl':[(248,58),(275,49),(302,39),(327,33)],
+ 'char_grandmother':[(238,50),(272,43),(303,36),(344,27)],
+ 'char_vegetable_seller':[(255,130),(292,129),(325,125),(350,119)],
+ 'char_teacher_female':[(234,47),(270,40),(302,34),(340,26)],
+}
+def arm_joints(name,side):
+    return PROFILES[name]['left_arm' if side=='left' else 'arm']
+
 ART_SHA256={'char_kid_boy': '49538debb0d0a589ddc2b57c89db5642dd0e40b0e1a45f8c14994162d75bd13d', 'char_kid_girl': 'a6144426f4907f3ca5bdb5b4aa7aaba9b444fe6af5f932d7ba3cc5d28da64282', 'char_father_village': '5be9080e8410e4958ef7931bcf0335a0fab369fd7d33217e442ff68ed3ae5f51', 'char_grandmother': 'fe508edf53fd364226a5408d65efc9c6cf6fdc9db75a2a68ca57a5c1c3337821', 'char_vegetable_seller': 'cb1b479d43c2227cc6a9dc8235bd2879b653e4998f37180b84147a111c5de266', 'char_teacher_female': 'eec5ad03552da52952e255d9925f29842a4a0de9090a2b002681b987bd43fada'}
-BASE_ACTIONS={'idle','talk','gesture','nod'}
+BASE_ACTIONS={'idle','talk','gesture','nod','hold'}
 
 def capabilities(name):
     p=PROFILES[name];return BASE_ACTIONS|({'walk'} if 'legs' in p else set())
@@ -42,25 +65,41 @@ def source(name):
     if img.size!=p['size']:raise ValueError(f'{name}: image dimensions changed; joint profile requires review')
     return img
 
-@lru_cache(maxsize=6)
-def split_arm(name):
-    p=PROFILES[name];img=source(name);mask=Image.new('L',img.size);ImageDraw.Draw(mask).polygon(p['poly'],fill=255)
+@lru_cache(maxsize=12)
+def split_arm(name,side='right'):
+    p=PROFILES[name];img=source(name);mask=Image.new('L',img.size);ImageDraw.Draw(mask).polygon(p['left_poly' if side=='left' else 'poly'],fill=255)
+    if side=='left':mask=mask.filter(ImageFilter.MaxFilter(7))
     arm=img.copy();arm.putalpha(ImageChops.multiply(img.getchannel('A'),mask))
     # Retain an overlap at the cuff root, not a second copy of the moving hand.
     # A half-plane normal to the first bone defines the shoulder/cuff seam.
-    a,b,_=p['arm'];v=sub(b,a);norm=length(v);yy,xx=np.ogrid[:img.height,:img.width]
+    a,b,_=arm_joints(name,side);v=sub(b,a);norm=length(v);yy,xx=np.ogrid[:img.height,:img.width]
     along=((xx-a[0])*v[0]+(yy-a[1])*v[1])/norm
     erase=np.asarray(mask,dtype=np.float32)*(np.clip((along-3)/3,0,1))
     base=img.copy();base.putalpha(ImageChops.multiply(img.getchannel('A'),Image.fromarray(np.uint8(255-erase),'L')))
+    if side=='left' and name in OCCLUDED_GARMENT:
+        arr=np.asarray(base).copy();original=np.asarray(img);edge=OCCLUDED_GARMENT[name]
+        for y in range(edge[0][0],edge[-1][0]+1):
+            left=round(np.interp(y,[r[0] for r in edge],[r[1] for r in edge]))
+            xs=np.where((erase[y]>0)&(np.arange(img.width)>=left))[0]
+            if not len(xs):continue
+            right=int(xs[-1])+12
+            if right>=img.width or original[y,right,3]<200:continue
+            for x in xs:
+                if arr[y,x,3]<200:
+                    arr[y,x]=original[y,right]
+        base=Image.fromarray(arr,'RGBA')
     return base,arm
 
-def arm_pose(name,action,phase,amount):
+def arm_pose(name,action,phase,amount,side='right',holding=False):
     """Two independent bone rotations; same cuff root and exact lengths."""
-    a,b,c=PROFILES[name]['arm'];wave=math.sin(math.tau*phase)
-    if action=='gesture': upper=-(.13+.10*(.5+.5*wave))*amount;lower=-(.45+.30*(.5+.5*wave))*amount
+    a,b,c=arm_joints(name,side);wave=math.sin(math.tau*(phase+(.5 if side=='left' else 0)));sign=-1 if side=='left' else 1
+    if holding or action=='hold': upper=-.09;lower=-.22
+    elif action=='gesture': upper=-(.13+.10*(.5+.5*wave))*amount;lower=-(.45+.30*(.5+.5*wave))*amount
     elif action=='talk': upper=-(.045+.03*(.5+.5*wave))*amount;lower=-(.18+.18*(.5+.5*wave))*amount
     elif action=='walk': upper=.105*wave*amount;lower=.18*wave*amount
     else:upper=lower=0
+    if side=='left' and not holding and action!='hold':upper*=.72;lower*=.78
+    upper*=sign;lower*=sign
     B=add(a,rot(sub(b,a),upper));C=add(B,rot(sub(c,b),upper+lower));return (a,B,C)
 
 def facial_patch(img,name,mouth,blink,expression='neutral'):
@@ -126,16 +165,20 @@ def body_mesh(im,name,action,phase,amount):
     return src.transform(src.size,Image.Transform.MESH,mesh,resample=Image.Resampling.BILINEAR),min_area
 
 @lru_cache(maxsize=128)
-def pose_source(name,action,phase_idx,amount_idx,mouth_idx,blink_idx,expression='neutral'):
+def pose_source(name,action,phase_idx,amount_idx,mouth_idx,blink_idx,expression='neutral',held=()):
     p=PROFILES[name];phase=phase_idx/36;amount=amount_idx/12;mouth=mouth_idx/6;blink=blink_idx/4
     if action not in capabilities(name):raise ValueError(f'{name}: unimplemented {action}')
-    body,arm=split_arm(name);body=facial_patch(body,name,mouth,blink,expression)
+    body,arm=split_arm(name);left_body,left_arm=split_arm(name,'left')
+    right_alpha=body.getchannel('A');body=left_body.copy();body.putalpha(ImageChops.darker(right_alpha,left_body.getchannel('A')))
+    body=facial_patch(body,name,mouth,blink,expression)
     body,area=body_mesh(body,name,action,phase,amount)
-    dst=arm_pose(name,action,phase,amount);src=p['arm'];size=body.size
-    # Arm mesh is in the same padded source canvas as the fixed garment root.
-    moved=chain(arm,size,src,dst,soft=10)
-    overlap=require_joint_attachment(body,moved,dst[0],f'{name} cuff',radius=p['radius'],minimum=.28)
-    result=Image.alpha_composite(body,moved)
+    dst=arm_pose(name,action,phase,amount,holding='right' in held);size=body.size
+    result=body;overlap=1.
+    for side,arm_image in (('right',arm),('left',left_arm)):
+        joints=arm_pose(name,action,phase,amount,side,side in held)
+        moved=chain(arm_image,size,arm_joints(name,side),joints,soft=10)
+        overlap=min(overlap,require_joint_attachment(body,moved,joints[0],f'{name} {side} cuff',radius=p['radius'],minimum=.28))
+        result=Image.alpha_composite(result,moved)
     # A separated hand would be a fatal rig error. Tiny raster edge fragments
     # (<0.25% of opaque pixels) from silhouette resampling can be discarded.
     mask=result.getchannel('A').point(lambda v:255 if v>=128 else 0)
@@ -150,11 +193,19 @@ def pose_source(name,action,phase_idx,amount_idx,mouth_idx,blink_idx,expression=
     return result,overlap,area,dst
 
 @lru_cache(maxsize=256)
-def village_sprite(name,height,facing,action,phase_idx,amount_idx,mouth_idx,blink_idx,expression='neutral'):
-    image,_,_,_=pose_source(name,action,phase_idx,amount_idx,mouth_idx,blink_idx,expression)
+def village_sprite(name,height,facing,action,phase_idx,amount_idx,mouth_idx,blink_idx,expression='neutral',held=()):
+    image,_,_,_=pose_source(name,action,phase_idx,amount_idx,mouth_idx,blink_idx,expression,held)
     w,h=PROFILES[name]['size'];scale=height/h
     ww=max(1,round(image.width*scale));hh=max(1,round(image.height*scale));im=image.resize((ww,hh),Image.Resampling.LANCZOS)
     # Logical sprite's feet remain anchored regardless of limb extents/padding.
     ax=round((PAD+w*.5)*scale);ay=round((PAD+h)*scale)
     if facing=='left':im=ImageOps.mirror(im);ax=ww-ax
     return im,ax,ay
+
+def grip_socket(name,height,facing,action,phase_idx,amount_idx,side,held=()):
+    """Palm socket in resized sprite pixel coordinates, following the distal bone."""
+    a,b,c=arm_pose(name,action,phase_idx/36,amount_idx/12,side,side in held)
+    v=sub(c,b);l=length(v);p=add(c,(v[0]*8/l,v[1]*8/l))
+    w,h=PROFILES[name]['size'];scale=height/h;ww=round((w+2*PAD)*scale)
+    x=round((p[0]+PAD)*scale);y=round((p[1]+PAD)*scale)
+    return (ww-x if facing=='left' else x,y)

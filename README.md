@@ -204,3 +204,31 @@ python village_rig_qa.py --report output/village-rig-qa.json
 V0.4.1 preserved at `3a27e631fba01716ef2e0ff4cf27171f99acd02a`.
 
 For V0.4.2, push-triggered CI renders `village-family-dialogue.json` to exercise the new named voices and village rigs end-to-end. The manual workflow input continues to default to `gaon-ki-neki.json` and may select any script.
+
+## V0.4.3 — both arms, held bucket and domestic animal gait
+
+All six V0.4.2 people now have independent **two-arm** bounded cuff rigs. Cuff roots, both bone lengths, real painted alpha overlap, silhouette connectivity and mesh area are tested. Four humans can walk; the grandmother and teacher still cannot walk in their long saris. All six have idle/talk/gesture/nod/hold. No new expression capability is advertised.
+
+All six domestic animals from V0.4.1 (dog, cat, goat, sheep, buffalo, donkey) now have measured single-view idle/walk meshes with alternating diagonal stance/swing, not world-space foot IK. They cannot speak, run or perform unapproved actions. Art, leg profiles and bucket grip are hash-pinned. Catalog coverage remains 37/396.
+
+Attach a well bucket directly to a village character's hand using:
+
+```json
+{
+  "asset": "char_father_village",
+  "x": 0.25, "end_x": 0.45, "y": 0.90,
+  "height": 0.55, "action": "walk", "facing": "right",
+  "held_props": [{"asset": "prop_bucket_well", "hand": "right", "height": 0.28}]
+}
+```
+
+Hand labels refer to the unmirrored source art (left/right of the source picture). Mirroring moves the socket along with the hand. Attachment height is 10–40% of the actor's on-screen height; a bucket hangs vertically with the handle beneath the palm. Only this prop has an approved socket; duplicate hand entries, unregistered/changed art, unsupported props and non-village actors are blocked by preflight. Held items remain attached for the entire scene; pickup, release, exchanges, sit, bend, sari walk, expression packs and more assets are future work.
+
+```sh
+python render.py scripts/village-interaction-showcase.json --silent --width 1280 --height 720 --fps 24 --output output/interaction.mp4
+python render.py scripts/village-water-dialogue.json --output output/water-dialogue.mp4
+python village_rig_qa.py --report output/village-rig-qa.json
+python animal_rig_qa.py --report output/animal-rig-qa.json
+```
+
+The default push-triggered workflow now exercises `village-water-dialogue.json`; manual story selection is unchanged. `examples/gaon-ki-neki-village-interaction.json` retains the original story's exact dialogue for visual-only comparison with approved audio via `reuse_preview.py`. No change to Indic-TTS models, configuration or pause handling. Prior version V0.4.2 remains on main at `8f253473a75218c0f28215b69fdef3e4d6d1a08b`.

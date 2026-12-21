@@ -1,4 +1,10 @@
 # Changelog
+## V0.4.3 — Two-arm acting, held props and domestic animal gait
+- Six existing village people now have independent measured source-left and source-right cuff/elbow/wrist profiles; garment reconstruction is limited to small newly uncovered strips. Both roots and both bone lengths must pass QA.
+- A registered well bucket can be attached to either or both hands with a measured palm/handle socket, mirrored with the character and kept upright while walking. Unsupported props, duplicate hands and invalid sizes are blocked. No ground pickup/release yet.
+- Dog, cat, goat, sheep, buffalo and donkey now support bounded idle/walk gait with diagonal stance/swing, artwork hashes and mesh/alpha checks. No new artwork or paid API.
+- New silent interaction showcase, Hindi water dialogue story, and exact-audio-reuse example; auto Indic-TTS and voice timing remain unchanged. CI runs independent human and domestic animal gates.
+- Previous V0.4.2 preserved: `8f253473a75218c0f28215b69fdef3e4d6d1a08b`.
 ## V0.4.2 — Village character acting profiles
 - Six measured original-art single-view cuff/mesh rigs: all six idle/talk/gesture/nod; boy, girl, village father and vegetable vendor also have bounded alternating walk cycles.
 - Per-art SHA-256 and dimensions pinning, actual alpha cuff attachment, connected-silhouette checks, foldover prevention, deterministic source foot registration, mirrored anchor, speech-linked mouth and automatic gender routing.

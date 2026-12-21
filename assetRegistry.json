@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "project_version": "0.4.2",
+  "project_version": "0.4.3",
   "source": "Master Cartoon & Horror Asset Registry (Mega Expanded), plus project extensions",
   "style": "Original Indian 2D story cartoon, painterly colorful backgrounds, clean outlined flat characters, no 3D, no existing copyrighted characters or art.",
   "assets": [
@@ -990,6 +990,7 @@
       "rig_profile": "village_cuff_v1",
       "actions": [
         "gesture",
+        "hold",
         "idle",
         "nod",
         "talk",
@@ -1014,6 +1015,7 @@
       "rig_profile": "village_cuff_v1",
       "actions": [
         "gesture",
+        "hold",
         "idle",
         "nod",
         "talk",
@@ -1125,6 +1127,7 @@
       "rig_profile": "village_cuff_v1",
       "actions": [
         "gesture",
+        "hold",
         "idle",
         "nod",
         "talk",
@@ -1239,6 +1242,7 @@
       "rig_profile": "village_cuff_v1",
       "actions": [
         "gesture",
+        "hold",
         "idle",
         "nod",
         "talk"
@@ -1348,6 +1352,7 @@
       "rig_profile": "village_cuff_v1",
       "actions": [
         "gesture",
+        "hold",
         "idle",
         "nod",
         "talk",
@@ -1457,6 +1462,7 @@
       "rig_profile": "village_cuff_v1",
       "actions": [
         "gesture",
+        "hold",
         "idle",
         "nod",
         "talk"
@@ -2422,18 +2428,18 @@
       "description": "dog",
       "source": "gemini",
       "status": "approved",
-      "renderer": "static",
+      "renderer": "domestic_rig",
       "file": "animals/domestic/ani_dog.png",
-      "rig_profile": "species_specific",
+      "rig_profile": "v0.4.3-measured-domestic-gait",
       "actions": [
-        "idle"
+        "idle",
+        "walk"
       ],
       "expressions": [
         "neutral"
       ],
       "art_batch": "v0.4.1-village-family-01",
-      "art_origin": "original generated 2D production art; reviewed extracted tile",
-      "idle_motion": "breathing"
+      "art_origin": "original generated 2D production art; reviewed extracted tile"
     },
     {
       "id": "ani_puppy",
@@ -2459,18 +2465,18 @@
       "description": "cat",
       "source": "gemini",
       "status": "approved",
-      "renderer": "static",
+      "renderer": "domestic_rig",
       "file": "animals/domestic/ani_cat.png",
-      "rig_profile": "species_specific",
+      "rig_profile": "v0.4.3-measured-domestic-gait",
       "actions": [
-        "idle"
+        "idle",
+        "walk"
       ],
       "expressions": [
         "neutral"
       ],
       "art_batch": "v0.4.1-village-family-01",
-      "art_origin": "original generated 2D production art; reviewed extracted tile",
-      "idle_motion": "breathing"
+      "art_origin": "original generated 2D production art; reviewed extracted tile"
     },
     {
       "id": "ani_kitten",
@@ -2550,18 +2556,18 @@
       "description": "buffalo",
       "source": "gemini",
       "status": "approved",
-      "renderer": "static",
+      "renderer": "domestic_rig",
       "file": "animals/domestic/ani_buffalo.png",
-      "rig_profile": "species_specific",
+      "rig_profile": "v0.4.3-measured-domestic-gait",
       "actions": [
-        "idle"
+        "idle",
+        "walk"
       ],
       "expressions": [
         "neutral"
       ],
       "art_batch": "v0.4.1-village-family-01",
-      "art_origin": "original generated 2D production art; reviewed extracted tile",
-      "idle_motion": "breathing"
+      "art_origin": "original generated 2D production art; reviewed extracted tile"
     },
     {
       "id": "ani_ox_bull",
@@ -2587,18 +2593,18 @@
       "description": "goat",
       "source": "gemini",
       "status": "approved",
-      "renderer": "static",
+      "renderer": "domestic_rig",
       "file": "animals/domestic/ani_goat.png",
-      "rig_profile": "species_specific",
+      "rig_profile": "v0.4.3-measured-domestic-gait",
       "actions": [
-        "idle"
+        "idle",
+        "walk"
       ],
       "expressions": [
         "neutral"
       ],
       "art_batch": "v0.4.1-village-family-01",
-      "art_origin": "original generated 2D production art; reviewed extracted tile",
-      "idle_motion": "breathing"
+      "art_origin": "original generated 2D production art; reviewed extracted tile"
     },
     {
       "id": "ani_sheep",
@@ -2607,18 +2613,18 @@
       "description": "sheep",
       "source": "gemini",
       "status": "approved",
-      "renderer": "static",
+      "renderer": "domestic_rig",
       "file": "animals/domestic/ani_sheep.png",
-      "rig_profile": "species_specific",
+      "rig_profile": "v0.4.3-measured-domestic-gait",
       "actions": [
-        "idle"
+        "idle",
+        "walk"
       ],
       "expressions": [
         "neutral"
       ],
       "art_batch": "v0.4.1-village-family-01",
-      "art_origin": "original generated 2D production art; reviewed extracted tile",
-      "idle_motion": "breathing"
+      "art_origin": "original generated 2D production art; reviewed extracted tile"
     },
     {
       "id": "ani_horse",
@@ -2644,18 +2650,18 @@
       "description": "donkey",
       "source": "gemini",
       "status": "approved",
-      "renderer": "static",
+      "renderer": "domestic_rig",
       "file": "animals/domestic/ani_donkey.png",
-      "rig_profile": "species_specific",
+      "rig_profile": "v0.4.3-measured-domestic-gait",
       "actions": [
-        "idle"
+        "idle",
+        "walk"
       ],
       "expressions": [
         "neutral"
       ],
       "art_batch": "v0.4.1-village-family-01",
-      "art_origin": "original generated 2D production art; reviewed extracted tile",
-      "idle_motion": "breathing"
+      "art_origin": "original generated 2D production art; reviewed extracted tile"
     },
     {
       "id": "ani_camel",

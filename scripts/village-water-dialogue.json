@@ -1,0 +1,233 @@
+{
+  "title": "पानी की एक बाल्टी",
+  "version": "0.4.3",
+  "scenes": [
+    {
+      "background": "bg_pakka_house_veranda",
+      "duration": 10,
+      "actors": [
+        {
+          "asset": "char_father_village",
+          "x": 0.22,
+          "y": 0.88,
+          "height": 0.55,
+          "action": "idle",
+          "facing": "right",
+          "held_props": [
+            {
+              "asset": "prop_bucket_well",
+              "hand": "right",
+              "height": 0.28
+            }
+          ],
+          "id": "mohan",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": {
+                "line": 1,
+                "edge": "start"
+              },
+              "action": "talk"
+            },
+            {
+              "at": {
+                "line": 1,
+                "edge": "end"
+              },
+              "action": "walk",
+              "end_x": 0.43
+            }
+          ]
+        },
+        {
+          "asset": "char_kid_girl",
+          "x": 0.76,
+          "y": 0.88,
+          "height": 0.41,
+          "action": "gesture",
+          "facing": "left",
+          "id": "seema"
+        },
+        {
+          "asset": "ani_dog",
+          "x": 0.08,
+          "y": 0.95,
+          "height": 0.16,
+          "action": "walk",
+          "facing": "right",
+          "end_x": 0.22,
+          "move_seconds": 9.0
+        },
+        {
+          "asset": "ani_cat",
+          "x": 0.93,
+          "y": 0.93,
+          "height": 0.125,
+          "action": "walk",
+          "facing": "left",
+          "end_x": 0.82,
+          "move_seconds": 9.0
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "mohan",
+          "text": "बेटी, मैं कुएँ से पानी लेने जा रहा हूँ।",
+          "start": 0.3,
+          "end": 4.7
+        },
+        {
+          "speaker": "seema",
+          "text": "पिताजी, मैं भी आपकी मदद करूँगी।",
+          "start": 5.1,
+          "end": 9.5
+        }
+      ]
+    },
+    {
+      "background": "bg_farm_field",
+      "duration": 10,
+      "actors": [
+        {
+          "asset": "char_kid_boy",
+          "x": 0.16,
+          "y": 0.87,
+          "height": 0.42,
+          "action": "idle",
+          "facing": "right",
+          "held_props": [
+            {
+              "asset": "prop_bucket_well",
+              "hand": "left",
+              "height": 0.28
+            }
+          ],
+          "id": "rohan",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": {
+                "line": 1,
+                "edge": "start"
+              },
+              "action": "talk"
+            },
+            {
+              "at": {
+                "line": 1,
+                "edge": "end"
+              },
+              "action": "walk",
+              "end_x": 0.31
+            }
+          ]
+        },
+        {
+          "asset": "ani_goat",
+          "x": 0.49,
+          "y": 0.86,
+          "height": 0.27,
+          "action": "walk",
+          "facing": "right",
+          "end_x": 0.6,
+          "move_seconds": 9
+        },
+        {
+          "asset": "ani_sheep",
+          "x": 0.89,
+          "y": 0.91,
+          "height": 0.23,
+          "action": "walk",
+          "facing": "left",
+          "end_x": 0.76,
+          "move_seconds": 9
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "rohan",
+          "text": "देखो, बकरी और भेड़ भी खेत की ओर जा रही हैं।",
+          "start": 0.3,
+          "end": 4.7
+        },
+        {
+          "start": 5.1,
+          "end": 9.8,
+          "text": "रोहन खुशी से बाल्टी लेकर खेत की पगडंडी पर आगे बढ़ा।"
+        }
+      ]
+    },
+    {
+      "background": "well",
+      "duration": 10,
+      "actors": [
+        {
+          "asset": "char_grandmother",
+          "x": 0.22,
+          "y": 0.91,
+          "height": 0.53,
+          "action": "idle",
+          "facing": "right",
+          "held_props": [
+            {
+              "asset": "prop_bucket_well",
+              "hand": "left",
+              "height": 0.28
+            }
+          ],
+          "id": "dadi"
+        },
+        {
+          "asset": "char_teacher_female",
+          "x": 0.47,
+          "y": 0.91,
+          "height": 0.54,
+          "action": "idle",
+          "facing": "left",
+          "id": "teacher"
+        },
+        {
+          "asset": "ani_buffalo",
+          "x": 0.7,
+          "y": 0.75,
+          "height": 0.19,
+          "action": "walk",
+          "facing": "left",
+          "end_x": 0.63,
+          "move_seconds": 9.0
+        },
+        {
+          "asset": "ani_donkey",
+          "x": 0.92,
+          "y": 0.89,
+          "height": 0.27,
+          "action": "walk",
+          "facing": "left",
+          "end_x": 0.81,
+          "move_seconds": 9.0
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "dadi",
+          "text": "बेटी, पानी की हर बूँद अनमोल है।",
+          "start": 0.3,
+          "end": 4.7
+        },
+        {
+          "speaker": "teacher",
+          "text": "हाँ दादी, हमें पानी बचाना चाहिए।",
+          "start": 5.1,
+          "end": 9.5
+        }
+      ]
+    }
+  ]
+}

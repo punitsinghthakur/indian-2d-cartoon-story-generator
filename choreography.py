@@ -3,9 +3,10 @@ import math
 from animation import actor_motion, frame_actor, smooth, HUMANS
 from pacing import active_voice, is_speaking
 from rigging import rig_sprite, animal_sprite
-from village_rig import village_sprite,PROFILES
+from village_rig import village_sprite,PROFILES,grip_socket
+from animal_rig import animal_sprite as domestic_sprite
 
-ACTIONS={"idle","walk","fly","gesture","talk","nod","bend","pet"}
+ACTIONS={"idle","walk","fly","gesture","talk","nod","bend","pet","hold"}
 EXPRESSIONS={"neutral","happy","concerned"}
 
 def cue_time(cue,scene):
@@ -67,7 +68,7 @@ def directed_actor(actor,t,scene,height,width):
     return sprite,ax,sprite.height-pad,x,bob,act,max(10,(sprite.width-2*pad)*.30)
 
 
-def directed_village_actor(actor,t,scene,height,width):
+def village_parameters(actor,t,scene,height,width):
     """Reuse story/speech cues with measured village profiles, not legacy IDs."""
     x,act,elapsed,amount,mouth,distance,expression=beat_pose(actor,t,scene)
     name=actor['asset'];ident=actor.get('id',name);facing=actor.get('facing','right')
@@ -79,5 +80,22 @@ def directed_village_actor(actor,t,scene,height,width):
         stride=max(8,height*.12);phase=(distance*width/stride)%1
     else:phase=(elapsed*(.75 if act in ('talk','gesture','nod') else .48)+offset)%1
     blink=max(0,1-abs(((t+offset*3)%4.1)-.1)/.1)
-    sprite,ax,ay=village_sprite(name,height,facing,act,round(phase*36)%36,round(amount*12),round(mouth*6),round(blink*4),expression)
+    held=tuple(sorted(p['hand'] for p in actor.get('held_props',[])))
+    return x,act,(name,height,facing,act,round(phase*36)%36,round(amount*12),round(mouth*6),round(blink*4),expression,held)
+
+def directed_village_actor(actor,t,scene,height,width):
+    x,act,params=village_parameters(actor,t,scene,height,width)
+    sprite,ax,ay=village_sprite(*params)
     return sprite,ax,ay,x,0,act,max(10,height*.15)
+
+def village_sockets(actor,t,scene,height,width):
+    _,_,p=village_parameters(actor,t,scene,height,width)
+    return {side:grip_socket(*p[:6],side,p[-1]) for side in p[-1]}
+
+def directed_domestic_actor(actor,t,scene,height,width):
+    x,act,elapsed,amount,mouth,distance,expression=beat_pose(actor,t,scene)
+    name=actor['asset'];facing=actor.get('facing','right')
+    phase=(distance*width/max(8,height*.16))%1 if act=='walk' else (elapsed*.4+sum(map(ord,actor.get('id',name)))%17/17)%1
+    sprite,ax,ay=domestic_sprite(name,height,facing,act,round(phase*36)%36,round(amount*12))
+    return sprite,ax,ay,x,0,act,max(10,sprite.width*.24)
+

@@ -38,6 +38,8 @@ on:
       - 'rig_qa.py'
       - 'village_rig.py'
       - 'village_rig_qa.py'
+      - 'animal_rig.py'
+      - 'animal_rig_qa.py'
       - 'choreography.py'
       - 'reuse_preview.py'
       - 'voice.py'
@@ -83,7 +85,7 @@ jobs:
         run: pip install -r requirements.txt
       - name: Asset registry preflight
         env:
-          STORY: ${{ inputs.story || 'village-family-dialogue.json' }}
+          STORY: ${{ inputs.story || 'village-water-dialogue.json' }}
         run: |
           [[ "$STORY" == *.json && "$STORY" != */* && "$STORY" != *..* ]] || exit 1
           python asset_registry.py stats --report output/asset-catalog-status.json
@@ -94,6 +96,8 @@ jobs:
         run: python rig_qa.py --report output/rig-qa.json
       - name: Village character rig quality gate
         run: python village_rig_qa.py --report output/village-rig-qa.json
+      - name: Domestic animal rig quality gate
+        run: python animal_rig_qa.py --report output/animal-rig-qa.json
       - name: Install Indic-TTS CPU dependencies
         if: env.PREFLIGHT_ONLY != 'true' && env.VOICE == 'indictts' && env.SILENT != 'true'
         run: |
@@ -111,7 +115,7 @@ jobs:
       - name: Render
         if: env.PREFLIGHT_ONLY != 'true'
         env:
-          STORY: ${{ inputs.story || 'village-family-dialogue.json' }}
+          STORY: ${{ inputs.story || 'village-water-dialogue.json' }}
         run: |
           [[ "$STORY" == *.json && "$STORY" != */* && "$STORY" != *..* ]] || exit 1
           args=()

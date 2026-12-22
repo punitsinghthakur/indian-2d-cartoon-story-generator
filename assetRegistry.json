@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "project_version": "0.4.8",
+  "project_version": "0.4.9",
   "source": "Master Cartoon & Horror Asset Registry (Mega Expanded), plus project extensions",
   "style": "Original Indian 2D story cartoon, painterly colorful backgrounds, clean outlined flat characters, no 3D, no existing copyrighted characters or art.",
   "assets": [
@@ -70,9 +70,13 @@
       "group": "rural",
       "description": "खलिहान, भूसे का ढेर, अनाज की बोरियाँ",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "background",
-      "file": "backgrounds/rural/bg_farm_harvest_barn.jpg"
+      "file": "backgrounds/rural/bg_farm_harvest_barn.jpg",
+      "art_sha256": "2597d50d4e21cc3501e1bf47b39029e25ed8f821cb4c3b2620bd2d2a6b2b97c6",
+      "art_batch": "v0.4.9-rural-living-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "f59ee1cc4a054fe97c69c0449afe67c83dd06544c2bbfa2ee6c3af17edced6ad"
     },
     {
       "id": "bg_hut_interior",
@@ -104,9 +108,13 @@
       "group": "rural",
       "description": "चौपाल, पेड़ के नीचे चबूतरा",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "background",
-      "file": "backgrounds/rural/bg_panchayat.jpg"
+      "file": "backgrounds/rural/bg_panchayat.jpg",
+      "art_sha256": "fe948b91ab23b416cecdd3ccc38da0431fb009f17b9807fed173b97363937884",
+      "art_batch": "v0.4.9-rural-living-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "f59ee1cc4a054fe97c69c0449afe67c83dd06544c2bbfa2ee6c3af17edced6ad"
     },
     {
       "id": "bg_village_pond_ghat",
@@ -137,9 +145,13 @@
       "group": "rural",
       "description": "गाँव का छोटा प्राथमिक स्कूल (बाहरी दृश्य)",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "background",
-      "file": "backgrounds/rural/bg_village_school_ext.jpg"
+      "file": "backgrounds/rural/bg_village_school_ext.jpg",
+      "art_sha256": "7301ca19513ff0f74ece2bd951d4406a02100dbc31a78350d9bb4e4d2e08138c",
+      "art_batch": "v0.4.9-rural-living-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "f59ee1cc4a054fe97c69c0449afe67c83dd06544c2bbfa2ee6c3af17edced6ad"
     },
     {
       "id": "bg_potter_area",
@@ -4663,9 +4675,11 @@
       "group": "atmosphere",
       "description": "fire",
       "source": "gemini",
-      "status": "planned",
-      "renderer": "unsupported",
-      "file": "vfx/atmosphere/vfx_fire.png"
+      "status": "approved",
+      "renderer": "procedural_effect",
+      "file": null,
+      "art_origin": "original deterministic Python/Pillow visual effect",
+      "art_batch": "v0.4.9-living-effects"
     },
     {
       "id": "vfx_smoke_dust",
@@ -4673,9 +4687,11 @@
       "group": "atmosphere",
       "description": "smoke dust",
       "source": "gemini",
-      "status": "planned",
-      "renderer": "unsupported",
-      "file": "vfx/atmosphere/vfx_smoke_dust.png"
+      "status": "approved",
+      "renderer": "procedural_effect",
+      "file": null,
+      "art_origin": "original deterministic Python/Pillow visual effect",
+      "art_batch": "v0.4.9-living-effects"
     },
     {
       "id": "vfx_magic_sparkles",
@@ -4683,9 +4699,11 @@
       "group": "atmosphere",
       "description": "magic sparkles",
       "source": "gemini",
-      "status": "planned",
-      "renderer": "unsupported",
-      "file": "vfx/atmosphere/vfx_magic_sparkles.png"
+      "status": "approved",
+      "renderer": "procedural_effect",
+      "file": null,
+      "art_origin": "original deterministic Python/Pillow visual effect",
+      "art_batch": "v0.4.9-living-effects"
     },
     {
       "id": "vfx_sunrays",
@@ -4693,9 +4711,11 @@
       "group": "atmosphere",
       "description": "sunrays",
       "source": "gemini",
-      "status": "planned",
-      "renderer": "unsupported",
-      "file": "vfx/atmosphere/vfx_sunrays.png"
+      "status": "approved",
+      "renderer": "procedural_effect",
+      "file": null,
+      "art_origin": "original deterministic Python/Pillow visual effect",
+      "art_batch": "v0.4.9-living-effects"
     },
     {
       "id": "vfx_confetti_celebration",
@@ -4703,9 +4723,11 @@
       "group": "atmosphere",
       "description": "confetti celebration",
       "source": "gemini",
-      "status": "planned",
-      "renderer": "unsupported",
-      "file": "vfx/atmosphere/vfx_confetti_celebration.png"
+      "status": "approved",
+      "renderer": "procedural_effect",
+      "file": null,
+      "art_origin": "original deterministic Python/Pillow visual effect",
+      "art_batch": "v0.4.9-living-effects"
     },
     {
       "id": "vfx_water_splash",
@@ -4713,9 +4735,11 @@
       "group": "atmosphere",
       "description": "water splash",
       "source": "gemini",
-      "status": "planned",
-      "renderer": "unsupported",
-      "file": "vfx/atmosphere/vfx_water_splash.png"
+      "status": "approved",
+      "renderer": "procedural_effect",
+      "file": null,
+      "art_origin": "original deterministic Python/Pillow visual effect",
+      "art_batch": "v0.4.9-living-effects"
     },
     {
       "id": "vfx_falling_leaves",
@@ -4723,9 +4747,11 @@
       "group": "atmosphere",
       "description": "falling leaves",
       "source": "gemini",
-      "status": "planned",
-      "renderer": "unsupported",
-      "file": "vfx/atmosphere/vfx_falling_leaves.png"
+      "status": "approved",
+      "renderer": "procedural_effect",
+      "file": null,
+      "art_origin": "original deterministic Python/Pillow visual effect",
+      "art_batch": "v0.4.9-living-effects"
     },
     {
       "id": "vfx_heavy_fog_scroll",
@@ -4753,9 +4779,11 @@
       "group": "atmosphere",
       "description": "flickering light",
       "source": "gemini",
-      "status": "planned",
-      "renderer": "unsupported",
-      "file": "vfx/atmosphere/vfx_flickering_light.png"
+      "status": "approved",
+      "renderer": "procedural_effect",
+      "file": null,
+      "art_origin": "original deterministic Python/Pillow visual effect",
+      "art_batch": "v0.4.9-living-effects"
     },
     {
       "id": "vfx_vignette_dark",
@@ -4773,9 +4801,11 @@
       "group": "atmosphere",
       "description": "glitch distortion",
       "source": "gemini",
-      "status": "planned",
-      "renderer": "unsupported",
-      "file": "vfx/atmosphere/vfx_glitch_distortion.png"
+      "status": "approved",
+      "renderer": "procedural_effect",
+      "file": null,
+      "art_origin": "original deterministic Python/Pillow visual effect",
+      "art_batch": "v0.4.9-living-effects"
     },
     {
       "id": "vfx_floating_embers",
@@ -4783,9 +4813,11 @@
       "group": "atmosphere",
       "description": "floating embers",
       "source": "gemini",
-      "status": "planned",
-      "renderer": "unsupported",
-      "file": "vfx/atmosphere/vfx_floating_embers.png"
+      "status": "approved",
+      "renderer": "procedural_effect",
+      "file": null,
+      "art_origin": "original deterministic Python/Pillow visual effect",
+      "art_batch": "v0.4.9-living-effects"
     },
     {
       "id": "vfx_ghost_aura_mist",
@@ -4793,9 +4825,11 @@
       "group": "atmosphere",
       "description": "ghost aura mist",
       "source": "gemini",
-      "status": "planned",
-      "renderer": "unsupported",
-      "file": "vfx/atmosphere/vfx_ghost_aura_mist.png"
+      "status": "approved",
+      "renderer": "procedural_effect",
+      "file": null,
+      "art_origin": "original deterministic Python/Pillow visual effect",
+      "art_batch": "v0.4.9-living-effects"
     },
     {
       "id": "vfx_spider_webs_corner",
@@ -4803,9 +4837,11 @@
       "group": "atmosphere",
       "description": "spider webs corner",
       "source": "gemini",
-      "status": "planned",
-      "renderer": "unsupported",
-      "file": "vfx/atmosphere/vfx_spider_webs_corner.png"
+      "status": "approved",
+      "renderer": "procedural_effect",
+      "file": null,
+      "art_origin": "original deterministic Python/Pillow visual effect",
+      "art_batch": "v0.4.9-living-effects"
     },
     {
       "id": "vfx_screen_shake",
@@ -4813,9 +4849,11 @@
       "group": "atmosphere",
       "description": "screen shake",
       "source": "gemini",
-      "status": "planned",
-      "renderer": "unsupported",
-      "file": "vfx/atmosphere/vfx_screen_shake.png"
+      "status": "approved",
+      "renderer": "procedural_effect",
+      "file": null,
+      "art_origin": "original deterministic Python/Pillow visual effect",
+      "art_batch": "v0.4.9-living-effects"
     },
     {
       "id": "ui_channel_logo",
@@ -5146,9 +5184,13 @@
       "group": "rural",
       "description": "ग्रामीण रसोई, चूल्हा और बर्तन",
       "source": "extension",
-      "status": "planned",
+      "status": "approved",
       "renderer": "background",
-      "file": "backgrounds/rural/bg_village_kitchen.jpg"
+      "file": "backgrounds/rural/bg_village_kitchen.jpg",
+      "art_sha256": "fe41a23ef2f3094f33fec93f8be298fb785e723d00c8da3430edbb9b567bfaa1",
+      "art_batch": "v0.4.9-rural-living-01",
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "source_sheet_sha256": "f59ee1cc4a054fe97c69c0449afe67c83dd06544c2bbfa2ee6c3af17edced6ad"
     },
     {
       "id": "bg_village_bedroom",

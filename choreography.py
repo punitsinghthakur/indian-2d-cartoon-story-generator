@@ -8,6 +8,7 @@ from animal_rig import animal_sprite as domestic_sprite
 from rabbit_rig import pose_source as rabbit_pose,hop_height,SIZE as RABBIT_SIZE
 from rigging import PAD
 from PIL import Image,ImageOps
+from natural_performance import natural_pose
 
 ACTIONS={"idle","walk","fly","gesture","talk","nod","bend","pet","hold","pick","give","sit","jump"}
 EXPRESSIONS={"neutral","happy","concerned"}
@@ -79,6 +80,7 @@ def village_parameters(actor,t,scene,height,width):
     # actor_motion only auto-talks for legacy IDs; route village speakers here.
     if act=='idle' and is_speaking(scene,ident,t):act='talk';amount=.65
     if act=='talk' and amount==0:amount=.65
+    act,elapsed,amount=natural_pose(actor,scene,t,act,elapsed,amount,mouth)
     offset=(sum((i+1)*ord(c) for i,c in enumerate(ident))%29)/29
     if act=='walk':
         stride=max(8,height*.12);phase=(distance*width/stride)%1

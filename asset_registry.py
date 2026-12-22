@@ -14,6 +14,7 @@ from pathlib import Path
 import re
 import sys
 from PIL import Image
+from living_effects import LIVING_EFFECTS,DISTORTIONS
 
 ROOT=Path(__file__).resolve().parent
 DEFAULT_MANIFEST=ROOT/"assetRegistry.json"
@@ -32,7 +33,7 @@ FIXED_DEVOTIONAL_ICONS={"char_lord_jagannath","char_lord_balabhadra","char_godde
 # traditional attributes (held conch/chakra, bow, trident, tilak, etc.).
 DEVOTIONAL_ORIENTATION_LOCKED=FIXED_DEVOTIONAL_ICONS|{"char_lord_ram","char_goddess_sita","char_lord_krishna","char_lord_hanuman","char_lord_shiva","char_lord_ganesha","char_lord_vishnu","char_goddess_lakshmi","char_goddess_parvati"}
 LEGACY_ACTORS={"farmer","woman","elder","calf","cow","pigeon"}
-PROCEDURAL_EFFECTS={"vfx_rain","vfx_snow","vfx_heavy_fog_scroll","vfx_lightning_flash","vfx_vignette_dark"}
+PROCEDURAL_EFFECTS={"vfx_rain","vfx_snow","vfx_heavy_fog_scroll","vfx_lightning_flash","vfx_vignette_dark"}|LIVING_EFFECTS
 TIME_OF_DAY={"day","evening","night"}
 WEATHER={"clear","rain","fog","snow"}
 THEMES={"normal","magical","horror"}
@@ -333,6 +334,10 @@ class AssetRegistry:
                 where=f"{loc}.actors[{j}]"
                 if not isinstance(a,dict):issue("invalid_schema",where,"Actor must be an object");continue
                 ent=need(a.get("asset"),ACTOR_TYPES,where,a.get("action","idle"),a.get("expression","neutral"))
+                if "performance" in a:
+                    from village_rig import CONTINUOUS_HUMANS
+                    if a["performance"]!="natural" or not ent or ent["id"] not in CONTINUOUS_HUMANS or ent["renderer"]!="village_rig" or a.get("held_props"):
+                        issue("invalid_performance",where,"natural performance is limited to registered continuous-mesh people without held props")
                 if ent and ent["id"] in DEVOTIONAL_ORIENTATION_LOCKED and a.get("facing","right")!="right":
                     issue("invalid_placement",where,"Devotional art has a locked original orientation; use the registered view",ent["id"])
                 if ent and ent["renderer"] in {"static","domestic_rig","wild_rig"}:
@@ -388,8 +393,21 @@ class AssetRegistry:
                     if field in {"props","overlays"}:
                         if not isinstance(item,dict) or not all(finite_number(item.get(k),0,1) for k in ("x","y","height")) or item.get("height",0)<=0 or item.get("layer","behind") not in {"behind","front"}:
                             issue("invalid_placement",where,"x, y, height (0..1) required; layer behind/front")
-                    elif field=="effects" and isinstance(item,dict) and not finite_number(item.get("intensity",.6),0,1):
-                        issue("invalid_effect",where,"intensity must be 0..1")
+                    elif field=="effects" and isinstance(item,dict):
+                        if set(item)-{"asset","intensity","region","window","layer"}:issue("invalid_effect",where,"Unknown effect fields")
+                        if not finite_number(item.get("intensity",.6),0,1):issue("invalid_effect",where,"intensity must be 0..1")
+                        layer=item.get("layer","front")
+                        if layer not in ("behind","front"):issue("invalid_effect",where,"layer must be behind or front")
+                        if "region" in item:
+                            r=item["region"]
+                            if not isinstance(r,list) or len(r)!=4 or not all(finite_number(x,0,1) for x in r) or r[2]<=0 or r[3]<=0 or r[0]+r[2]>1+1e-9 or r[1]+r[3]>1+1e-9:
+                                issue("invalid_effect",where,"region must be [x,y,width,height] inside the canvas")
+                        if "window" in item:
+                            w=item["window"]
+                            if not isinstance(w,list) or len(w)!=2 or not all(finite_number(x,0,1) for x in w) or w[0]>=w[1]:
+                                issue("invalid_effect",where,"window must be increasing scene fractions in 0..1")
+                        if ent and ent["id"] in DISTORTIONS and ("region" in item or layer!="front"):
+                            issue("invalid_effect",where,"camera distortions only support full-frame front placement")
         return {"ready_to_render":not errors,"requirements":list(required.values()),"errors":errors,
                 "engineering_tasks":engineering,"summary":{"unique_assets":len(required),"errors":len(errors),
                 "ready_assets":sum(x["status"]=="ready" for x in required.values())}}

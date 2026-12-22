@@ -1,0 +1,566 @@
+{
+  "title": "Living environments and localized effects",
+  "version": "0.4.9",
+  "scenes": [
+    {
+      "background": "bg_panchayat",
+      "duration": 4.6,
+      "camera": {
+        "zoom": 1.025,
+        "pan": 0.005
+      },
+      "actors": [
+        {
+          "asset": "char_teacher_male",
+          "x": 0.3,
+          "y": 0.89,
+          "height": 0.48,
+          "facing": "right",
+          "performance": "natural",
+          "beats": [
+            {
+              "at": 0,
+              "action": "walk",
+              "end_x": 0.4
+            },
+            {
+              "at": 0.54,
+              "action": "gesture"
+            },
+            {
+              "at": 0.82,
+              "action": "nod"
+            }
+          ]
+        },
+        {
+          "asset": "char_school_boy",
+          "x": 0.72,
+          "y": 0.89,
+          "height": 0.34,
+          "facing": "left",
+          "performance": "natural",
+          "beats": [
+            {
+              "at": 0,
+              "action": "walk",
+              "end_x": 0.62
+            },
+            {
+              "at": 0.54,
+              "action": "gesture"
+            },
+            {
+              "at": 0.82,
+              "action": "nod"
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_sunrays",
+          "intensity": 0.65,
+          "layer": "behind",
+          "region": [
+            0.02,
+            0,
+            0.62,
+            0.69
+          ]
+        },
+        {
+          "asset": "vfx_falling_leaves",
+          "intensity": 0.75,
+          "layer": "behind",
+          "region": [
+            0.05,
+            0.02,
+            0.87,
+            0.91
+          ]
+        }
+      ],
+      "props": [],
+      "speech": []
+    },
+    {
+      "background": "bg_farm_harvest_barn",
+      "duration": 4.6,
+      "camera": {
+        "zoom": 1.025,
+        "pan": 0.005
+      },
+      "actors": [
+        {
+          "asset": "char_farmer_male",
+          "x": 0.22,
+          "y": 0.89,
+          "height": 0.48,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "walk",
+              "end_x": 0.36
+            },
+            {
+              "at": 0.54,
+              "action": "gesture"
+            },
+            {
+              "at": 0.82,
+              "action": "nod"
+            }
+          ]
+        },
+        {
+          "asset": "char_shopkeeper",
+          "x": 0.68,
+          "y": 0.89,
+          "height": 0.47,
+          "facing": "left",
+          "performance": "natural",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": 0.27,
+              "action": "gesture"
+            },
+            {
+              "at": 0.7,
+              "action": "nod"
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_smoke_dust",
+          "intensity": 0.52,
+          "layer": "behind",
+          "region": [
+            0.15,
+            0.5,
+            0.65,
+            0.43
+          ]
+        }
+      ],
+      "props": [],
+      "speech": []
+    },
+    {
+      "background": "bg_village_school_ext",
+      "duration": 4.6,
+      "camera": {
+        "zoom": 1.025,
+        "pan": 0.005
+      },
+      "actors": [
+        {
+          "asset": "char_school_girl",
+          "x": 0.24,
+          "y": 0.89,
+          "height": 0.35,
+          "facing": "right",
+          "expression": "happy",
+          "performance": "natural",
+          "beats": [
+            {
+              "at": 0,
+              "action": "walk",
+              "end_x": 0.37
+            },
+            {
+              "at": 0.54,
+              "action": "gesture"
+            },
+            {
+              "at": 0.82,
+              "action": "nod"
+            }
+          ]
+        },
+        {
+          "asset": "char_school_boy",
+          "x": 0.75,
+          "y": 0.89,
+          "height": 0.35,
+          "facing": "left",
+          "expression": "happy",
+          "performance": "natural",
+          "beats": [
+            {
+              "at": 0,
+              "action": "walk",
+              "end_x": 0.63
+            },
+            {
+              "at": 0.54,
+              "action": "gesture"
+            },
+            {
+              "at": 0.82,
+              "action": "nod"
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_confetti_celebration",
+          "intensity": 0.69,
+          "layer": "front",
+          "region": [
+            0.2,
+            0.04,
+            0.6,
+            0.61
+          ],
+          "window": [
+            0.1,
+            0.95
+          ]
+        }
+      ],
+      "props": [],
+      "speech": []
+    },
+    {
+      "background": "bg_village_kitchen",
+      "duration": 4.6,
+      "camera": {
+        "zoom": 1.025,
+        "pan": 0.005
+      },
+      "actors": [
+        {
+          "asset": "char_mother_village",
+          "x": 0.71,
+          "y": 0.89,
+          "height": 0.5,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": 0.27,
+              "action": "gesture"
+            },
+            {
+              "at": 0.7,
+              "action": "nod"
+            }
+          ]
+        },
+        {
+          "asset": "char_kid_girl",
+          "x": 0.48,
+          "y": 0.89,
+          "height": 0.33,
+          "facing": "left",
+          "expression": "happy",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": 0.27,
+              "action": "gesture"
+            },
+            {
+              "at": 0.7,
+              "action": "nod"
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_fire",
+          "intensity": 0.9,
+          "layer": "behind",
+          "region": [
+            0.12,
+            0.535,
+            0.105,
+            0.145
+          ]
+        },
+        {
+          "asset": "vfx_smoke_dust",
+          "intensity": 0.48,
+          "layer": "behind",
+          "region": [
+            0.07,
+            0.27,
+            0.23,
+            0.3
+          ]
+        },
+        {
+          "asset": "vfx_flickering_light",
+          "intensity": 0.63,
+          "layer": "behind",
+          "region": [
+            0,
+            0.36,
+            0.41,
+            0.41
+          ]
+        },
+        {
+          "asset": "vfx_floating_embers",
+          "intensity": 0.65,
+          "region": [
+            0.12,
+            0.37,
+            0.105,
+            0.28
+          ],
+          "layer": "behind",
+          "window": [
+            0.15,
+            0.85
+          ]
+        }
+      ],
+      "props": [],
+      "speech": [],
+      "atmosphere": {
+        "timeOfDay": "evening"
+      }
+    },
+    {
+      "background": "bg_river_bank",
+      "duration": 4.6,
+      "camera": {
+        "zoom": 1.025,
+        "pan": 0.005
+      },
+      "actors": [
+        {
+          "asset": "char_school_boy",
+          "x": 0.21,
+          "y": 0.89,
+          "height": 0.35,
+          "facing": "right",
+          "performance": "natural",
+          "beats": [
+            {
+              "at": 0,
+              "action": "walk",
+              "end_x": 0.31
+            },
+            {
+              "at": 0.54,
+              "action": "gesture"
+            },
+            {
+              "at": 0.82,
+              "action": "nod"
+            }
+          ]
+        },
+        {
+          "asset": "char_school_girl",
+          "x": 0.73,
+          "y": 0.89,
+          "height": 0.35,
+          "facing": "left",
+          "performance": "natural",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": 0.27,
+              "action": "gesture"
+            },
+            {
+              "at": 0.7,
+              "action": "nod"
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_water_splash",
+          "intensity": 0.85,
+          "layer": "behind",
+          "region": [
+            0.41,
+            0.41,
+            0.23,
+            0.17
+          ]
+        },
+        {
+          "asset": "vfx_sunrays",
+          "intensity": 0.32,
+          "layer": "behind",
+          "region": [
+            0.04,
+            0,
+            0.66,
+            0.56
+          ]
+        }
+      ],
+      "props": [],
+      "speech": []
+    },
+    {
+      "background": "bg_temple_garbhagriha",
+      "duration": 4.6,
+      "camera": {
+        "zoom": 1.025,
+        "pan": 0.005
+      },
+      "actors": [
+        {
+          "asset": "char_pandit_pujari",
+          "x": 0.68,
+          "y": 0.89,
+          "height": 0.46,
+          "facing": "left",
+          "performance": "natural",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": 0.27,
+              "action": "gesture"
+            },
+            {
+              "at": 0.7,
+              "action": "nod"
+            }
+          ]
+        },
+        {
+          "asset": "char_school_girl",
+          "x": 0.24,
+          "y": 0.89,
+          "height": 0.34,
+          "facing": "right",
+          "performance": "natural",
+          "beats": [
+            {
+              "at": 0,
+              "action": "walk",
+              "end_x": 0.35
+            },
+            {
+              "at": 0.54,
+              "action": "gesture"
+            },
+            {
+              "at": 0.82,
+              "action": "nod"
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_magic_sparkles",
+          "intensity": 0.73,
+          "layer": "behind",
+          "region": [
+            0.33,
+            0.13,
+            0.34,
+            0.5
+          ]
+        },
+        {
+          "asset": "vfx_flickering_light",
+          "intensity": 0.59,
+          "layer": "behind",
+          "region": [
+            0.09,
+            0.4,
+            0.38,
+            0.48
+          ]
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_clay_diya",
+          "x": 0.48,
+          "y": 0.91,
+          "height": 0.14,
+          "layer": "front"
+        }
+      ],
+      "speech": [],
+      "atmosphere": {
+        "theme": "magical"
+      }
+    },
+    {
+      "background": "bg_forest_clearing",
+      "duration": 4.6,
+      "camera": {
+        "zoom": 1.025,
+        "pan": 0.005
+      },
+      "actors": [],
+      "effects": [
+        {
+          "asset": "vfx_ghost_aura_mist",
+          "intensity": 0.88,
+          "layer": "behind",
+          "region": [
+            0.15,
+            0.17,
+            0.75,
+            0.75
+          ]
+        },
+        {
+          "asset": "vfx_spider_webs_corner",
+          "intensity": 0.8,
+          "layer": "front"
+        },
+        {
+          "asset": "vfx_glitch_distortion",
+          "intensity": 0.5,
+          "layer": "front",
+          "window": [
+            0.27,
+            0.47
+          ]
+        },
+        {
+          "asset": "vfx_screen_shake",
+          "intensity": 0.66,
+          "layer": "front",
+          "window": [
+            0.58,
+            0.79
+          ]
+        }
+      ],
+      "props": [],
+      "speech": [],
+      "atmosphere": {
+        "timeOfDay": "night",
+        "theme": "horror"
+      }
+    }
+  ]
+}

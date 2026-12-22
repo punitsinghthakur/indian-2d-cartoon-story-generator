@@ -4,6 +4,7 @@ from functools import lru_cache
 import numpy as np
 from PIL import Image,ImageDraw,ImageFilter
 from asset_registry import PROCEDURAL_EFFECTS
+from living_effects import LIVING_EFFECTS,living_effect
 
 WEATHER_EFFECTS={"rain":"vfx_rain","fog":"vfx_heavy_fog_scroll","snow":"vfx_snow"}
 
@@ -40,6 +41,7 @@ def apply_effect(canvas,name,t,intensity=.6):
     if name not in PROCEDURAL_EFFECTS:raise ValueError(f"Unsupported procedural effect {name}")
     w,h=canvas.size;strength=max(0,min(1,float(intensity)))
     if strength==0:return canvas
+    if name in LIVING_EFFECTS:return living_effect(canvas,name,t,strength)
     overlay=Image.new("RGBA",(w,h));d=ImageDraw.Draw(overlay)
     if name=="vfx_rain":
         n=round(95+190*strength)
@@ -63,16 +65,48 @@ def apply_effect(canvas,name,t,intensity=.6):
         overlay=Image.new("RGBA",(w,h),(0,0,0,0));overlay.putalpha(vignette((w,h)).point(lambda v:round(v*strength)))
     return Image.alpha_composite(canvas,overlay)
 
+def effect_strength(item,t,duration):
+    strength=item.get("intensity",.6)
+    if "window" not in item:return strength
+    start,end=item["window"];p=t/max(.001,duration)
+    if p<=start or p>=end:return 0.
+    # Smooth small entry/exit ramps, no frame discontinuities.
+    ramp=min(.055,(end-start)*.22)
+    q=min(1.,(p-start)/ramp,(end-p)/ramp)
+    return strength*q*q*(3-2*q)
+
+def apply_item(canvas,item,scene,t,reg):
+    name=reg.entry(item["asset"])["id"];strength=effect_strength(item,t,scene["duration"])
+    if strength<=0:return canvas
+    if "region" not in item:return apply_effect(canvas,name,t,strength)
+    x,y,rw,rh=item["region"];w,h=canvas.size
+    l,top=round(x*w),round(y*h);right,bottom=round((x+rw)*w),round((y+rh)*h)
+    if right<=l or bottom<=top:return canvas
+    bounds=(l,top,right,bottom)
+    crop=canvas.crop(bounds);result=apply_effect(crop,name,t,strength)
+    out=canvas.copy();out.paste(result,(l,top));return out
+
+def effect_items(scene,reg):
+    settings=scene.get("atmosphere",{});explicit=scene.get("effects",[])
+    rows=[{"asset":item} if isinstance(item,str) else item for item in explicit]
+    ids={reg.entry(item["asset"])["id"] for item in rows}
+    implicit={}
+    weather=WEATHER_EFFECTS.get(settings.get("weather","clear"))
+    if weather and weather not in ids:implicit[weather]=.65
+    if settings.get("theme")=="horror" and "vfx_vignette_dark" not in ids:implicit["vfx_vignette_dark"]=.65
+    return [{"asset":n,"intensity":s} for n,s in implicit.items()]+rows
+
+def world_effects(canvas,scene,t,reg):
+    # World-space particles are composited before all people/animals.
+    if not scene.get("effects"):return canvas
+    for item in effect_items(scene,reg):
+        if item.get("layer","front")=="behind":canvas=apply_item(canvas,item,scene,t,reg)
+    return canvas
+
 def scene_atmosphere(canvas,scene,t,reg):
     settings=scene.get("atmosphere",{});explicit=scene.get("effects",[])
     if not settings and not explicit:return canvas
     canvas=grade(canvas,settings)
-    effects={}
-    weather=WEATHER_EFFECTS.get(settings.get("weather","clear"))
-    if weather:effects[weather]=.65
-    if settings.get("theme")=="horror":effects["vfx_vignette_dark"]=.65
-    for item in explicit:
-        name=item if isinstance(item,str) else item["asset"]
-        effects[reg.entry(name)["id"]]=.6 if isinstance(item,str) else item.get("intensity",.6)
-    for name,strength in effects.items():canvas=apply_effect(canvas,name,t,strength)
+    for item in effect_items(scene,reg):
+        if item.get("layer","front")=="front":canvas=apply_item(canvas,item,scene,t,reg)
     return canvas

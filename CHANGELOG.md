@@ -1,4 +1,9 @@
 # Changelog
+## V0.4.9 — Living rural environments and localized effects
+- Four new reviewed, hash-pinned original environment plates: panchayat, harvest yard, village primary school exterior, rural kitchen. No previous raster or voice settings changed.
+- Implement 13 previously planned deterministic visual effects with optional localized regions, behind/front layer order and smoothly timed activation. All 18 atmosphere IDs ready; camera shake/glitch use edge-safe full-frame transforms. No physical fluid simulation.
+- Opt-in natural dialogue emphasis and listener nods use existing continuous profiles, preserve authors' explicit motion and actual audio timing. Add seven-scene visual showcase, original Hindi dialogue sample and independent visual/timing QA gate.
+- Catalog coverage: 108/402; previous stable V0.4.8: `acfc8eac422dcc12ec9f810d7167dd876570fbae`.
 ## V0.4.8 — Royal acting and ritual flame animation
 - Six independently measured, hash-pinned royalty and sage profiles support bounded idle, walk, nod, gesture and audio-amplitude mouth motion using the continuous silhouette mesh; no untested grip, seated or run capabilities. Queen, prince and princess support happy/concerned expressions. Long robes use modest hem sway, not separated foot IK.
 - Clay diya and puja thali upper flames sway within the registered art. The wick, base and lower plate remain unchanged; the three devotional icons remain fixed.

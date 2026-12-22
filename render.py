@@ -10,7 +10,7 @@ from pacing import compact_silences, pace_scene
 from animation import frame_actor
 from choreography import directed_actor, directed_village_actor, directed_domestic_actor, village_sockets, ACTIONS, EXPRESSIONS, cue_time
 from asset_registry import registry, write_json, HAND_PROPS
-from atmosphere import scene_atmosphere
+from atmosphere import scene_atmosphere,world_effects
 from prop_tracks import active_state,actor_with_tracks,track_dimensions,validate_contacts
 
 ROOT = Path(__file__).resolve().parent
@@ -119,6 +119,7 @@ def draw_frame(scene, t, width, height):
         st=active_state(track,t,d)
         if "ground" in st:
             static_place(canvas,{"asset":track["asset"],"height":track["height"],**st["ground"]},width,height,reg,t)
+    canvas=world_effects(canvas,scene,t,reg)
     actors=sorted(scene.get("actors",[]), key=lambda a:a["y"])
     for a in actors:
         a=actor_with_tracks(a,scene,t)

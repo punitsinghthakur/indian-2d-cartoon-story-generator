@@ -1,6 +1,6 @@
 # Indian 2D Cartoon Story Generator
 
-**Development milestone 0.4.8 — royal acting and ritual flame animation. 91 ready asset IDs. Not production-ready V1.0.0.**
+**Development milestone 0.4.9 — living rural environments and localized effects. 108 ready asset IDs. Not production-ready V1.0.0.**
 
 Original painted environments and flat cartoon sprites. CPU/Pillow/FFmpeg, no paid API and no 3D models. Eight environments, nine human characters, nine animals/birds and six prop assets. Farmer has idle, gesture and stride poses. V0.3.0 adds original-art layered 2D pose rigs, independent limbs and two-bone IK, timed character interactions, and an exact-audio reuse mode. The V0.2.0 mesh remains as a fallback for bird and idle animals. This is a partial 2D skeletal/cutout rig; it is not multi-view or phoneme-level lip sync.
 
@@ -298,6 +298,23 @@ python render.py scripts/school-forest-temple-acting-dialogue.json --voice auto 
 
 CI exercises the new dialogue script with the unchanged native Indic-TTS CPU settings and runs the original human, domestic animal and prop quality gates in addition to the new expansion rig gate. Previous V0.4.5 is preserved at `ea8d34592c5e74acc8df2dd147b03d4ad59eb32b`. Total assets remain 59/396; this release makes 12 existing actors animated rather than adding art.
 
+
+## V0.4.9 — Living rural environments and localized effects
+
+- Four reviewed original environment plates: panchayat, harvest yard, rural school exterior and village kitchen. Each is hashed and individually registered.
+- All 18 atmosphere effect IDs now have deterministic CPU implementations. Added fire, smoke/dust, sparkles, sunrays, confetti, water ripples and drops, falling leaves, warm flickering light, mild glitch, rising embers, mist, corner spider webs and edge-safe camera shake. Corner spider webs and vignette are intentionally stationary overlays; this is 2D compositing, not simulated fluid physics.
+- Optional `region` is normalized `[x, y, width, height]`; `layer: "behind"` composites particles in world-space before actors and camera; default `"front"` is screen-space after camera. Optional `window: [start, end]` is a fraction of scene duration including synthesized pacing, with eased fade in/out. Camera distortions are full-frame front only. Existing scripts remain compatible.
+- Opt-in `"performance": "natural"` on the 12 continuous-mesh people uses measured audio amplitude for restrained speech emphasis and short independently staggered listening nods on named dialogue turns. Explicit authored walking/gesture/prop actions retain priority; no motion during narrator-only lines. Existing audio defaults, source profiles and rig limits unchanged.
+
+```json
+{"effects":[{"asset":"vfx_water_splash","intensity":0.8,"region":[0.41,0.41,0.23,0.17],"layer":"behind","window":[0.15,0.85]}]}
+```
+
+```bash
+python living_effects_qa.py --report output/living-effects-qa.json
+python render.py scripts/rural-living-effects-showcase.json --silent --output output/living-preview.mp4
+python render.py scripts/rural-living-dialogue.json --voice auto --output output/rural-living-story.mp4
+```
 
 ## V0.4.8 — Royal acting and ritual flame animation
 

@@ -1,0 +1,382 @@
+{
+  "title": "एक पौधे की सीख",
+  "version": "0.4.9",
+  "scenes": [
+    {
+      "background": "bg_panchayat",
+      "duration": 14.27,
+      "camera": {
+        "zoom": 1.025,
+        "pan": 0.005
+      },
+      "actors": [
+        {
+          "asset": "char_teacher_male",
+          "x": 0.3,
+          "y": 0.89,
+          "height": 0.48,
+          "facing": "right",
+          "performance": "natural",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "asset": "char_school_boy",
+          "x": 0.72,
+          "y": 0.89,
+          "height": 0.34,
+          "facing": "left",
+          "performance": "natural",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_sunrays",
+          "intensity": 0.65,
+          "layer": "behind",
+          "region": [
+            0.02,
+            0,
+            0.62,
+            0.69
+          ]
+        },
+        {
+          "asset": "vfx_falling_leaves",
+          "intensity": 0.75,
+          "layer": "behind",
+          "region": [
+            0.05,
+            0.02,
+            0.87,
+            0.91
+          ]
+        }
+      ],
+      "props": [],
+      "speech": [
+        {
+          "speaker": "char_teacher_male",
+          "start": 0.15,
+          "end": 8.58,
+          "text": "बच्चो, कल गाँव में नए पौधे लगाने का कार्यक्रम है। विद्यालय से हर बच्चा एक पौधा लाएगा।"
+        },
+        {
+          "speaker": "char_school_boy",
+          "start": 8.74,
+          "end": 13.99,
+          "text": "गुरुजी, मैं अपने दोस्त के लिए भी एक पौधा लाऊँगा।"
+        }
+      ]
+    },
+    {
+      "background": "bg_farm_harvest_barn",
+      "duration": 13.81,
+      "camera": {
+        "zoom": 1.025,
+        "pan": 0.005
+      },
+      "actors": [
+        {
+          "asset": "char_farmer_male",
+          "x": 0.22,
+          "y": 0.89,
+          "height": 0.48,
+          "facing": "right",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "asset": "char_shopkeeper",
+          "x": 0.68,
+          "y": 0.89,
+          "height": 0.47,
+          "facing": "left",
+          "performance": "natural",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_smoke_dust",
+          "intensity": 0.52,
+          "layer": "behind",
+          "region": [
+            0.15,
+            0.5,
+            0.65,
+            0.43
+          ]
+        }
+      ],
+      "props": [],
+      "speech": [
+        {
+          "speaker": "char_farmer_male",
+          "start": 0.15,
+          "end": 8.58,
+          "text": "आज की फसल से कुछ बीज बचाकर रखो। आने वाले दिनों में इन्हीं से नई फसल उगेगी।"
+        },
+        {
+          "speaker": "char_shopkeeper",
+          "start": 8.74,
+          "end": 13.53,
+          "text": "बिल्कुल भाई, बचाया हुआ बीज बहुत उपयोगी होता है।"
+        }
+      ]
+    },
+    {
+      "background": "bg_village_school_ext",
+      "duration": 11.53,
+      "camera": {
+        "zoom": 1.025,
+        "pan": 0.005
+      },
+      "actors": [
+        {
+          "asset": "char_school_girl",
+          "x": 0.24,
+          "y": 0.89,
+          "height": 0.35,
+          "facing": "right",
+          "expression": "happy",
+          "performance": "natural",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "asset": "char_school_boy",
+          "x": 0.75,
+          "y": 0.89,
+          "height": 0.35,
+          "facing": "left",
+          "expression": "happy",
+          "performance": "natural",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            }
+          ]
+        }
+      ],
+      "effects": [],
+      "props": [],
+      "speech": [
+        {
+          "speaker": "char_school_girl",
+          "start": 0.15,
+          "end": 7.21,
+          "text": "तुमने अपना पौधा लाकर बहुत अच्छा काम किया। चलो, इसे मैदान में लगाते हैं।"
+        },
+        {
+          "speaker": "char_school_boy",
+          "start": 7.37,
+          "end": 11.25,
+          "text": "हाँ, हम हर दिन इसकी देखभाल करेंगे।"
+        }
+      ]
+    },
+    {
+      "background": "bg_village_kitchen",
+      "duration": 11.54,
+      "camera": {
+        "zoom": 1.025,
+        "pan": 0.005
+      },
+      "actors": [
+        {
+          "asset": "char_mother_village",
+          "x": 0.71,
+          "y": 0.89,
+          "height": 0.5,
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "asset": "char_kid_girl",
+          "x": 0.48,
+          "y": 0.89,
+          "height": 0.33,
+          "facing": "left",
+          "expression": "happy",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_fire",
+          "intensity": 0.9,
+          "layer": "behind",
+          "region": [
+            0.12,
+            0.535,
+            0.105,
+            0.145
+          ]
+        },
+        {
+          "asset": "vfx_smoke_dust",
+          "intensity": 0.48,
+          "layer": "behind",
+          "region": [
+            0.07,
+            0.27,
+            0.23,
+            0.3
+          ]
+        },
+        {
+          "asset": "vfx_flickering_light",
+          "intensity": 0.63,
+          "layer": "behind",
+          "region": [
+            0,
+            0.36,
+            0.41,
+            0.41
+          ]
+        }
+      ],
+      "props": [],
+      "speech": [
+        {
+          "speaker": "char_mother_village",
+          "start": 0.15,
+          "end": 6.76,
+          "text": "बेटी, छोटा सा पौधा भी बड़ा होकर हमें छाया और फल देता है।"
+        },
+        {
+          "speaker": "char_kid_girl",
+          "start": 6.92,
+          "end": 11.26,
+          "text": "माँ, मैं रोज अपने पौधे की देखभाल करूँगी।"
+        }
+      ],
+      "atmosphere": {
+        "timeOfDay": "evening"
+      }
+    },
+    {
+      "background": "bg_temple_garbhagriha",
+      "duration": 11.08,
+      "camera": {
+        "zoom": 1.025,
+        "pan": 0.005
+      },
+      "actors": [
+        {
+          "asset": "char_pandit_pujari",
+          "x": 0.68,
+          "y": 0.89,
+          "height": 0.46,
+          "facing": "left",
+          "performance": "natural",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "asset": "char_school_girl",
+          "x": 0.24,
+          "y": 0.89,
+          "height": 0.34,
+          "facing": "right",
+          "performance": "natural",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_magic_sparkles",
+          "intensity": 0.73,
+          "layer": "behind",
+          "region": [
+            0.33,
+            0.13,
+            0.34,
+            0.5
+          ]
+        },
+        {
+          "asset": "vfx_flickering_light",
+          "intensity": 0.59,
+          "layer": "behind",
+          "region": [
+            0.09,
+            0.4,
+            0.38,
+            0.48
+          ]
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_clay_diya",
+          "x": 0.48,
+          "y": 0.91,
+          "height": 0.14,
+          "layer": "front"
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "char_pandit_pujari",
+          "start": 0.15,
+          "end": 4.94,
+          "text": "बेटी, प्रकृति की सेवा भी बहुत बड़ा पुण्य है।"
+        },
+        {
+          "speaker": "char_school_girl",
+          "start": 5.1,
+          "end": 10.8,
+          "text": "पंडित जी, हम सब मिलकर अपने गाँव को हरा भरा बनाएँगे।"
+        }
+      ],
+      "atmosphere": {
+        "theme": "magical"
+      }
+    }
+  ]
+}

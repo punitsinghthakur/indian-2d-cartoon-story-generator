@@ -1,4 +1,8 @@
 # Changelog
+## V0.4.17 — First real character turnaround
+- Add separate front, true right profile and back painted sources for char_kid_boy; preserve previous art, default actions and rigs. Registered profile art hashes and reusable sheet extraction.
+- Profile has independent two-bone legs, shoes and shoulder arms, same-art hidden limb reconstruction and preserved far/near occlusion. Front/back use projected stance/swing mesh. Automatic path-heading view selection with discrete direction cuts, explicit preflight capability, neutral idle/free walk only.
+- Four-scene bidirectional/depth/turning preview, actual-pixel stance and pose QA, regression tests and CI quality gate. Other five village turnarounds and new-view dialogue/props remain unfinished.
 ## V0.4.16 — Natural village walking
 - Measured source-specific gait for the six village portraits: distance-linked stance, lifted swing, independent knee-region arc (where visible), pelvis weight transfer, and source-matched foot positions. Keep existing shoulder layering, original art, and legacy nonwalk/held motion.
 - Add natural_gait path quality gate, painted footwear tracking, mirrored-pose and distance-clock regressions, paired silent showcase, CI quality gate. The rig is still a single-view mesh, not a full side-view IK skeleton. Prior V0.4.15 remains separate.

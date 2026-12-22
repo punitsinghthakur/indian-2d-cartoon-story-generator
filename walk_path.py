@@ -60,10 +60,17 @@ def state(actor,t,duration,width,height):
     raw=max(0.,min(1.,elapsed/span));progress=_smooth(raw)
     x,y,h=_curve(pts,progress);arc=_arc(pts,width/height)
     v=progress*(len(arc)-1);i=min(len(arc)-2,int(v));dist=arc[i]+(arc[i+1]-arc[i])*(v-i)
+    # Screen-space tangent, independent of easing speed. A stable heading at
+    # stopped endpoints still selects the start/end view deterministically.
+    eps=1/1024
+    a=_curve(pts,max(0.,progress-eps));b=_curve(pts,min(1.,progress+eps))
+    dx,dy=(b[0]-a[0])*(width/height),b[1]-a[1]
+    if abs(dx)+abs(dy)<1e-8:
+        c=_curve(pts,min(1.,progress+eps*4));dx,dy=(c[0]-x)*(width/height),c[1]-y
     active=0<=elapsed<span
     ramp=min(.32,span*.22)
     amount=_smooth(elapsed/ramp)*_smooth((span-elapsed)/ramp) if active else 0.
-    return {'x':x,'y':y,'height':h,'distance_heights':dist,'action':'walk' if active else 'idle','amount':amount,'elapsed':max(0.,elapsed)}
+    return {'x':x,'y':y,'height':h,'distance_heights':dist,'heading':(dx,dy),'action':'walk' if active else 'idle','amount':amount,'elapsed':max(0.,elapsed)}
 
 def cycle_ratio(name):
     """One full cycle is the stance travel / stance fraction."""

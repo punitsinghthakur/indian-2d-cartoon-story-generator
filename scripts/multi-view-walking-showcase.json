@@ -1,0 +1,175 @@
+{
+  "title": "तीन वास्तविक दिशा दृश्य और चलना",
+  "version": "0.4.17",
+  "scenes": [
+    {
+      "background": "bg_village_day",
+      "duration": 5,
+      "actors": [
+        {
+          "asset": "char_kid_boy",
+          "id": "right_profile",
+          "x": 0.13,
+          "y": 0.9,
+          "height": 0.66,
+          "action": "walk",
+          "facing": "right",
+          "character_view": "side",
+          "walk_quality": "multi_view",
+          "walk_path": {
+            "start": 0.04,
+            "end": 0.96,
+            "points": [
+              [
+                0.13,
+                0.9,
+                0.66
+              ],
+              [
+                0.39,
+                0.9,
+                0.66
+              ]
+            ]
+          }
+        },
+        {
+          "asset": "char_kid_boy",
+          "id": "left_profile",
+          "x": 0.87,
+          "y": 0.9,
+          "height": 0.66,
+          "action": "walk",
+          "facing": "left",
+          "character_view": "side",
+          "walk_quality": "multi_view",
+          "walk_path": {
+            "start": 0.04,
+            "end": 0.96,
+            "points": [
+              [
+                0.87,
+                0.9,
+                0.66
+              ],
+              [
+                0.61,
+                0.9,
+                0.66
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "background": "bg_village_path",
+      "duration": 5,
+      "actors": [
+        {
+          "asset": "char_kid_boy",
+          "id": "approaching",
+          "x": 0.53,
+          "y": 0.68,
+          "height": 0.4,
+          "action": "walk",
+          "facing": "right",
+          "character_view": "front",
+          "walk_quality": "multi_view",
+          "walk_path": {
+            "start": 0.04,
+            "end": 0.96,
+            "points": [
+              [
+                0.53,
+                0.68,
+                0.4
+              ],
+              [
+                0.53,
+                0.91,
+                0.67
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "background": "bg_village_path",
+      "duration": 5,
+      "actors": [
+        {
+          "asset": "char_kid_boy",
+          "id": "away",
+          "x": 0.53,
+          "y": 0.91,
+          "height": 0.67,
+          "action": "walk",
+          "facing": "right",
+          "character_view": "back",
+          "walk_quality": "multi_view",
+          "walk_path": {
+            "start": 0.04,
+            "end": 0.96,
+            "points": [
+              [
+                0.53,
+                0.91,
+                0.67
+              ],
+              [
+                0.53,
+                0.68,
+                0.4
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "background": "bg_village_day",
+      "duration": 10,
+      "actors": [
+        {
+          "asset": "char_kid_boy",
+          "id": "turning",
+          "x": 0.33,
+          "y": 0.71,
+          "height": 0.4,
+          "action": "walk",
+          "facing": "right",
+          "character_view": "auto",
+          "walk_quality": "multi_view",
+          "walk_path": {
+            "start": 0.04,
+            "end": 0.96,
+            "points": [
+              [
+                0.33,
+                0.71,
+                0.4
+              ],
+              [
+                0.33,
+                0.9,
+                0.61
+              ],
+              [
+                0.73,
+                0.9,
+                0.61
+              ],
+              [
+                0.73,
+                0.71,
+                0.4
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

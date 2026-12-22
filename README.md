@@ -1,6 +1,6 @@
 # Indian 2D Cartoon Story Generator
 
-**Development milestone 0.4.16 — measured stance/pelvis gait for six village characters; full-shoulder walking on nine measured characters. 128 ready asset IDs. Not production-ready V1.0.0.**
+**Development milestone 0.4.17 — first real character turnaround rig; measured stance/pelvis gait on six village characters. 128 ready asset IDs. Not production-ready V1.0.0.**
 
 Original painted environments and flat cartoon sprites. CPU/Pillow/FFmpeg, no paid API and no 3D models. Eight environments, nine human characters, nine animals/birds and six prop assets. Farmer has idle, gesture and stride poses. V0.3.0 adds original-art layered 2D pose rigs, independent limbs and two-bone IK, timed character interactions, and an exact-audio reuse mode. The V0.2.0 mesh remains as a fallback for bird and idle animals. This is a partial 2D skeletal/cutout rig; it is not multi-view or phoneme-level lip sync.
 
@@ -510,3 +510,16 @@ python render.py scripts/village-natural-walking-showcase.json --silent --width 
 ```
 
 The QA tracks actual original shoe texture in rendered production poses and compares stance drift against the prior bounded mesh. It also checks swing height, arm/foot phase opposition, positive mesh area and source-scale stance drift. No new images or paid service.
+
+## V0.4.17 — Real multi-view walking pilot
+
+The original child `char_kid_boy` now has **three independently painted, transparent** turnaround sprites alongside the preserved old three-quarter art. A true side profile is mirrored only for leftward walking; front and back are separate, non-mirrored sources. The profile uses independent two-bone knee/ankle IK, separate level stance shoes and shoulder-driven arm swing with camera-far arm behind the body. The hidden far arm/leg is reconstructed from the same profile artwork. Front/back use a projected depth mesh, preserving the actual face/back silhouette, alternating shoe stance and swing, pelvis transfer and subtle arm foreshortening. They are not full 3D rigs.
+
+Opt in using the actor field `"character_view": "front" | "side" | "back" | "auto"`. With a free `walk_path`, automatic mode uses the local screen-space path heading to choose the real view and the correct side direction. For front/back, path depth and authored projected height should agree. Direction switches are deliberate discrete sprite cuts, not interpolated 3D rotations; use a turn shot or scene cut when refinement is needed. Explicit side uses the authored `facing`. Existing stories without the flag continue to use exactly the previous three-quarter renderer. New views support neutral idle and free walk only: speech, props, gestures, other characters and full front/back IK remain separate work. `"walk_quality":"multi_view"` requires a registered new view and path.
+
+The full generated turnaround sheet is retained in `assets/characters/views/kid_boy/turnaround-source.png`; the three shipped sprite files are individually hash-pinned, and the original family portrait is unchanged. `prepare_turnaround.py` extracts correctly separated RGBA panels but does not automatically register a new character's bones. No runtime paid API or GPU requirement.
+
+```bash
+python character_views_qa.py --report output/character-views-qa.json
+python render.py scripts/multi-view-walking-showcase.json --silent --width 1280 --height 720 --fps 24 --output output/multi-view-walking.mp4
+```

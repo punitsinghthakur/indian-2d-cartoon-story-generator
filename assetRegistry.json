@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "project_version": "0.4.14",
+  "project_version": "0.4.17",
   "source": "Master Cartoon & Horror Asset Registry (Mega Expanded), plus project extensions",
   "style": "Original Indian 2D story cartoon, painterly colorful backgrounds, clean outlined flat characters, no 3D, no existing copyrighted characters or art.",
   "assets": [
@@ -1091,7 +1091,33 @@
       ],
       "art_batch": "v0.4.1-village-family-01",
       "art_origin": "original generated 2D production art; reviewed extracted tile",
-      "gender": "male"
+      "gender": "male",
+      "turnaround_views": {
+        "front": {
+          "file": "characters/views/kid_boy/front.png",
+          "size": [
+            194,
+            483
+          ],
+          "art_sha256": "7da66e3e77e39d727f57e59cf26ac4352099127a6cf0e467e525ab89304b0190"
+        },
+        "side": {
+          "file": "characters/views/kid_boy/side.png",
+          "size": [
+            165,
+            483
+          ],
+          "art_sha256": "db98b4b95760431c6804ce8d0eb0a548e36eeee535a79bab066ebf335109327d"
+        },
+        "back": {
+          "file": "characters/views/kid_boy/back.png",
+          "size": [
+            193,
+            483
+          ],
+          "art_sha256": "82f4256d063957cc29edbdbf1a421cce7d9ea9892233b840bf903af92e781ede"
+        }
+      }
     },
     {
       "id": "char_kid_girl",

@@ -343,6 +343,23 @@ class AssetRegistry:
                 where=f"{loc}.actors[{j}]"
                 if not isinstance(a,dict):issue("invalid_schema",where,"Actor must be an object");continue
                 ent=need(a.get("asset"),ACTOR_TYPES,where,a.get("action","idle"),a.get("expression","neutral"))
+                view=a.get("character_view","three_quarter")
+                if "character_view" in a and view!="three_quarter":
+                    from character_views import PROFILES as TURNAROUND,validate_assets
+                    try:
+                        if view not in ("front","side","back","auto") or not ent or ent["id"] not in TURNAROUND or ent["renderer"]!="village_rig":
+                            raise ValueError("Character view is not registered for this actor")
+                        expected={k:{"file":v[0],"size":list(v[1]),"art_sha256":v[2]} for k,v in TURNAROUND[ent["id"]].items()}
+                        if ent.get("turnaround_views")!=expected:raise ValueError("Turnaround registry metadata does not match measured profiles")
+                        if a.get("action","idle") not in ("idle","walk") or a.get("expression","neutral")!="neutral" or any(a.get(k) for k in ("held_props","beats","performance")) or s.get("prop_tracks"):
+                            raise ValueError("New views support only neutral idle/free walk, without props or acting cues")
+                        if (a.get("action","idle")=="walk" or view=="auto") and not a.get("walk_path"):
+                            raise ValueError("Multi-view walking/automatic direction requires walk_path")
+                        if a.get("walk_quality") not in (None,"multi_view"):raise ValueError("Select multi_view quality for a turnaround, not a legacy walking rig")
+                        if any(isinstance(line,dict) and (line.get("speaker")==a.get("id",a.get("asset")) or line.get("character")==a.get("id",a.get("asset")) or line.get("actor")==a.get("id",a.get("asset"))) for line in s.get("speech",[])):
+                            raise ValueError("Turnaround dialogue/lip sync is not implemented")
+                        validate_assets(ent["id"],self.root)
+                    except (ValueError,TypeError,KeyError,OSError) as exc:issue("unsupported_character_view",where,str(exc))
                 if "walk_quality" in a:
                     from shoulder_profiles import SHOULDER_READY_IDS
                     from village_rig import ARM_DEPTH_SIDES
@@ -350,8 +367,11 @@ class AssetRegistry:
                     from village_gait import PROFILES as NATURAL_GAIT
                     quality=a["walk_quality"]
                     allowed=SHOULDER_READY_IDS|VILLAGE_SHOULDERS.keys() if quality=="full_shoulder" else SHOULDER_READY_IDS|ARM_DEPTH_SIDES.keys() if quality=="depth_layered" else NATURAL_GAIT.keys() if quality=="natural_gait" else ()
+                    if quality=="multi_view":
+                        from character_views import PROFILES as TURNAROUND
+                        allowed=TURNAROUND.keys() if view in ("front","side","back","auto") and a.get("walk_path") and a.get("action")=="walk" else ()
                     if not ent or ent["id"] not in allowed or "walk" not in ent.get("actions",[]) or (quality in ("full_shoulder","natural_gait") and ent["id"] in VILLAGE_SHOULDERS and (a.get("held_props") or s.get("prop_tracks") or a.get("action")!="walk")) or (quality=="natural_gait" and not a.get("walk_path")):
-                        issue("unsupported_walk_quality",where,"full_shoulder requires a verified shoulder rig; depth_layered requires a measured separate-arm depth rig; natural_gait requires a measured village gait with an unencumbered walk_path")
+                        issue("unsupported_walk_quality",where,"full_shoulder requires a verified shoulder rig; depth_layered requires a measured separate-arm depth rig; natural_gait requires a measured village gait with an unencumbered walk_path; multi_view requires a registered turnaround and free walk_path")
                 if "walk_path" in a:
                     from walk_path import validate as validate_walk_path
                     try:

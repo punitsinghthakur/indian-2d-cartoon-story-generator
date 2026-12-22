@@ -101,7 +101,14 @@ def village_parameters(actor,t,scene,height,width):
 
 def directed_village_actor(actor,t,scene,height,width):
     x,act,params=village_parameters(actor,t,scene,height,width)
-    sprite,ax,ay=village_sprite(*params)
+    if actor.get('character_view','three_quarter')!='three_quarter':
+        from character_views import select_view,sprite as view_sprite,phase_from_path
+        view,facing=select_view(actor)
+        st=actor.get('_walk_state');phase=phase_from_path(st) if st and act=='walk' else 0.
+        amount=st['amount'] if st and act=='walk' else 0.
+        sprite,ax,ay=view_sprite(actor['asset'],view,height,facing,round(phase*48)%48,round(amount*16))
+    else:
+        sprite,ax,ay=village_sprite(*params)
     return sprite,ax,ay,x,0,act,max(10,height*.15)
 
 def village_sockets(actor,t,scene,height,width):

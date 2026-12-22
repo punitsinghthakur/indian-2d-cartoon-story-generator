@@ -1,6 +1,6 @@
 # Indian 2D Cartoon Story Generator
 
-**Development milestone 0.4.17 — first real character turnaround rig; measured stance/pelvis gait on six village characters. 128 ready asset IDs. Not production-ready V1.0.0.**
+**Development milestone 0.4.18 — six village character turnarounds; measured stance/pelvis gait on six village characters. 128 ready asset IDs. Not production-ready V1.0.0.**
 
 Original painted environments and flat cartoon sprites. CPU/Pillow/FFmpeg, no paid API and no 3D models. Eight environments, nine human characters, nine animals/birds and six prop assets. Farmer has idle, gesture and stride poses. V0.3.0 adds original-art layered 2D pose rigs, independent limbs and two-bone IK, timed character interactions, and an exact-audio reuse mode. The V0.2.0 mesh remains as a fallback for bird and idle animals. This is a partial 2D skeletal/cutout rig; it is not multi-view or phoneme-level lip sync.
 
@@ -523,3 +523,16 @@ The full generated turnaround sheet is retained in `assets/characters/views/kid_
 python character_views_qa.py --report output/character-views-qa.json
 python render.py scripts/multi-view-walking-showcase.json --silent --width 1280 --height 720 --fps 24 --output output/multi-view-walking.mp4
 ```
+
+## V0.4.18 — Village cast multi-view walking
+
+The five remaining measured village family characters (girl, father, grandmother, vegetable seller and female teacher) now have independently painted front, side and rear artwork. With the V0.4.17 boy, six characters support neutral idle and free walking in all directions via `character_view` and `walk_quality: multi_view`. For the new five, profile art uses independently moving shoulder layers and separate footwear. The girl, father and seller use articulated visible leg sections; the two sari wearers retain the full garment silhouette and animate visible ankles/shoes without inventing exposed knees. Foreground/background arm ordering is unchanged on mirrored profiles. Ballistic/turning/face morphs are not implemented. Front/back gait is a projected mesh, not a full IK rig; covered-fabric reconstruction may show small texture seams. The original three-quarter art and actions, voices and props are unchanged.
+
+The five full turnaround source sheets are retained beside their three hash-pinned transparent sprite files. Extraction panel boundaries and dimensions are in `turnaround_art.py`; use `prepare_turnaround.py --splits A B --height H` to reproduce. No runtime paid API, GPU or new dependencies.
+
+```bash
+python render.py scripts/village-multi-view-walking-showcase.json --output output/village-multi-view.mp4 --width 1280 --height 720 --fps 24 --silent
+python village_turnaround_qa.py --report output/village-turnaround-qa.json
+```
+
+Previous release: V0.4.17, commit `cee48ba1319883a31720205baf6f573f606a7342`.

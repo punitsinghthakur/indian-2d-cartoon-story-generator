@@ -1,0 +1,636 @@
+{
+  "title": "Village multi-view walking — all extended cast",
+  "version": "0.4.18",
+  "scenes": [
+    {
+      "background": "bg_village_day",
+      "duration": 3.2,
+      "actors": [
+        {
+          "asset": "char_kid_girl",
+          "id": "char_kid_girl_right_profile",
+          "x": 0.13,
+          "y": 0.9,
+          "height": 0.66,
+          "action": "walk",
+          "facing": "right",
+          "character_view": "auto",
+          "walk_quality": "multi_view",
+          "walk_path": {
+            "start": 0.04,
+            "end": 0.96,
+            "points": [
+              [
+                0.13,
+                0.9,
+                0.66
+              ],
+              [
+                0.39,
+                0.9,
+                0.66
+              ]
+            ]
+          }
+        },
+        {
+          "asset": "char_kid_girl",
+          "id": "char_kid_girl_left_profile",
+          "x": 0.87,
+          "y": 0.9,
+          "height": 0.66,
+          "action": "walk",
+          "facing": "left",
+          "character_view": "auto",
+          "walk_quality": "multi_view",
+          "walk_path": {
+            "start": 0.04,
+            "end": 0.96,
+            "points": [
+              [
+                0.87,
+                0.9,
+                0.66
+              ],
+              [
+                0.61,
+                0.9,
+                0.66
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "background": "bg_village_path",
+      "duration": 3.2,
+      "actors": [
+        {
+          "asset": "char_kid_girl",
+          "id": "char_kid_girl_approaching",
+          "x": 0.53,
+          "y": 0.68,
+          "height": 0.4,
+          "action": "walk",
+          "facing": "right",
+          "character_view": "auto",
+          "walk_quality": "multi_view",
+          "walk_path": {
+            "start": 0.04,
+            "end": 0.96,
+            "points": [
+              [
+                0.53,
+                0.68,
+                0.4
+              ],
+              [
+                0.53,
+                0.91,
+                0.67
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "background": "bg_village_path",
+      "duration": 3.2,
+      "actors": [
+        {
+          "asset": "char_kid_girl",
+          "id": "char_kid_girl_away",
+          "x": 0.53,
+          "y": 0.91,
+          "height": 0.67,
+          "action": "walk",
+          "facing": "right",
+          "character_view": "auto",
+          "walk_quality": "multi_view",
+          "walk_path": {
+            "start": 0.04,
+            "end": 0.96,
+            "points": [
+              [
+                0.53,
+                0.91,
+                0.67
+              ],
+              [
+                0.53,
+                0.68,
+                0.4
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "background": "bg_village_day",
+      "duration": 3.2,
+      "actors": [
+        {
+          "asset": "char_father_village",
+          "id": "char_father_village_right_profile",
+          "x": 0.13,
+          "y": 0.9,
+          "height": 0.66,
+          "action": "walk",
+          "facing": "right",
+          "character_view": "auto",
+          "walk_quality": "multi_view",
+          "walk_path": {
+            "start": 0.04,
+            "end": 0.96,
+            "points": [
+              [
+                0.13,
+                0.9,
+                0.66
+              ],
+              [
+                0.39,
+                0.9,
+                0.66
+              ]
+            ]
+          }
+        },
+        {
+          "asset": "char_father_village",
+          "id": "char_father_village_left_profile",
+          "x": 0.87,
+          "y": 0.9,
+          "height": 0.66,
+          "action": "walk",
+          "facing": "left",
+          "character_view": "auto",
+          "walk_quality": "multi_view",
+          "walk_path": {
+            "start": 0.04,
+            "end": 0.96,
+            "points": [
+              [
+                0.87,
+                0.9,
+                0.66
+              ],
+              [
+                0.61,
+                0.9,
+                0.66
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "background": "bg_village_path",
+      "duration": 3.2,
+      "actors": [
+        {
+          "asset": "char_father_village",
+          "id": "char_father_village_approaching",
+          "x": 0.53,
+          "y": 0.68,
+          "height": 0.4,
+          "action": "walk",
+          "facing": "right",
+          "character_view": "auto",
+          "walk_quality": "multi_view",
+          "walk_path": {
+            "start": 0.04,
+            "end": 0.96,
+            "points": [
+              [
+                0.53,
+                0.68,
+                0.4
+              ],
+              [
+                0.53,
+                0.91,
+                0.67
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "background": "bg_village_path",
+      "duration": 3.2,
+      "actors": [
+        {
+          "asset": "char_father_village",
+          "id": "char_father_village_away",
+          "x": 0.53,
+          "y": 0.91,
+          "height": 0.67,
+          "action": "walk",
+          "facing": "right",
+          "character_view": "auto",
+          "walk_quality": "multi_view",
+          "walk_path": {
+            "start": 0.04,
+            "end": 0.96,
+            "points": [
+              [
+                0.53,
+                0.91,
+                0.67
+              ],
+              [
+                0.53,
+                0.68,
+                0.4
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "background": "bg_village_day",
+      "duration": 3.2,
+      "actors": [
+        {
+          "asset": "char_grandmother",
+          "id": "char_grandmother_right_profile",
+          "x": 0.13,
+          "y": 0.9,
+          "height": 0.66,
+          "action": "walk",
+          "facing": "right",
+          "character_view": "auto",
+          "walk_quality": "multi_view",
+          "walk_path": {
+            "start": 0.04,
+            "end": 0.96,
+            "points": [
+              [
+                0.13,
+                0.9,
+                0.66
+              ],
+              [
+                0.39,
+                0.9,
+                0.66
+              ]
+            ]
+          }
+        },
+        {
+          "asset": "char_grandmother",
+          "id": "char_grandmother_left_profile",
+          "x": 0.87,
+          "y": 0.9,
+          "height": 0.66,
+          "action": "walk",
+          "facing": "left",
+          "character_view": "auto",
+          "walk_quality": "multi_view",
+          "walk_path": {
+            "start": 0.04,
+            "end": 0.96,
+            "points": [
+              [
+                0.87,
+                0.9,
+                0.66
+              ],
+              [
+                0.61,
+                0.9,
+                0.66
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "background": "bg_village_path",
+      "duration": 3.2,
+      "actors": [
+        {
+          "asset": "char_grandmother",
+          "id": "char_grandmother_approaching",
+          "x": 0.53,
+          "y": 0.68,
+          "height": 0.4,
+          "action": "walk",
+          "facing": "right",
+          "character_view": "auto",
+          "walk_quality": "multi_view",
+          "walk_path": {
+            "start": 0.04,
+            "end": 0.96,
+            "points": [
+              [
+                0.53,
+                0.68,
+                0.4
+              ],
+              [
+                0.53,
+                0.91,
+                0.67
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "background": "bg_village_path",
+      "duration": 3.2,
+      "actors": [
+        {
+          "asset": "char_grandmother",
+          "id": "char_grandmother_away",
+          "x": 0.53,
+          "y": 0.91,
+          "height": 0.67,
+          "action": "walk",
+          "facing": "right",
+          "character_view": "auto",
+          "walk_quality": "multi_view",
+          "walk_path": {
+            "start": 0.04,
+            "end": 0.96,
+            "points": [
+              [
+                0.53,
+                0.91,
+                0.67
+              ],
+              [
+                0.53,
+                0.68,
+                0.4
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "background": "bg_village_day",
+      "duration": 3.2,
+      "actors": [
+        {
+          "asset": "char_vegetable_seller",
+          "id": "char_vegetable_seller_right_profile",
+          "x": 0.13,
+          "y": 0.9,
+          "height": 0.66,
+          "action": "walk",
+          "facing": "right",
+          "character_view": "auto",
+          "walk_quality": "multi_view",
+          "walk_path": {
+            "start": 0.04,
+            "end": 0.96,
+            "points": [
+              [
+                0.13,
+                0.9,
+                0.66
+              ],
+              [
+                0.39,
+                0.9,
+                0.66
+              ]
+            ]
+          }
+        },
+        {
+          "asset": "char_vegetable_seller",
+          "id": "char_vegetable_seller_left_profile",
+          "x": 0.87,
+          "y": 0.9,
+          "height": 0.66,
+          "action": "walk",
+          "facing": "left",
+          "character_view": "auto",
+          "walk_quality": "multi_view",
+          "walk_path": {
+            "start": 0.04,
+            "end": 0.96,
+            "points": [
+              [
+                0.87,
+                0.9,
+                0.66
+              ],
+              [
+                0.61,
+                0.9,
+                0.66
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "background": "bg_village_path",
+      "duration": 3.2,
+      "actors": [
+        {
+          "asset": "char_vegetable_seller",
+          "id": "char_vegetable_seller_approaching",
+          "x": 0.53,
+          "y": 0.68,
+          "height": 0.4,
+          "action": "walk",
+          "facing": "right",
+          "character_view": "auto",
+          "walk_quality": "multi_view",
+          "walk_path": {
+            "start": 0.04,
+            "end": 0.96,
+            "points": [
+              [
+                0.53,
+                0.68,
+                0.4
+              ],
+              [
+                0.53,
+                0.91,
+                0.67
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "background": "bg_village_path",
+      "duration": 3.2,
+      "actors": [
+        {
+          "asset": "char_vegetable_seller",
+          "id": "char_vegetable_seller_away",
+          "x": 0.53,
+          "y": 0.91,
+          "height": 0.67,
+          "action": "walk",
+          "facing": "right",
+          "character_view": "auto",
+          "walk_quality": "multi_view",
+          "walk_path": {
+            "start": 0.04,
+            "end": 0.96,
+            "points": [
+              [
+                0.53,
+                0.91,
+                0.67
+              ],
+              [
+                0.53,
+                0.68,
+                0.4
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "background": "bg_village_day",
+      "duration": 3.2,
+      "actors": [
+        {
+          "asset": "char_teacher_female",
+          "id": "char_teacher_female_right_profile",
+          "x": 0.13,
+          "y": 0.9,
+          "height": 0.66,
+          "action": "walk",
+          "facing": "right",
+          "character_view": "auto",
+          "walk_quality": "multi_view",
+          "walk_path": {
+            "start": 0.04,
+            "end": 0.96,
+            "points": [
+              [
+                0.13,
+                0.9,
+                0.66
+              ],
+              [
+                0.39,
+                0.9,
+                0.66
+              ]
+            ]
+          }
+        },
+        {
+          "asset": "char_teacher_female",
+          "id": "char_teacher_female_left_profile",
+          "x": 0.87,
+          "y": 0.9,
+          "height": 0.66,
+          "action": "walk",
+          "facing": "left",
+          "character_view": "auto",
+          "walk_quality": "multi_view",
+          "walk_path": {
+            "start": 0.04,
+            "end": 0.96,
+            "points": [
+              [
+                0.87,
+                0.9,
+                0.66
+              ],
+              [
+                0.61,
+                0.9,
+                0.66
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "background": "bg_village_path",
+      "duration": 3.2,
+      "actors": [
+        {
+          "asset": "char_teacher_female",
+          "id": "char_teacher_female_approaching",
+          "x": 0.53,
+          "y": 0.68,
+          "height": 0.4,
+          "action": "walk",
+          "facing": "right",
+          "character_view": "auto",
+          "walk_quality": "multi_view",
+          "walk_path": {
+            "start": 0.04,
+            "end": 0.96,
+            "points": [
+              [
+                0.53,
+                0.68,
+                0.4
+              ],
+              [
+                0.53,
+                0.91,
+                0.67
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "background": "bg_village_path",
+      "duration": 3.2,
+      "actors": [
+        {
+          "asset": "char_teacher_female",
+          "id": "char_teacher_female_away",
+          "x": 0.53,
+          "y": 0.91,
+          "height": 0.67,
+          "action": "walk",
+          "facing": "right",
+          "character_view": "auto",
+          "walk_quality": "multi_view",
+          "walk_path": {
+            "start": 0.04,
+            "end": 0.96,
+            "points": [
+              [
+                0.53,
+                0.91,
+                0.67
+              ],
+              [
+                0.53,
+                0.68,
+                0.4
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

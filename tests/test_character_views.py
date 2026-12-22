@@ -29,7 +29,7 @@ class CharacterViewTests(unittest.TestCase):
             for pose,target,stance in legs:
                 if stance:self.assertLess(length(sub(pose[2],target)),.15)
     def test_preflight_rejects_non_registered_view_actions_and_quality(self):
-        for a in (actor('back','char_kid_girl'),actor('wrong'),{**actor('front'),'action':'gesture'},{**actor('side'),'held_props':[{'hand':'right','asset':'prop_bucket'}]},{**actor('front'),'walk_quality':'natural_gait'}):
+        for a in (actor('back','char_farmer_male'),actor('wrong'),{**actor('front'),'action':'gesture'},{**actor('side'),'held_props':[{'hand':'right','asset':'prop_bucket'}]},{**actor('front'),'walk_quality':'natural_gait'}):
             self.assertIn('unsupported_character_view',{e['code'] for e in registry().preflight(story(a))['errors']})
         self.assertTrue(registry().preflight(story(actor()))['ready_to_render'])
     def test_real_production_frame_changes_by_view(self):

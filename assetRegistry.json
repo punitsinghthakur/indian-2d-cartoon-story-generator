@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "project_version": "0.4.17",
+  "project_version": "0.4.18",
   "source": "Master Cartoon & Horror Asset Registry (Mega Expanded), plus project extensions",
   "style": "Original Indian 2D story cartoon, painterly colorful backgrounds, clean outlined flat characters, no 3D, no existing copyrighted characters or art.",
   "assets": [
@@ -1147,7 +1147,33 @@
       ],
       "gender": "female",
       "art_batch": "v0.4.1-village-family-01",
-      "art_origin": "original generated 2D production art; reviewed extracted tile"
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "turnaround_views": {
+        "front": {
+          "file": "characters/views/kid_girl/front.png",
+          "size": [
+            187,
+            466
+          ],
+          "art_sha256": "1c7e9b2e74b754335130a507d1b8a4d82cbe2f8cafa2bfd528af9ee408f524db"
+        },
+        "side": {
+          "file": "characters/views/kid_girl/side.png",
+          "size": [
+            151,
+            466
+          ],
+          "art_sha256": "8d2a43c9c94938e26aeb97517cf60734c2645bc1431413eed33c377abdb003f2"
+        },
+        "back": {
+          "file": "characters/views/kid_girl/back.png",
+          "size": [
+            188,
+            466
+          ],
+          "art_sha256": "306cff09f193c617e10f3057387ddc11d3678430532152857325b0620f83a6cb"
+        }
+      }
     },
     {
       "id": "char_school_boy",
@@ -1299,7 +1325,33 @@
       ],
       "art_batch": "v0.4.1-village-family-01",
       "art_origin": "original generated 2D production art; reviewed extracted tile",
-      "gender": "male"
+      "gender": "male",
+      "turnaround_views": {
+        "front": {
+          "file": "characters/views/father_village/front.png",
+          "size": [
+            207,
+            495
+          ],
+          "art_sha256": "f1bd513f0798e0be2ceac2dfd007cc6dd10301d474be59e56cdd7b9ab326895d"
+        },
+        "side": {
+          "file": "characters/views/father_village/side.png",
+          "size": [
+            119,
+            495
+          ],
+          "art_sha256": "59af0f8dfbcd595668c8a5c2d64e295b5ed61fa4fba1caaa5f55c2b4b3410799"
+        },
+        "back": {
+          "file": "characters/views/father_village/back.png",
+          "size": [
+            209,
+            495
+          ],
+          "art_sha256": "485312453fd46e8beebc8d50bc2acc6d1c8b8c41e61b482463908e5ac974c87e"
+        }
+      }
     },
     {
       "id": "char_mother_modern",
@@ -1422,7 +1474,33 @@
       ],
       "gender": "female",
       "art_batch": "v0.4.1-village-family-01",
-      "art_origin": "original generated 2D production art; reviewed extracted tile"
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "turnaround_views": {
+        "front": {
+          "file": "characters/views/grandmother/front.png",
+          "size": [
+            238,
+            503
+          ],
+          "art_sha256": "33d485b2bf4807f4f7e2060d7048f81936136cc70a2c736b98ae61ec84e125e7"
+        },
+        "side": {
+          "file": "characters/views/grandmother/side.png",
+          "size": [
+            173,
+            503
+          ],
+          "art_sha256": "c99c15f9107457622e14dcaf59150bdfc2fc8837265739170abd1a6f3573daa8"
+        },
+        "back": {
+          "file": "characters/views/grandmother/back.png",
+          "size": [
+            237,
+            503
+          ],
+          "art_sha256": "f9c21a195db853f8efee8a292c40ff7e893d4919a19f6d13d0faae24c37bc48f"
+        }
+      }
     },
     {
       "id": "char_bride_groom",
@@ -1544,7 +1622,33 @@
       ],
       "art_batch": "v0.4.1-village-family-01",
       "art_origin": "original generated 2D production art; reviewed extracted tile",
-      "gender": "male"
+      "gender": "male",
+      "turnaround_views": {
+        "front": {
+          "file": "characters/views/vegetable_seller/front.png",
+          "size": [
+            246,
+            511
+          ],
+          "art_sha256": "2fe5b9a65defa631c972965ae8f14402440317bdb04918eabd6efbe6b9a130a5"
+        },
+        "side": {
+          "file": "characters/views/vegetable_seller/side.png",
+          "size": [
+            215,
+            511
+          ],
+          "art_sha256": "6a30ad5ed1ce94e6a0707f91c5d47943eeb6de01f2e00b968fdac635425f068c"
+        },
+        "back": {
+          "file": "characters/views/vegetable_seller/back.png",
+          "size": [
+            250,
+            511
+          ],
+          "art_sha256": "3cc255e81b3374d96adfed5e9ffa6584d4f7c6345eba7f292d8b51e38e30af45"
+        }
+      }
     },
     {
       "id": "char_milkman",
@@ -1675,7 +1779,33 @@
       ],
       "gender": "female",
       "art_batch": "v0.4.1-village-family-01",
-      "art_origin": "original generated 2D production art; reviewed extracted tile"
+      "art_origin": "original generated 2D production art; reviewed extracted tile",
+      "turnaround_views": {
+        "front": {
+          "file": "characters/views/teacher_female/front.png",
+          "size": [
+            182,
+            505
+          ],
+          "art_sha256": "e24a1ee524570cc3f92ace04c3583f74ee25d306fc45f3d4f8fba7513b8531e2"
+        },
+        "side": {
+          "file": "characters/views/teacher_female/side.png",
+          "size": [
+            137,
+            505
+          ],
+          "art_sha256": "8e93253b999bc774429511b016cf403ac197751d0c637662fe9051742e00768d"
+        },
+        "back": {
+          "file": "characters/views/teacher_female/back.png",
+          "size": [
+            181,
+            505
+          ],
+          "art_sha256": "a26142655e755332ed3c07f1af1f8583da99da4232e03f97c48e95f99fb3d94e"
+        }
+      }
     },
     {
       "id": "char_doctor_male",

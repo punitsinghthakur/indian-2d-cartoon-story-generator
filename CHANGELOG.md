@@ -1,4 +1,8 @@
 # Changelog
+## V0.4.18 — All six village character turnarounds
+- Add original front, side and rear art for the girl, father, grandmother, vegetable seller and teacher; retain each source sheet and pin sprite hashes. Existing 128 asset IDs unchanged.
+- Add source-specific profile shoulder and footwear motion, articulated visible legs for the girl/father/seller, concealed sari-leg motion, projected front/rear mesh, and character-specific path clock. Previous boy and three-quarter actions retained.
+- Add 15-scene silent automatic-direction preview, extraction reproduction, pose/depth tests and CI QA. Neutral idle/free walk only; multi-view speech, props and additional cast remain unfinished.
 ## V0.4.17 — First real character turnaround
 - Add separate front, true right profile and back painted sources for char_kid_boy; preserve previous art, default actions and rigs. Registered profile art hashes and reusable sheet extraction.
 - Profile has independent two-bone legs, shoes and shoulder arms, same-art hidden limb reconstruction and preserved far/near occlusion. Front/back use projected stance/swing mesh. Automatic path-heading view selection with discrete direction cuts, explicit preflight capability, neutral idle/free walk only.

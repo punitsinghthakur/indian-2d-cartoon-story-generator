@@ -43,6 +43,9 @@ on:
       - 'village_gait_qa.py'
       - 'character_views.py'
       - 'character_views_qa.py'
+      - 'turnaround_art.py'
+      - 'village_turnaround_rigs.py'
+      - 'village_turnaround_qa.py'
       - 'prepare_turnaround.py'
       - 'village_shoulder_qa.py'
       - 'stride_qa.py'
@@ -141,6 +144,8 @@ jobs:
         run: python village_gait_qa.py --report output/village-gait-qa.json
       - name: Character turnaround and direction quality gate
         run: python character_views_qa.py --report output/character-views-qa.json
+      - name: Audit remaining village character turnarounds
+        run: python village_turnaround_qa.py --report output/village-turnaround-qa.json
       - name: Village arm depth quality gate
         run: python arm_depth_qa.py --village --report output/village-arm-depth-qa.json
       - name: Vehicle motion quality gate

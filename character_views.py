@@ -22,6 +22,9 @@ PROFILES={'char_kid_boy':{
  'side':('characters/views/kid_boy/side.png',(165,483),'db98b4b95760431c6804ce8d0eb0a548e36eeee535a79bab066ebf335109327d'),
  'back':('characters/views/kid_boy/back.png',(193,483),'82f4256d063957cc29edbdbf1a421cce7d9ea9892233b840bf903af92e781ede'),
 }}
+from turnaround_art import ART
+from village_turnaround_rigs import RIGS,side_pose
+PROFILES.update(ART)
 STRIDE=72.
 STANCE=.60
 DEPTH_FACTOR=1.65
@@ -57,8 +60,10 @@ def select_view(actor):
     if abs(dx)>=abs(dy)*DEPTH_FACTOR:return 'side','right' if dx>=0 else 'left'
     return ('front' if dy>=0 else 'back'),'right'
 
-def phase_from_path(state):
-    return (state['distance_heights']/(STRIDE/483/STANCE))%1.
+def phase_from_path(state,name='char_kid_boy'):
+    stride=RIGS[name]['stride'] if name in RIGS else STRIDE
+    h=spec(name,'side')[1][1]
+    return (state['distance_heights']/(stride/h/STANCE))%1.
 
 def _cut(im,mask):
     out=im.copy();out.putalpha(ImageChops.multiply(im.getchannel('A'),mask));return out
@@ -163,11 +168,12 @@ def side_depth_layers(name,phase_i,amount_i):
         moved.append(layer)
     return out,moved[0],moved[1],min_overlap,contact
 
-def depth_foot_offsets(view,phase,amount):
+def depth_foot_offsets(view,phase,amount,name="char_kid_boy"):
     result=[]
     direction=1 if view=='front' else -1
     for i in range(2):
-        dx,dy,stance=foot_motion(phase+i*.5,STRIDE/DEPTH_FACTOR,15)
+        stride,lift=RIGS[name]["depth"][2:] if name in RIGS else (STRIDE/DEPTH_FACTOR,15)
+        dx,dy,stance=foot_motion(phase+i*.5,stride,lift)
         result.append((direction*dx*amount+dy*amount,stance))
     return result
 
@@ -179,12 +185,13 @@ def depth_warp(name,view,phase,amount):
     xs=list(range(0,ow,8))+[ow];ys=list(range(0,oh,8))+[oh]
     X,Y=np.meshgrid(np.array(xs,float)-PAD,np.array(ys,float)-PAD)
     x=X.copy();y=Y.copy()
-    feet=depth_foot_offsets(view,phase,amount)
+    feet=depth_foot_offsets(view,phase,amount,name)
+    hip,ankle=RIGS[name]["depth"][:2] if name in RIGS else (293,444)
     sway=2.7*math.sin(math.tau*phase)*amount
     bob=(-2.3+2.3*math.cos(2*math.tau*phase))*amount
     for _ in range(8):
-        leg=smooth((y-293)/151)
-        left=1.-smooth((x-80)/34)
+        leg=smooth((y-hip)/(ankle-hip))
+        left=1.-smooth((x-(w/2-17 if name in RIGS else 80))/34)
         leg_offset=left*feet[0][0]+(1-left)*feet[1][0]
         # Arms compress/extend subtly in screen projection without fabricating
         # a side-facing arm silhouette in front or back.
@@ -209,7 +216,9 @@ def pose_source(name,view,phase_i,amount_i):
     im=source(name,view);size=(im.width+PAD*2,im.height+PAD*2)
     if not amount_i:
         out=Image.new('RGBA',size);out.alpha_composite(im,(PAD,PAD));return out,1.,0.
-    if view=='side':
+    if view=='side' and name in RIGS:
+        out,overlap,error,neck=side_pose(name,phase_i/48,amount_i/16)
+    elif view=='side':
         body,far,near,overlap,error=side_depth_layers(name,phase_i,amount_i)
         out=compose_arm_depth(body,far,near);delta=side_kinematics(phase_i/48,amount_i/16)[0]
         neck=add(SIDE_NECK,delta)
@@ -217,7 +226,7 @@ def pose_source(name,view,phase_i,amount_i):
         out,overlap=depth_warp(name,view,phase_i/48,amount_i/16);error=0.
         neck=(im.width/2,154)
     conn=alpha_connected_fraction(out,neck)
-    if conn<.996:raise ValueError(f'{name}/{view}: disconnected pose {conn:.5f}')
+    if conn<(.985 if name in RIGS else .996):raise ValueError(f'{name}/{view}: disconnected pose {conn:.5f}')
     if conn<1.:
         mask=out.getchannel('A').point(lambda v:255 if v>=128 else 0)
         seed=tuple(round(v+PAD) for v in neck);ImageDraw.floodfill(mask,seed,128,thresh=0)
@@ -230,6 +239,6 @@ def sprite(name,view,height,facing,phase_i,amount_i):
     im,_,_=pose_source(name,view,phase_i,amount_i)
     w,h=spec(name,view)[1];scale=height/h
     im=im.resize((round(im.width*scale),round(im.height*scale)),Image.Resampling.LANCZOS)
-    x=round((PAD+(89 if view=='side' else w/2))*scale);y=round((PAD+h)*scale)
+    x=round((PAD+((RIGS[name]['anchor'] if name in RIGS else 89) if view=='side' else w/2))*scale);y=round((PAD+h)*scale)
     if view=='side' and facing=='left':im=ImageOps.mirror(im);x=im.width-x
     return im,x,y

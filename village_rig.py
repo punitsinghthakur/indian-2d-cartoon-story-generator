@@ -16,7 +16,7 @@ from animation import smooth
 from expansion_rig_profiles import HUMANS,ARM_SCALE,HUMAN_SHA256
 from royal_rig_profiles import ROYAL_HUMANS,ROYAL_ARM_SCALE,ROYAL_SHA256
 from posture import POSTURE_ACTIONS,SEATED,forward_point,warp
-from rigging import PAD, chain, rigid, add, sub, rot, length, require_joint_attachment, alpha_connected_fraction
+from rigging import PAD, chain, rigid, add, sub, rot, length, require_joint_attachment, alpha_connected_fraction, compose_arm_depth
 
 ASSETS=Path(__file__).resolve().parent/'assets'
 # Coordinates are original PNG pixels. A moving arm is only the exposed skin
@@ -41,6 +41,19 @@ LEFT_ARMS={
 }
 for name,(joints,poly) in LEFT_ARMS.items():
     PROFILES[name]['left_arm']=joints;PROFILES[name]['left_poly']=poly
+
+# Inspected the six original three-quarter right-facing portraits. These are
+# SOURCE coordinates, not anatomical left/right or screen-facing labels.
+# The camera-far exposed forearm is at source-right in each of these six.
+# Explicit per-art registration prevents silently assuming depth for new art.
+ARM_DEPTH_SIDES={
+    'char_kid_boy':('right','left'),
+    'char_kid_girl':('right','left'),
+    'char_father_village':('right','left'),
+    'char_grandmother':('right','left'),
+    'char_vegetable_seller':('right','left'),
+    'char_teacher_female':('right','left'),
+}
 CONTINUOUS_HUMANS={**HUMANS,**ROYAL_HUMANS}
 CONTINUOUS_ARM_SCALE={**ARM_SCALE,**ROYAL_ARM_SCALE}
 ALL_PROFILES={**PROFILES,**CONTINUOUS_HUMANS}
@@ -336,6 +349,27 @@ def expansion_pose(name,action,phase,amount,mouth,blink,expression):
         body.putalpha(ImageChops.multiply(body.getchannel('A'),keep))
     return body,coverage,min(area,arm_area),dst
 
+def cutout_depth_layers(name,action,phase_idx,amount_idx,mouth_idx,blink_idx,expression='neutral',held=()):
+    p=ALL_PROFILES[name];phase=phase_idx/36;amount=amount_idx/12;mouth=mouth_idx/6;blink=blink_idx/4
+    if held and name in CONTINUOUS_HUMANS:raise ValueError(f'{name}: grip has not been registered')
+    if action not in capabilities(name):raise ValueError(f'{name}: unimplemented {action}')
+    if expression not in expressions(name):raise ValueError(f'{name}: unimplemented expression {expression}')
+    if name not in ARM_DEPTH_SIDES:raise ValueError(f'{name}: separate arm depth not registered')
+    body,arm=split_arm(name);left_body,left_arm=split_arm(name,'left')
+    right_alpha=body.getchannel('A');body=left_body.copy();body.putalpha(ImageChops.darker(right_alpha,left_body.getchannel('A')))
+    body=facial_patch(body,name,mouth,blink,expression)
+    body,area=body_mesh(body,name,action,phase,amount)
+    body,posture_area=warp(body,name,p['size'][1],action,amount_idx);area=min(area,posture_area)
+    dst=postured_arm_pose(name,action,phase,amount,holding='right' in held);size=body.size
+    moved_arms={};overlap=1.
+    for side,arm_image in (('right',arm),('left',left_arm)):
+        joints=postured_arm_pose(name,action,phase,amount,side,side in held)
+        moved=chain(arm_image,size,arm_joints(name,side),joints,soft=10)
+        overlap=min(overlap,require_joint_attachment(body,moved,joints[0],f'{name} {side} cuff',radius=p['radius'],minimum=.28))
+        moved_arms[side]=moved
+    far,near=ARM_DEPTH_SIDES[name]
+    return body,moved_arms[far],moved_arms[near],overlap,area,dst
+
 @lru_cache(maxsize=128)
 def pose_source(name,action,phase_idx,amount_idx,mouth_idx,blink_idx,expression='neutral',held=()):
     p=ALL_PROFILES[name];phase=phase_idx/36;amount=amount_idx/12;mouth=mouth_idx/6;blink=blink_idx/4
@@ -343,18 +377,8 @@ def pose_source(name,action,phase_idx,amount_idx,mouth_idx,blink_idx,expression=
     if action not in capabilities(name):raise ValueError(f'{name}: unimplemented {action}')
     if expression not in expressions(name):raise ValueError(f'{name}: unimplemented expression {expression}')
     if name in CONTINUOUS_HUMANS:return expansion_pose(name,action,phase,amount,mouth,blink,expression)
-    body,arm=split_arm(name);left_body,left_arm=split_arm(name,'left')
-    right_alpha=body.getchannel('A');body=left_body.copy();body.putalpha(ImageChops.darker(right_alpha,left_body.getchannel('A')))
-    body=facial_patch(body,name,mouth,blink,expression)
-    body,area=body_mesh(body,name,action,phase,amount)
-    body,posture_area=warp(body,name,p['size'][1],action,amount_idx);area=min(area,posture_area)
-    dst=postured_arm_pose(name,action,phase,amount,holding='right' in held);size=body.size
-    result=body;overlap=1.
-    for side,arm_image in (('right',arm),('left',left_arm)):
-        joints=postured_arm_pose(name,action,phase,amount,side,side in held)
-        moved=chain(arm_image,size,arm_joints(name,side),joints,soft=10)
-        overlap=min(overlap,require_joint_attachment(body,moved,joints[0],f'{name} {side} cuff',radius=p['radius'],minimum=.28))
-        result=Image.alpha_composite(result,moved)
+    body,far,near,overlap,area,dst=cutout_depth_layers(name,action,phase_idx,amount_idx,mouth_idx,blink_idx,expression,held)
+    result=compose_arm_depth(body,far,near)
     # A separated hand would be a fatal rig error. Tiny raster edge fragments
     # (<0.25% of opaque pixels) from silhouette resampling can be discarded.
     mask=result.getchannel('A').point(lambda v:255 if v>=128 else 0)

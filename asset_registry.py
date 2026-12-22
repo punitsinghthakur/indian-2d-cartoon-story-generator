@@ -345,8 +345,11 @@ class AssetRegistry:
                 ent=need(a.get("asset"),ACTOR_TYPES,where,a.get("action","idle"),a.get("expression","neutral"))
                 if "walk_quality" in a:
                     from shoulder_profiles import SHOULDER_READY_IDS
-                    if a["walk_quality"]!="full_shoulder" or not ent or ent["id"] not in SHOULDER_READY_IDS or "walk" not in ent.get("actions",[]):
-                        issue("unsupported_walk_quality",where,"full_shoulder requires a measured and verified full-arm walking rig")
+                    from village_rig import ARM_DEPTH_SIDES
+                    quality=a["walk_quality"]
+                    allowed=SHOULDER_READY_IDS if quality=="full_shoulder" else SHOULDER_READY_IDS|ARM_DEPTH_SIDES.keys() if quality=="depth_layered" else ()
+                    if not ent or ent["id"] not in allowed or "walk" not in ent.get("actions",[]):
+                        issue("unsupported_walk_quality",where,"full_shoulder requires a verified shoulder rig; depth_layered requires a measured separate-arm depth rig")
                 if "walk_path" in a:
                     from walk_path import validate as validate_walk_path
                     try:

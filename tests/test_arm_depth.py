@@ -24,4 +24,29 @@ class ArmDepthTests(unittest.TestCase):
         result=farmer_pose('walk',.5,1,0,False,'neutral')[0]
         row=compare_depth(result,body,far,near,fg,waist=250)
         self.assertGreater(row['hidden_lower_body_pixels'],20)
+    def test_village_actual_camera_depth(self):
+        from village_rig import PROFILES,ARM_DEPTH_SIDES,cutout_depth_layers,pose_source,village_sprite
+        from posture import forward_point
+        from rigging import PAD
+        from PIL import ImageOps
+        self.assertEqual(set(PROFILES),set(ARM_DEPTH_SIDES))
+        for name,p in PROFILES.items():
+            args=(name,'walk',9,12,0,0)
+            body,far,near,*_=cutout_depth_layers(*args)
+            actual=pose_source(*args)[0]
+            seed=tuple(round(v+PAD) for v in forward_point(name,p['size'][1],'walk',12,p['neck']))
+            row=compare_depth(actual,body,far,near,waist=p['arm'][0][1]+30,cleanup_seed=seed)
+            self.assertGreater(row['hidden_lower_body_pixels'],20,name)
+            right,rx,ry=village_sprite(name,350,'right','walk',9,12,0,0)
+            left,lx,ly=village_sprite(name,350,'left','walk',9,12,0,0)
+            self.assertEqual(ImageOps.mirror(right).tobytes(),left.tobytes())
+            self.assertEqual(rx+lx,right.width);self.assertEqual(ry,ly)
+    def test_depth_quality_preflight(self):
+        from asset_registry import registry
+        r=registry()
+        for name,quality,ready in [('char_kid_boy','depth_layered',True),('char_kid_boy','full_shoulder',False),('char_father_modern','depth_layered',True),('char_school_boy','depth_layered',False),('char_king','depth_layered',False),('char_teen_boy','invalid',False)]:
+            actor={'asset':name,'action':'walk','x':.5,'y':.9,'height':.5,'walk_quality':quality}
+            scene={'background':'bg_village_path','duration':4,'actors':[actor]}
+            errors=r.preflight({'scenes':[scene]})['errors']
+            self.assertEqual('unsupported_walk_quality' not in {e['code'] for e in errors},ready,name)
 if __name__=='__main__':unittest.main()

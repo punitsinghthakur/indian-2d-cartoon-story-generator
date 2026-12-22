@@ -1,4 +1,7 @@
 # Changelog
+## V0.4.14 — Village character depth registration
+- Register camera-far and near sides individually for all six legacy separated-forearm village portraits. Composite far forearm behind the full torso/garment/legs and near forearm in front; preserve camera depth when mirrored. Walking, acting and grip sockets use the same layered pose.
+- Add village actual-pixel and mirrored regression gates and opt-in depth_layered walk quality preflight. Cuff/forearm motion and prop geometry remain unchanged; continuous-mesh and static sprites still need their own measured depth rigs. Previous V0.4.13: `cb011529117d6d29e41a65b6500b415f2aee06bf`. Add a reproducible, silent two-direction walking showcase for all nine depth-verified characters.
 ## V0.4.13 — Anatomical arm depth and occlusion
 - Compose the camera-far arm behind the complete character body, including torso, waist, pelvis and both legs; the near arm stays in front. The original source-space depth is preserved when facing is mirrored. Applies to the measured teen boy, modern father and farmer; no change to legacy rigs or voice.
 - Add actual rendered RGB depth regressions, including lower-body overlap, visible far-arm pixels, near-arm precedence and mirrored sprites. Previous V0.4.12: `ed3382c426a659d6d56a3c7431c14cd84ca89203`.

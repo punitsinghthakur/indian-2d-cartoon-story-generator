@@ -128,6 +128,8 @@ jobs:
         run: python stride_qa.py --report output/stride-qa.json
       - name: Whole-body arm depth quality gate
         run: python arm_depth_qa.py --report output/arm-depth-qa.json
+      - name: Village arm depth quality gate
+        run: python arm_depth_qa.py --village --report output/village-arm-depth-qa.json
       - name: Vehicle motion quality gate
         run: python vehicle_motion_qa.py --report output/vehicle-motion-qa.json
       - name: Prop lifecycle contact gate

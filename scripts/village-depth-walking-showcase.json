@@ -1,0 +1,108 @@
+{
+  "title": "गांव के पात्रों की सही हाथ की लेयरिंग",
+  "version": "0.4.14",
+  "scenes": [
+    {
+      "background": "bg_village_day",
+      "duration": 5,
+      "actors": [
+        {
+          "asset": "char_kid_boy",
+          "x": 0.2,
+          "end_x": 0.8,
+          "y": 0.92,
+          "height": 0.64,
+          "action": "walk",
+          "facing": "right",
+          "walk_quality": "depth_layered"
+        }
+      ],
+      "speech": []
+    },
+    {
+      "background": "bg_village_path",
+      "duration": 5,
+      "actors": [
+        {
+          "asset": "char_kid_girl",
+          "x": 0.8,
+          "end_x": 0.2,
+          "y": 0.92,
+          "height": 0.64,
+          "action": "walk",
+          "facing": "left",
+          "walk_quality": "depth_layered"
+        }
+      ],
+      "speech": []
+    },
+    {
+      "background": "bg_village_day",
+      "duration": 5,
+      "actors": [
+        {
+          "asset": "char_father_village",
+          "x": 0.2,
+          "end_x": 0.8,
+          "y": 0.92,
+          "height": 0.64,
+          "action": "walk",
+          "facing": "right",
+          "walk_quality": "depth_layered"
+        }
+      ],
+      "speech": []
+    },
+    {
+      "background": "bg_village_path",
+      "duration": 5,
+      "actors": [
+        {
+          "asset": "char_grandmother",
+          "x": 0.8,
+          "end_x": 0.2,
+          "y": 0.92,
+          "height": 0.64,
+          "action": "walk",
+          "facing": "left",
+          "walk_quality": "depth_layered"
+        }
+      ],
+      "speech": []
+    },
+    {
+      "background": "bg_village_day",
+      "duration": 5,
+      "actors": [
+        {
+          "asset": "char_vegetable_seller",
+          "x": 0.2,
+          "end_x": 0.8,
+          "y": 0.92,
+          "height": 0.64,
+          "action": "walk",
+          "facing": "right",
+          "walk_quality": "depth_layered"
+        }
+      ],
+      "speech": []
+    },
+    {
+      "background": "bg_village_path",
+      "duration": 5,
+      "actors": [
+        {
+          "asset": "char_teacher_female",
+          "x": 0.8,
+          "end_x": 0.2,
+          "y": 0.92,
+          "height": 0.64,
+          "action": "walk",
+          "facing": "left",
+          "walk_quality": "depth_layered"
+        }
+      ],
+      "speech": []
+    }
+  ]
+}

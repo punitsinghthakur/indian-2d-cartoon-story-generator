@@ -1,6 +1,6 @@
 # Indian 2D Cartoon Story Generator
 
-**Development milestone 0.4.13 — shoulder-driven walking with whole-body arm occlusion. 128 ready asset IDs. Not production-ready V1.0.0.**
+**Development milestone 0.4.14 — measured arm depth for nine separated-arm characters. 128 ready asset IDs. Not production-ready V1.0.0.**
 
 Original painted environments and flat cartoon sprites. CPU/Pillow/FFmpeg, no paid API and no 3D models. Eight environments, nine human characters, nine animals/birds and six prop assets. Farmer has idle, gesture and stride poses. V0.3.0 adds original-art layered 2D pose rigs, independent limbs and two-bone IK, timed character interactions, and an exact-audio reuse mode. The V0.2.0 mesh remains as a fallback for bird and idle animals. This is a partial 2D skeletal/cutout rig; it is not multi-view or phoneme-level lip sync.
 
@@ -458,3 +458,34 @@ Run `python arm_depth_qa.py --report output/arm-depth-qa.json` to measure
 actual rendered RGB interiors, lower-body occlusion, visible far-arm
 pixels, near-arm precedence and mirrored production sprites. No asset or
 voice changes. The prior full-shoulder scripts remain valid.
+
+
+## V0.4.14 — Village arm depth
+
+The six registered village cutout people (kid boy, kid girl, village
+father, grandmother, vegetable seller and female teacher) now use the
+same complete-body depth compositor as the three full-shoulder rigs.
+For these exact original three-quarter source portraits the source-right
+forearm is camera-far, and source-left is camera-near. This is explicit
+per-art registration; anatomy and screen direction are not inferred from
+a coordinate label. Mirroring happens only after compositing. The old
+cuff-root, bounded gait and closed source sleeves are retained, not
+upgraded to the full-shoulder quality tier. Other continuous-mesh
+characters cannot be separated without authoring and reviewing actual
+occluded garment pixels. No art, voice or prop socket geometry changes.
+
+`python arm_depth_qa.py --village --report output/village-arm-depth-qa.json`
+covers actual color precedence and registered mirrored poses with
+walking, acting and held-hand variants. The existing village rig and
+prop-contact quality gates continue to run. Use `"walk_quality":"depth_layered"`
+to require one of the nine measured depth rigs; `full_shoulder` still admits
+only the three fully shoulder-driven rigs. Unsupported meshes fail preflight.
+
+For visual verification, `scripts/arm-depth-bidirectional-showcase.json`
+renders the same nine measured characters in paired, opposite-facing walk
+cycles. Each pair has distinct actor IDs and an independent projected walk
+path. This is a silent inspection fixture, not a narrated story.
+
+```bash
+python render.py scripts/arm-depth-bidirectional-showcase.json --silent --width 1280 --height 720 --fps 24 --output output/arm-depth-bidirectional.mp4
+```

@@ -71,6 +71,8 @@ def cycle_ratio(name):
     if name in STRIDE:return STRIDE[name]['stride']/STRIDE[name]['size'][1]/.60
     if name=='farmer':return 92/424/.60
     from village_rig import ALL_PROFILES
+    from village_gait import PROFILES as GAIT,cycle_ratio as gait_cycle
+    if name in GAIT:return gait_cycle(name,ALL_PROFILES[name]['size'][1])
     p=ALL_PROFILES.get(name)
     if p and 'legs' in p:return max(.12,p['legs'][3]/p['size'][1]/.60)
     return .16

@@ -1,4 +1,7 @@
 # Changelog
+## V0.4.16 — Natural village walking
+- Measured source-specific gait for the six village portraits: distance-linked stance, lifted swing, independent knee-region arc (where visible), pelvis weight transfer, and source-matched foot positions. Keep existing shoulder layering, original art, and legacy nonwalk/held motion.
+- Add natural_gait path quality gate, painted footwear tracking, mirrored-pose and distance-clock regressions, paired silent showcase, CI quality gate. The rig is still a single-view mesh, not a full side-view IK skeleton. Prior V0.4.15 remains separate.
 ## V0.4.15 — Village full-shoulder free walking
 - Six source-specific sleeve/shoulder layers, true shoulder FK with opposing limb phase, preserved far/near depth. Original held-prop and other acting poses remain cuff-driven; lower-body mesh unchanged.
 - Added independent painted-joint/occlusion/mirror QA, quality gate and repeatable paired village walking preview. No new raster art, voice changes or paid API. Prior local V0.4.14 retained separately.

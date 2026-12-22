@@ -87,6 +87,12 @@ def village_parameters(actor,t,scene,height,width):
     offset=(sum((i+1)*ord(c) for i,c in enumerate(ident))%29)/29
     if act=='walk':
         phase=stride_phase(name,distance*width,height,actor.get("_walk_state"))
+        # Held village walks retain the previous cuff/lower-body cadence.
+        if actor.get('held_props'):
+            from village_rig import PROFILES as VILLAGE
+            if name in VILLAGE:
+                p=VILLAGE[name]
+                phase=(distance*width/max(1,height)/max(.12,p['legs'][3]/p['size'][1]/.60))%1
     elif act in ('bend','pick','sit','give'):phase=0.
     else:phase=(elapsed*(.75 if act in ('talk','gesture','nod') else .48)+offset)%1
     blink=max(0,1-abs(((t+offset*3)%4.1)-.1)/.1)

@@ -57,7 +57,7 @@ def audit(step=3):
         assert min(hidden,front,outer)>0,(name,hidden,front,outer)
         row=dict(direction_poses=checks,production_mirrors=mirrors,elbow_swing=elbow,min_painted_joint_coverage=round(min_joint,5),min_shoulder_attachment=round(min_overlap,5),min_connected_alpha=round(min_connection,6),max_bone_error_px=round(max_error,8),max_root_error_px=round(max_root_error,8),hidden_far_pixels=hidden,visible_far_pixels=outer,foreground_near_pixels=front)
         rows[name]=row;print(name,json.dumps(row),flush=True)
-    return {'status':'pass','characters':len(rows),'rigs':rows,'limits':'Free walking, single source view; legs and stance remain prior bounded mesh. Held props and non-walk actions retain existing cuff rig. Source artwork unchanged.'}
+    return {'status':'pass','characters':len(rows),'rigs':rows,'limits':'Free walking, single source view; measured lower-body gait is checked separately by village_gait_qa. Held props and non-walk actions retain existing cuff rig. Source artwork unchanged.'}
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--report',type=Path);p.add_argument('--step',type=int,choices=(1,2,3,6,9),default=3);a=p.parse_args()

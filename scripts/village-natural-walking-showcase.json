@@ -1,0 +1,360 @@
+{
+  "title": "गांव के पात्रों का कंधे से पूरा हाथ चलना",
+  "version": "0.4.15",
+  "scenes": [
+    {
+      "background": "bg_village_day",
+      "duration": 4,
+      "actors": [
+        {
+          "asset": "char_kid_boy",
+          "x": 0.12,
+          "y": 0.92,
+          "height": 0.65,
+          "action": "walk",
+          "facing": "right",
+          "walk_quality": "natural_gait",
+          "walk_path": {
+            "start": 0.03,
+            "end": 0.97,
+            "points": [
+              [
+                0.12,
+                0.92,
+                0.65
+              ],
+              [
+                0.36,
+                0.92,
+                0.65
+              ]
+            ]
+          },
+          "id": "char_kid_boy_right"
+        },
+        {
+          "asset": "char_kid_boy",
+          "x": 0.88,
+          "y": 0.92,
+          "height": 0.65,
+          "action": "walk",
+          "facing": "left",
+          "walk_quality": "natural_gait",
+          "walk_path": {
+            "start": 0.03,
+            "end": 0.97,
+            "points": [
+              [
+                0.88,
+                0.92,
+                0.65
+              ],
+              [
+                0.64,
+                0.92,
+                0.65
+              ]
+            ]
+          },
+          "id": "char_kid_boy_left"
+        }
+      ],
+      "speech": []
+    },
+    {
+      "background": "bg_village_path",
+      "duration": 4,
+      "actors": [
+        {
+          "asset": "char_kid_girl",
+          "x": 0.12,
+          "y": 0.92,
+          "height": 0.65,
+          "action": "walk",
+          "facing": "right",
+          "walk_quality": "natural_gait",
+          "walk_path": {
+            "start": 0.03,
+            "end": 0.97,
+            "points": [
+              [
+                0.12,
+                0.92,
+                0.65
+              ],
+              [
+                0.36,
+                0.92,
+                0.65
+              ]
+            ]
+          },
+          "id": "char_kid_girl_right"
+        },
+        {
+          "asset": "char_kid_girl",
+          "x": 0.88,
+          "y": 0.92,
+          "height": 0.65,
+          "action": "walk",
+          "facing": "left",
+          "walk_quality": "natural_gait",
+          "walk_path": {
+            "start": 0.03,
+            "end": 0.97,
+            "points": [
+              [
+                0.88,
+                0.92,
+                0.65
+              ],
+              [
+                0.64,
+                0.92,
+                0.65
+              ]
+            ]
+          },
+          "id": "char_kid_girl_left"
+        }
+      ],
+      "speech": []
+    },
+    {
+      "background": "bg_village_day",
+      "duration": 4,
+      "actors": [
+        {
+          "asset": "char_father_village",
+          "x": 0.12,
+          "y": 0.92,
+          "height": 0.65,
+          "action": "walk",
+          "facing": "right",
+          "walk_quality": "natural_gait",
+          "walk_path": {
+            "start": 0.03,
+            "end": 0.97,
+            "points": [
+              [
+                0.12,
+                0.92,
+                0.65
+              ],
+              [
+                0.36,
+                0.92,
+                0.65
+              ]
+            ]
+          },
+          "id": "char_father_village_right"
+        },
+        {
+          "asset": "char_father_village",
+          "x": 0.88,
+          "y": 0.92,
+          "height": 0.65,
+          "action": "walk",
+          "facing": "left",
+          "walk_quality": "natural_gait",
+          "walk_path": {
+            "start": 0.03,
+            "end": 0.97,
+            "points": [
+              [
+                0.88,
+                0.92,
+                0.65
+              ],
+              [
+                0.64,
+                0.92,
+                0.65
+              ]
+            ]
+          },
+          "id": "char_father_village_left"
+        }
+      ],
+      "speech": []
+    },
+    {
+      "background": "bg_village_path",
+      "duration": 4,
+      "actors": [
+        {
+          "asset": "char_grandmother",
+          "x": 0.12,
+          "y": 0.92,
+          "height": 0.65,
+          "action": "walk",
+          "facing": "right",
+          "walk_quality": "natural_gait",
+          "walk_path": {
+            "start": 0.03,
+            "end": 0.97,
+            "points": [
+              [
+                0.12,
+                0.92,
+                0.65
+              ],
+              [
+                0.36,
+                0.92,
+                0.65
+              ]
+            ]
+          },
+          "id": "char_grandmother_right"
+        },
+        {
+          "asset": "char_grandmother",
+          "x": 0.88,
+          "y": 0.92,
+          "height": 0.65,
+          "action": "walk",
+          "facing": "left",
+          "walk_quality": "natural_gait",
+          "walk_path": {
+            "start": 0.03,
+            "end": 0.97,
+            "points": [
+              [
+                0.88,
+                0.92,
+                0.65
+              ],
+              [
+                0.64,
+                0.92,
+                0.65
+              ]
+            ]
+          },
+          "id": "char_grandmother_left"
+        }
+      ],
+      "speech": []
+    },
+    {
+      "background": "bg_village_day",
+      "duration": 4,
+      "actors": [
+        {
+          "asset": "char_vegetable_seller",
+          "x": 0.12,
+          "y": 0.92,
+          "height": 0.65,
+          "action": "walk",
+          "facing": "right",
+          "walk_quality": "natural_gait",
+          "walk_path": {
+            "start": 0.03,
+            "end": 0.97,
+            "points": [
+              [
+                0.12,
+                0.92,
+                0.65
+              ],
+              [
+                0.36,
+                0.92,
+                0.65
+              ]
+            ]
+          },
+          "id": "char_vegetable_seller_right"
+        },
+        {
+          "asset": "char_vegetable_seller",
+          "x": 0.88,
+          "y": 0.92,
+          "height": 0.65,
+          "action": "walk",
+          "facing": "left",
+          "walk_quality": "natural_gait",
+          "walk_path": {
+            "start": 0.03,
+            "end": 0.97,
+            "points": [
+              [
+                0.88,
+                0.92,
+                0.65
+              ],
+              [
+                0.64,
+                0.92,
+                0.65
+              ]
+            ]
+          },
+          "id": "char_vegetable_seller_left"
+        }
+      ],
+      "speech": []
+    },
+    {
+      "background": "bg_village_path",
+      "duration": 4,
+      "actors": [
+        {
+          "asset": "char_teacher_female",
+          "x": 0.12,
+          "y": 0.92,
+          "height": 0.65,
+          "action": "walk",
+          "facing": "right",
+          "walk_quality": "natural_gait",
+          "walk_path": {
+            "start": 0.03,
+            "end": 0.97,
+            "points": [
+              [
+                0.12,
+                0.92,
+                0.65
+              ],
+              [
+                0.36,
+                0.92,
+                0.65
+              ]
+            ]
+          },
+          "id": "char_teacher_female_right"
+        },
+        {
+          "asset": "char_teacher_female",
+          "x": 0.88,
+          "y": 0.92,
+          "height": 0.65,
+          "action": "walk",
+          "facing": "left",
+          "walk_quality": "natural_gait",
+          "walk_path": {
+            "start": 0.03,
+            "end": 0.97,
+            "points": [
+              [
+                0.88,
+                0.92,
+                0.65
+              ],
+              [
+                0.64,
+                0.92,
+                0.65
+              ]
+            ]
+          },
+          "id": "char_teacher_female_left"
+        }
+      ],
+      "speech": []
+    }
+  ]
+}

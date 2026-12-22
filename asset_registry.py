@@ -347,10 +347,11 @@ class AssetRegistry:
                     from shoulder_profiles import SHOULDER_READY_IDS
                     from village_rig import ARM_DEPTH_SIDES
                     from village_shoulders import PROFILES as VILLAGE_SHOULDERS
+                    from village_gait import PROFILES as NATURAL_GAIT
                     quality=a["walk_quality"]
-                    allowed=SHOULDER_READY_IDS|VILLAGE_SHOULDERS.keys() if quality=="full_shoulder" else SHOULDER_READY_IDS|ARM_DEPTH_SIDES.keys() if quality=="depth_layered" else ()
-                    if not ent or ent["id"] not in allowed or "walk" not in ent.get("actions",[]) or (quality=="full_shoulder" and ent["id"] in VILLAGE_SHOULDERS and (a.get("held_props") or s.get("prop_tracks") or a.get("action")!="walk")):
-                        issue("unsupported_walk_quality",where,"full_shoulder requires a verified shoulder rig; depth_layered requires a measured separate-arm depth rig")
+                    allowed=SHOULDER_READY_IDS|VILLAGE_SHOULDERS.keys() if quality=="full_shoulder" else SHOULDER_READY_IDS|ARM_DEPTH_SIDES.keys() if quality=="depth_layered" else NATURAL_GAIT.keys() if quality=="natural_gait" else ()
+                    if not ent or ent["id"] not in allowed or "walk" not in ent.get("actions",[]) or (quality in ("full_shoulder","natural_gait") and ent["id"] in VILLAGE_SHOULDERS and (a.get("held_props") or s.get("prop_tracks") or a.get("action")!="walk")) or (quality=="natural_gait" and not a.get("walk_path")):
+                        issue("unsupported_walk_quality",where,"full_shoulder requires a verified shoulder rig; depth_layered requires a measured separate-arm depth rig; natural_gait requires a measured village gait with an unencumbered walk_path")
                 if "walk_path" in a:
                     from walk_path import validate as validate_walk_path
                     try:

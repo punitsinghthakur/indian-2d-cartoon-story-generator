@@ -1071,7 +1071,7 @@
       "status": "approved",
       "renderer": "village_rig",
       "file": "characters/family/char_kid_boy.png",
-      "rig_profile": "village_full_shoulder_walk_v2",
+      "rig_profile": "village_natural_gait_v3",
       "actions": [
         "bend",
         "gesture",
@@ -1102,7 +1102,7 @@
       "status": "approved",
       "renderer": "village_rig",
       "file": "characters/family/char_kid_girl.png",
-      "rig_profile": "village_full_shoulder_walk_v2",
+      "rig_profile": "village_natural_gait_v3",
       "actions": [
         "bend",
         "gesture",
@@ -1255,7 +1255,7 @@
       "status": "approved",
       "renderer": "village_rig",
       "file": "characters/family/char_father_village.png",
-      "rig_profile": "village_full_shoulder_walk_v2",
+      "rig_profile": "village_natural_gait_v3",
       "actions": [
         "bend",
         "gesture",
@@ -1379,7 +1379,7 @@
       "status": "approved",
       "renderer": "village_rig",
       "file": "characters/family/char_grandmother.png",
-      "rig_profile": "village_full_shoulder_walk_v2",
+      "rig_profile": "village_natural_gait_v3",
       "actions": [
         "bend",
         "gesture",
@@ -1501,7 +1501,7 @@
       "status": "approved",
       "renderer": "village_rig",
       "file": "characters/villagers_prof/char_vegetable_seller.png",
-      "rig_profile": "village_full_shoulder_walk_v2",
+      "rig_profile": "village_natural_gait_v3",
       "actions": [
         "bend",
         "gesture",
@@ -1630,7 +1630,7 @@
       "status": "approved",
       "renderer": "village_rig",
       "file": "characters/villagers_prof/char_teacher_female.png",
-      "rig_profile": "village_full_shoulder_walk_v2",
+      "rig_profile": "village_natural_gait_v3",
       "actions": [
         "bend",
         "gesture",

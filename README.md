@@ -1,6 +1,6 @@
 # Indian 2D Cartoon Story Generator
 
-**Development milestone 0.4.15 — full-shoulder free walking on nine measured characters. 128 ready asset IDs. Not production-ready V1.0.0.**
+**Development milestone 0.4.16 — measured stance/pelvis gait for six village characters; full-shoulder walking on nine measured characters. 128 ready asset IDs. Not production-ready V1.0.0.**
 
 Original painted environments and flat cartoon sprites. CPU/Pillow/FFmpeg, no paid API and no 3D models. Eight environments, nine human characters, nine animals/birds and six prop assets. Farmer has idle, gesture and stride poses. V0.3.0 adds original-art layered 2D pose rigs, independent limbs and two-bone IK, timed character interactions, and an exact-audio reuse mode. The V0.2.0 mesh remains as a fallback for bird and idle animals. This is a partial 2D skeletal/cutout rig; it is not multi-view or phoneme-level lip sync.
 
@@ -497,3 +497,16 @@ Six original village characters now rotate the true shoulder-to-elbow-to-wrist c
 The quality flag `"walk_quality":"full_shoulder"` now permits free walking for all nine measured characters. Village held-prop or non-walking scripts must not claim this quality. It does not imply real world-space foot IK: the original six village lower-body mesh and limited source view are retained.
 
 Run `python village_shoulder_qa.py --report output/village-shoulder-qa.json` to test animated painted shoulder, upper arm, elbow, forearm, wrist, fixed roots/bone lengths, depth and mirrors. Review the repeatable silent visual sample with `python render.py scripts/village-full-shoulder-showcase.json --silent --width 1280 --height 720 --fps 24 --output output/village-full-shoulder.mp4`.
+
+## V0.4.16 — natural village walking
+
+The six original village actors now use a source-specific, forward-defined and inverse-sampled lower-body deformation for unencumbered walking. The feet have an alternating 60% stance and 40% swing, a measured horizontal travel span matching the distance-driven stride clock, and clearance relative to each shoe's own original projected ground level. The pelvis moves during weight transfer while the shoulders retain their registered roots. Exposed leg or dhoti profiles include knee-region motion; skirts and sari retain the original garment and only animate the visible feet/hem. This remains a single painted three-quarter view, not a complete side-view skeleton or joint-length constrained leg IK. Speed ramps and curved/perspective paths are approximate. Held-prop and other actions retain previous rigs.
+
+Use `"walk_quality":"natural_gait"` with `walk_path` on these six characters to require this preflight capability. The improved free walk is also the default for those actors without the flag. Run:
+
+```bash
+python village_gait_qa.py --report output/village-gait-qa.json
+python render.py scripts/village-natural-walking-showcase.json --silent --width 1280 --height 720 --fps 24 --output output/village-natural-walking.mp4
+```
+
+The QA tracks actual original shoe texture in rendered production poses and compares stance drift against the prior bounded mesh. It also checks swing height, arm/foot phase opposition, positive mesh area and source-scale stance drift. No new images or paid service.

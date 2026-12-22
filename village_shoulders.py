@@ -175,9 +175,10 @@ def layers(name):
     return Image.fromarray(out,'RGBA'),arms
 
 def walking_layers(name,phase,amount,mouth,blink,expression):
-    from village_rig import facial_patch,body_mesh
+    from village_rig import facial_patch
+    from village_gait import warp
     source,arms=layers(name)
-    body,area=body_mesh(facial_patch(source,name,mouth,blink,expression),name,'walk',phase,amount)
+    body,area=warp(facial_patch(source,name,mouth,blink,expression),name,phase,amount)
     moved={};overlap=1.
     for side in ('right','left'):
         dst=pose(name,phase,amount,side)

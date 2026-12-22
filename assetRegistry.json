@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "project_version": "0.4.9",
+  "project_version": "0.4.10",
   "source": "Master Cartoon & Horror Asset Registry (Mega Expanded), plus project extensions",
   "style": "Original Indian 2D story cartoon, painterly colorful backgrounds, clean outlined flat characters, no 3D, no existing copyrighted characters or art.",
   "assets": [
@@ -199,9 +199,13 @@
       "group": "city",
       "description": "व्यस्त शहर की सड़क, गाड़ियाँ, इमारतें",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "background",
-      "file": "backgrounds/city/bg_city_street.jpg"
+      "file": "backgrounds/city/bg_city_street.jpg",
+      "art_origin": "original generated 2D artwork; reviewed extracted sprite",
+      "art_batch": "v0.4.10-city-family-vehicles-01",
+      "source_sheet_sha256": "98a5ae83ab466ab96db115d7f82f1e5f8f49f1f9b340822a87d29c18cff070f7",
+      "art_sha256": "e21b080c22c872a0b7201a187c000c366dbe86a87f59420e2a7f9524f4124f42"
     },
     {
       "id": "bg_city_highway_flyover",
@@ -219,9 +223,13 @@
       "group": "city",
       "description": "आधुनिक बंगला/घर का बाहरी गेट और गार्डन",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "background",
-      "file": "backgrounds/city/bg_modern_house_exterior.jpg"
+      "file": "backgrounds/city/bg_modern_house_exterior.jpg",
+      "art_origin": "original generated 2D artwork; reviewed extracted sprite",
+      "art_batch": "v0.4.10-city-family-vehicles-01",
+      "source_sheet_sha256": "98a5ae83ab466ab96db115d7f82f1e5f8f49f1f9b340822a87d29c18cff070f7",
+      "art_sha256": "a2a6dd17ec9126fc65a889456d441faed95cd743d6b8fa9ee5f245eb48f22c95"
     },
     {
       "id": "bg_modern_house_living",
@@ -229,9 +237,13 @@
       "group": "city",
       "description": "आधुनिक घर का लिविंग रूम, सोफा, टीवी",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "background",
-      "file": "backgrounds/city/bg_modern_house_living.jpg"
+      "file": "backgrounds/city/bg_modern_house_living.jpg",
+      "art_origin": "original generated 2D artwork; reviewed extracted sprite",
+      "art_batch": "v0.4.10-city-family-vehicles-01",
+      "source_sheet_sha256": "98a5ae83ab466ab96db115d7f82f1e5f8f49f1f9b340822a87d29c18cff070f7",
+      "art_sha256": "82040a55c52d21907f935d280b2be6d763e6437a0a3fef48c11acbcebdab59ff"
     },
     {
       "id": "bg_modern_kitchen",
@@ -239,9 +251,13 @@
       "group": "city",
       "description": "मॉड्यूलर किचन का दृश्य",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "background",
-      "file": "backgrounds/city/bg_modern_kitchen.jpg"
+      "file": "backgrounds/city/bg_modern_kitchen.jpg",
+      "art_origin": "original generated 2D artwork; reviewed extracted sprite",
+      "art_batch": "v0.4.10-city-family-vehicles-01",
+      "source_sheet_sha256": "e663c392d0a93c40dab8c2561e646ca178f47120a1ffdbea0a90ec67c77b95eb",
+      "art_sha256": "5fe581bd6b904d17300316cc664b4b463e01c6240d270556f8314d9738866a14"
     },
     {
       "id": "bg_modern_dining_room",
@@ -269,9 +285,13 @@
       "group": "city",
       "description": "बच्चों का बेडरूम, खिलौने, स्टडी टेबल",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "background",
-      "file": "backgrounds/city/bg_bedroom_kids.jpg"
+      "file": "backgrounds/city/bg_bedroom_kids.jpg",
+      "art_origin": "original generated 2D artwork; reviewed extracted sprite",
+      "art_batch": "v0.4.10-city-family-vehicles-01",
+      "source_sheet_sha256": "e663c392d0a93c40dab8c2561e646ca178f47120a1ffdbea0a90ec67c77b95eb",
+      "art_sha256": "75b7807b16644112b816e3b74f2fb914dc37f6cee4c91c67eb934c2b1e5ef936"
     },
     {
       "id": "bg_bathroom",
@@ -312,9 +332,13 @@
       "group": "city",
       "description": "स्कूल का मैदान, झूले, फिसलपट्टी",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "background",
-      "file": "backgrounds/city/bg_school_playground.jpg"
+      "file": "backgrounds/city/bg_school_playground.jpg",
+      "art_origin": "original generated 2D artwork; reviewed extracted sprite",
+      "art_batch": "v0.4.10-city-family-vehicles-01",
+      "source_sheet_sha256": "98a5ae83ab466ab96db115d7f82f1e5f8f49f1f9b340822a87d29c18cff070f7",
+      "art_sha256": "27a2325f820cb4b442e2831d33599ae6767fc2c86cf80540351f31cfc3bb4ad3"
     },
     {
       "id": "bg_school_library",
@@ -342,9 +366,13 @@
       "group": "city",
       "description": "अस्पताल का कमरा/वार्ड और मॉनिटर",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "background",
-      "file": "backgrounds/city/bg_hospital_room.jpg"
+      "file": "backgrounds/city/bg_hospital_room.jpg",
+      "art_origin": "original generated 2D artwork; reviewed extracted sprite",
+      "art_batch": "v0.4.10-city-family-vehicles-01",
+      "source_sheet_sha256": "e663c392d0a93c40dab8c2561e646ca178f47120a1ffdbea0a90ec67c77b95eb",
+      "art_sha256": "f3b8634a5ab9e98575e11acc06fdb891a006a854e2813553938fa6828ac8537c"
     },
     {
       "id": "bg_hospital_reception",
@@ -392,9 +420,13 @@
       "group": "city",
       "description": "किराने की दुकान / सुपरमार्केट",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "background",
-      "file": "backgrounds/city/bg_shop_grocery.jpg"
+      "file": "backgrounds/city/bg_shop_grocery.jpg",
+      "art_origin": "original generated 2D artwork; reviewed extracted sprite",
+      "art_batch": "v0.4.10-city-family-vehicles-01",
+      "source_sheet_sha256": "e663c392d0a93c40dab8c2561e646ca178f47120a1ffdbea0a90ec67c77b95eb",
+      "art_sha256": "03296a8fd746b7f980079d14a784fc72caf8f8856f5f3f88df910538dc0ae50b"
     },
     {
       "id": "bg_restaurant_cafe",
@@ -1151,16 +1183,22 @@
       "group": "family",
       "description": "किशोर/कॉलेज स्टूडेंट",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/family/char_teen_boy.png",
-      "rig_profile": "humanoid",
+      "rig_profile": "unrigged_original_art",
       "actions": [
         "idle"
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_origin": "original generated 2D artwork; reviewed extracted sprite",
+      "art_batch": "v0.4.10-city-family-vehicles-01",
+      "source_sheet_sha256": "599baf419d4bc88c62805aa92d317aa9d9aca5a920605f3b85a2b459df2c6b96",
+      "art_sha256": "45905ae02235fd8fb621b1fb71517ffd2ea3a70e87e729fed35cbe24e3338ee5",
+      "idle_motion": "breathing",
+      "gender": "male"
     },
     {
       "id": "char_teen_girl",
@@ -1168,17 +1206,22 @@
       "group": "family",
       "description": "किशोर/कॉलेज स्टूडेंट",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/family/char_teen_girl.png",
-      "rig_profile": "humanoid",
+      "rig_profile": "unrigged_original_art",
       "actions": [
         "idle"
       ],
       "expressions": [
         "neutral"
       ],
-      "gender": "female"
+      "gender": "female",
+      "art_origin": "original generated 2D artwork; reviewed extracted sprite",
+      "art_batch": "v0.4.10-city-family-vehicles-01",
+      "source_sheet_sha256": "599baf419d4bc88c62805aa92d317aa9d9aca5a920605f3b85a2b459df2c6b96",
+      "art_sha256": "6236d037efaada604cac44dcca53acfb4b445dff58e5f1d2373d14634feb1aa5",
+      "idle_motion": "breathing"
     },
     {
       "id": "char_father_modern",
@@ -1186,16 +1229,22 @@
       "group": "family",
       "description": "पिता (शहरी और ग्रामीण)",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/family/char_father_modern.png",
-      "rig_profile": "humanoid",
+      "rig_profile": "unrigged_original_art",
       "actions": [
         "idle"
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_origin": "original generated 2D artwork; reviewed extracted sprite",
+      "art_batch": "v0.4.10-city-family-vehicles-01",
+      "source_sheet_sha256": "599baf419d4bc88c62805aa92d317aa9d9aca5a920605f3b85a2b459df2c6b96",
+      "art_sha256": "1e96eb387c61eaf7b28fba3734501bafb9ee42e32d96e0f9c4771a3aa7603e3f",
+      "idle_motion": "breathing",
+      "gender": "male"
     },
     {
       "id": "char_father_village",
@@ -1232,17 +1281,22 @@
       "group": "family",
       "description": "माँ (शहरी और ग्रामीण)",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/family/char_mother_modern.png",
-      "rig_profile": "humanoid",
+      "rig_profile": "unrigged_original_art",
       "actions": [
         "idle"
       ],
       "expressions": [
         "neutral"
       ],
-      "gender": "female"
+      "gender": "female",
+      "art_origin": "original generated 2D artwork; reviewed extracted sprite",
+      "art_batch": "v0.4.10-city-family-vehicles-01",
+      "source_sheet_sha256": "599baf419d4bc88c62805aa92d317aa9d9aca5a920605f3b85a2b459df2c6b96",
+      "art_sha256": "b9f8d7d8e1c5e2395148008ed19920586c34cb7715791ce021737855e168f1c7",
+      "idle_motion": "breathing"
     },
     {
       "id": "char_mother_village",
@@ -4081,9 +4135,14 @@
       "group": "vehicles",
       "description": "car sedan",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
-      "file": "props/vehicles/veh_car_sedan.png"
+      "file": "props/vehicles/veh_car_sedan.png",
+      "art_origin": "original generated 2D artwork; reviewed extracted sprite",
+      "art_batch": "v0.4.10-city-family-vehicles-01",
+      "source_sheet_sha256": "1da20a0c8cbcec9e965dd75f2b1b29c96b1e49adf6d86dce7cca95faf65dab5d",
+      "art_sha256": "568c4825c0208204b5328c9d4c7096804aee48526484e18cb091cae6b1501393",
+      "vehicle_motion": "rolling"
     },
     {
       "id": "veh_car_suv",
@@ -4091,9 +4150,14 @@
       "group": "vehicles",
       "description": "car suv",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
-      "file": "props/vehicles/veh_car_suv.png"
+      "file": "props/vehicles/veh_car_suv.png",
+      "art_origin": "original generated 2D artwork; reviewed extracted sprite",
+      "art_batch": "v0.4.10-city-family-vehicles-01",
+      "source_sheet_sha256": "1da20a0c8cbcec9e965dd75f2b1b29c96b1e49adf6d86dce7cca95faf65dab5d",
+      "art_sha256": "979dbe06e8303bcac9c0bc4c696b0eff71a7f2412e1890d338f9136a0adca322",
+      "vehicle_motion": "rolling"
     },
     {
       "id": "veh_bus_school",
@@ -4101,9 +4165,14 @@
       "group": "vehicles",
       "description": "bus school",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
-      "file": "props/vehicles/veh_bus_school.png"
+      "file": "props/vehicles/veh_bus_school.png",
+      "art_origin": "original generated 2D artwork; reviewed extracted sprite",
+      "art_batch": "v0.4.10-city-family-vehicles-01",
+      "source_sheet_sha256": "1da20a0c8cbcec9e965dd75f2b1b29c96b1e49adf6d86dce7cca95faf65dab5d",
+      "art_sha256": "ff1e8cde8b0ec7033716b808eb94485b2abb897a8ba40878ab0474d6a4af680c",
+      "vehicle_motion": "rolling"
     },
     {
       "id": "veh_truck_highway",
@@ -4111,9 +4180,14 @@
       "group": "vehicles",
       "description": "truck highway",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
-      "file": "props/vehicles/veh_truck_highway.png"
+      "file": "props/vehicles/veh_truck_highway.png",
+      "art_origin": "original generated 2D artwork; reviewed extracted sprite",
+      "art_batch": "v0.4.10-city-family-vehicles-01",
+      "source_sheet_sha256": "1da20a0c8cbcec9e965dd75f2b1b29c96b1e49adf6d86dce7cca95faf65dab5d",
+      "art_sha256": "0e25453f9eb955fc7b5bd76c569e3ce573cd883247b5edab3a9b010bf16b9b31",
+      "vehicle_motion": "rolling"
     },
     {
       "id": "veh_auto_rickshaw",
@@ -4121,9 +4195,14 @@
       "group": "vehicles",
       "description": "auto rickshaw",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
-      "file": "props/vehicles/veh_auto_rickshaw.png"
+      "file": "props/vehicles/veh_auto_rickshaw.png",
+      "art_origin": "original generated 2D artwork; reviewed extracted sprite",
+      "art_batch": "v0.4.10-city-family-vehicles-01",
+      "source_sheet_sha256": "1da20a0c8cbcec9e965dd75f2b1b29c96b1e49adf6d86dce7cca95faf65dab5d",
+      "art_sha256": "9af50c8d7b0f2a4b48f1ff2203366172832be45cc661ea92774b16bada46eac0",
+      "vehicle_motion": "rolling"
     },
     {
       "id": "veh_motorcycle",
@@ -4131,9 +4210,14 @@
       "group": "vehicles",
       "description": "motorcycle",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
-      "file": "props/vehicles/veh_motorcycle.png"
+      "file": "props/vehicles/veh_motorcycle.png",
+      "art_origin": "original generated 2D artwork; reviewed extracted sprite",
+      "art_batch": "v0.4.10-city-family-vehicles-01",
+      "source_sheet_sha256": "1da20a0c8cbcec9e965dd75f2b1b29c96b1e49adf6d86dce7cca95faf65dab5d",
+      "art_sha256": "7fbc54898ad68550ecbe85f0dcd076808d5ce89e80e58a3ad2cbc7a3283c6a79",
+      "vehicle_motion": "translation"
     },
     {
       "id": "veh_bicycle",
@@ -5542,16 +5626,22 @@
       "group": "family",
       "description": "शहरी चाचा/पड़ोसी",
       "source": "extension",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/family/char_uncle_modern.png",
-      "rig_profile": "humanoid",
+      "rig_profile": "unrigged_original_art",
       "actions": [
         "idle"
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "art_origin": "original generated 2D artwork; reviewed extracted sprite",
+      "art_batch": "v0.4.10-city-family-vehicles-01",
+      "source_sheet_sha256": "599baf419d4bc88c62805aa92d317aa9d9aca5a920605f3b85a2b459df2c6b96",
+      "art_sha256": "bf8da6edcaf457f54d16c677378b5532839eb3a0818496b00952a9f6a3b307d8",
+      "idle_motion": "breathing",
+      "gender": "male"
     },
     {
       "id": "char_aunt_modern",
@@ -5559,17 +5649,22 @@
       "group": "family",
       "description": "शहरी चाची/पड़ोसन",
       "source": "extension",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
       "file": "characters/family/char_aunt_modern.png",
-      "rig_profile": "humanoid",
+      "rig_profile": "unrigged_original_art",
       "actions": [
         "idle"
       ],
       "expressions": [
         "neutral"
       ],
-      "gender": "female"
+      "gender": "female",
+      "art_origin": "original generated 2D artwork; reviewed extracted sprite",
+      "art_batch": "v0.4.10-city-family-vehicles-01",
+      "source_sheet_sha256": "599baf419d4bc88c62805aa92d317aa9d9aca5a920605f3b85a2b459df2c6b96",
+      "art_sha256": "7a01e42de7cc202034100acbf6a8fe8374623562205318f80d5398bb30a19e69",
+      "idle_motion": "breathing"
     },
     {
       "id": "char_bride",

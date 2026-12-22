@@ -1,6 +1,6 @@
 # Indian 2D Cartoon Story Generator
 
-**Development milestone 0.4.9 — living rural environments and localized effects. 108 ready asset IDs. Not production-ready V1.0.0.**
+**Development milestone 0.4.10 — urban family, city environments and vehicle travel. 128 ready asset IDs. Not production-ready V1.0.0.**
 
 Original painted environments and flat cartoon sprites. CPU/Pillow/FFmpeg, no paid API and no 3D models. Eight environments, nine human characters, nine animals/birds and six prop assets. Farmer has idle, gesture and stride poses. V0.3.0 adds original-art layered 2D pose rigs, independent limbs and two-bone IK, timed character interactions, and an exact-audio reuse mode. The V0.2.0 mesh remains as a fallback for bird and idle animals. This is a partial 2D skeletal/cutout rig; it is not multi-view or phoneme-level lip sync.
 
@@ -344,3 +344,32 @@ python render.py scripts/mythology-devotional-dialogue.json --voice auto --outpu
 ```
 
 The ten-scene dialogue demo is an explicitly fictional devotional story interspersed with illustrative tableaux. It uses narration and an existing approved priest character for spoken dialogue, not unsupported deity mouth motion. To stage an original production sheet use `python tools/import_mythology_pack.py PACK SOURCE.png`. It validates the grid/alpha and refuses overwriting installed or approved files; manual review is mandatory. Previous V0.4.6 remains at `476638019c21c5df3e1f1e436b91f953c611246b`.
+
+## V0.4.10 — Urban family and vehicle travel
+
+Eight reviewed city environments (street, school playground, house exterior,
+living room, kitchen, children's bedroom, hospital room and grocery shop),
+six modern family cutouts, and six isolated side-view vehicles are available.
+The six family members breathe gently and support idle only; no dialogue,
+walk, limb rig or prop grip is asserted. Use narrator speech until measured
+rigs are installed. All old rural, mythological and voice assets stay intact.
+
+Vehicle props may use normalized scene-duration fractions:
+
+```json
+{"asset":"veh_car_sedan","x":0.12,"y":0.95,"height":0.23,
+ "motion":{"end_x":0.90,"start":0.04,"end":0.96}}
+```
+
+Without motion a prop remains parked. Travel uses smooth acceleration and
+deceleration with a constant ground baseline; facing follows travel direction.
+Four closed-body vehicles (sedan, SUV, bus, truck) have two independently
+distance-driven wheel-hub disks; auto-rickshaw has a rear-hub disk only.
+Front fork/occluded motorcycle wheels remain fixed, so motorcycle is
+translation-only, parked in the showcase. No rider/driver animation,
+collision detection, turning, steering, or suspension; authors select lane,
+scale and timing. The hub mask preserves chassis and the entire source alpha.
+Run `python vehicle_motion_qa.py --report output/vehicle-motion-qa.json`.
+Run `python render.py scripts/city-family-vehicles-showcase.json --silent --voice none`
+for a visual-only sample; `scripts/city-family-story.json` is a narrated Hindi demo.
+Automatic Indic-TTS and previous audio pacing are unchanged.

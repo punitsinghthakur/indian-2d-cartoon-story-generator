@@ -126,6 +126,11 @@ class AssetRegistry:
                 from ritual_prop_motion import PROFILES as MOTION_PROFILES
                 if (a["prop_motion"]!="flame_flicker" or kind!="prop" or mode!="static" or a["status"]!="approved" or i not in MOTION_PROFILES or a.get("file")!=MOTION_PROFILES[i][0] or a.get("art_sha256")!=MOTION_PROFILES[i][-1]):
                     raise ValueError(f"{i}: unsupported or redirected prop motion")
+            if "vehicle_motion" in a:
+                from vehicle_motion import PROFILES as VEHICLE_PROFILES
+                profile=VEHICLE_PROFILES.get(i)
+                if (kind!="vehicle" or mode!="static" or a["status"]!="approved" or not profile or a.get("file")!=profile[0] or a.get("art_sha256")!=profile[-1] or a["vehicle_motion"]!=("rolling" if profile[2] else "translation")):
+                    raise ValueError(f"{i}: unsupported or redirected vehicle motion")
             if a.get("gender") not in (None,"male","female"):raise ValueError(f"{i}: invalid voice gender")
             if "art_sha256" in a and (not isinstance(a["art_sha256"],str) or not re.fullmatch(r"[0-9a-f]{64}",a["art_sha256"])):
                 raise ValueError(f"{i}: invalid reviewed artwork hash")
@@ -393,6 +398,14 @@ class AssetRegistry:
                     if field in {"props","overlays"}:
                         if not isinstance(item,dict) or not all(finite_number(item.get(k),0,1) for k in ("x","y","height")) or item.get("height",0)<=0 or item.get("layer","behind") not in {"behind","front"}:
                             issue("invalid_placement",where,"x, y, height (0..1) required; layer behind/front")
+                        if isinstance(item,dict) and "motion" in item:
+                            m=item["motion"]
+                            if field!="props" or not ent or ent.get("vehicle_motion") not in ("rolling","translation"):
+                                issue("invalid_vehicle_motion",where,"motion requires an approved vehicle profile")
+                            elif not isinstance(m,dict) or set(m)!={"end_x","start","end"} or not all(finite_number(m.get(k),0,1) for k in ("end_x","start","end")) or m["start"]>=m["end"] or not finite_number(item.get("x"),0,1) or m["end_x"]==item["x"]:
+                                issue("invalid_vehicle_motion",where,"motion requires a different end_x and increasing start/end scene fractions in 0..1")
+                            elif "facing" in item and item["facing"]!=("right" if m["end_x"]>item["x"] else "left"):
+                                issue("invalid_vehicle_motion",where,"facing must match vehicle travel direction")
                     elif field=="effects" and isinstance(item,dict):
                         if set(item)-{"asset","intensity","region","window","layer"}:issue("invalid_effect",where,"Unknown effect fields")
                         if not finite_number(item.get("intensity",.6),0,1):issue("invalid_effect",where,"intensity must be 0..1")

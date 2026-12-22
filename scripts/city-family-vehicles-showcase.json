@@ -1,0 +1,232 @@
+{
+  "title": "शहर की एक झलक",
+  "version": "0.4.10",
+  "scenes": [
+    {
+      "background": "bg_city_street",
+      "duration": 4.5,
+      "actors": [],
+      "props": [
+        {
+          "asset": "veh_car_sedan",
+          "x": 0.12,
+          "y": 0.95,
+          "height": 0.235,
+          "motion": {
+            "end_x": 0.9,
+            "start": 0.04,
+            "end": 0.96
+          }
+        },
+        {
+          "asset": "veh_car_suv",
+          "x": 0.9,
+          "y": 0.8,
+          "height": 0.18,
+          "motion": {
+            "end_x": 0.11,
+            "start": 0.04,
+            "end": 0.96
+          }
+        }
+      ]
+    },
+    {
+      "background": "bg_city_street",
+      "duration": 4.5,
+      "actors": [],
+      "props": [
+        {
+          "asset": "veh_bus_school",
+          "x": 0.17,
+          "y": 0.94,
+          "height": 0.285,
+          "motion": {
+            "end_x": 0.88,
+            "start": 0.04,
+            "end": 0.96
+          }
+        },
+        {
+          "asset": "veh_auto_rickshaw",
+          "x": 0.9,
+          "y": 0.765,
+          "height": 0.165,
+          "motion": {
+            "end_x": 0.1,
+            "start": 0.04,
+            "end": 0.96
+          }
+        }
+      ]
+    },
+    {
+      "background": "bg_city_street",
+      "duration": 4.5,
+      "actors": [],
+      "props": [
+        {
+          "asset": "veh_truck_highway",
+          "x": 0.1,
+          "y": 0.95,
+          "height": 0.25,
+          "motion": {
+            "end_x": 0.88,
+            "start": 0.04,
+            "end": 0.96
+          }
+        },
+        {
+          "asset": "veh_motorcycle",
+          "x": 0.8,
+          "y": 0.755,
+          "height": 0.17,
+          "facing": "left"
+        }
+      ]
+    },
+    {
+      "background": "bg_school_playground",
+      "duration": 4,
+      "actors": [
+        {
+          "asset": "char_teen_boy",
+          "x": 0.38,
+          "y": 0.94,
+          "height": 0.45,
+          "facing": "right"
+        },
+        {
+          "asset": "char_teen_girl",
+          "x": 0.64,
+          "y": 0.94,
+          "height": 0.44,
+          "facing": "left"
+        }
+      ]
+    },
+    {
+      "background": "bg_modern_house_exterior",
+      "duration": 4,
+      "actors": [
+        {
+          "asset": "char_father_modern",
+          "x": 0.39,
+          "y": 0.94,
+          "height": 0.51,
+          "facing": "right"
+        },
+        {
+          "asset": "char_mother_modern",
+          "x": 0.58,
+          "y": 0.94,
+          "height": 0.48,
+          "facing": "left"
+        }
+      ]
+    },
+    {
+      "background": "bg_modern_house_living",
+      "duration": 4,
+      "actors": [
+        {
+          "asset": "char_uncle_modern",
+          "x": 0.34,
+          "y": 0.94,
+          "height": 0.49,
+          "facing": "right"
+        },
+        {
+          "asset": "char_aunt_modern",
+          "x": 0.66,
+          "y": 0.94,
+          "height": 0.46,
+          "facing": "left"
+        }
+      ],
+      "camera": {
+        "zoom": 1.045
+      }
+    },
+    {
+      "background": "bg_modern_kitchen",
+      "duration": 4,
+      "actors": [
+        {
+          "asset": "char_mother_modern",
+          "x": 0.4,
+          "y": 0.94,
+          "height": 0.51,
+          "facing": "right"
+        },
+        {
+          "asset": "char_aunt_modern",
+          "x": 0.64,
+          "y": 0.94,
+          "height": 0.49,
+          "facing": "left"
+        }
+      ]
+    },
+    {
+      "background": "bg_bedroom_kids",
+      "duration": 4,
+      "actors": [
+        {
+          "asset": "char_teen_boy",
+          "x": 0.44,
+          "y": 0.94,
+          "height": 0.45,
+          "facing": "right"
+        },
+        {
+          "asset": "char_teen_girl",
+          "x": 0.62,
+          "y": 0.94,
+          "height": 0.45,
+          "facing": "left"
+        }
+      ]
+    },
+    {
+      "background": "bg_hospital_room",
+      "duration": 4,
+      "actors": [
+        {
+          "asset": "char_father_modern",
+          "x": 0.61,
+          "y": 0.94,
+          "height": 0.52,
+          "facing": "right"
+        },
+        {
+          "asset": "char_uncle_modern",
+          "x": 0.83,
+          "y": 0.94,
+          "height": 0.49,
+          "facing": "left"
+        }
+      ]
+    },
+    {
+      "background": "bg_shop_grocery",
+      "duration": 4,
+      "actors": [
+        {
+          "asset": "char_aunt_modern",
+          "x": 0.3,
+          "y": 0.94,
+          "height": 0.48,
+          "facing": "right"
+        },
+        {
+          "asset": "char_mother_modern",
+          "x": 0.68,
+          "y": 0.94,
+          "height": 0.5,
+          "facing": "left"
+        }
+      ]
+    }
+  ]
+}

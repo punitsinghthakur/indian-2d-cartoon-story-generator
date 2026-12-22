@@ -100,13 +100,18 @@ def idle_cutout_height(height,t,identity,kind):
     amplitude=.009 if kind=="character" else .012
     return max(1,round(height*(1+amplitude*math.sin(t*math.tau/3.4+phase))))
 
-def static_place(canvas,item,width,height,reg,t=0.):
+def static_place(canvas,item,width,height,reg,t=0.,duration=None):
     entry=reg.entry(item["asset"]);hh=max(1,round(height*item["height"]))
-    if entry.get("prop_motion")=="flame_flicker":
+    x=item["x"]
+    if "motion" in item:
+        from vehicle_motion import position, sprite as vehicle_sprite
+        x,distance,facing=position(item,t,duration)
+        sprite=vehicle_sprite(entry["id"],hh,facing,distance*width)
+    elif entry.get("prop_motion")=="flame_flicker":
         from ritual_prop_motion import sprite as flicker_sprite
         sprite=flicker_sprite(entry["id"],hh,item.get("facing","right"),t)
     else:sprite=resized_cutout(str(reg.safe_path(entry["file"])),hh,item.get("facing","right"))
-    px=round(width*item["x"]);py=round(height*item["y"])
+    px=round(width*x);py=round(height*item["y"])
     canvas.alpha_composite(sprite,(px-sprite.width//2,py-sprite.height))
 
 def draw_frame(scene, t, width, height):
@@ -114,7 +119,7 @@ def draw_frame(scene, t, width, height):
     reg=registry();bg=reg.entry(scene["background"])
     canvas=registered_picture(str(reg.safe_path(bg["file"]))).resize((width,height),Image.Resampling.LANCZOS).copy()
     for item in scene.get("props",[]):
-        if item.get("layer","behind")=="behind":static_place(canvas,item,width,height,reg,t)
+        if item.get("layer","behind")=="behind":static_place(canvas,item,width,height,reg,t,d)
     for track in scene.get("prop_tracks",[]):
         st=active_state(track,t,d)
         if "ground" in st:
@@ -161,7 +166,7 @@ def draw_frame(scene, t, width, height):
                 canvas.alpha_composite(cutout,(px-anchor+gx-round(cutout.width*grip[0]),py-foot+gy-round(cutout.height*grip[1])))
         canvas.alpha_composite(sprite,(px-anchor,py-foot))
     for item in scene.get("props",[]):
-        if item.get("layer","behind")=="front":static_place(canvas,item,width,height,reg,t)
+        if item.get("layer","behind")=="front":static_place(canvas,item,width,height,reg,t,d)
     cam=scene.get("camera",{})
     progress=max(0,min(1,t/d)); smooth_progress=progress*progress*(3-2*progress)
     zoom=1+(cam.get("zoom",1)-1)*smooth_progress

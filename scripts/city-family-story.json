@@ -1,0 +1,158 @@
+{
+  "title": "शहर की समझदारी",
+  "version": "0.4.10",
+  "scenes": [
+    {
+      "background": "bg_city_street",
+      "duration": 10.5,
+      "actors": [],
+      "props": [
+        {
+          "asset": "veh_car_sedan",
+          "x": 0.12,
+          "y": 0.95,
+          "height": 0.235,
+          "motion": {
+            "end_x": 0.9,
+            "start": 0.04,
+            "end": 0.96
+          }
+        },
+        {
+          "asset": "veh_car_suv",
+          "x": 0.9,
+          "y": 0.8,
+          "height": 0.18,
+          "motion": {
+            "end_x": 0.11,
+            "start": 0.04,
+            "end": 0.96
+          }
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.24,
+          "end": 10.26,
+          "text": "सुबह शहर की सड़क पर गाड़ियाँ चल रही थीं। आज आरव और उसकी बहन मीरा के विद्यालय में सुरक्षा के बारे में चर्चा हुई।",
+          "speaker": "narrator"
+        }
+      ]
+    },
+    {
+      "background": "bg_school_playground",
+      "duration": 9.5,
+      "actors": [
+        {
+          "asset": "char_teen_boy",
+          "x": 0.38,
+          "y": 0.94,
+          "height": 0.45,
+          "facing": "right"
+        },
+        {
+          "asset": "char_teen_girl",
+          "x": 0.64,
+          "y": 0.94,
+          "height": 0.44,
+          "facing": "left"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.24,
+          "end": 9.26,
+          "text": "स्कूल के मैदान में आरव और मीरा ने तय किया कि वे हमेशा पैदल पार पथ से सड़क पार करेंगे और हरी बत्ती का इंतजार करेंगे।",
+          "speaker": "narrator"
+        }
+      ]
+    },
+    {
+      "background": "bg_modern_house_exterior",
+      "duration": 10,
+      "actors": [
+        {
+          "asset": "char_father_modern",
+          "x": 0.39,
+          "y": 0.94,
+          "height": 0.51,
+          "facing": "right"
+        },
+        {
+          "asset": "char_mother_modern",
+          "x": 0.58,
+          "y": 0.94,
+          "height": 0.48,
+          "facing": "left"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.24,
+          "end": 9.76,
+          "text": "शाम को घर पहुँचकर उन्होंने माता पिता को अपनी सीख बताई। सबने तय किया कि परिवार हमेशा सुरक्षित रास्ते का उपयोग करेगा।",
+          "speaker": "narrator"
+        }
+      ]
+    },
+    {
+      "background": "bg_shop_grocery",
+      "duration": 9.5,
+      "actors": [
+        {
+          "asset": "char_aunt_modern",
+          "x": 0.3,
+          "y": 0.94,
+          "height": 0.48,
+          "facing": "right"
+        },
+        {
+          "asset": "char_mother_modern",
+          "x": 0.68,
+          "y": 0.94,
+          "height": 0.5,
+          "facing": "left"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.24,
+          "end": 9.26,
+          "text": "मीरा की माँ और मौसी किराने की दुकान गईं। रास्ते में सावधानी रखने के साथ उन्होंने जरूरतमंद पड़ोसी के लिए भी सामान खरीदा।",
+          "speaker": "narrator"
+        }
+      ]
+    },
+    {
+      "background": "bg_modern_house_living",
+      "duration": 9.5,
+      "actors": [
+        {
+          "asset": "char_uncle_modern",
+          "x": 0.34,
+          "y": 0.94,
+          "height": 0.49,
+          "facing": "right"
+        },
+        {
+          "asset": "char_aunt_modern",
+          "x": 0.66,
+          "y": 0.94,
+          "height": 0.46,
+          "facing": "left"
+        }
+      ],
+      "camera": {
+        "zoom": 1.045
+      },
+      "speech": [
+        {
+          "start": 0.24,
+          "end": 9.26,
+          "text": "घर लौटकर परिवार ने महसूस किया कि सच्ची समझदारी केवल अपनी सुरक्षा में नहीं, दूसरों की मदद करने में भी है।",
+          "speaker": "narrator"
+        }
+      ]
+    }
+  ]
+}

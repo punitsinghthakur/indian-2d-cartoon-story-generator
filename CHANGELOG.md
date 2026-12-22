@@ -1,4 +1,8 @@
 # Changelog
+## V0.4.10 — Urban family and vehicle travel
+- 20 new original, reviewed hash-pinned assets: eight urban environments, six idle-only modern family characters and six side-view vehicles. Catalog coverage 128/402.
+- Normalized scene-fraction travel with eased position, travel-direction facing, constant ground baseline and protected, distance-driven wheel-hub disks for sedan/SUV/bus/truck and rear auto-rickshaw hub. Motorcycle translation only; no independent driver/rider animation, collision or turning.
+- Ten-scene visual showcase, narrated Hindi city story, vehicle source-pixel and travel QA gate, and strict non-overwriting importer. Indic-TTS and prior pacing unchanged. Previous stable V0.4.9: `76ac7c7fdf2060bd87a8d81bdf13e859bb9708f3`.
 ## V0.4.9 — Living rural environments and localized effects
 - Four new reviewed, hash-pinned original environment plates: panchayat, harvest yard, village primary school exterior, rural kitchen. No previous raster or voice settings changed.
 - Implement 13 previously planned deterministic visual effects with optional localized regions, behind/front layer order and smoothly timed activation. All 18 atmosphere IDs ready; camera shake/glitch use edge-safe full-frame transforms. No physical fluid simulation.

@@ -4,7 +4,7 @@ on:
     inputs:
       story:
         description: JSON filename inside scripts
-        default: full-shoulder-walking-story.json
+        default: purani-haveli-ka-raaz.json
         required: true
       voice:
         description: Voice engine (auto uses repository variable or Indic-TTS)
@@ -45,6 +45,15 @@ on:
       - 'character_views_qa.py'
       - 'turnaround_art.py'
       - 'village_turnaround_rigs.py'
+      - 'lipsync.py'
+      - 'view_faces.py'
+      - 'multi_view_talk_qa.py'
+      - 'view_eyes.py'
+      - 'horror_cast.py'
+      - 'character_packs.py'
+      - 'sfx.py'
+      - 'voice_batch.py'
+      - 'voice_styles.py'
       - 'village_turnaround_qa.py'
       - 'prepare_turnaround.py'
       - 'village_shoulder_qa.py'
@@ -84,7 +93,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 150
     env:
       REQUESTED_VOICE: ${{ inputs.voice || 'auto' }}
       VOICE_ENGINE: ${{ vars.VOICE_ENGINE || 'indictts' }}
@@ -115,7 +124,7 @@ jobs:
         run: pip install -r requirements.txt
       - name: Asset registry preflight
         env:
-          STORY: ${{ inputs.story || 'full-shoulder-walking-story.json' }}
+          STORY: ${{ inputs.story || 'purani-haveli-ka-raaz.json' }}
         run: |
           [[ "$STORY" == *.json && "$STORY" != */* && "$STORY" != *..* ]] || exit 1
           python asset_registry.py stats --report output/asset-catalog-status.json
@@ -146,6 +155,8 @@ jobs:
         run: python character_views_qa.py --report output/character-views-qa.json
       - name: Audit remaining village character turnarounds
         run: python village_turnaround_qa.py --report output/village-turnaround-qa.json
+      - name: Multi-view talking and lip sync quality gate
+        run: python multi_view_talk_qa.py --report output/multi-view-talk-qa.json
       - name: Village arm depth quality gate
         run: python arm_depth_qa.py --village --report output/village-arm-depth-qa.json
       - name: Vehicle motion quality gate
@@ -169,7 +180,7 @@ jobs:
       - name: Render
         if: env.PREFLIGHT_ONLY != 'true'
         env:
-          STORY: ${{ inputs.story || 'full-shoulder-walking-story.json' }}
+          STORY: ${{ inputs.story || 'purani-haveli-ka-raaz.json' }}
         run: |
           [[ "$STORY" == *.json && "$STORY" != */* && "$STORY" != *..* ]] || exit 1
           args=()

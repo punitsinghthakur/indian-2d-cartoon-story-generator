@@ -234,11 +234,40 @@ def pose_source(name,view,phase_i,amount_i):
         out.putalpha(ImageChops.multiply(out.getchannel('A'),keep))
     return out,overlap,error
 
+def head_delta(name,view,phase_i,amount_i):
+    """Exact head translation of a cached pose, for face registration."""
+    if not amount_i:return 0.,0.
+    p=phase_i/48;a=amount_i/16
+    if view=='side':
+        if name in RIGS:
+            from village_turnaround_rigs import kinematics
+            return kinematics(name,p,a)[0]
+        return side_kinematics(p,a)[0]
+    return 0.,(-2.3+2.3*math.cos(2*math.tau*p))*a
+
+def neck_point(name,view):
+    if view=='side':return RIGS[name]['neck'] if name in RIGS else SIDE_NECK
+    return spec(name,view)[1][0]/2,154
+
+def talking_source(name,view,phase_i,amount_i,mouth=None,head=(0,0),eyes=(0,False)):
+    """Pose plus registered mouth and restrained head motion (V0.4.19)."""
+    from view_faces import apply_mouth,apply_head
+    im=pose_source(name,view,phase_i,amount_i)[0];delta=head_delta(name,view,phase_i,amount_i)
+    im=apply_mouth(im,name,view,mouth,delta)
+    if eyes!=(0,False):
+        from view_eyes import apply_eyes
+        im=apply_eyes(im,name,view,*eyes,delta)
+    return apply_head(im,name,view,add(neck_point(name,view),delta),*head)
+
 @lru_cache(maxsize=256)
-def sprite(name,view,height,facing,phase_i,amount_i):
-    im,_,_=pose_source(name,view,phase_i,amount_i)
+def sprite(name,view,height,facing,phase_i,amount_i,mouth=None,head=(0,0),eyes=(0,False)):
+    im=talking_source(name,view,phase_i,amount_i,mouth,head,eyes) if mouth is not None or head!=(0,0) or eyes!=(0,False) else pose_source(name,view,phase_i,amount_i)[0]
     w,h=spec(name,view)[1];scale=height/h
     im=im.resize((round(im.width*scale),round(im.height*scale)),Image.Resampling.LANCZOS)
     x=round((PAD+((RIGS[name]['anchor'] if name in RIGS else 89) if view=='side' else w/2))*scale);y=round((PAD+h)*scale)
     if view=='side' and facing=='left':im=ImageOps.mirror(im);x=im.width-x
     return im,x,y
+
+# Approved data-only characters join last, after every table exists.
+from character_packs import load_approved
+load_approved()

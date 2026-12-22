@@ -6,11 +6,13 @@ from PIL import Image, ImageDraw, ImageOps
 import numpy as np
 from voice import DEFAULT_MODEL_DIR, IndicVoice
 from voice_settings import resolve_engine, voice_plan
+import voice_styles
 from pacing import compact_silences, pace_scene
 from animation import frame_actor
 from choreography import directed_actor, directed_village_actor, directed_domestic_actor, directed_stride_actor, village_sockets, ACTIONS, EXPRESSIONS, cue_time
 from asset_registry import registry, write_json, HAND_PROPS
 from atmosphere import scene_atmosphere,world_effects
+from horror_cast import at_night,dim_variant
 from prop_tracks import active_state,actor_with_tracks,track_dimensions,validate_contacts
 
 ROOT = Path(__file__).resolve().parent
@@ -100,7 +102,7 @@ def idle_cutout_height(height,t,identity,kind):
     amplitude=.009 if kind=="character" else .012
     return max(1,round(height*(1+amplitude*math.sin(t*math.tau/3.4+phase))))
 
-def static_place(canvas,item,width,height,reg,t=0.,duration=None):
+def static_place(canvas,item,width,height,reg,t=0.,duration=None,night=False):
     entry=reg.entry(item["asset"]);hh=max(1,round(height*item["height"]))
     x=item["x"]
     if "motion" in item:
@@ -111,15 +113,31 @@ def static_place(canvas,item,width,height,reg,t=0.,duration=None):
         from ritual_prop_motion import sprite as flicker_sprite
         sprite=flicker_sprite(entry["id"],hh,item.get("facing","right"),t)
     else:sprite=resized_cutout(str(reg.safe_path(entry["file"])),hh,item.get("facing","right"))
+    if night and entry["id"]!="prop_old_lantern" and entry.get("prop_motion")!="flame_flicker":sprite=at_night(sprite)
     px=round(width*x);py=round(height*item["y"])
     canvas.alpha_composite(sprite,(px-sprite.width//2,py-sprite.height))
+
+def variant_sprite(actor,entry,t,scene,hh,width):
+    """Base rig pose + registered horror look. Keeps the story's actor ID."""
+    from horror_cast import apply_look,hover,visibility
+    from character_views import select_view
+    from view_eyes import blink
+    ident=actor.get("id",actor["asset"]);look=entry["look"];glow="eyes" in look;view,facing=select_view(actor)
+    lid=blink(ident,t) if glow and view!="three_quarter" else 0
+    # Glowing eyes are drawn here, so the base must not blink underneath.
+    a={**actor,"asset":entry["base"],"id":ident,**({"_glowing_eyes":True} if glow else {}),"_lid":lid if glow else blink(ident,t)}
+    sprite,anchor,foot,x,bob,action,sw=directed_village_actor(a,t,scene,hh,width)
+    sprite,anchor,foot=apply_look(sprite,anchor,foot,entry,view,facing,hh,t,lid,ident,visibility(actor,t,scene["duration"]))
+    if "spirit" in look:bob+=hover(ident,t,hh)/(width*9/16);action="float"
+    return sprite,anchor,foot,x,bob,action,sw
 
 def draw_frame(scene, t, width, height):
     d=scene["duration"]
     reg=registry();bg=reg.entry(scene["background"])
     canvas=registered_picture(str(reg.safe_path(bg["file"]))).resize((width,height),Image.Resampling.LANCZOS).copy()
+    night=bg.get("lighting")=="night"
     for item in scene.get("props",[]):
-        if item.get("layer","behind")=="behind":static_place(canvas,item,width,height,reg,t,d)
+        if item.get("layer","behind")=="behind":static_place(canvas,item,width,height,reg,t,d,night)
     for track in scene.get("prop_tracks",[]):
         st=active_state(track,t,d)
         if "ground" in st:
@@ -141,9 +159,11 @@ def draw_frame(scene, t, width, height):
             # Preserve the script actor ID for mouth sync, including canonical IDs.
             actor={**a,"asset":entry["legacy_actor"],"id":a.get("id",a["asset"])}
             sprite,anchor,foot,x,bob,action,sw=directed_actor(actor,t,scene,hh,width)
-        elif entry["renderer"]=="village_rig":
+        elif entry["renderer"] in ("village_rig","view_rig"):
             actor={**a,"asset":entry["id"],"id":a.get("id",a["asset"])}
             sprite,anchor,foot,x,bob,action,sw=directed_village_actor(actor,t,scene,hh,width)
+        elif entry["renderer"]=="variant_rig":
+            sprite,anchor,foot,x,bob,action,sw=variant_sprite(a,entry,t,scene,hh,width)
         elif entry["renderer"]=="stride_rig":
             actor={**a,"asset":entry["id"],"id":a.get("id",a["asset"])}
             sprite,anchor,foot,x,bob,action,sw=directed_stride_actor(actor,t,scene,hh,width)
@@ -158,7 +178,10 @@ def draw_frame(scene, t, width, height):
             anchor=sprite.width//2;foot=sprite.height;x=a["x"];bob=0;action="idle";sw=max(10,hh*.15)
         else:raise ValueError(f"Unsupported actor renderer: {entry['id']}")
         px=round(width*x); py=round(height*(a["y"]+bob))
-        if action!="fly":
+        # Night plates are painted dark: light ordinary people to match them.
+        if night and entry["renderer"]!="variant_rig":sprite=at_night(sprite)
+        elif night and "spirit" not in entry["look"]:sprite=dim_variant(sprite)
+        if action not in ("fly","float"):
             shadow=Image.new("RGBA",canvas.size)
             draw=ImageDraw.Draw(shadow)
             sh=max(3,hh*.024)
@@ -176,7 +199,7 @@ def draw_frame(scene, t, width, height):
                 canvas.alpha_composite(cutout,(px-anchor+gx-round(cutout.width*grip[0]),py-foot+gy-round(cutout.height*grip[1])))
         canvas.alpha_composite(sprite,(px-anchor,py-foot))
     for item in scene.get("props",[]):
-        if item.get("layer","behind")=="front":static_place(canvas,item,width,height,reg,t,d)
+        if item.get("layer","behind")=="front":static_place(canvas,item,width,height,reg,t,d,night)
     cam=scene.get("camera",{})
     progress=max(0,min(1,t/d)); smooth_progress=progress*progress*(3-2*progress)
     zoom=1+(cam.get("zoom",1)-1)*smooth_progress
@@ -199,7 +222,12 @@ def audio_for(story, out, silent, story_dir, voice="auto", model_dir=DEFAULT_MOD
     plan=voice_plan(story)
     defaults=json.loads((ROOT/"channel.config.json").read_text(encoding="utf-8")).get("settings",{}).get("pacing",{})
     cfg={**defaults,**story.get("settings",{}).get("pacing",{})}
-    generator=None;runtime=[];scene_clips=[];report=[]
+    generator=None;runtime=[];scene_clips=[];report=[];cache=None
+    if voice=="indictts" and not silent:
+        import voice_batch
+        jobs=[(line["text"],plan[i][j].get("model",plan[i][j]["gender"]),plan[i][j]["speaker"]) for i,s in enumerate(story["scenes"]) for j,line in enumerate(s.get("speech",[])) if not line.get("audio")]
+        if len(jobs)>voice_batch.BATCH:
+            cache=ROOT/"output"/"voice-cache";voice_batch.prepare(jobs,cache,model_dir)
     for i,scene in enumerate(story["scenes"]):
         clips=[]
         if not silent:
@@ -211,16 +239,22 @@ def audio_for(story, out, silent, story_dir, voice="auto", model_dir=DEFAULT_MOD
                         src=(story_dir/line["audio"]).resolve()
                         if not src.is_relative_to(story_dir.resolve()) or not src.is_file():
                             raise ValueError("Invalid speech audio path")
+                    elif cache is not None:
+                        src=voice_batch.cache_path(cache,line["text"],opts.get("model",opts["gender"]),opts["speaker"],model_dir)
                     elif voice=="indictts":
                         if generator is None:generator=IndicVoice(model_dir)
                         print(f'{opts["id"]}: {opts["character"]} → {opts["gender"]}',flush=True)
-                        if opts["speaker"] is not None:generator.synthesize(line["text"],src,opts["gender"],opts["speaker"])
-                        else:generator.synthesize(line["text"],src,opts["gender"])
+                        if opts["speaker"] is not None:generator.synthesize(line["text"],src,opts.get("model",opts["gender"]),opts["speaker"])
+                        else:generator.synthesize(line["text"],src,opts.get("model",opts["gender"]))
                     else:
                         if not shutil.which("espeak-ng"):raise RuntimeError("Install espeak-ng or choose Indic-TTS")
-                        subprocess.run(["espeak-ng","-v","hi+f3" if opts["gender"]=="female" else "hi","-s",str(line.get("speed",145)),"-w",str(src),"--",line["text"]],check=True)
+                        subprocess.run(["espeak-ng","-v","hi+f3" if opts.get("model",opts["gender"])=="female" else "hi","-s",str(line.get("speed",145)),"-w",str(src),"--",line["text"]],check=True)
                     raw=subprocess.check_output(["ffmpeg","-v","error","-i",str(src),"-ar",str(RATE),"-ac","1","-f","s16le","-"])
                     data=np.frombuffer(raw,dtype="<i2").astype(np.float32)/32768
+                    chain=voice_styles.filters(opts["style"]) if opts.get("style") and not line.get("audio") else None
+                    if chain and len(data):
+                        styled=subprocess.check_output(["ffmpeg","-v","error","-i",str(src),"-af",chain,"-ar",str(RATE),"-ac","1","-f","s16le","-"])
+                        data=voice_styles.match_level(np.frombuffer(styled,dtype="<i2").astype(np.float32)/32768,data)
                     if not len(data) or np.max(np.abs(data))<1e-5:raise RuntimeError("Generated/recorded speech is silent or empty")
                     data,stats=compact_silences(data,RATE,max_pause=float(cfg.get("maxSentencePause",.23)))
                     clips.append((data,stats))
@@ -246,7 +280,33 @@ def audio_for(story, out, silent, story_dir, voice="auto", model_dir=DEFAULT_MOD
                                  "scene_durations":[s["duration"] for s in runtime],"scenes":report},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     return {**story,"scenes":runtime}
 
-def render(story_path,output,width=1920,height=1080,fps=30,silent=False,work_width=960,voice="auto",model_dir=DEFAULT_MODEL_DIR,narration_out=None,voice_plan_out=None):
+def add_effects(path,scenes):
+    """Mix registered procedural effects under the finished narration."""
+    from sfx import mix
+    with wave.open(str(path),"rb") as w:voice=np.frombuffer(w.readframes(w.getnframes()),dtype="<i2").astype(np.float32)/32768
+    fx=mix(scenes,lambda n:registry().entry(n)["id"]);n=max(len(voice),len(fx));out=np.zeros(n,dtype=np.float32);out[:len(voice)]+=voice;out[:len(fx)]+=fx
+    # Soft ceiling only where the sum would clip.
+    loud=np.abs(out)>.9;out[loud]=np.sign(out[loud])*(.9+.1*np.tanh((np.abs(out[loud])-.9)/.1))
+    with wave.open(str(path),"wb") as w:
+        w.setnchannels(1);w.setsampwidth(2);w.setframerate(RATE);w.writeframes((np.clip(out,-1,1)*32767).astype("<i2").tobytes())
+
+_JOB={}
+def _start_worker(scene,width,height,fps):_JOB.update(scene=scene,width=width,height=height,fps=fps)
+def _worker_frame(n):return draw_frame(_JOB["scene"],n/_JOB["fps"],_JOB["width"],_JOB["height"]).tobytes()
+
+def scene_frames(scene,fps,width,height,workers=None):
+    """Frames in order. Frames are independent, so CPU cores share them."""
+    count=round(scene["duration"]*fps);workers=min(workers or os.cpu_count() or 1,8)
+    if workers<2 or count<60:
+        for n in range(count):yield draw_frame(scene,n/fps,width,height).tobytes()
+        return
+    import multiprocessing
+    with multiprocessing.Pool(workers,_start_worker,(scene,width,height,fps)) as pool:
+        # Wait for each short batch so finished frames never fill the memory.
+        size=workers*12
+        for a in range(0,count,size):yield from pool.map(_worker_frame,range(a,min(count,a+size)),chunksize=6)
+
+def render(story_path,output,width=1920,height=1080,fps=30,silent=False,work_width=960,voice="auto",model_dir=DEFAULT_MODEL_DIR,narration_out=None,voice_plan_out=None,workers=None):
     authored=json.loads(Path(story_path).read_text(encoding="utf-8"))
     report=registry().preflight(authored)
     write_json(Path(output).parent/"asset-preflight.json",report)
@@ -263,14 +323,15 @@ def render(story_path,output,width=1920,height=1080,fps=30,silent=False,work_wid
             contact_rows.extend({"scene":i+1,**row} for row in validate_contacts(s,ww,wh))
         if contact_rows:write_json(output.parent/"prop-render-contact-qa.json",{"status":"passed","contacts":contact_rows})
         if narration_out is not None:
+            # Narration stays voice-only; effects are added to the video track below.
             narration_out=Path(narration_out); narration_out.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(wav,narration_out)
+        if not (silent or resolve_engine(voice)=="none") and any(s.get("sfx") for s in story["scenes"]):add_effects(wav,story["scenes"])
         cmd=["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{ww}x{wh}","-r",str(fps),"-i","-","-i",str(wav),"-vf",f"scale={width}:{height}:flags=lanczos","-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p","-c:a","aac","-b:a","128k","-movflags","+faststart",str(output)]
         proc=subprocess.Popen(cmd,stdin=subprocess.PIPE)
         try:
             for i,s in enumerate(story["scenes"]):
                 print(f"Rendering scene {i+1}: {s['background']}",flush=True)
-                for n in range(round(s["duration"]*fps)):
-                    proc.stdin.write(draw_frame(s,n/fps,ww,wh).tobytes())
+                for frame in scene_frames(s,fps,ww,wh,workers):proc.stdin.write(frame)
             proc.stdin.close()
             if proc.wait()!=0: raise RuntimeError("FFmpeg failed")
         except BaseException:
@@ -282,5 +343,5 @@ def render(story_path,output,width=1920,height=1080,fps=30,silent=False,work_wid
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(); p.add_argument("story",type=Path); p.add_argument("--output",type=Path,default=Path("output/preview.mp4")); p.add_argument("--width",type=int,default=1920); p.add_argument("--height",type=int,default=1080); p.add_argument("--fps",type=int,default=30); p.add_argument("--silent",action="store_true")
-    p.add_argument("--voice",choices=["auto","indic","indictts","espeak","none"],default="auto"); p.add_argument("--model-dir",type=Path,default=DEFAULT_MODEL_DIR); p.add_argument("--narration-out",type=Path); p.add_argument("--voice-plan-out",type=Path)
-    a=p.parse_args(); render(a.story,a.output,a.width,a.height,a.fps,a.silent,voice=a.voice,model_dir=a.model_dir,narration_out=a.narration_out,voice_plan_out=a.voice_plan_out)
+    p.add_argument("--voice",choices=["auto","indic","indictts","espeak","none"],default="auto"); p.add_argument("--model-dir",type=Path,default=DEFAULT_MODEL_DIR); p.add_argument("--narration-out",type=Path); p.add_argument("--voice-plan-out",type=Path);p.add_argument("--workers",type=int,help="CPU processes for drawing (default: all cores)")
+    a=p.parse_args(); render(a.story,a.output,a.width,a.height,a.fps,a.silent,voice=a.voice,model_dir=a.model_dir,narration_out=a.narration_out,voice_plan_out=a.voice_plan_out,workers=a.workers)

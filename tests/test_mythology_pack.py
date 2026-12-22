@@ -12,8 +12,9 @@ class MythologyPackTests(unittest.TestCase):
     def test_all_32_installed_unique_reviewed_art(self):
         r=registry();self.assertEqual(len(IDS),32)
         self.assertGreaterEqual(r.stats()['ready'],91);self.assertGreaterEqual(len(r.entries),402)
+        # Horror looks deliberately reuse their base character's artwork.
         previous={hashlib.sha256(r.safe_path(a['file']).read_bytes()).hexdigest()
-                  for i,a in r.entries.items() if i not in IDS and a.get('file') and r.inspect(i)['status']=='ready'}
+                  for i,a in r.entries.items() if i not in IDS and a['renderer']!='variant_rig' and a.get('file') and r.inspect(i)['status']=='ready'}
         hashes=set()
         for i in IDS:
             a=r.entry(i);p=r.safe_path(a['file'])

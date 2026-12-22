@@ -1,0 +1,51 @@
+{
+ "title": "पुरानी हवेली का राज़",
+ "version": "0.4.20",
+ "scenes": [
+  {"background": "bg_village_night", "duration": 9,
+   "actors": [
+    {"asset": "char_kid_boy", "id": "chintu", "x": 0.36, "y": 0.96, "height": 0.66, "action": "talk", "character_view": "side", "facing": "right"},
+    {"asset": "char_grandmother", "id": "dadi", "x": 0.62, "y": 0.97, "height": 0.82, "action": "talk", "character_view": "side", "facing": "left"}],
+   "sfx": [{"asset": "sfx_cricket_night", "at": 0, "volume": 0.9}, {"asset": "sfx_owl_hoot", "at": {"line": 1, "edge": "end", "offset": -0.1}, "volume": 0.8}],
+   "speech": [
+    {"start": 0.2, "end": 4.5, "speaker": "dadi", "text": "चिंटू, रात में उस पुरानी हवेली के पास कभी मत जाना।"},
+    {"start": 4.8, "end": 8.8, "speaker": "chintu", "text": "क्यों दादी? वहाँ कौन रहता है?"}]},
+  {"background": "bg_dark_forest_fog", "duration": 7,
+   "actors": [{"asset": "char_kid_boy", "id": "chintu", "x": 0.16, "y": 0.93, "height": 0.58, "action": "walk", "expression": "scared", "character_view": "auto", "walk_quality": "multi_view", "walk_path": {"start": 0.02, "end": 0.98, "points": [[0.16, 0.93, 0.58], [0.74, 0.93, 0.58]]}}],
+   "effects": [{"asset": "vfx_heavy_fog_scroll", "intensity": 0.45}],
+   "sfx": [{"asset": "sfx_wind_howl", "at": 0}, {"asset": "sfx_heartbeat_fast", "at": 0.35, "volume": 0.7}],
+   "speech": [{"start": 0.2, "end": 6.5, "speaker": "narrator", "text": "लेकिन चिंटू नहीं माना। आधी रात को वह अकेला ही जंगल के रास्ते निकल पड़ा।"}]},
+  {"background": "bg_haunted_haveli_ext", "duration": 7,
+   "actors": [
+    {"asset": "char_shadow_entity", "id": "saaya", "x": 0.70, "y": 0.86, "height": 0.62, "action": "float", "end_x": 0.60, "visibility": {"appear": [0.42, 0.72]}},
+    {"asset": "char_kid_boy", "id": "chintu", "x": 0.36, "y": 0.97, "height": 0.56, "action": "idle", "character_view": "back"}],
+   "sfx": [{"asset": "sfx_wind_howl", "at": 0, "volume": 0.7}, {"asset": "sfx_creaking_door", "at": 0.06}, {"asset": "sfx_ghungroo_anklet", "at": 0.55, "volume": 0.9}],
+   "speech": [{"start": 0.2, "end": 6.5, "speaker": "narrator", "text": "हवेली का दरवाज़ा अपने आप खुल गया। और अंधेरे में दो लाल आँखें चमक उठीं।"}]},
+  {"background": "bg_haunted_haveli_hall", "duration": 9,
+   "actors": [
+    {"asset": "char_chudail_classic", "id": "chudail", "x": 0.68, "y": 0.96, "height": 0.86, "action": "talk", "character_view": "side", "facing": "left", "visibility": {"appear": [0.20, 0.32]}},
+    {"asset": "char_kid_boy", "id": "chintu", "x": 0.30, "y": 0.97, "height": 0.62, "action": "talk", "expression": "scared", "character_view": "side", "facing": "right"}],
+   "effects": [{"asset": "vfx_lightning_flash", "intensity": 0.5}, {"asset": "vfx_ghost_aura_mist", "intensity": 0.4}],
+   "sfx": [{"asset": "sfx_heartbeat_fast", "at": 0, "volume": 0.8}, {"asset": "sfx_sudden_violin_screech", "at": 0.22, "volume": 0.9}, {"asset": "sfx_thunder_crack", "at": 0.30, "volume": 0.6}],
+   "speech": [
+    {"start": 0.2, "end": 3, "speaker": "chintu", "text": "क, कौन है वहाँ?"},
+    {"start": 3.4, "end": 8.8, "speaker": "chudail", "text": "बहुत सालों बाद, आज कोई मुझसे मिलने आया है।"}]},
+  {"background": "bg_cursed_banyan_tree", "duration": 11,
+   "actors": [
+    {"asset": "char_bhoot_ghost_female", "id": "aatma", "x": 0.74, "y": 0.90, "height": 0.70, "action": "float", "end_x": 0.66, "facing": "left", "visibility": {"appear": [0.02, 0.14], "vanish": [0.80, 0.97]}},
+    {"asset": "char_good_ojha_baba", "id": "baba", "x": 0.24, "y": 0.97, "height": 0.80, "action": "talk", "facing": "right"}],
+   "effects": [{"asset": "vfx_heavy_fog_scroll", "intensity": 0.35}],
+   "sfx": [{"asset": "sfx_ghost_whisper", "at": 0}, {"asset": "sfx_wind_howl", "at": 0, "volume": 0.5}],
+   "speech": [
+    {"start": 0.2, "end": 5, "speaker": "aatma", "text": "बाबा, मैं किसी को डराना नहीं चाहती। मुझे बस मुक्ति चाहिए।"},
+    {"start": 5.4, "end": 10.8, "speaker": "baba", "text": "डरो मत बेटी। आज तुम्हारी आत्मा को शांति मिल जाएगी।"}]},
+  {"background": "bg_village_night", "duration": 9,
+   "actors": [
+    {"asset": "char_shadow_entity", "id": "saaya", "x": 0.84, "y": 0.84, "height": 0.52, "action": "float", "visibility": {"appear": [0.66, 0.90]}},
+    {"asset": "char_kid_boy", "id": "chintu", "x": 0.46, "y": 0.99, "height": 0.80, "action": "talk", "character_view": "front"}],
+   "sfx": [{"asset": "sfx_cricket_night", "at": 0, "until": 0.66}, {"asset": "sfx_sudden_violin_screech", "at": 0.80, "volume": 0.8}, {"asset": "sfx_heartbeat_fast", "at": 0.62}],
+   "speech": [
+    {"start": 0.2, "end": 4, "speaker": "chintu", "text": "दादी, अब मैं आपकी हर बात मानूँगा।"},
+    {"start": 4.4, "end": 8.8, "speaker": "narrator", "text": "पर उस रात हवेली से, चिंटू अकेला वापस नहीं आया था।"}]}
+ ]
+}

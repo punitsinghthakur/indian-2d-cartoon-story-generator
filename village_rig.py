@@ -143,7 +143,9 @@ def postured_arm_pose(name,action,phase,amount,side='right',holding=False):
 # overlay. Moustaches and glasses retain their original neutral face.
 EXPRESSIVE={'char_kid_boy','char_kid_girl','char_teacher_female','char_school_boy','char_school_girl','char_pandit_pujari','char_queen','char_prince','char_princess'}
 def expressions(name):
-    return {'neutral','happy','concerned'} if name in EXPRESSIVE else {'neutral'}
+    # 'scared' exists only in the painted front/side views (view_eyes.py).
+    from view_eyes import EYES
+    return ({'neutral','happy','concerned'} if name in EXPRESSIVE else {'neutral'})|({'scared'} if name in EYES else set())
 
 def expressive_face(img,name,expression,mouth):
     if name in CONTINUOUS_HUMANS:return expansion_face(img,name,mouth,0,expression,draw_mouth=False)

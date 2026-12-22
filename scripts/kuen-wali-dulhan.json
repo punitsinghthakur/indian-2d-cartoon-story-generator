@@ -1,0 +1,2018 @@
+{
+  "title": "कुएँ वाली दुल्हन",
+  "version": "0.4.20",
+  "scenes": [
+    {
+      "background": "bg_village_market",
+      "duration": 11.16,
+      "actors": [
+        {
+          "asset": "char_vegetable_seller",
+          "id": "ramu",
+          "x": 0.5,
+          "y": 0.97,
+          "height": 0.78,
+          "action": "talk",
+          "character_view": "front"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 6.5,
+          "speaker": "narrator",
+          "text": "बहुत पुरानी बात है। सोनपुर गाँव में रामू नाम का एक सब्ज़ीवाला रहता था।"
+        },
+        {
+          "start": 6.8,
+          "end": 10.76,
+          "speaker": "ramu",
+          "text": "ताज़ी सब्ज़ी ले लो! आलू, गोभी, बैंगन, टमाटर!"
+        }
+      ],
+      "camera": {
+        "zoom": 1.08
+      }
+    },
+    {
+      "background": "bg_village_market",
+      "duration": 16.86,
+      "actors": [
+        {
+          "asset": "char_father_village",
+          "id": "mukhiya",
+          "x": 0.3,
+          "y": 0.97,
+          "height": 0.8,
+          "action": "talk",
+          "character_view": "side",
+          "facing": "right"
+        },
+        {
+          "asset": "char_vegetable_seller",
+          "id": "ramu",
+          "x": 0.66,
+          "y": 0.97,
+          "height": 0.78,
+          "action": "talk",
+          "character_view": "side",
+          "facing": "left"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 4.52,
+          "speaker": "mukhiya",
+          "text": "रामू, शाम ढलने लगी है। अब दुकान समेटो और घर जाओ।"
+        },
+        {
+          "start": 4.82,
+          "end": 10.04,
+          "speaker": "ramu",
+          "text": "बस मुखिया जी, दो पैसे और कमा लूँ। घर में गुड़िया बीमार है।"
+        },
+        {
+          "start": 10.34,
+          "end": 16.46,
+          "speaker": "mukhiya",
+          "text": "ठीक है। पर याद रखना, अंधेरा होने के बाद पुराने कुएँ की तरफ़ मत जाना।"
+        }
+      ],
+      "atmosphere": {
+        "timeOfDay": "evening"
+      }
+    },
+    {
+      "background": "bg_hut_interior",
+      "duration": 18.93,
+      "actors": [
+        {
+          "asset": "char_teacher_female",
+          "id": "sita",
+          "x": 0.3,
+          "y": 0.97,
+          "height": 0.82,
+          "action": "talk",
+          "character_view": "side",
+          "facing": "right"
+        },
+        {
+          "asset": "char_vegetable_seller",
+          "id": "ramu",
+          "x": 0.68,
+          "y": 0.97,
+          "height": 0.8,
+          "action": "talk",
+          "character_view": "side",
+          "facing": "left"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 6.41,
+          "speaker": "narrator",
+          "text": "रात को जब रामू घर पहुँचा, तो उसकी पत्नी सीता दरवाज़े पर ही रो रही थी।"
+        },
+        {
+          "start": 6.71,
+          "end": 12.65,
+          "speaker": "sita",
+          "text": "सुनिए, गुड़िया का बुखार बहुत बढ़ गया है। वह आँखें भी नहीं खोल रही।"
+        },
+        {
+          "start": 12.95,
+          "end": 18.53,
+          "speaker": "ramu",
+          "text": "घबराओ मत सीता। मैं अभी जंगल पार वाले बाबा से दवा लेकर आता हूँ।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_cricket_night",
+          "at": 0,
+          "volume": 0.5
+        }
+      ],
+      "atmosphere": {
+        "timeOfDay": "night"
+      }
+    },
+    {
+      "background": "bg_hut_interior",
+      "duration": 8.16,
+      "actors": [
+        {
+          "asset": "char_teacher_female",
+          "id": "sita",
+          "x": 0.5,
+          "y": 0.97,
+          "height": 0.9,
+          "action": "talk",
+          "character_view": "front",
+          "expression": "scared"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 7.76,
+          "speaker": "sita",
+          "text": "पर जंगल का रास्ता तो उसी कुएँ के पास से जाता है! वहाँ से रात में कोई वापस नहीं लौटा।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_owl_hoot",
+          "at": {
+            "line": 1,
+            "edge": "end",
+            "offset": -0.4
+          },
+          "volume": 0.9
+        }
+      ],
+      "atmosphere": {
+        "timeOfDay": "night"
+      }
+    },
+    {
+      "background": "bg_hut_interior",
+      "duration": 6.27,
+      "actors": [
+        {
+          "asset": "char_vegetable_seller",
+          "id": "ramu",
+          "x": 0.5,
+          "y": 0.97,
+          "height": 0.86,
+          "action": "talk",
+          "character_view": "front"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 5.87,
+          "speaker": "ramu",
+          "text": "अपनी बेटी के लिए मैं कहीं भी जा सकता हूँ। तुम दरवाज़ा बंद रखना।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_creaking_door",
+          "at": {
+            "line": 1,
+            "edge": "end",
+            "offset": -0.3
+          },
+          "volume": 0.9
+        }
+      ],
+      "atmosphere": {
+        "timeOfDay": "night"
+      }
+    },
+    {
+      "background": "bg_village_night",
+      "duration": 8.79,
+      "actors": [
+        {
+          "asset": "char_vegetable_seller",
+          "id": "ramu",
+          "x": 0.14,
+          "y": 0.95,
+          "height": 0.62,
+          "action": "walk",
+          "character_view": "auto",
+          "walk_quality": "multi_view",
+          "walk_path": {
+            "start": 0.02,
+            "end": 0.98,
+            "points": [
+              [
+                0.14,
+                0.95,
+                0.62
+              ],
+              [
+                0.48,
+                0.95,
+                0.62
+              ]
+            ]
+          }
+        },
+        {
+          "asset": "char_mysterious_old_woman",
+          "id": "amma",
+          "x": 0.76,
+          "y": 0.97,
+          "height": 0.66,
+          "action": "talk",
+          "character_view": "side",
+          "facing": "left"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 8.39,
+          "speaker": "narrator",
+          "text": "गाँव के बाहर उसे सफ़ेद साड़ी में एक बूढ़ी अम्मा खड़ी मिली, जिसे उसने पहले कभी नहीं देखा था।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_cricket_night",
+          "at": 0,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "background": "bg_village_night",
+      "duration": 13.71,
+      "actors": [
+        {
+          "asset": "char_vegetable_seller",
+          "id": "ramu",
+          "x": 0.32,
+          "y": 0.97,
+          "height": 0.78,
+          "action": "talk",
+          "character_view": "side",
+          "facing": "right"
+        },
+        {
+          "asset": "char_mysterious_old_woman",
+          "id": "amma",
+          "x": 0.68,
+          "y": 0.97,
+          "height": 0.76,
+          "action": "talk",
+          "character_view": "side",
+          "facing": "left"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 3.08,
+          "speaker": "amma",
+          "text": "इतनी रात को कहाँ जा रहे हो बेटा?"
+        },
+        {
+          "start": 3.38,
+          "end": 7.61,
+          "speaker": "ramu",
+          "text": "अम्मा, मेरी बेटी बीमार है। बाबा से दवा लानी है।"
+        },
+        {
+          "start": 7.91,
+          "end": 13.31,
+          "speaker": "amma",
+          "text": "तो मेरी तीन बातें याद रखना। रास्ते में पीछे मुड़कर मत देखना।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_cricket_night",
+          "at": 0,
+          "volume": 0.8
+        },
+        {
+          "asset": "sfx_owl_hoot",
+          "at": {
+            "line": 2,
+            "edge": "end",
+            "offset": -0.1
+          },
+          "volume": 0.7
+        }
+      ]
+    },
+    {
+      "background": "bg_village_night",
+      "duration": 9.06,
+      "actors": [
+        {
+          "asset": "char_mysterious_old_woman",
+          "id": "amma",
+          "x": 0.5,
+          "y": 0.97,
+          "height": 0.9,
+          "action": "talk",
+          "character_view": "front"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 8.66,
+          "speaker": "amma",
+          "text": "कोई नाम लेकर बुलाए, तो जवाब मत देना। और अगर कोई दुल्हन पानी माँगे, तो उसकी आँखों में मत देखना।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_wind_howl",
+          "at": 0,
+          "volume": 0.6
+        },
+        {
+          "asset": "sfx_heartbeat_fast",
+          "at": 0.5,
+          "volume": 0.6
+        }
+      ],
+      "camera": {
+        "zoom": 1.1
+      }
+    },
+    {
+      "background": "bg_dark_forest_fog",
+      "duration": 8.61,
+      "actors": [
+        {
+          "asset": "char_vegetable_seller",
+          "id": "ramu",
+          "x": 0.12,
+          "y": 0.95,
+          "height": 0.6,
+          "action": "walk",
+          "character_view": "auto",
+          "walk_quality": "multi_view",
+          "walk_path": {
+            "start": 0.02,
+            "end": 0.98,
+            "points": [
+              [
+                0.12,
+                0.95,
+                0.6
+              ],
+              [
+                0.8,
+                0.95,
+                0.6
+              ]
+            ]
+          }
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 8.21,
+          "speaker": "narrator",
+          "text": "रामू हाथ जोड़कर आगे बढ़ गया। जंगल में इतना कोहरा था, कि अपने पैर भी दिखाई नहीं दे रहे थे।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_wind_howl",
+          "at": 0,
+          "volume": 0.8
+        },
+        {
+          "asset": "sfx_owl_hoot",
+          "at": 0.5,
+          "volume": 0.8
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_heavy_fog_scroll",
+          "intensity": 0.4
+        }
+      ]
+    },
+    {
+      "background": "bg_dark_forest_fog",
+      "duration": 6.57,
+      "actors": [
+        {
+          "asset": "char_vegetable_seller",
+          "id": "ramu",
+          "x": 0.2,
+          "y": 0.95,
+          "height": 0.66,
+          "action": "walk",
+          "character_view": "auto",
+          "walk_quality": "multi_view",
+          "walk_path": {
+            "start": 0.02,
+            "end": 0.98,
+            "points": [
+              [
+                0.2,
+                0.95,
+                0.66
+              ],
+              [
+                0.62,
+                0.95,
+                0.66
+              ]
+            ]
+          },
+          "expression": "scared"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 3.98,
+          "speaker": "narrator",
+          "text": "तभी उसके पीछे घुँघरू बजने लगे। छन, छन, छन।"
+        },
+        {
+          "start": 4.28,
+          "end": 6.17,
+          "speaker": "ramu",
+          "text": "यह, यह कैसी आवाज़ है?"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_wind_howl",
+          "at": 0,
+          "volume": 0.8
+        },
+        {
+          "asset": "sfx_ghungroo_anklet",
+          "at": 0.02,
+          "volume": 1.3
+        },
+        {
+          "asset": "sfx_ghungroo_anklet",
+          "at": 0.55,
+          "volume": 1.3
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_heavy_fog_scroll",
+          "intensity": 0.4
+        }
+      ]
+    },
+    {
+      "background": "bg_dark_forest_fog",
+      "duration": 10.62,
+      "actors": [
+        {
+          "asset": "char_shadow_entity",
+          "id": "saaya",
+          "x": 0.76,
+          "y": 0.86,
+          "height": 0.66,
+          "action": "float",
+          "end_x": 0.62,
+          "facing": "left",
+          "visibility": {
+            "appear": [
+              0.05,
+              0.45
+            ]
+          }
+        },
+        {
+          "asset": "char_vegetable_seller",
+          "id": "ramu",
+          "x": 0.26,
+          "y": 0.97,
+          "height": 0.74,
+          "action": "talk",
+          "character_view": "side",
+          "facing": "left",
+          "expression": "scared"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 3.44,
+          "speaker": "saaya",
+          "text": "रामू। रामू, रुक जाओ। पीछे देखो रामू।"
+        },
+        {
+          "start": 3.74,
+          "end": 10.22,
+          "speaker": "narrator",
+          "text": "आवाज़ बिल्कुल उसकी पत्नी जैसी बदलने लगी, पर रामू को अम्मा की बात याद थी।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_ghost_whisper",
+          "at": 0,
+          "volume": 1.2
+        },
+        {
+          "asset": "sfx_heartbeat_fast",
+          "at": 0.2,
+          "volume": 0.9
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_heavy_fog_scroll",
+          "intensity": 0.4
+        }
+      ]
+    },
+    {
+      "background": "bg_dark_forest_fog",
+      "duration": 5.55,
+      "actors": [
+        {
+          "asset": "char_vegetable_seller",
+          "id": "ramu",
+          "x": 0.5,
+          "y": 0.97,
+          "height": 0.88,
+          "action": "talk",
+          "character_view": "front",
+          "expression": "scared"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 5.15,
+          "speaker": "ramu",
+          "text": "नहीं! मैं पीछे नहीं देखूँगा। हे भगवान, मेरी रक्षा करना।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_heartbeat_fast",
+          "at": 0,
+          "volume": 1.0
+        },
+        {
+          "asset": "sfx_wind_howl",
+          "at": 0,
+          "volume": 0.6
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_heavy_fog_scroll",
+          "intensity": 0.4
+        }
+      ],
+      "camera": {
+        "zoom": 1.08
+      }
+    },
+    {
+      "background": "bg_abandoned_well_night",
+      "duration": 9.42,
+      "actors": [
+        {
+          "asset": "char_vegetable_seller",
+          "id": "ramu",
+          "x": 0.1,
+          "y": 0.96,
+          "height": 0.66,
+          "action": "walk",
+          "character_view": "auto",
+          "walk_quality": "multi_view",
+          "walk_path": {
+            "start": 0.02,
+            "end": 0.98,
+            "points": [
+              [
+                0.1,
+                0.96,
+                0.66
+              ],
+              [
+                0.34,
+                0.96,
+                0.66
+              ]
+            ]
+          }
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 9.02,
+          "speaker": "narrator",
+          "text": "भागते भागते वह एक खुली जगह पर पहुँचा। सामने वही पुराना कुआँ था। और चारों तरफ़ एकदम सन्नाटा छा गया।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_wind_howl",
+          "at": 0,
+          "volume": 0.5
+        },
+        {
+          "asset": "sfx_creaking_door",
+          "at": 0.6,
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "background": "bg_abandoned_well_night",
+      "duration": 13.41,
+      "actors": [
+        {
+          "asset": "char_chudail_bridal",
+          "id": "dulhan",
+          "x": 0.6,
+          "y": 0.96,
+          "height": 0.76,
+          "action": "talk",
+          "facing": "left",
+          "visibility": {
+            "appear": [
+              0.1,
+              0.4
+            ]
+          }
+        },
+        {
+          "asset": "char_vegetable_seller",
+          "id": "ramu",
+          "x": 0.24,
+          "y": 0.97,
+          "height": 0.76,
+          "action": "talk",
+          "character_view": "side",
+          "facing": "right"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 7.13,
+          "speaker": "narrator",
+          "text": "कुएँ के पास लाल जोड़े में एक दुल्हन खड़ी थी। उसके गहने चाँदनी में चमक रहे थे।"
+        },
+        {
+          "start": 7.43,
+          "end": 13.01,
+          "speaker": "dulhan",
+          "text": "सुनो भैया, मुझे बहुत प्यास लगी है। ज़रा कुएँ से पानी निकाल दो।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_ghungroo_anklet",
+          "at": 0.08,
+          "volume": 0.9
+        },
+        {
+          "asset": "sfx_ghost_whisper",
+          "at": 0.15,
+          "volume": 0.9
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_ghost_aura_mist",
+          "intensity": 0.4
+        }
+      ]
+    },
+    {
+      "background": "bg_abandoned_well_night",
+      "duration": 8.19,
+      "actors": [
+        {
+          "asset": "char_vegetable_seller",
+          "id": "ramu",
+          "x": 0.5,
+          "y": 0.97,
+          "height": 0.9,
+          "action": "talk",
+          "character_view": "front",
+          "expression": "scared"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 3.71,
+          "speaker": "ramu",
+          "text": "दुल्हन? इतनी रात को, इस सुनसान कुएँ पर?"
+        },
+        {
+          "start": 4.01,
+          "end": 7.79,
+          "speaker": "narrator",
+          "text": "रामू ने बिना सोचे उसकी आँखों में देख लिया।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_heartbeat_fast",
+          "at": 0,
+          "volume": 1.0
+        },
+        {
+          "asset": "sfx_sudden_violin_screech",
+          "at": {
+            "line": 2,
+            "edge": "end",
+            "offset": -0.3
+          },
+          "volume": 1.0
+        }
+      ],
+      "camera": {
+        "zoom": 1.08
+      }
+    },
+    {
+      "background": "bg_abandoned_well_night",
+      "duration": 6.36,
+      "actors": [
+        {
+          "asset": "char_chudail_bridal",
+          "id": "dulhan",
+          "x": 0.5,
+          "y": 1.0,
+          "height": 0.95,
+          "action": "talk",
+          "facing": "left"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 5.96,
+          "speaker": "dulhan",
+          "text": "तुमने मेरी आँखों में देख लिया। अब तुम यहाँ से कहीं नहीं जा सकते।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_thunder_crack",
+          "at": 0.02,
+          "volume": 0.8
+        },
+        {
+          "asset": "sfx_wind_howl",
+          "at": 0,
+          "volume": 0.8
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_lightning_flash",
+          "intensity": 0.5
+        }
+      ],
+      "camera": {
+        "zoom": 1.1
+      }
+    },
+    {
+      "background": "bg_dark_forest_fog",
+      "duration": 4.83,
+      "actors": [
+        {
+          "asset": "char_vegetable_seller",
+          "id": "ramu",
+          "x": 0.84,
+          "y": 0.95,
+          "height": 0.62,
+          "action": "walk",
+          "character_view": "auto",
+          "walk_quality": "multi_view",
+          "walk_path": {
+            "start": 0.02,
+            "end": 0.98,
+            "points": [
+              [
+                0.84,
+                0.95,
+                0.62
+              ],
+              [
+                0.12,
+                0.95,
+                0.62
+              ]
+            ]
+          },
+          "expression": "scared"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 4.43,
+          "speaker": "narrator",
+          "text": "रामू जान बचाकर भागा। वह बहुत दूर तक दौड़ता रहा।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_heartbeat_fast",
+          "at": 0,
+          "volume": 1.1
+        },
+        {
+          "asset": "sfx_wind_howl",
+          "at": 0,
+          "volume": 0.8
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_heavy_fog_scroll",
+          "intensity": 0.4
+        }
+      ]
+    },
+    {
+      "background": "bg_abandoned_well_night",
+      "duration": 15.51,
+      "actors": [
+        {
+          "asset": "char_chudail_bridal",
+          "id": "dulhan",
+          "x": 0.64,
+          "y": 0.96,
+          "height": 0.76,
+          "action": "talk",
+          "facing": "left"
+        },
+        {
+          "asset": "char_vegetable_seller",
+          "id": "ramu",
+          "x": 0.24,
+          "y": 0.97,
+          "height": 0.76,
+          "action": "talk",
+          "character_view": "side",
+          "facing": "right",
+          "expression": "scared"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 5.24,
+          "speaker": "narrator",
+          "text": "लेकिन जहाँ वह रुका, वहाँ फिर वही कुआँ था। और वही दुल्हन।"
+        },
+        {
+          "start": 5.54,
+          "end": 11.66,
+          "speaker": "dulhan",
+          "text": "हर रास्ता यहीं आता है भैया। सौ साल से मैं भी यही रास्ता खोज रही हूँ।"
+        },
+        {
+          "start": 11.96,
+          "end": 15.11,
+          "speaker": "ramu",
+          "text": "त, तुम कौन हो? मुझसे क्या चाहती हो?"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_sudden_violin_screech",
+          "at": 0.22,
+          "volume": 0.8
+        },
+        {
+          "asset": "sfx_wind_howl",
+          "at": 0,
+          "volume": 0.6
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_ghost_aura_mist",
+          "intensity": 0.4
+        }
+      ]
+    },
+    {
+      "background": "bg_abandoned_well_night",
+      "duration": 11.52,
+      "actors": [
+        {
+          "asset": "char_chudail_bridal",
+          "id": "dulhan",
+          "x": 0.5,
+          "y": 0.99,
+          "height": 0.92,
+          "action": "talk",
+          "facing": "left"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 7.04,
+          "speaker": "dulhan",
+          "text": "डरो मत। मैंने आज तक किसी को नहीं मारा। लोग मुझे देखकर ही डर से भाग जाते हैं।"
+        },
+        {
+          "start": 7.34,
+          "end": 11.12,
+          "speaker": "dulhan",
+          "text": "मेरा नाम चंपा था। और मेरी भी, एक कहानी है।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_ghost_whisper",
+          "at": 0,
+          "volume": 0.6
+        }
+      ],
+      "camera": {
+        "zoom": 1.08
+      }
+    },
+    {
+      "background": "bg_royal_palace_exterior",
+      "duration": 11.7,
+      "actors": [
+        {
+          "asset": "char_queen",
+          "id": "champa",
+          "x": 0.5,
+          "y": 0.97,
+          "height": 0.8,
+          "action": "talk",
+          "facing": "right"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 5.6,
+          "speaker": "narrator",
+          "text": "सौ साल पहले, चंपा इसी हवेली की बेटी थी। उस दिन उसकी शादी थी।"
+        },
+        {
+          "start": 5.9,
+          "end": 11.3,
+          "speaker": "champa",
+          "text": "पिताजी, आज मैं बहुत खुश हूँ। पूरा गाँव मेरी शादी में आया है।"
+        }
+      ],
+      "camera": {
+        "zoom": 1.08
+      },
+      "atmosphere": {
+        "timeOfDay": "evening"
+      }
+    },
+    {
+      "background": "bg_haunted_haveli_hall",
+      "duration": 14.4,
+      "actors": [
+        {
+          "asset": "char_tantrik_dark",
+          "id": "tantrik",
+          "x": 0.5,
+          "y": 0.97,
+          "height": 0.9,
+          "action": "talk",
+          "facing": "right",
+          "visibility": {
+            "appear": [
+              0.05,
+              0.35
+            ]
+          }
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 7.22,
+          "speaker": "narrator",
+          "text": "पर हवेली में एक तांत्रिक छिपा बैठा था। उसे हवेली के खज़ाने का रास्ता चाहिए था।"
+        },
+        {
+          "start": 7.52,
+          "end": 14.0,
+          "speaker": "tantrik",
+          "text": "खज़ाने का दरवाज़ा सिर्फ़ इस घर की बेटी खोल सकती है। आज रात वह मेरी होगी!"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_creaking_door",
+          "at": 0.02,
+          "volume": 1.0
+        },
+        {
+          "asset": "sfx_thunder_crack",
+          "at": {
+            "line": 2,
+            "edge": "end",
+            "offset": -0.3
+          },
+          "volume": 0.8
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_lightning_flash",
+          "intensity": 0.4
+        }
+      ]
+    },
+    {
+      "background": "bg_haunted_haveli_hall",
+      "duration": 16.5,
+      "actors": [
+        {
+          "asset": "char_tantrik_dark",
+          "id": "tantrik",
+          "x": 0.28,
+          "y": 0.97,
+          "height": 0.82,
+          "action": "talk",
+          "facing": "right"
+        },
+        {
+          "asset": "char_queen",
+          "id": "champa",
+          "x": 0.7,
+          "y": 0.97,
+          "height": 0.76,
+          "action": "talk",
+          "facing": "left"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 5.69,
+          "speaker": "tantrik",
+          "text": "बता लड़की, खज़ाना कहाँ है? नहीं तो पूरे गाँव को राख कर दूँगा।"
+        },
+        {
+          "start": 5.99,
+          "end": 11.12,
+          "speaker": "champa",
+          "text": "वह धन गाँव के गरीबों का है। मैं तुम्हें कभी नहीं बताऊँगी!"
+        },
+        {
+          "start": 11.42,
+          "end": 16.1,
+          "speaker": "tantrik",
+          "text": "तो फिर तू हमेशा के लिए कुएँ के अंधेरे में कैद रहेगी।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_wind_howl",
+          "at": 0,
+          "volume": 0.6
+        },
+        {
+          "asset": "sfx_glass_break",
+          "at": {
+            "line": 3,
+            "edge": "end",
+            "offset": -0.2
+          },
+          "volume": 0.9
+        }
+      ]
+    },
+    {
+      "background": "bg_abandoned_well_night",
+      "duration": 10.14,
+      "actors": [],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 9.74,
+          "speaker": "narrator",
+          "text": "तांत्रिक ने एक लाल धागे से चंपा की आत्मा को बाँध दिया। शादी के घर में मातम छा गया, और कुएँ पर ताला लग गया।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_thunder_crack",
+          "at": 0.05,
+          "volume": 0.8
+        },
+        {
+          "asset": "sfx_wind_howl",
+          "at": 0,
+          "volume": 0.9
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_lightning_flash",
+          "intensity": 0.4
+        }
+      ],
+      "camera": {
+        "zoom": 1.25
+      }
+    },
+    {
+      "background": "bg_abandoned_well_night",
+      "duration": 19.92,
+      "actors": [
+        {
+          "asset": "char_chudail_bridal",
+          "id": "dulhan",
+          "x": 0.64,
+          "y": 0.96,
+          "height": 0.76,
+          "action": "talk",
+          "facing": "left"
+        },
+        {
+          "asset": "char_vegetable_seller",
+          "id": "ramu",
+          "x": 0.26,
+          "y": 0.97,
+          "height": 0.76,
+          "action": "talk",
+          "character_view": "side",
+          "facing": "right"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 5.96,
+          "speaker": "ramu",
+          "text": "बहन, तुम्हारे साथ बहुत बुरा हुआ। बताओ, मैं तुम्हें कैसे छुड़ाऊँ?"
+        },
+        {
+          "start": 6.26,
+          "end": 14.18,
+          "speaker": "dulhan",
+          "text": "शापित बरगद पर बँधा लाल धागा तोड़ दो। पर याद रखना, वह तांत्रिक आज भी उसकी रखवाली करता है।"
+        },
+        {
+          "start": 14.48,
+          "end": 19.52,
+          "speaker": "ramu",
+          "text": "मेरी भी एक बेटी है। मैं तुम्हें यहाँ छोड़कर नहीं जाऊँगा।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_wind_howl",
+          "at": 0,
+          "volume": 0.4
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_ghost_aura_mist",
+          "intensity": 0.4
+        }
+      ]
+    },
+    {
+      "background": "bg_temple_exterior",
+      "duration": 17.76,
+      "actors": [
+        {
+          "asset": "char_vegetable_seller",
+          "id": "ramu",
+          "x": 0.3,
+          "y": 0.97,
+          "height": 0.78,
+          "action": "talk",
+          "character_view": "side",
+          "facing": "right"
+        },
+        {
+          "asset": "char_good_ojha_baba",
+          "id": "baba",
+          "x": 0.68,
+          "y": 0.97,
+          "height": 0.8,
+          "action": "talk",
+          "facing": "left"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 5.78,
+          "speaker": "narrator",
+          "text": "इस बार जंगल ने रास्ता दे दिया। रामू सीधे बाबा के मंदिर पहुँचा।"
+        },
+        {
+          "start": 6.08,
+          "end": 11.39,
+          "speaker": "ramu",
+          "text": "बाबा, मेरी बेटी को बचा लीजिए! और उस कुएँ वाली दुल्हन को भी।"
+        },
+        {
+          "start": 11.69,
+          "end": 17.36,
+          "speaker": "baba",
+          "text": "तुम पहले आदमी हो, जिसने उस आत्मा से डरने के बजाय उसका दुख सुना।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_cricket_night",
+          "at": 0,
+          "volume": 0.8
+        }
+      ],
+      "atmosphere": {
+        "timeOfDay": "night"
+      }
+    },
+    {
+      "background": "bg_temple_exterior",
+      "duration": 8.88,
+      "actors": [
+        {
+          "asset": "char_good_ojha_baba",
+          "id": "baba",
+          "x": 0.5,
+          "y": 0.97,
+          "height": 0.9,
+          "action": "talk",
+          "facing": "right"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 8.48,
+          "speaker": "baba",
+          "text": "यह दवा रखो। पर सूरज निकलने से पहले वह धागा टूटना चाहिए, नहीं तो तुम भी उस शाप में बँध जाओगे।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_heartbeat_fast",
+          "at": 0.4,
+          "volume": 0.6
+        }
+      ],
+      "camera": {
+        "zoom": 1.1
+      },
+      "atmosphere": {
+        "timeOfDay": "night"
+      }
+    },
+    {
+      "background": "bg_cursed_banyan_tree",
+      "duration": 7.26,
+      "actors": [
+        {
+          "asset": "char_vegetable_seller",
+          "id": "ramu",
+          "x": 0.12,
+          "y": 0.97,
+          "height": 0.64,
+          "action": "walk",
+          "character_view": "auto",
+          "walk_quality": "multi_view",
+          "walk_path": {
+            "start": 0.02,
+            "end": 0.98,
+            "points": [
+              [
+                0.12,
+                0.97,
+                0.64
+              ],
+              [
+                0.4,
+                0.97,
+                0.64
+              ]
+            ]
+          }
+        },
+        {
+          "asset": "char_good_ojha_baba",
+          "id": "baba",
+          "x": 0.8,
+          "y": 0.97,
+          "height": 0.72,
+          "action": "talk",
+          "facing": "left"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 6.86,
+          "speaker": "narrator",
+          "text": "दोनों शापित बरगद के नीचे पहुँचे। पेड़ पर बँधे लाल धागे अपने आप हिल रहे थे।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_wind_howl",
+          "at": 0,
+          "volume": 0.8
+        },
+        {
+          "asset": "sfx_ghost_whisper",
+          "at": 0.3,
+          "volume": 0.8
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_heavy_fog_scroll",
+          "intensity": 0.4
+        }
+      ]
+    },
+    {
+      "background": "bg_cursed_banyan_tree",
+      "duration": 13.8,
+      "actors": [
+        {
+          "asset": "char_tantrik_dark",
+          "id": "tantrik",
+          "x": 0.68,
+          "y": 0.97,
+          "height": 0.84,
+          "action": "talk",
+          "facing": "left",
+          "visibility": {
+            "appear": [
+              0.03,
+              0.22
+            ]
+          }
+        },
+        {
+          "asset": "char_vegetable_seller",
+          "id": "ramu",
+          "x": 0.26,
+          "y": 0.97,
+          "height": 0.76,
+          "action": "talk",
+          "character_view": "side",
+          "facing": "right",
+          "expression": "scared"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 3.35,
+          "speaker": "tantrik",
+          "text": "कौन है जो मेरे पेड़ को छूने आया है?"
+        },
+        {
+          "start": 3.65,
+          "end": 7.7,
+          "speaker": "ramu",
+          "text": "म, मैं रामू हूँ। मैं चंपा को छुड़ाने आया हूँ।"
+        },
+        {
+          "start": 8.0,
+          "end": 13.4,
+          "speaker": "tantrik",
+          "text": "मूर्ख! सौ साल में जो भी यहाँ आया, वह इसी पेड़ का भूत बन गया।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_sudden_violin_screech",
+          "at": 0.02,
+          "volume": 0.9
+        },
+        {
+          "asset": "sfx_thunder_crack",
+          "at": {
+            "line": 3,
+            "edge": "end",
+            "offset": -0.3
+          },
+          "volume": 0.8
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_lightning_flash",
+          "intensity": 0.45
+        }
+      ]
+    },
+    {
+      "background": "bg_cursed_banyan_tree",
+      "duration": 12.45,
+      "actors": [
+        {
+          "asset": "char_bhoot_ghost_male",
+          "id": "bhoot",
+          "x": 0.72,
+          "y": 0.92,
+          "height": 0.7,
+          "action": "float",
+          "end_x": 0.56,
+          "facing": "left",
+          "character_view": "front",
+          "visibility": {
+            "appear": [
+              0.05,
+              0.3
+            ]
+          }
+        },
+        {
+          "asset": "char_vegetable_seller",
+          "id": "ramu",
+          "x": 0.22,
+          "y": 0.97,
+          "height": 0.74,
+          "action": "talk",
+          "character_view": "side",
+          "facing": "right",
+          "expression": "scared"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 3.53,
+          "speaker": "narrator",
+          "text": "तभी पेड़ के पीछे से एक हरा भूत निकला।"
+        },
+        {
+          "start": 3.83,
+          "end": 9.23,
+          "speaker": "bhoot",
+          "text": "भाग जाओ रामू! मैंने भी कोशिश की थी। देखो, मेरा क्या हाल हुआ।"
+        },
+        {
+          "start": 9.53,
+          "end": 12.05,
+          "speaker": "ramu",
+          "text": "नहीं! आज मैं अकेला नहीं हूँ।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_ghost_whisper",
+          "at": 0,
+          "volume": 1.2
+        },
+        {
+          "asset": "sfx_heartbeat_fast",
+          "at": 0.1,
+          "volume": 0.8
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_heavy_fog_scroll",
+          "intensity": 0.4
+        }
+      ]
+    },
+    {
+      "background": "bg_cursed_banyan_tree",
+      "duration": 16.05,
+      "actors": [
+        {
+          "asset": "char_tantrik_dark",
+          "id": "tantrik",
+          "x": 0.28,
+          "y": 0.97,
+          "height": 0.82,
+          "action": "talk",
+          "facing": "right"
+        },
+        {
+          "asset": "char_good_ojha_baba",
+          "id": "baba",
+          "x": 0.72,
+          "y": 0.97,
+          "height": 0.8,
+          "action": "talk",
+          "facing": "left"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 6.05,
+          "speaker": "baba",
+          "text": "तेरा खेल खत्म हुआ, पापी! रामू, मैं इसे रोकता हूँ। तुम धागा तोड़ो!"
+        },
+        {
+          "start": 6.35,
+          "end": 11.75,
+          "speaker": "tantrik",
+          "text": "तू मुझे रोकेगा, बूढ़े? मेरी शक्ति के आगे देवता भी झुकते हैं!"
+        },
+        {
+          "start": 12.05,
+          "end": 15.65,
+          "speaker": "baba",
+          "text": "शक्ति डराने में नहीं, बचाने में होती है।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_wind_howl",
+          "at": 0,
+          "volume": 0.8
+        },
+        {
+          "asset": "sfx_thunder_crack",
+          "at": {
+            "line": 2,
+            "edge": "end",
+            "offset": -0.2
+          },
+          "volume": 0.9
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_lightning_flash",
+          "intensity": 0.5
+        }
+      ]
+    },
+    {
+      "background": "bg_cursed_banyan_tree",
+      "duration": 10.17,
+      "actors": [
+        {
+          "asset": "char_vegetable_seller",
+          "id": "ramu",
+          "x": 0.5,
+          "y": 0.97,
+          "height": 0.9,
+          "action": "talk",
+          "character_view": "front",
+          "expression": "scared"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 2.27,
+          "speaker": "ramu",
+          "text": "हे भगवान, मुझे ताकत दो!"
+        },
+        {
+          "start": 2.57,
+          "end": 9.77,
+          "speaker": "narrator",
+          "text": "रामू ने आँखें बंद कीं, अपनी बेटी को याद किया, और पूरी ताकत से वह धागा खींच दिया।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_heartbeat_fast",
+          "at": 0,
+          "volume": 1.1
+        },
+        {
+          "asset": "sfx_glass_break",
+          "at": {
+            "line": 2,
+            "edge": "end",
+            "offset": -0.4
+          },
+          "volume": 1.0
+        }
+      ],
+      "camera": {
+        "zoom": 1.08
+      }
+    },
+    {
+      "background": "bg_cursed_banyan_tree",
+      "duration": 8.37,
+      "actors": [
+        {
+          "asset": "char_tantrik_dark",
+          "id": "tantrik",
+          "x": 0.5,
+          "y": 0.97,
+          "height": 0.88,
+          "action": "talk",
+          "facing": "right",
+          "visibility": {
+            "vanish": [
+              0.45,
+              0.92
+            ]
+          }
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 4.07,
+          "speaker": "tantrik",
+          "text": "नहीं! मेरा सौ साल का जादू! यह नहीं हो सकता!"
+        },
+        {
+          "start": 4.37,
+          "end": 7.97,
+          "speaker": "narrator",
+          "text": "धागा टूटते ही तांत्रिक धुएँ में बदल गया।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_thunder_crack",
+          "at": 0,
+          "volume": 1.0
+        },
+        {
+          "asset": "sfx_wind_howl",
+          "at": 0,
+          "volume": 1.0
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_lightning_flash",
+          "intensity": 0.55
+        },
+        {
+          "asset": "vfx_smoke_dust",
+          "intensity": 0.5
+        }
+      ]
+    },
+    {
+      "background": "bg_cursed_banyan_tree",
+      "duration": 4.38,
+      "actors": [
+        {
+          "asset": "char_bhoot_ghost_male",
+          "id": "bhoot",
+          "x": 0.5,
+          "y": 0.92,
+          "height": 0.76,
+          "action": "float",
+          "character_view": "front",
+          "visibility": {
+            "vanish": [
+              0.6,
+              0.95
+            ]
+          }
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 3.98,
+          "speaker": "bhoot",
+          "text": "धन्यवाद रामू। तुमने हम सबको मुक्त कर दिया।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_ghungroo_anklet",
+          "at": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_magic_sparkles",
+          "intensity": 0.6
+        }
+      ]
+    },
+    {
+      "background": "bg_abandoned_well_night",
+      "duration": 15.66,
+      "actors": [
+        {
+          "asset": "char_queen",
+          "id": "champa",
+          "x": 0.62,
+          "y": 0.96,
+          "height": 0.76,
+          "action": "talk",
+          "facing": "left"
+        },
+        {
+          "asset": "char_vegetable_seller",
+          "id": "ramu",
+          "x": 0.26,
+          "y": 0.97,
+          "height": 0.76,
+          "action": "talk",
+          "character_view": "side",
+          "facing": "right"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 6.59,
+          "speaker": "narrator",
+          "text": "कुएँ पर अब कोई डरावनी दुल्हन नहीं थी। वहाँ मुस्कुराती हुई चंपा खड़ी थी।"
+        },
+        {
+          "start": 6.89,
+          "end": 15.26,
+          "speaker": "champa",
+          "text": "भैया, तुमने एक अनजान आत्मा को बहन माना। मेरा आशीर्वाद है, तुम्हारी बेटी को कभी कुछ नहीं होगा।"
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_magic_sparkles",
+          "intensity": 0.6
+        }
+      ]
+    },
+    {
+      "background": "bg_abandoned_well_night",
+      "duration": 7.02,
+      "actors": [
+        {
+          "asset": "char_bhoot_ghost_female",
+          "id": "champa",
+          "x": 0.5,
+          "y": 0.92,
+          "height": 0.8,
+          "action": "float",
+          "facing": "right",
+          "visibility": {
+            "vanish": [
+              0.5,
+              0.95
+            ]
+          }
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 3.26,
+          "speaker": "champa",
+          "text": "अब मैं घर जा रही हूँ। अलविदा भैया।"
+        },
+        {
+          "start": 3.56,
+          "end": 6.62,
+          "speaker": "narrator",
+          "text": "और चंपा, चाँद की रोशनी में मिल गई।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_ghungroo_anklet",
+          "at": 0.55,
+          "volume": 0.7
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_magic_sparkles",
+          "intensity": 0.7
+        }
+      ]
+    },
+    {
+      "background": "bg_hut_interior",
+      "duration": 14.13,
+      "actors": [
+        {
+          "asset": "char_kid_girl",
+          "id": "gudiya",
+          "x": 0.32,
+          "y": 0.97,
+          "height": 0.64,
+          "action": "talk",
+          "character_view": "front"
+        },
+        {
+          "asset": "char_vegetable_seller",
+          "id": "ramu",
+          "x": 0.66,
+          "y": 0.97,
+          "height": 0.82,
+          "action": "talk",
+          "character_view": "front"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 5.87,
+          "speaker": "narrator",
+          "text": "सुबह होते ही रामू दवा लेकर घर पहुँचा। गुड़िया ने आँखें खोल दीं।"
+        },
+        {
+          "start": 6.17,
+          "end": 13.73,
+          "speaker": "gudiya",
+          "text": "पिताजी! सपने में एक सुंदर दुल्हन आई थी। उसने मेरे माथे पर हाथ रखा, और मैं ठीक हो गई।"
+        }
+      ]
+    },
+    {
+      "background": "bg_village_day",
+      "duration": 12.87,
+      "actors": [
+        {
+          "asset": "char_vegetable_seller",
+          "id": "ramu",
+          "x": 0.3,
+          "y": 0.97,
+          "height": 0.78,
+          "action": "talk",
+          "character_view": "side",
+          "facing": "right"
+        },
+        {
+          "asset": "char_father_village",
+          "id": "mukhiya",
+          "x": 0.68,
+          "y": 0.97,
+          "height": 0.82,
+          "action": "talk",
+          "character_view": "side",
+          "facing": "left"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 8.84,
+          "speaker": "ramu",
+          "text": "मुखिया जी, मैं उस बूढ़ी अम्मा को धन्यवाद देना चाहता हूँ। सफ़ेद साड़ी, चश्मा, और हाथ में कंगन थे।"
+        },
+        {
+          "start": 9.14,
+          "end": 12.47,
+          "speaker": "mukhiya",
+          "text": "सफ़ेद साड़ी वाली अम्मा? गाँव के बाहर?"
+        }
+      ]
+    },
+    {
+      "background": "bg_village_day",
+      "duration": 8.07,
+      "actors": [
+        {
+          "asset": "char_father_village",
+          "id": "mukhiya",
+          "x": 0.5,
+          "y": 0.97,
+          "height": 0.92,
+          "action": "talk",
+          "character_view": "front",
+          "expression": "scared"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 7.67,
+          "speaker": "mukhiya",
+          "text": "रामू, वह तो कमला अम्मा थीं। दस साल पहले उसी कुएँ के रास्ते पर, उनकी मौत हो चुकी है।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_heartbeat_fast",
+          "at": 0.2,
+          "volume": 1.0
+        },
+        {
+          "asset": "sfx_sudden_violin_screech",
+          "at": {
+            "line": 1,
+            "edge": "end",
+            "offset": -0.2
+          },
+          "volume": 0.9
+        }
+      ],
+      "camera": {
+        "zoom": 1.1
+      }
+    },
+    {
+      "background": "bg_village_night",
+      "duration": 11.43,
+      "actors": [
+        {
+          "asset": "char_mysterious_old_woman",
+          "id": "amma",
+          "x": 0.5,
+          "y": 0.97,
+          "height": 0.84,
+          "action": "talk",
+          "character_view": "front",
+          "visibility": {
+            "vanish": [
+              0.72,
+              0.97
+            ]
+          }
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 7.76,
+          "speaker": "narrator",
+          "text": "कहते हैं, आज भी जब कोई रात में उस रास्ते पर जाता है, तो एक बूढ़ी अम्मा उसे रोकती है।"
+        },
+        {
+          "start": 8.06,
+          "end": 11.03,
+          "speaker": "amma",
+          "text": "इतनी रात को, कहाँ जा रहे हो बेटा?"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_cricket_night",
+          "at": 0,
+          "volume": 0.8
+        },
+        {
+          "asset": "sfx_owl_hoot",
+          "at": 0.45,
+          "volume": 0.8
+        },
+        {
+          "asset": "sfx_creaking_door",
+          "at": {
+            "line": 2,
+            "edge": "end",
+            "offset": -0.3
+          },
+          "volume": 0.8
+        }
+      ],
+      "camera": {
+        "zoom": 1.08
+      }
+    }
+  ]
+}

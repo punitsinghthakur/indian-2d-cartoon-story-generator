@@ -11,8 +11,8 @@ from PIL import Image,ImageOps
 from natural_performance import natural_pose
 from walk_path import phase as stride_phase
 
-ACTIONS={"idle","walk","fly","gesture","talk","nod","bend","pet","hold","pick","give","sit","jump"}
-EXPRESSIONS={"neutral","happy","concerned"}
+ACTIONS={"idle","float","walk","fly","gesture","talk","nod","bend","pet","hold","pick","give","sit","jump"}
+EXPRESSIONS={"neutral","happy","concerned","scared"}
 
 def cue_time(cue,scene):
     if isinstance(cue,(int,float)):return cue*scene["duration"]
@@ -48,7 +48,7 @@ def beat_pose(actor,t,scene):
             attack=smooth(min(1,elapsed/ramp)); release=smooth(min(1,max(0,end-t)/ramp))
             amt=attack*release
             if action=="idle" and is_speaking(scene,ident,t):action="talk";amt=.65
-            movement=smooth(p) if action in ("walk","fly") else 0
+            movement=smooth(p) if action in ("walk","fly","float") else 0
             return x+(dest-x)*movement,action,elapsed,amt,mouth,abs(dest-x)*movement,b.get("expression",actor.get("expression","neutral"))
         x=dest
     return x,"idle",0,0,mouth,0,actor.get("expression","neutral")
@@ -80,6 +80,8 @@ def village_parameters(actor,t,scene,height,width):
     """Reuse story/speech cues with measured village profiles, not legacy IDs."""
     x,act,elapsed,amount,mouth,distance,expression=beat_pose(actor,t,scene)
     name=actor['asset'];ident=actor.get('id',name);facing=actor.get('facing','right')
+    # Spirits drift; their body uses the talk/idle pose of the base rig.
+    if act=='float':act='idle';amount=0.
     # actor_motion only auto-talks for legacy IDs; route village speakers here.
     if act=='idle' and is_speaking(scene,ident,t):act='talk';amount=.65
     if act=='talk' and amount==0:amount=.65
@@ -96,6 +98,7 @@ def village_parameters(actor,t,scene,height,width):
     elif act in ('bend','pick','sit','give'):phase=0.
     else:phase=(elapsed*(.75 if act in ('talk','gesture','nod') else .48)+offset)%1
     blink=max(0,1-abs(((t+offset*3)%4.1)-.1)/.1)
+    if actor.get('_glowing_eyes'):blink=0.
     held=tuple(sorted(p['hand'] for p in actor.get('held_props',[])))
     return x,act,(name,height,facing,act,round(phase*36)%36,round(amount*12),round(mouth*6),round(blink*4),expression,held)
 
@@ -106,7 +109,18 @@ def directed_village_actor(actor,t,scene,height,width):
         view,facing=select_view(actor)
         st=actor.get('_walk_state');phase=phase_from_path(st,actor["asset"]) if st and act=='walk' else 0.
         amount=st['amount'] if st and act=='walk' else 0.
-        sprite,ax,ay=view_sprite(actor['asset'],view,height,facing,round(phase*48)%48,round(amount*16))
+        from lipsync import mouth_state,head_motion
+        from view_faces import quantize,head_quant,rest_shape,SCARED_REST
+        from view_eyes import blink
+        ident=actor.get('id',actor['asset']);scared=actor.get('expression')=='scared' and view!='back'
+        rest=SCARED_REST if scared else rest_shape(actor['asset'],view)
+        shape=mouth_state(scene,ident,t,rest) if view!='back' else None
+        mouth=quantize(shape if shape is not None else rest) if shape is not None or scared else None
+        if scared:mouth=(*mouth,1)
+        lid=0 if view=='back' else actor.get('_lid',blink(ident,t))
+        sprite,ax,ay=view_sprite(actor['asset'],view,height,facing,round(phase*48)%48,round(amount*16),
+                                mouth,head_quant(head_motion(scene,ident,t)),(lid,scared))
+        if scared and act!='walk':x+=.0011*math.sin(t*math.tau*8.5)
     else:
         sprite,ax,ay=village_sprite(*params)
     return sprite,ax,ay,x,0,act,max(10,height*.15)

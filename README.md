@@ -1,6 +1,6 @@
 # Indian 2D Cartoon Story Generator
 
-**Development milestone 0.4.18 — six village character turnarounds; measured stance/pelvis gait on six village characters. 128 ready asset IDs. Not production-ready V1.0.0.**
+**Development milestone 0.4.22 — distinct character voices; long stories; horror cast, night locations, sound effects and data-only new characters; multi-view talking with Hindi text-guided lip sync; six village character turnarounds; measured stance/pelvis gait on six village characters. 152 ready asset IDs. Not production-ready V1.0.0.**
 
 Original painted environments and flat cartoon sprites. CPU/Pillow/FFmpeg, no paid API and no 3D models. Eight environments, nine human characters, nine animals/birds and six prop assets. Farmer has idle, gesture and stride poses. V0.3.0 adds original-art layered 2D pose rigs, independent limbs and two-bone IK, timed character interactions, and an exact-audio reuse mode. The V0.2.0 mesh remains as a fallback for bird and idle animals. This is a partial 2D skeletal/cutout rig; it is not multi-view or phoneme-level lip sync.
 
@@ -536,3 +536,63 @@ python village_turnaround_qa.py --report output/village-turnaround-qa.json
 ```
 
 Previous release: V0.4.17, commit `cee48ba1319883a31720205baf6f573f606a7342`.
+
+## V0.4.19 — Multi-view talking and Hindi lip sync
+
+The six turnaround characters (boy, girl, father, grandmother, vegetable seller, female teacher) can now speak in the new views. Give the actor an `id`, use that ID as the line's `speaker`, and choose a view:
+
+```json
+{"asset":"char_grandmother","id":"dadi","x":0.66,"y":0.98,"height":0.9,"action":"talk","character_view":"side","facing":"left"}
+```
+
+- `character_view`: `front`, `side` (with `facing`) or `back` while standing; `auto` with `action: walk` and a `walk_path` to talk while walking. A rear view has no visible mouth, so only the head moves.
+- Mouth shapes come from the Devanagari text: lips close for प/फ/ब/भ/म, open for आ, spread for ई/ए, round for ऊ/ओ. They are spread over the voiced part of the real audio, and commas/dandas are matched to real pauses. This is **not** a phoneme aligner; single sounds may be a few frames early or late.
+- Lip sync needs audio. With `--silent` the painted face stays unchanged.
+- Not implemented in these views yet: blinking, expressions, hand gestures, props, beats and smooth turning.
+- Existing three-quarter characters keep their earlier amplitude-driven mouths.
+
+```bash
+python render.py scripts/multi-view-talking-showcase.json --output output/multi-view-talking.mp4 --width 1280 --height 720
+python multi_view_talk_qa.py --report output/multi-view-talk-qa.json
+```
+
+Previous release: V0.4.18, commit `d3db2a3c7e0ccf79ffa2f7f560a1ad1acac3d052`.
+
+## V0.4.20 — Horror stories and new characters
+
+See [docs/NEW_CHARACTER_HINDI.md](docs/NEW_CHARACTER_HINDI.md) for the step-by-step Hindi guide.
+
+```bash
+python render.py scripts/purani-haveli-ka-raaz.json --output output/haveli.mp4
+```
+
+| ID | Based on | Views | Movement |
+|---|---|---|---|
+| `char_chudail_classic` | teacher | all | walk, talk |
+| `char_chudail_bridal` | queen | three-quarter | walk, talk |
+| `char_bhoot_ghost_female` | princess | three-quarter | float, talk |
+| `char_bhoot_ghost_male` | father | all | float, talk |
+| `char_shadow_entity` | shopkeeper | three-quarter | float, talk |
+| `char_mysterious_old_woman` | grandmother | all | walk, talk |
+| `char_tantrik_dark` | sage | three-quarter | walk, talk |
+| `char_good_ojha_baba` | pandit | three-quarter | walk, talk |
+
+```json
+{"asset":"char_bhoot_ghost_female","id":"aatma","x":0.74,"y":0.9,"height":0.7,"action":"float","end_x":0.66,
+ "visibility":{"appear":[0.02,0.14],"vanish":[0.8,0.97]}}
+```
+
+- `expression: scared` works with `character_view` front, side or auto. It applies to the whole scene.
+- Scene `sfx`: `{"asset":"sfx_owl_hoot","at":0.3,"volume":0.8}`. `at` is a scene fraction or `{"line":1,"edge":"end"}`; `until` stops a sound early. Not played with `--silent`. Stories with `sfx` cannot use `reuse_preview.py`.
+- Do not add `atmosphere.timeOfDay: night` to a night plate: it is already dark.
+- A look keeps the body shape of its base character. The chudail does not have reversed feet. Looks cannot hold props.
+
+## V0.4.21 — Long stories
+
+`scripts/kuen-wali-dulhan.json` is a complete 39-scene horror story. Stories with more than ten voice lines are synthesized in short batches and cached in `output/voice-cache`, so memory stays bounded and an interrupted render resumes. Frames are drawn on all CPU cores; use `--workers 1` on a low-memory machine. The GitHub job limit is 150 minutes.
+
+## V0.4.22 — Distinct character voices
+
+Each speaking character has a voice style in `channel.config.json` under `characterVoices`. Styles: `samanya` (native), `bhaari` (deep), `yuvak` (young man), `buzurg` (old man), `tantrik`, `bhoot` (male ghost), `bachcha` (boy), `bachchi` (girl), `boodhi` (old woman), `bhootiya` (female ghost).
+
+Change one story: `"settings":{"characterVoices":{"ramu":"yuvak","narrator":"bhaari"}}`. Change one actor: `"voice_style":"bhaari"`. All styles come from two Indic-TTS speakers, so accent and delivery stay the same. A line with recorded `audio` is never altered.

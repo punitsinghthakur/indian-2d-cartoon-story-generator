@@ -19,8 +19,11 @@ def vignette(size):
 def fog_texture(size):
     w,h=size;rng=np.random.default_rng(417)
     low=np.uint8(rng.uniform(0,180,(16,32)))
-    tex=Image.fromarray(low,"L").resize((w,h),Image.Resampling.BICUBIC).filter(ImageFilter.GaussianBlur(max(2,w/90)))
-    return np.asarray(tex,dtype=np.uint8)
+    # Wrap the noise horizontally before enlarging: the scrolling layer then
+    # joins itself without a vertical line crossing the picture.
+    low=np.concatenate([low[:,-4:],low,low[:,:4]],1);edge=round(w/8)
+    tex=Image.fromarray(low,"L").resize((w+2*edge,h),Image.Resampling.BICUBIC).filter(ImageFilter.GaussianBlur(max(2,w/90)))
+    return np.asarray(tex,dtype=np.uint8)[:,edge:edge+w]
 
 @lru_cache(maxsize=4)
 def particles(n):

@@ -59,11 +59,15 @@ def voice_plan(story, channel=None):
             raise ValueError(f"Character {key}: invalid gender")
     for key,value in profiles.items():
         _profile(value, {}, f"Profile {key}")
+    from voice_styles import STYLES,check
+    voices={**_settings(defaults.get("characterVoices",{}),"Global voices"), **_settings(override.get("characterVoices",{}),"Story voices")}
+    for key,value in voices.items():check(value,f"Character {key}")
     narrator=override.get("narrator", defaults.get("narrator", "male"))
     narrator_profile={"gender":"male", **_profile(narrator,profiles,"Narrator")}
     result=[]
     for i,scene in enumerate(story["scenes"]):
-        actors={}
+        actors={};styles={}
+        explicit={a.get("id",a["asset"]):"gender" in a or a.get("id",a["asset"]) in override.get("characterGenders",{}) for a in scene.get("actors",[])}
         for a in scene.get("actors",[]):
             name=a.get("id",a["asset"])
             gender=a.get("gender",genders.get(name,genders.get(a["asset"],registry().gender(a["asset"]))))
@@ -72,6 +76,10 @@ def voice_plan(story, channel=None):
             if name in actors:
                 raise ValueError(f"Scene {i+1}: duplicate actor ID {name}; give distinct id fields")
             actors[name]=gender
+            # Actor field, then actor ID, then the asset (canonical or legacy ID).
+            canonical=(registry().resolve(a["asset"]) or {}).get("id",a["asset"])
+            style=a.get("voice_style",voices.get(name,voices.get(a["asset"],voices.get(canonical))))
+            if style is not None:styles[name]=check(style,f"Actor {name}")
         scene_plan=[]
         for j,line in enumerate(scene.get("speech",[])):
             where=f"scene-{i+1:02d}-line-{j+1:02d}"
@@ -98,10 +106,18 @@ def voice_plan(story, channel=None):
                 # Same as Sanatan: scene voiceProfile is a narration override.
                 if scene.get("voiceProfile") is not None:
                     _merge(p,_profile(scene["voiceProfile"],profiles,where))
+            style=styles.get(character) if character is not None else voices.get("narrator")
+            # A child style starts from another native voice unless the story
+            # chose this character's voice explicitly.
+            model=STYLES[style].get("model") if style and character not in profiles and not explicit.get(character) and selector not in GENDERS and line.get("voiceProfile") is None else None
             if selector in GENDERS:
                 _merge(p,{"gender":selector})
             if line.get("voiceProfile") is not None:
                 _merge(p,_profile(line["voiceProfile"],profiles,where))
-            scene_plan.append({"id":where,"character":character or "narrator","gender":p["gender"],"speaker":p.get("speaker")})
+            row={"id":where,"character":character or "narrator","gender":p["gender"],"speaker":p.get("speaker")}
+            if style:row["style"]=style
+            # "gender" describes the character; "model" is the native voice used.
+            if model and model!=p["gender"]:row["model"]=model;row["speaker"]=None
+            scene_plan.append(row)
         result.append(scene_plan)
     return result

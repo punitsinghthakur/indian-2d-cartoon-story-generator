@@ -1,4 +1,25 @@
 # Changelog
+## V0.4.22 — Distinct character voices
+- Ten voice styles derived from the two native Hindi speakers (`voice_styles.py`), assigned per character in `channel.config.json` and overridable per story or actor. Narration and recorded audio are unchanged. Existing stories now sound different when rendered again.
+## V0.4.21 — Long stories
+- Full-length story `kuen-wali-dulhan.json` (39 scenes).
+- Fix memory exhaustion during long narration: batched synthesis processes with a resumable cache (`voice_batch.py`).
+- Draw frames on all CPU cores with identical output (`--workers`); GitHub job limit raised to 150 minutes.
+## V0.4.20 — Horror cast, night locations, sound and data-only characters
+- Eight horror characters built as looks on existing measured rigs (`horror_cast.py`): chudail, bridal chudail, female and male ghost, shadow entity, mysterious old woman, dark tantrik, ojha baba. They reuse project artwork; no new painting. Spirits drift, waver, appear and vanish.
+- Six night/horror backgrounds converted from project paintings by `tools/make_night_backgrounds.py`. `lighting: night` also dims ordinary people and props to match.
+- Blinking and a `scared` expression for all front/side turnaround faces (`view_eyes.py`).
+- Ten original procedural sounds and a scene `sfx` track, quieter under speech (`sfx.py`). `narration.wav` stays voice-only.
+- `tools/add_character.py`: new looks from JSON, and new front/side/back characters from one sheet with estimated points, review pictures, checks and approval. No Python edits needed (`character_packs.py`).
+- Fix horizontal cloth stripes behind the swinging arm in side views, and a vertical seam in scrolling fog.
+- New story `purani-haveli-ka-raaz.json`. Previous V0.4.19: `b9161fc`.
+## V0.4.19 — Multi-view talking and Hindi lip sync
+- All six village characters can speak in front and side views, standing or walking on a free `walk_path`; rear views speak with head motion only. No props, beats, gestures or expressions in these views yet.
+- New `lipsync.py`: Devanagari text to mouth shapes (closed प/ब/म, open आ, spread ई, rounded ऊ/ओ, others), schwa deletion, placed over measured voiced audio with punctuation matched to real pauses. Text-guided, not a forced phoneme aligner.
+- New `view_faces.py`: per-face measured mouths, same-sprite skin repair, jaw drop, teeth/tongue, moustache kept in front, profile lip silhouette rebuilt. Outside speech the painted face is pixel-identical.
+- Speech activity now carries the line text (`pacing.py`, `reuse_preview.py`). Three-quarter rigs, art, voices and pacing are unchanged.
+- Fix the V0.4.18 turnaround gate: extraction is compared by decoded pixels, since PNG bytes differ between zlib builds.
+- Six-scene Hindi showcase, regression tests and CI quality gate. Previous V0.4.18: `d3db2a3c7e0ccf79ffa2f7f560a1ad1acac3d052`.
 ## V0.4.18 — All six village character turnarounds
 - Add original front, side and rear art for the girl, father, grandmother, vegetable seller and teacher; retain each source sheet and pin sprite hashes. Existing 128 asset IDs unchanged.
 - Add source-specific profile shoulder and footwear motion, articulated visible legs for the girl/father/seller, concealed sari-leg motion, projected front/rear mesh, and character-specific path clock. Previous boy and three-quarter actions retained.

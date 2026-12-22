@@ -16,6 +16,37 @@
       "maxSentencePause": 0.23,
       "sceneLead": 0.19,
       "sceneTail": 0.19
+    },
+    "characterVoices": {
+      "char_father_village": "bhaari",
+      "char_king": "bhaari",
+      "char_shopkeeper": "bhaari",
+      "char_grandfather": "buzurg",
+      "char_sage_rishi": "buzurg",
+      "char_good_ojha_baba": "buzurg",
+      "char_pandit_pujari": "buzurg",
+      "char_vegetable_seller": "samanya",
+      "char_farmer_male": "samanya",
+      "char_teacher_male": "samanya",
+      "char_milkman": "yuvak",
+      "char_prince": "yuvak",
+      "char_minister": "samanya",
+      "char_tantrik_dark": "tantrik",
+      "char_shadow_entity": "tantrik",
+      "char_bhoot_ghost_male": "bhoot",
+      "char_kid_boy": "bachcha",
+      "char_school_boy": "bachcha",
+      "char_kid_girl": "bachchi",
+      "char_school_girl": "bachchi",
+      "char_teacher_female": "samanya",
+      "char_mother_village": "samanya",
+      "char_queen": "samanya",
+      "char_princess": "samanya",
+      "char_grandmother": "boodhi",
+      "char_mysterious_old_woman": "boodhi",
+      "char_chudail_classic": "bhootiya",
+      "char_chudail_bridal": "bhootiya",
+      "char_bhoot_ghost_female": "bhootiya"
     }
   }
 }

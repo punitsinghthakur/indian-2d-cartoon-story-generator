@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "project_version": "0.4.11",
+  "project_version": "0.4.12",
   "source": "Master Cartoon & Horror Asset Registry (Mega Expanded), plus project extensions",
   "style": "Original Indian 2D story cartoon, painterly colorful backgrounds, clean outlined flat characters, no 3D, no existing copyrighted characters or art.",
   "assets": [
@@ -1186,7 +1186,7 @@
       "status": "approved",
       "renderer": "stride_rig",
       "file": "characters/family/char_teen_boy.png",
-      "rig_profile": "measured_stride_v1",
+      "rig_profile": "measured_full_shoulder_stride_v2",
       "actions": [
         "idle",
         "walk"
@@ -1232,7 +1232,7 @@
       "status": "approved",
       "renderer": "stride_rig",
       "file": "characters/family/char_father_modern.png",
-      "rig_profile": "measured_stride_v1",
+      "rig_profile": "measured_full_shoulder_stride_v2",
       "actions": [
         "idle",
         "walk"

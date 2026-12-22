@@ -1,0 +1,159 @@
+{
+  "title": "पूरे हाथ की स्वाभाविक चाल",
+  "version": "0.4.12",
+  "scenes": [
+    {
+      "background": "bg_school_playground",
+      "duration": 6,
+      "actors": [
+        {
+          "asset": "char_teen_boy",
+          "x": 0.19,
+          "y": 0.94,
+          "height": 0.69,
+          "action": "walk",
+          "facing": "right",
+          "walk_path": {
+            "start": 0.03,
+            "end": 0.96,
+            "points": [
+              [
+                0.19,
+                0.94,
+                0.69
+              ],
+              [
+                0.5,
+                0.94,
+                0.69
+              ],
+              [
+                0.81,
+                0.94,
+                0.69
+              ]
+            ]
+          },
+          "walk_quality": "full_shoulder"
+        }
+      ],
+      "speech": []
+    },
+    {
+      "background": "bg_modern_house_exterior",
+      "duration": 6,
+      "actors": [
+        {
+          "asset": "char_father_modern",
+          "x": 0.82,
+          "y": 0.94,
+          "height": 0.72,
+          "action": "walk",
+          "facing": "left",
+          "walk_path": {
+            "start": 0.03,
+            "end": 0.96,
+            "points": [
+              [
+                0.82,
+                0.94,
+                0.72
+              ],
+              [
+                0.5,
+                0.94,
+                0.72
+              ],
+              [
+                0.18,
+                0.94,
+                0.72
+              ]
+            ]
+          },
+          "walk_quality": "full_shoulder"
+        }
+      ],
+      "speech": []
+    },
+    {
+      "background": "bg_village_day",
+      "duration": 6,
+      "actors": [
+        {
+          "asset": "farmer",
+          "x": 0.19,
+          "y": 0.94,
+          "height": 0.69,
+          "action": "walk",
+          "facing": "right",
+          "walk_path": {
+            "start": 0.03,
+            "end": 0.96,
+            "points": [
+              [
+                0.19,
+                0.94,
+                0.69
+              ],
+              [
+                0.5,
+                0.94,
+                0.69
+              ],
+              [
+                0.81,
+                0.94,
+                0.69
+              ]
+            ]
+          },
+          "walk_quality": "full_shoulder"
+        }
+      ],
+      "speech": []
+    },
+    {
+      "background": "bg_village_path",
+      "duration": 7,
+      "actors": [
+        {
+          "asset": "char_father_modern",
+          "x": 0.73,
+          "y": 0.47,
+          "height": 0.13,
+          "action": "walk",
+          "facing": "left",
+          "walk_path": {
+            "start": 0.03,
+            "end": 0.96,
+            "points": [
+              [
+                0.73,
+                0.47,
+                0.13
+              ],
+              [
+                0.67,
+                0.61,
+                0.23
+              ],
+              [
+                0.49,
+                0.77,
+                0.43
+              ],
+              [
+                0.31,
+                0.96,
+                0.68
+              ]
+            ]
+          },
+          "walk_quality": "full_shoulder"
+        }
+      ],
+      "speech": []
+    }
+  ]
+}

@@ -4,7 +4,7 @@ on:
     inputs:
       story:
         description: JSON filename inside scripts
-        default: perspective-walking-story.json
+        default: full-shoulder-walking-story.json
         required: true
       voice:
         description: Voice engine (auto uses repository variable or Indic-TTS)
@@ -37,6 +37,7 @@ on:
       - 'vehicle_motion.py'
       - 'walk_path.py'
       - 'stride_rig.py'
+      - 'shoulder_profiles.py'
       - 'stride_qa.py'
       - 'vehicle_motion_qa.py'
       - 'examples/**'
@@ -103,7 +104,7 @@ jobs:
         run: pip install -r requirements.txt
       - name: Asset registry preflight
         env:
-          STORY: ${{ inputs.story || 'perspective-walking-story.json' }}
+          STORY: ${{ inputs.story || 'full-shoulder-walking-story.json' }}
         run: |
           [[ "$STORY" == *.json && "$STORY" != */* && "$STORY" != *..* ]] || exit 1
           python asset_registry.py stats --report output/asset-catalog-status.json
@@ -145,7 +146,7 @@ jobs:
       - name: Render
         if: env.PREFLIGHT_ONLY != 'true'
         env:
-          STORY: ${{ inputs.story || 'perspective-walking-story.json' }}
+          STORY: ${{ inputs.story || 'full-shoulder-walking-story.json' }}
         run: |
           [[ "$STORY" == *.json && "$STORY" != */* && "$STORY" != *..* ]] || exit 1
           args=()

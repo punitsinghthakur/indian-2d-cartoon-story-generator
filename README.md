@@ -1,6 +1,6 @@
 # Indian 2D Cartoon Story Generator
 
-**Development milestone 0.4.11 — articulated walking and curved perspective paths. 128 ready asset IDs. Not production-ready V1.0.0.**
+**Development milestone 0.4.12 — true shoulder-driven walking and full-arm quality gate. 128 ready asset IDs. Not production-ready V1.0.0.**
 
 Original painted environments and flat cartoon sprites. CPU/Pillow/FFmpeg, no paid API and no 3D models. Eight environments, nine human characters, nine animals/birds and six prop assets. Farmer has idle, gesture and stride poses. V0.3.0 adds original-art layered 2D pose rigs, independent limbs and two-bone IK, timed character interactions, and an exact-audio reuse mode. The V0.2.0 mesh remains as a fallback for bird and idle animals. This is a partial 2D skeletal/cutout rig; it is not multi-view or phoneme-level lip sync.
 
@@ -412,3 +412,32 @@ Visual: `python render.py scripts/walking-perspective-showcase.json --silent --v
 Native narration: `scripts/perspective-walking-story.json`.
 QA: `python stride_qa.py --report output/stride-qa.json`. Voice model and
 silence gaps are unchanged.
+
+## V0.4.12 — True shoulder-driven walking
+
+The V0.4.11 modern walking rigs had a first pivot near the cuff, rather than
+at the anatomical shoulder, so only the lower arm appeared to swing. This
+version individually registers the true shoulder, elbow and wrist for the
+original teen boy and modern father. Both entire sleeves and upper arms
+rotate, with opposing leg phase, a modest phase lag and soft elbow flex.
+The far sleeve uses a tapered copy of the same character's own near sleeve
+where the original still drawing hid the far shoulder. Local same-art
+shirt/trouser margins and a small pelvis bridge prevent duplicate sleeves,
+hand remnants and protruding upper-thigh corners. No reference-video art
+or frames are used; the original single-view assets remain unchanged.
+
+The original farmer's walking is now also shoulder-first FK; other farmer
+acting retains the previous attachment-tested rig. Stroke QA checks actual
+raster alpha at shoulder, upper-arm midpoint, elbow, forearm midpoint and
+wrist along with joint connection and elbow travel relative to the shoulder.
+A wrist-only wave fails the shoulder-range gate.
+
+Request this rig in story JSON with `"walk_quality":"full_shoulder"` on
+walking actors. Preflight permits only the verified teen boy, modern father,
+and farmer. Existing scripts remain compatible. Other humans retain their
+previous mesh/cuff gait until independently re-rigged; a source view is not
+automatically converted into front/rear views.
+
+`scripts/full-shoulder-walking-showcase.json` is a close visual sample;
+`scripts/full-shoulder-walking-story.json` uses unchanged automatic Indic-TTS.
+No new asset IDs; 128/402 ready.

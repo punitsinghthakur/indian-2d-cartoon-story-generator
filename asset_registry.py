@@ -343,6 +343,10 @@ class AssetRegistry:
                 where=f"{loc}.actors[{j}]"
                 if not isinstance(a,dict):issue("invalid_schema",where,"Actor must be an object");continue
                 ent=need(a.get("asset"),ACTOR_TYPES,where,a.get("action","idle"),a.get("expression","neutral"))
+                if "walk_quality" in a:
+                    from shoulder_profiles import SHOULDER_READY_IDS
+                    if a["walk_quality"]!="full_shoulder" or not ent or ent["id"] not in SHOULDER_READY_IDS or "walk" not in ent.get("actions",[]):
+                        issue("unsupported_walk_quality",where,"full_shoulder requires a measured and verified full-arm walking rig")
                 if "walk_path" in a:
                     from walk_path import validate as validate_walk_path
                     try:

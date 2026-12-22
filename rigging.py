@@ -308,7 +308,22 @@ def farmer_kinematics(action,phase,amount):
             bend=1
         else:
             target=(root[0]-12+walk*49*wave,root[1]+114-walk*8*abs(wave));bend=-1
-        arms[key]=solve(bones,root,target,bend)
+        if action=="walk" and walk>0:
+            # Walk is shoulder-driven FK, not an IK reach to a moving hand.
+            # Keep previous rest angles at the start/end of the gait.
+            idle_target=(root[0]+(13 if key=="front_arm" else -12),root[1]+(110 if key=="front_arm" else 114))
+            rest=solve(bones,root,idle_target,bend)
+            q=phase+(.5 if key=="front_arm" else 0.)
+            swing=math.cos(TAU*(q-.035))
+            upper_goal=math.pi/2+.42*swing
+            lower_goal=upper_goal-.12-.14*max(0.,-swing)
+            def blend_angle(a,b):return a+math.atan2(math.sin(b-a),math.cos(b-a))*walk
+            upper=blend_angle(angle(sub(rest[1],rest[0])),upper_goal)
+            lower=blend_angle(angle(sub(rest[2],rest[1])),lower_goal)
+            e=add(root,rot((length(sub(bones[1],bones[0])),0),upper))
+            hand=add(e,rot((length(sub(bones[2],bones[1])),0),lower))
+            arms[key]=(root,e,hand)
+        else:arms[key]=solve(bones,root,target,bend)
     return hip,tilt,arms
 
 def farmer_arm_layers(key,size,pose):

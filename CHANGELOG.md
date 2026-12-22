@@ -1,4 +1,8 @@
 # Changelog
+## V0.4.12 — True shoulder-driven arm swing
+- Corrected modern teen and father cuff pivots: original shoulder/sleeve, elbow and wrist all move with opposing leg phase. Restore covered torso/thigh margins; use same-character tapered far sleeve for hidden art; preserve neutral source.
+- Farmer walk uses shoulder-first FK while retaining non-walk actions and attachment tests. Added explicit full_shoulder preflight quality selection and quantitative elbow-travel plus rendered joint-alpha checks. Other actors retain their prior rigs, not automatically upgraded.
+- Close framed visual sample and original Hindi story; no asset count or voice/timing changes. Previous V0.4.11: `72b8d469e32d718ac009ac78043e5f92a815a437`.
 ## V0.4.11 — Articulated walking and perspective paths
 - Teen boy and modern father: source-pinned walking rig with independent two-bone knees/ankles and arm swing, reconstructed only the narrow occluded trouser margin, flat stance shoes, checked attachment coverage. Idle/walk only.
 - Curved x/y/height walk paths with distance/scale-driven cadence and stopping; available to verified human walking rigs. Correct legacy village counter-swing and calibrate farmer cadence. Depth motion is a projected 2D approximation, not automatic multi-view art or exact pixel foot lock.

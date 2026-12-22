@@ -40,6 +40,23 @@ class StrideTests(unittest.TestCase):
         name='char_school_boy'
         def dx(side):return arm_pose(name,'walk',.25,1,side)[2][0]-arm_joints(name,side)[2][0]
         self.assertLess(dx('left')*dx('right'),0)
+    def test_true_shoulder_range_not_wrist_only(self):
+        for n,p in PROFILES.items():
+            poses=[kinematics(n,q/48,1)[2] for q in range(48)]
+            for i,a in enumerate(p['arms']):
+                self.assertGreaterEqual(a['cuff']-a['bones'][0][1],35)
+                elbow=[v[i][1][0]-v[i][0][0] for v in poses]
+                self.assertGreater(max(elbow)-min(elbow),.10*p['size'][1])
+                # Opposite elbows must visibly travel, not just wrists.
+                self.assertGreater(math.dist(poses[0][i][1],poses[24][i][1]),.10*p['size'][1])
+    def test_advanced_walk_quality_gate(self):
+        r=registry();a=actor();a['walk_quality']='full_shoulder'
+        sc={'background':'bg_village_path','duration':8,'actors':[a]}
+        self.assertTrue(r.preflight({'scenes':[sc]})['ready_to_render'])
+        a['asset']='char_school_boy'
+        self.assertIn('unsupported_walk_quality',{e['code'] for e in r.preflight({'scenes':[sc]})['errors']})
+        a['asset']='farmer'
+        self.assertTrue(r.preflight({'scenes':[sc]})['ready_to_render'])
     def test_actual_sample_and_old_rigs(self):
         s=read_story(ROOT/'scripts/walking-perspective-showcase.json')
         for sc in s['scenes']:

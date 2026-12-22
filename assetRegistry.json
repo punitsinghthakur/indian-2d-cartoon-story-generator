@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "project_version": "0.4.10",
+  "project_version": "0.4.11",
   "source": "Master Cartoon & Horror Asset Registry (Mega Expanded), plus project extensions",
   "style": "Original Indian 2D story cartoon, painterly colorful backgrounds, clean outlined flat characters, no 3D, no existing copyrighted characters or art.",
   "assets": [
@@ -1184,11 +1184,12 @@
       "description": "किशोर/कॉलेज स्टूडेंट",
       "source": "gemini",
       "status": "approved",
-      "renderer": "static",
+      "renderer": "stride_rig",
       "file": "characters/family/char_teen_boy.png",
-      "rig_profile": "unrigged_original_art",
+      "rig_profile": "measured_stride_v1",
       "actions": [
-        "idle"
+        "idle",
+        "walk"
       ],
       "expressions": [
         "neutral"
@@ -1197,7 +1198,6 @@
       "art_batch": "v0.4.10-city-family-vehicles-01",
       "source_sheet_sha256": "599baf419d4bc88c62805aa92d317aa9d9aca5a920605f3b85a2b459df2c6b96",
       "art_sha256": "45905ae02235fd8fb621b1fb71517ffd2ea3a70e87e729fed35cbe24e3338ee5",
-      "idle_motion": "breathing",
       "gender": "male"
     },
     {
@@ -1230,11 +1230,12 @@
       "description": "पिता (शहरी और ग्रामीण)",
       "source": "gemini",
       "status": "approved",
-      "renderer": "static",
+      "renderer": "stride_rig",
       "file": "characters/family/char_father_modern.png",
-      "rig_profile": "unrigged_original_art",
+      "rig_profile": "measured_stride_v1",
       "actions": [
-        "idle"
+        "idle",
+        "walk"
       ],
       "expressions": [
         "neutral"
@@ -1243,7 +1244,6 @@
       "art_batch": "v0.4.10-city-family-vehicles-01",
       "source_sheet_sha256": "599baf419d4bc88c62805aa92d317aa9d9aca5a920605f3b85a2b459df2c6b96",
       "art_sha256": "1e96eb387c61eaf7b28fba3734501bafb9ee42e32d96e0f9c4771a3aa7603e3f",
-      "idle_motion": "breathing",
       "gender": "male"
     },
     {

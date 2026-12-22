@@ -4,7 +4,7 @@ on:
     inputs:
       story:
         description: JSON filename inside scripts
-        default: city-family-story.json
+        default: perspective-walking-story.json
         required: true
       voice:
         description: Voice engine (auto uses repository variable or Indic-TTS)
@@ -35,6 +35,9 @@ on:
       - 'living_effects_qa.py'
       - 'natural_performance.py'
       - 'vehicle_motion.py'
+      - 'walk_path.py'
+      - 'stride_rig.py'
+      - 'stride_qa.py'
       - 'vehicle_motion_qa.py'
       - 'examples/**'
       - 'pacing.py'
@@ -100,7 +103,7 @@ jobs:
         run: pip install -r requirements.txt
       - name: Asset registry preflight
         env:
-          STORY: ${{ inputs.story || 'city-family-story.json' }}
+          STORY: ${{ inputs.story || 'perspective-walking-story.json' }}
         run: |
           [[ "$STORY" == *.json && "$STORY" != */* && "$STORY" != *..* ]] || exit 1
           python asset_registry.py stats --report output/asset-catalog-status.json
@@ -119,6 +122,8 @@ jobs:
         run: python royal_rig_qa.py --report output/royal-rig-qa.json
       - name: Living environment and dialogue quality gate
         run: python living_effects_qa.py --report output/living-effects-qa.json
+      - name: Articulated walking and perspective quality gate
+        run: python stride_qa.py --report output/stride-qa.json
       - name: Vehicle motion quality gate
         run: python vehicle_motion_qa.py --report output/vehicle-motion-qa.json
       - name: Prop lifecycle contact gate
@@ -140,7 +145,7 @@ jobs:
       - name: Render
         if: env.PREFLIGHT_ONLY != 'true'
         env:
-          STORY: ${{ inputs.story || 'city-family-story.json' }}
+          STORY: ${{ inputs.story || 'perspective-walking-story.json' }}
         run: |
           [[ "$STORY" == *.json && "$STORY" != */* && "$STORY" != *..* ]] || exit 1
           args=()

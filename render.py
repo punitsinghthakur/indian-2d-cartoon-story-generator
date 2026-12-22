@@ -8,7 +8,7 @@ from voice import DEFAULT_MODEL_DIR, IndicVoice
 from voice_settings import resolve_engine, voice_plan
 from pacing import compact_silences, pace_scene
 from animation import frame_actor
-from choreography import directed_actor, directed_village_actor, directed_domestic_actor, village_sockets, ACTIONS, EXPRESSIONS, cue_time
+from choreography import directed_actor, directed_village_actor, directed_domestic_actor, directed_stride_actor, village_sockets, ACTIONS, EXPRESSIONS, cue_time
 from asset_registry import registry, write_json, HAND_PROPS
 from atmosphere import scene_atmosphere,world_effects
 from prop_tracks import active_state,actor_with_tracks,track_dimensions,validate_contacts
@@ -125,7 +125,14 @@ def draw_frame(scene, t, width, height):
         if "ground" in st:
             static_place(canvas,{"asset":track["asset"],"height":track["height"],**st["ground"]},width,height,reg,t)
     canvas=world_effects(canvas,scene,t,reg)
-    actors=sorted(scene.get("actors",[]), key=lambda a:a["y"])
+    from walk_path import state as perspective_walk_state
+    actors=[]
+    for item in scene.get("actors",[]):
+        if "walk_path" in item:
+            ws=perspective_walk_state(item,t,d,width,height)
+            item={**item,"x":ws["x"],"y":ws["y"],"height":ws["height"],"_walk_state":ws}
+        actors.append(item)
+    actors.sort(key=lambda a:a["y"])
     for a in actors:
         a=actor_with_tracks(a,scene,t)
         hh=round(height*a["height"])
@@ -137,6 +144,9 @@ def draw_frame(scene, t, width, height):
         elif entry["renderer"]=="village_rig":
             actor={**a,"asset":entry["id"],"id":a.get("id",a["asset"])}
             sprite,anchor,foot,x,bob,action,sw=directed_village_actor(actor,t,scene,hh,width)
+        elif entry["renderer"]=="stride_rig":
+            actor={**a,"asset":entry["id"],"id":a.get("id",a["asset"])}
+            sprite,anchor,foot,x,bob,action,sw=directed_stride_actor(actor,t,scene,hh,width)
         elif entry["renderer"] in ("domestic_rig","wild_rig"):
             actor={**a,"asset":entry["id"],"id":a.get("id",a["asset"])}
             sprite,anchor,foot,x,bob,action,sw=directed_domestic_actor(actor,t,scene,hh,width)

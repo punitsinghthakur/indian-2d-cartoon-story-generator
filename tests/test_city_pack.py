@@ -43,7 +43,7 @@ class CityPackTests(unittest.TestCase):
             self.assertEqual(draw_frame(sc,sc['duration']*.5,640,360).size,(640,360))
         sc=story['scenes'][0];self.assertIsNotNone(ImageChops.difference(draw_frame(sc,.7,640,360),draw_frame(sc,3.5,640,360)).getbbox())
     def test_static_family_no_unmeasured_acting(self):
-        r=registry();sc={'background':'bg_modern_house_living','duration':3,'actors':[{'asset':'char_father_modern','x':.4,'y':.9,'height':.5,'action':'walk'}]}
+        r=registry();sc={'background':'bg_modern_house_living','duration':3,'actors':[{'asset':'char_mother_modern','x':.4,'y':.9,'height':.5,'action':'walk'}]}
         self.assertFalse(r.preflight({'scenes':[sc]})['ready_to_render'])
         story=read_story(ROOT/'scripts/city-family-story.json')
         self.assertTrue(all(l['character']=='narrator' for scene in voice_plan(story) for l in scene))

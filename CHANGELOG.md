@@ -1,4 +1,8 @@
 # Changelog
+## V0.4.11 — Articulated walking and perspective paths
+- Teen boy and modern father: source-pinned walking rig with independent two-bone knees/ankles and arm swing, reconstructed only the narrow occluded trouser margin, flat stance shoes, checked attachment coverage. Idle/walk only.
+- Curved x/y/height walk paths with distance/scale-driven cadence and stopping; available to verified human walking rigs. Correct legacy village counter-swing and calibrate farmer cadence. Depth motion is a projected 2D approximation, not automatic multi-view art or exact pixel foot lock.
+- Five-scene visual showcase, narrated Hindi walking story, regression and rendered pose/trajectory QA gates. Catalog stays 128/402. Voice/pacing unchanged. Previous V0.4.10: `57499d875f0bc635dddb8db9318559469ac94fe9`.
 ## V0.4.10 — Urban family and vehicle travel
 - 20 new original, reviewed hash-pinned assets: eight urban environments, six idle-only modern family characters and six side-view vehicles. Catalog coverage 128/402.
 - Normalized scene-fraction travel with eased position, travel-direction facing, constant ground baseline and protected, distance-driven wheel-hub disks for sedan/SUV/bus/truck and rear auto-rickshaw hub. Motorcycle translation only; no independent driver/rider animation, collision or turning.

@@ -113,7 +113,7 @@ def arm_pose(name,action,phase,amount,side='right',holding=False):
     elif holding or action=='hold': upper=-.09;lower=-.22
     elif action=='gesture': upper=-(.13+.10*(.5+.5*wave))*amount;lower=-(.45+.30*(.5+.5*wave))*amount
     elif action=='talk': upper=-(.045+.03*(.5+.5*wave))*amount;lower=-(.18+.18*(.5+.5*wave))*amount
-    elif action=='walk': upper=.105*wave*amount;lower=.18*wave*amount
+    elif action=='walk': upper=.16*wave*amount;lower=.23*wave*amount;sign=1
     else:upper=lower=0
     if side=='left' and not holding and action not in ('hold','pick','bend','give','sit'):upper*=.72;lower*=.78
     upper*=sign*CONTINUOUS_ARM_SCALE.get(name,1.);lower*=sign*CONTINUOUS_ARM_SCALE.get(name,1.)

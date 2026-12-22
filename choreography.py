@@ -9,6 +9,7 @@ from rabbit_rig import pose_source as rabbit_pose,hop_height,SIZE as RABBIT_SIZE
 from rigging import PAD
 from PIL import Image,ImageOps
 from natural_performance import natural_pose
+from walk_path import phase as stride_phase
 
 ACTIONS={"idle","walk","fly","gesture","talk","nod","bend","pet","hold","pick","give","sit","jump"}
 EXPRESSIONS={"neutral","happy","concerned"}
@@ -22,6 +23,9 @@ def cue_time(cue,scene):
 
 def beat_pose(actor,t,scene):
     d=scene["duration"];beats=actor.get("beats")
+    if "_walk_state" in actor:
+        p=actor["_walk_state"];mouth=active_voice(scene,actor.get("id",actor["asset"]),t)
+        return p["x"],p["action"],p["elapsed"],p["amount"],mouth,0.,actor.get("expression","neutral")
     if not beats:
         x,act,elapsed,weight,mouth=actor_motion(actor,t,d,scene)
         if act in ("talk","gesture","nod","pet","bend","pick","give","sit"):
@@ -55,8 +59,7 @@ def directed_actor(actor,t,scene,height,width):
     # Distinct breathing/idle cycles avoid everyone nodding in unison.
     offset=(sum(ord(c) for c in ident)%19)/19
     if act=="walk":
-        stride=max(8,height*(.23 if name=="farmer" else .21))
-        phase=(distance*width/stride)%1
+        phase=stride_phase(name,distance*width,height,actor.get("_walk_state")) if name=="farmer" else (distance*width/max(8,height*.21))%1
     else:phase=(elapsed*(.85 if act in ("gesture","talk","nod") else .52)+offset)%1
     blink=max(0,1-abs(((t+offset*3)%4.1)-.10)/.10)
     if name in ("farmer","woman","elder"):
@@ -83,7 +86,7 @@ def village_parameters(actor,t,scene,height,width):
     act,elapsed,amount=natural_pose(actor,scene,t,act,elapsed,amount,mouth)
     offset=(sum((i+1)*ord(c) for i,c in enumerate(ident))%29)/29
     if act=='walk':
-        stride=max(8,height*.12);phase=(distance*width/stride)%1
+        phase=stride_phase(name,distance*width,height,actor.get("_walk_state"))
     elif act in ('bend','pick','sit','give'):phase=0.
     else:phase=(elapsed*(.75 if act in ('talk','gesture','nod') else .48)+offset)%1
     blink=max(0,1-abs(((t+offset*3)%4.1)-.1)/.1)
@@ -120,3 +123,11 @@ def directed_domestic_actor(actor,t,scene,height,width):
     sprite,ax,ay=domestic_sprite(name,height,facing,act,round(phase*36)%36,round(amount*12))
     return sprite,ax,ay,x,0,act,max(10,sprite.width*.24)
 
+
+def directed_stride_actor(actor,t,scene,height,width):
+    from stride_rig import sprite
+    x,act,elapsed,amount,_,distance,_=beat_pose(actor,t,scene)
+    name=actor['asset'];facing=actor.get('facing','right')
+    phase=stride_phase(name,distance*width,height,actor.get('_walk_state')) if act=='walk' else 0.
+    im,ax,ay=sprite(name,height,facing,round(phase*48)%48,round(amount*16) if act=='walk' else 0)
+    return im,ax,ay,x,0.,act,max(10,height*.15)

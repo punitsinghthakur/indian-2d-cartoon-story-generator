@@ -1,6 +1,6 @@
 # Indian 2D Cartoon Story Generator
 
-**Development milestone 0.4.10 — urban family, city environments and vehicle travel. 128 ready asset IDs. Not production-ready V1.0.0.**
+**Development milestone 0.4.11 — articulated walking and curved perspective paths. 128 ready asset IDs. Not production-ready V1.0.0.**
 
 Original painted environments and flat cartoon sprites. CPU/Pillow/FFmpeg, no paid API and no 3D models. Eight environments, nine human characters, nine animals/birds and six prop assets. Farmer has idle, gesture and stride poses. V0.3.0 adds original-art layered 2D pose rigs, independent limbs and two-bone IK, timed character interactions, and an exact-audio reuse mode. The V0.2.0 mesh remains as a fallback for bird and idle animals. This is a partial 2D skeletal/cutout rig; it is not multi-view or phoneme-level lip sync.
 
@@ -373,3 +373,42 @@ Run `python vehicle_motion_qa.py --report output/vehicle-motion-qa.json`.
 Run `python render.py scripts/city-family-vehicles-showcase.json --silent --voice none`
 for a visual-only sample; `scripts/city-family-story.json` is a narrated Hindi demo.
 Automatic Indic-TTS and previous audio pacing are unchanged.
+
+## V0.4.11 — Articulated walking and 2D perspective paths
+
+The original teen boy and modern father have individually measured hip/knee/
+ankle, shoulder/elbow/wrist, and separated shoe layers. Analytic IK drives
+alternating support and swing, with a modest hip rhythm, opposing arm swing,
+flat stance soles and preserved joint overlaps. The source art is hash-pinned;
+no walking reference-video frames, logos or character art are used. These
+two rigs support **idle and walk only** (narrator speech, no character
+dialogue yet). Other four original modern family cutouts retain idle-only status.
+
+All existing walk-capable humans can use a curved 2D path. Example:
+
+```json
+{"asset":"char_father_modern","action":"walk","x":0.73,"y":0.48,"height":0.105,
+ "facing":"left","walk_path":{"start":0.04,"end":0.94,
+ "points":[[0.73,0.48,0.105],[0.70,0.57,0.18],[0.53,0.74,0.32],[0.32,0.95,0.55]]}}
+```
+
+Points are [normalized feet center x, feet center y, projected height].
+The first matches the actor placement. Start/end are scene-duration fractions,
+so automatic Hindi audio pacing preserves the path timing. Interpolation
+uses no-overshoot Hermite tangents; scale and depth sort follow the path.
+The actor stops at the final point. A distance/scale clock drives gait
+rather than tying movement to arbitrary elapsed time. Side-profile/three-quarter
+source view is retained, not auto-generated front/back views. Contact math
+is exact for steady flat stance targets on the two newly measured rigs;
+screen-depth and easing use a projected approximation, not full 3D or
+perfect raster-pixel foot locking. Legacy village actors keep their existing
+bounded mesh gait, with counter-swing corrected and a conservative cycle
+length floor; their full limb segmentation is a future improvement. Path
+cannot be combined with old movement fields, beats, held props, automatic
+performance or scenes with dynamic prop tracks until the path-aware sockets
+are verified. No collisions or automatic route finding.
+
+Visual: `python render.py scripts/walking-perspective-showcase.json --silent --voice none`.
+Native narration: `scripts/perspective-walking-story.json`.
+QA: `python stride_qa.py --report output/stride-qa.json`. Voice model and
+silence gaps are unchanged.

@@ -42,7 +42,7 @@ IMAGE_EXT={".png",".jpg",".jpeg",".webp"}
 PREFIX_KIND={"bg":"background","char":"character","ani":"animal","bird":"animal","insect":"animal","creature":"animal","veh":"vehicle","prop":"prop","vfx":"effect","ui":"ui","sfx":"audio"}
 KIND_FOLDER={"background":"backgrounds","character":"characters","animal":"animals","vehicle":"props","prop":"props","effect":"vfx","ui":"logos","audio":"audio"}
 SUPPORTED={"background":{"background"},"static":ACTOR_TYPES|{"prop","vehicle","ui"},
-           "legacy_actor":ACTOR_TYPES,"village_rig":{"character"},"domestic_rig":{"animal"},"wild_rig":{"animal"},"procedural_effect":{"effect"},"unsupported":KINDS}
+           "legacy_actor":ACTOR_TYPES,"village_rig":{"character"},"stride_rig":{"character"},"domestic_rig":{"animal"},"wild_rig":{"animal"},"procedural_effect":{"effect"},"unsupported":KINDS}
 # Actual implemented capabilities, not the aspirational master action list.
 LEGACY_ACTIONS={
  "farmer":{"idle","walk","talk","gesture","nod","bend","pet"},
@@ -97,6 +97,10 @@ class AssetRegistry:
                     raise ValueError(f"{i}: unknown or redirected village rig")
                 if not set(a.get("actions",[]))<=capabilities(i) or not set(a.get("expressions",[]))<=expressions(i):
                     raise ValueError(f"{i}: unsupported village rig capabilities")
+            if mode=="stride_rig":
+                from stride_rig import PROFILES as STRIDE_PROFILES,ART_SHA256 as STRIDE_SHA
+                if i not in STRIDE_PROFILES or a["status"]!="approved" or a.get("file")!=STRIDE_PROFILES[i]["file"] or a.get("art_sha256")!=STRIDE_SHA[i] or set(a.get("actions",[]))!={"idle","walk"} or set(a.get("expressions",[]))!={"neutral"}:
+                    raise ValueError(f"{i}: invalid or redirected stride rig")
             if mode=="domestic_rig":
                 from animal_rig import PROFILES,file
                 if i not in PROFILES or a.get("status")!="approved" or a.get("file")!=file(i):
@@ -339,19 +343,27 @@ class AssetRegistry:
                 where=f"{loc}.actors[{j}]"
                 if not isinstance(a,dict):issue("invalid_schema",where,"Actor must be an object");continue
                 ent=need(a.get("asset"),ACTOR_TYPES,where,a.get("action","idle"),a.get("expression","neutral"))
+                if "walk_path" in a:
+                    from walk_path import validate as validate_walk_path
+                    try:
+                        if not ent or ent["type"]!="character" or ent["renderer"] not in ("stride_rig","village_rig","legacy_actor") or "walk" not in ent.get("actions",[]):
+                            raise ValueError("walk_path needs a verified human walking rig")
+                        validate_walk_path(a)
+                        if s.get("prop_tracks"):raise ValueError("walk_path cannot share a scene with prop_tracks until path-aware contact sockets are verified")
+                    except (ValueError,TypeError,KeyError) as exc:issue("invalid_walk_path",where,str(exc))
                 if "performance" in a:
                     from village_rig import CONTINUOUS_HUMANS
                     if a["performance"]!="natural" or not ent or ent["id"] not in CONTINUOUS_HUMANS or ent["renderer"]!="village_rig" or a.get("held_props"):
                         issue("invalid_performance",where,"natural performance is limited to registered continuous-mesh people without held props")
                 if ent and ent["id"] in DEVOTIONAL_ORIENTATION_LOCKED and a.get("facing","right")!="right":
                     issue("invalid_placement",where,"Devotional art has a locked original orientation; use the registered view",ent["id"])
-                if ent and ent["renderer"] in {"static","domestic_rig","wild_rig"}:
+                if ent and ent["renderer"] in {"static","stride_rig","domestic_rig","wild_rig"}:
                     if ent["renderer"]=="static" and a.get("end_x",a.get("x"))!=a.get("x"):issue("unsupported_action",where,"Static actor cannot translate as a walking rig",ent["id"])
                     actor_id=a.get("id",a.get("asset"))
                     for line in s.get("speech",[]):
                         if isinstance(line,dict) and (line.get("speaker")==actor_id or line.get("character")==actor_id or line.get("actor")==actor_id):
                             issue("unsupported_action",where,"Non-speaking actor cannot perform character dialogue",ent["id"])
-                if ent and ent["renderer"] in {"village_rig","domestic_rig","wild_rig"} and a.get("end_x",a.get("x"))!=a.get("x") and a.get("action","idle")!="walk":
+                if ent and ent["renderer"] in {"village_rig","stride_rig","domestic_rig","wild_rig"} and a.get("end_x",a.get("x"))!=a.get("x") and a.get("action","idle")!="walk":
                     issue("unsupported_action",where,"Village rig translation requires a walk action",ent["id"])
                 held=a.get("held_props",[])
                 if not isinstance(held,list):issue("invalid_schema",where+".held_props","held_props must be a list");held=[]
@@ -376,7 +388,7 @@ class AssetRegistry:
                         if b.get("action","idle") not in ent.get("actions",[]):issue("unsupported_action",p,f"{ent['id']}: unsupported action {b.get('action')}",ent["id"])
                         if b.get("expression","neutral") not in ent.get("expressions",[]):issue("unsupported_expression",p,f"{ent['id']}: unsupported expression {b.get('expression')}",ent["id"])
                         if ent["renderer"]=="static" and b.get("end_x",a.get("x"))!=a.get("x"):issue("unsupported_action",p,"Static actor cannot move",ent["id"])
-                        if ent["renderer"] in {"village_rig","domestic_rig","wild_rig"} and "end_x" in b and b.get("action","idle")!="walk":issue("unsupported_action",p,"Village rig beat destination requires walk",ent["id"])
+                        if ent["renderer"] in {"village_rig","stride_rig","domestic_rig","wild_rig"} and "end_x" in b and b.get("action","idle")!="walk":issue("unsupported_action",p,"Village rig beat destination requires walk",ent["id"])
             # Dynamic props are independently registered, not duplicated in
             # ordinary static/held props. Validate ownership and stage schema.
             from prop_tracks import schema_errors,validate_contacts

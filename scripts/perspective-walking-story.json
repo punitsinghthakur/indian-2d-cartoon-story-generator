@@ -1,0 +1,140 @@
+{
+  "title": "रास्ते की सीख",
+  "version": "0.4.11",
+  "scenes": [
+    {
+      "background": "bg_school_playground",
+      "duration": 7,
+      "actors": [
+        {
+          "asset": "char_teen_boy",
+          "x": 0.16,
+          "y": 0.89,
+          "height": 0.49,
+          "facing": "right",
+          "action": "walk",
+          "walk_path": {
+            "start": 0.04,
+            "end": 0.94,
+            "points": [
+              [
+                0.16,
+                0.89,
+                0.49
+              ],
+              [
+                0.5,
+                0.89,
+                0.49
+              ],
+              [
+                0.84,
+                0.89,
+                0.49
+              ]
+            ]
+          }
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.2,
+          "end": 6.8,
+          "text": "आरव स्कूल के मैदान में आराम से चल रहा था। वह आज कुछ नया सीखने के लिए उत्साहित था।"
+        }
+      ]
+    },
+    {
+      "background": "bg_village_path",
+      "duration": 8,
+      "actors": [
+        {
+          "asset": "char_father_modern",
+          "x": 0.73,
+          "y": 0.48,
+          "height": 0.105,
+          "facing": "left",
+          "action": "walk",
+          "walk_path": {
+            "start": 0.04,
+            "end": 0.94,
+            "points": [
+              [
+                0.73,
+                0.48,
+                0.105
+              ],
+              [
+                0.7,
+                0.57,
+                0.18
+              ],
+              [
+                0.53,
+                0.74,
+                0.32
+              ],
+              [
+                0.32,
+                0.95,
+                0.55
+              ]
+            ]
+          }
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.2,
+          "end": 7.8,
+          "text": "उसके पिताजी गाँव के रास्ते से होते हुए घर लौट रहे थे। रास्ता लंबा था, मगर वह धैर्य से आगे बढ़ते रहे।"
+        }
+      ]
+    },
+    {
+      "background": "bg_modern_house_exterior",
+      "duration": 7,
+      "actors": [
+        {
+          "asset": "char_father_modern",
+          "x": 0.86,
+          "y": 0.93,
+          "height": 0.51,
+          "facing": "left",
+          "action": "walk",
+          "walk_path": {
+            "start": 0.04,
+            "end": 0.94,
+            "points": [
+              [
+                0.86,
+                0.93,
+                0.51
+              ],
+              [
+                0.5,
+                0.93,
+                0.51
+              ],
+              [
+                0.14,
+                0.93,
+                0.51
+              ]
+            ]
+          }
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.2,
+          "end": 6.8,
+          "text": "घर के सामने पहुँचकर उन्होंने सोचा, जीवन में मंजिल तक पहुँचने के लिए हर कदम सोच समझकर रखना चाहिए।"
+        }
+      ]
+    }
+  ]
+}

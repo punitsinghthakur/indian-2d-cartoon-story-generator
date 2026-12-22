@@ -1,0 +1,243 @@
+# Story JSON guide
+
+Give this whole file to any AI and add at the end: **"इन नियमों से 5 मिनट की Hindi horror कहानी का JSON बनाओ। सिर्फ़ JSON दो।"**
+
+You are writing a story file for a Hindi 2D cartoon renderer. Output one valid JSON object only. Use ONLY the IDs and actions listed here: anything else stops the render.
+
+## Rules
+
+- Top level: `title`, `scenes`. Each scene needs `background`, `duration`, `actors`, `speech`; `sfx` and `effects` are optional.
+- Length: about 8 seconds per scene. For 5 minutes write 35-40 scenes and about 4000 Hindi characters of speech.
+- `text` is Devanagari only. Write numbers as words. Use commas and ।  for pauses. One or two short sentences per line.
+- `speaker` is `narrator` or the `id` of an actor in the SAME scene. Give each character the same `id` in every scene.
+- `start`/`end` in seconds must not overlap and must stay inside `duration`. Allow about 0.09 s per character, 0.3 s between lines. Final timing follows the real voice.
+- Use 1 or 2 actors per scene, at most 3. `x` 0 left to 1 right (two people: 0.28 and 0.68). `y` is the feet: 0.95-0.98. `height`: child 0.62, adult 0.78, close shot 0.90.
+- Any actor may have `facing` `left` or `right`; people talking face each other. Drawings do not hold objects or sit.
+- Multi-view characters: standing uses `"action":"talk"` with `character_view` `front`, `side` or `back`. A frightened face is `"expression":"scared"` with front or side.
+- Multi-view walking: exactly the form in the example. The first point must equal `x`,`y`,`height`; `character_view` is `auto`.
+- Three-quarter characters: never write `character_view` or `scared`. Use `talk`, or `walk` with `end_x` if `walk` is listed.
+- Ghosts marked `float`: `"action":"float"`, optional `end_x`. Horror characters can use `visibility` with `appear` and `vanish` as scene fractions.
+- `sfx` `at` is a scene fraction from 0 to below 1, or `{"line":1,"edge":"end"}`; `volume` up to 1.5.
+- Day backgrounds can become evening or night with `"atmosphere":{"timeOfDay":"night"}`. Do not add this to backgrounds marked night.
+- Do not use `beats`, `props`, `prop_tracks`, `held_props` or `overlays`.
+
+## Multi-view characters (best choice)
+
+- `char_kid_boy`: छोटे बच्चे (6-10 साल, कैज़ुअल) (talk, walk, scared)
+- `char_kid_girl`: छोटे बच्चे (6-10 साल, कैज़ुअल) (talk, walk, scared)
+- `char_father_village`: पिता (शहरी और ग्रामीण) (talk, walk, scared)
+- `char_grandmother`: दादीजी (साड़ी, सफेद बाल) (talk, walk, scared)
+- `char_vegetable_seller`: सब्ज़ी/फल बेचने वाला (talk, walk, scared)
+- `char_teacher_female`: शिक्षक/शिक्षिका (talk, walk, scared)
+- `char_chudail_classic`: चुड़ैल (उल्टे पैर, बिखरे लंबे बाल, सफेद साड़ी, लाल आँखें) (talk, walk)
+- `char_bhoot_ghost_male`: पारदर्शी उड़ता हुआ पुरुष भूत (धुएं जैसा शरीर) (float, talk)
+- `char_mysterious_old_woman`: गाँव की रहस्यमयी बूढ़ी औरत (जो चेतावनी देती है) (talk, walk)
+
+## Three-quarter characters
+
+- `char_school_boy`: स्कूल यूनिफॉर्म और बैग में बच्चे (gesture, talk, walk)
+- `char_school_girl`: स्कूल यूनिफॉर्म और बैग में बच्चे (gesture, talk, walk)
+- `char_mother_village`: माँ (शहरी और ग्रामीण) (talk, gesture)
+- `char_grandfather`: दादाजी (चश्मा, छड़ी, सफेद धोती/कुर्ता) (talk)
+- `char_farmer_male`: किसान (पगड़ी, गमछा, कुदाल) (walk, talk, gesture)
+- `char_shopkeeper`: दुकानदार/लालाजी (बही-खाता के साथ) (gesture, talk, walk)
+- `char_milkman`: दूधवाला (दूध के डिब्बे और साइकिल के साथ) (gesture, talk, walk)
+- `char_teacher_male`: शिक्षक/शिक्षिका (gesture, talk, walk)
+- `char_king`: राजा (मुकुट, शाही वस्त्र) (gesture, talk, walk)
+- `char_queen`: रानी (gesture, talk, walk)
+- `char_prince`: राजकुमार और राजकुमारी (gesture, talk, walk)
+- `char_princess`: राजकुमार और राजकुमारी (gesture, talk, walk)
+- `char_minister`: मंत्री/बीरबल जैसा बुद्धिमान पात्र (gesture, talk, walk)
+- `char_sage_rishi`: ऋषि/मुनि (जटा, कमंडल, भगवा वस्त्र) (gesture, talk, walk)
+- `char_pandit_pujari`: पंडित जी / पुजारी (gesture, talk, walk)
+- `char_chudail_bridal`: दुल्हन के भेष में चुड़ैल (लाल जोड़ा, घूंघट, डरावना चेहरा) (gesture, talk, walk)
+- `char_bhoot_ghost_female`: पारदर्शी उड़ती हुई महिला आत्मा (float, gesture, talk)
+- `char_shadow_entity`: काली परछाई (Shadow Figure), सिर्फ चमकती लाल/सफेद आँखें (float, gesture, talk)
+- `char_tantrik_dark`: अघोरी / काला तांत्रिक (काला चोगा, भस्म, खोपड़ी वाली छड़ी, रुद्राक्ष) (gesture, talk, walk)
+- `char_good_ojha_baba`: भूत भगाने वाले अच्छे ओझा/पुजारी (भभूत/मंत्र) (gesture, talk, walk)
+
+## Silent extras (`idle` only, no speech)
+
+`char_teen_girl`, `char_mother_modern`, `char_lord_ram`, `char_lord_krishna`, `char_lord_shiva`, `char_lord_ganesha`, `char_lord_vishnu`, `char_lord_hanuman`, `char_goddess_sita`, `char_goddess_parvati`, `char_goddess_lakshmi`, `char_lord_jagannath`, `char_lord_balabhadra`, `char_goddess_subhadra`, `char_uncle_modern`, `char_aunt_modern`
+
+## Night backgrounds
+
+`bg_village_night`, `bg_haunted_haveli_ext`, `bg_haunted_haveli_hall`, `bg_dark_forest_fog`, `bg_cursed_banyan_tree`, `bg_abandoned_well_night`
+
+## Day backgrounds
+
+`bg_village_day`, `bg_village_well`, `bg_village_market`, `bg_farm_field`, `bg_farm_harvest_barn`, `bg_hut_interior`, `bg_pakka_house_veranda`, `bg_panchayat`, `bg_village_pond_ghat`, `bg_village_school_ext`, `bg_city_street`, `bg_modern_house_exterior`, `bg_modern_house_living`, `bg_modern_kitchen`, `bg_bedroom_kids`, `bg_school_classroom`, `bg_school_playground`, `bg_hospital_room`, `bg_shop_grocery`, `bg_forest_clearing`, `bg_river_bank`, `bg_royal_palace_exterior`, `bg_royal_court`, `bg_royal_garden`, `bg_temple_exterior`, `bg_temple_garbhagriha`, `bg_gurukul_ashram`, `bg_river_ghat_aarti`, `bg_heaven_swarg`, `bg_village_path`, `bg_village_kitchen`, `bg_jagannath_sanctum`
+
+## Animals (`idle` or `walk` with `end_x`, no speech)
+
+`ani_dog`, `ani_cat`, `ani_cow`, `ani_calf`, `ani_buffalo`, `ani_goat`, `ani_sheep`, `ani_donkey`, `ani_lion`, `ani_elephant`, `ani_monkey`, `ani_fox`, `ani_deer`
+
+## Sounds (`sfx`)
+
+`sfx_wind_howl`, `sfx_cricket_night`, `sfx_owl_hoot`, `sfx_creaking_door`, `sfx_thunder_crack`, `sfx_heartbeat_fast`, `sfx_ghost_whisper`, `sfx_ghungroo_anklet`, `sfx_glass_break`, `sfx_sudden_violin_screech`
+
+## Effects (`effects`, `intensity` 0-1)
+
+`vfx_rain`, `vfx_snow`, `vfx_fire`, `vfx_smoke_dust`, `vfx_magic_sparkles`, `vfx_sunrays`, `vfx_confetti_celebration`, `vfx_water_splash`, `vfx_falling_leaves`, `vfx_heavy_fog_scroll`, `vfx_lightning_flash`, `vfx_flickering_light`, `vfx_vignette_dark`, `vfx_glitch_distortion`, `vfx_floating_embers`, `vfx_ghost_aura_mist`, `vfx_spider_webs_corner`, `vfx_screen_shake`
+
+## Working example
+
+```json
+{
+ "title": "रात का मेहमान",
+ "scenes": [
+  {
+   "background": "bg_village_night",
+   "duration": 10,
+   "actors": [
+    {
+     "asset": "char_kid_boy",
+     "id": "chintu",
+     "x": 0.34,
+     "y": 0.96,
+     "height": 0.66,
+     "action": "talk",
+     "character_view": "side",
+     "facing": "right"
+    },
+    {
+     "asset": "char_grandmother",
+     "id": "dadi",
+     "x": 0.64,
+     "y": 0.97,
+     "height": 0.82,
+     "action": "talk",
+     "character_view": "side",
+     "facing": "left"
+    }
+   ],
+   "sfx": [
+    {
+     "asset": "sfx_cricket_night",
+     "at": 0
+    },
+    {
+     "asset": "sfx_owl_hoot",
+     "at": {
+      "line": 1,
+      "edge": "end"
+     },
+     "volume": 0.8
+    }
+   ],
+   "speech": [
+    {
+     "start": 0.2,
+     "end": 4.5,
+     "speaker": "chintu",
+     "text": "दादी, बाहर कौन खड़ा है?"
+    },
+    {
+     "start": 4.8,
+     "end": 9.5,
+     "speaker": "dadi",
+     "text": "दरवाज़ा मत खोलना बेटा!"
+    }
+   ]
+  },
+  {
+   "background": "bg_dark_forest_fog",
+   "duration": 7,
+   "actors": [
+    {
+     "asset": "char_kid_boy",
+     "id": "chintu",
+     "x": 0.15,
+     "y": 0.94,
+     "height": 0.6,
+     "action": "walk",
+     "expression": "scared",
+     "character_view": "auto",
+     "walk_quality": "multi_view",
+     "walk_path": {
+      "start": 0.02,
+      "end": 0.98,
+      "points": [
+       [
+        0.15,
+        0.94,
+        0.6
+       ],
+       [
+        0.75,
+        0.94,
+        0.6
+       ]
+      ]
+     }
+    }
+   ],
+   "effects": [
+    {
+     "asset": "vfx_heavy_fog_scroll",
+     "intensity": 0.4
+    }
+   ],
+   "sfx": [
+    {
+     "asset": "sfx_wind_howl",
+     "at": 0
+    }
+   ],
+   "speech": [
+    {
+     "start": 0.2,
+     "end": 6.5,
+     "speaker": "narrator",
+     "text": "पर चिंटू नहीं माना, और अकेला ही जंगल की ओर चल पड़ा।"
+    }
+   ]
+  },
+  {
+   "background": "bg_abandoned_well_night",
+   "duration": 7,
+   "actors": [
+    {
+     "asset": "char_bhoot_ghost_female",
+     "id": "aatma",
+     "x": 0.7,
+     "y": 0.9,
+     "height": 0.7,
+     "action": "float",
+     "end_x": 0.58,
+     "facing": "left",
+     "visibility": {
+      "appear": [
+       0.05,
+       0.3
+      ],
+      "vanish": [
+       0.8,
+       0.97
+      ]
+     }
+    },
+    {
+     "asset": "char_kid_boy",
+     "id": "chintu",
+     "x": 0.28,
+     "y": 0.97,
+     "height": 0.62,
+     "action": "talk",
+     "expression": "scared",
+     "character_view": "side",
+     "facing": "right"
+    }
+   ],
+   "speech": [
+    {
+     "start": 0.2,
+     "end": 6.5,
+     "speaker": "aatma",
+     "text": "डरो मत, मैं बस अपना घर ढूँढ रही हूँ।"
+    }
+   ]
+  }
+ ]
+}
+```

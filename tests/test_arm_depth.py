@@ -44,7 +44,7 @@ class ArmDepthTests(unittest.TestCase):
     def test_depth_quality_preflight(self):
         from asset_registry import registry
         r=registry()
-        for name,quality,ready in [('char_kid_boy','depth_layered',True),('char_kid_boy','full_shoulder',False),('char_father_modern','depth_layered',True),('char_school_boy','depth_layered',False),('char_king','depth_layered',False),('char_teen_boy','invalid',False)]:
+        for name,quality,ready in [('char_kid_boy','depth_layered',True),('char_kid_boy','full_shoulder',True),('char_father_modern','depth_layered',True),('char_school_boy','depth_layered',False),('char_king','depth_layered',False),('char_teen_boy','invalid',False)]:
             actor={'asset':name,'action':'walk','x':.5,'y':.9,'height':.5,'walk_quality':quality}
             scene={'background':'bg_village_path','duration':4,'actors':[actor]}
             errors=r.preflight({'scenes':[scene]})['errors']

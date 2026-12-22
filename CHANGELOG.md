@@ -1,4 +1,7 @@
 # Changelog
+## V0.4.15 — Village full-shoulder free walking
+- Six source-specific sleeve/shoulder layers, true shoulder FK with opposing limb phase, preserved far/near depth. Original held-prop and other acting poses remain cuff-driven; lower-body mesh unchanged.
+- Added independent painted-joint/occlusion/mirror QA, quality gate and repeatable paired village walking preview. No new raster art, voice changes or paid API. Prior local V0.4.14 retained separately.
 ## V0.4.14 — Village character depth registration
 - Register camera-far and near sides individually for all six legacy separated-forearm village portraits. Composite far forearm behind the full torso/garment/legs and near forearm in front; preserve camera depth when mirrored. Walking, acting and grip sockets use the same layered pose.
 - Add village actual-pixel and mirrored regression gates and opt-in depth_layered walk quality preflight. Cuff/forearm motion and prop geometry remain unchanged; continuous-mesh and static sprites still need their own measured depth rigs. Previous V0.4.13: `cb011529117d6d29e41a65b6500b415f2aee06bf`. Add a reproducible, silent two-direction walking showcase for all nine depth-verified characters.

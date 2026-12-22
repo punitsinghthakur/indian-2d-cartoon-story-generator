@@ -355,6 +355,9 @@ def cutout_depth_layers(name,action,phase_idx,amount_idx,mouth_idx,blink_idx,exp
     if action not in capabilities(name):raise ValueError(f'{name}: unimplemented {action}')
     if expression not in expressions(name):raise ValueError(f'{name}: unimplemented expression {expression}')
     if name not in ARM_DEPTH_SIDES:raise ValueError(f'{name}: separate arm depth not registered')
+    if action=='walk' and not held and amount_idx:
+        from village_shoulders import walking_layers
+        return walking_layers(name,phase,amount,mouth,blink,expression)
     body,arm=split_arm(name);left_body,left_arm=split_arm(name,'left')
     right_alpha=body.getchannel('A');body=left_body.copy();body.putalpha(ImageChops.darker(right_alpha,left_body.getchannel('A')))
     body=facial_patch(body,name,mouth,blink,expression)

@@ -1,6 +1,6 @@
 # Indian 2D Cartoon Story Generator
 
-**Development milestone 0.4.14 — measured arm depth for nine separated-arm characters. 128 ready asset IDs. Not production-ready V1.0.0.**
+**Development milestone 0.4.15 — full-shoulder free walking on nine measured characters. 128 ready asset IDs. Not production-ready V1.0.0.**
 
 Original painted environments and flat cartoon sprites. CPU/Pillow/FFmpeg, no paid API and no 3D models. Eight environments, nine human characters, nine animals/birds and six prop assets. Farmer has idle, gesture and stride poses. V0.3.0 adds original-art layered 2D pose rigs, independent limbs and two-bone IK, timed character interactions, and an exact-audio reuse mode. The V0.2.0 mesh remains as a fallback for bird and idle animals. This is a partial 2D skeletal/cutout rig; it is not multi-view or phoneme-level lip sync.
 
@@ -489,3 +489,11 @@ path. This is a silent inspection fixture, not a narrated story.
 ```bash
 python render.py scripts/arm-depth-bidirectional-showcase.json --silent --width 1280 --height 720 --fps 24 --output output/arm-depth-bidirectional.mp4
 ```
+
+## V0.4.15 — village shoulder-driven walking
+
+Six original village characters now rotate the true shoulder-to-elbow-to-wrist chain during free walking. Each source-specific sleeve cutout is measured; side garment margins are locally restored from the same character. Far arm is under the full body; near arm is in front. Mirroring preserves the source depth. Sari drape remains in the torso; the far sleeve is reconstructed using matching original near-sleeve fabric. Existing cuff articulation for non-walk actions or held props is unchanged. No source images or voice settings are changed.
+
+The quality flag `"walk_quality":"full_shoulder"` now permits free walking for all nine measured characters. Village held-prop or non-walking scripts must not claim this quality. It does not imply real world-space foot IK: the original six village lower-body mesh and limited source view are retained.
+
+Run `python village_shoulder_qa.py --report output/village-shoulder-qa.json` to test animated painted shoulder, upper arm, elbow, forearm, wrist, fixed roots/bone lengths, depth and mirrors. Review the repeatable silent visual sample with `python render.py scripts/village-full-shoulder-showcase.json --silent --width 1280 --height 720 --fps 24 --output output/village-full-shoulder.mp4`.

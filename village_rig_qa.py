@@ -20,7 +20,11 @@ def audit(phase_step=3):
                 img,overlap,area,dst=pose_source(name,action,phase,amount,5 if action=='talk' else 0,4 if phase==0 else 0)
                 bone=root=0.
                 for side in ('left','right'):
-                    o=arm_joints(name,side);j=postured_arm_pose(name,action,phase/36,amount/12,side)
+                    if action=='walk' and amount:
+                        from village_shoulders import bones,pose
+                        o=bones(name,side);j=pose(name,phase/36,amount/12,side)
+                    else:
+                        o=arm_joints(name,side);j=postured_arm_pose(name,action,phase/36,amount/12,side)
                     bone=max(bone,*(abs(length(sub(j[k+1],j[k]))-length(sub(o[k+1],o[k]))) for k in (0,1)))
                     root=max(root,length(sub(j[0],forward_point(name,p['size'][1],action,amount,o[0]))))
                 conn=alpha_connected_fraction(img,forward_point(name,p['size'][1],action,amount,p['neck']))
@@ -47,7 +51,7 @@ def audit(phase_step=3):
                 count+=1;conn_min=min(conn_min,conn);area_min=min(area_min,area);overlap_min=min(overlap_min,ov)
         row={'id':name,'actions':sorted(capabilities(name)),'pose_cases':count,'min_cuff_alpha_overlap':round(overlap_min,6),'min_mesh_area':round(area_min,6),'min_connected_alpha':round(conn_min,6),'max_bone_length_error_px':round(bone_max,8),'max_cuff_anchor_error_px':round(root_max,8)};rows.append(row);print(json.dumps(row),flush=True)
         total+=count;minimum_overlap=min(minimum_overlap,overlap_min);minimum_area=min(minimum_area,area_min);min_connected=min(min_connected,conn_min);max_bone=max(max_bone,bone_max);max_root=max(max_root,root_max)
-    return {'status':'passed','rigs':len(rows),'arms':2*len(rows),'pose_cases':total,'phase_step':phase_step,'min_cuff_alpha_overlap':round(minimum_overlap,6),'min_mesh_area':round(minimum_area,6),'min_connected_alpha':round(min_connected,6),'max_bone_length_error_px':round(max_bone,8),'max_cuff_anchor_error_px':round(max_root,8),'profiles':rows,'limits':'Single-view cuff rig and bounded lower-body mesh; source foot stance is not world-space IK. Aesthetic review remains required.'}
+    return {'status':'passed','rigs':len(rows),'arms':2*len(rows),'pose_cases':total,'phase_step':phase_step,'min_cuff_alpha_overlap':round(minimum_overlap,6),'min_mesh_area':round(minimum_area,6),'min_connected_alpha':round(min_connected,6),'max_bone_length_error_px':round(max_bone,8),'max_cuff_anchor_error_px':round(max_root,8),'profiles':rows,'limits':'Single-view full-shoulder walk, legacy cuff for held/nonwalk actions, bounded lower-body mesh; source foot stance is not world-space IK. Aesthetic review remains required.'}
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--report',type=Path);p.add_argument('--phase-step',type=int,default=3);a=p.parse_args();r=audit(a.phase_step)

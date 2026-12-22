@@ -38,6 +38,8 @@ on:
       - 'walk_path.py'
       - 'stride_rig.py'
       - 'shoulder_profiles.py'
+      - 'village_shoulders.py'
+      - 'village_shoulder_qa.py'
       - 'stride_qa.py'
       - 'arm_depth_qa.py'
       - 'vehicle_motion_qa.py'
@@ -128,6 +130,8 @@ jobs:
         run: python stride_qa.py --report output/stride-qa.json
       - name: Whole-body arm depth quality gate
         run: python arm_depth_qa.py --report output/arm-depth-qa.json
+      - name: Village shoulder walking quality gate
+        run: python village_shoulder_qa.py --report output/village-shoulder-qa.json
       - name: Village arm depth quality gate
         run: python arm_depth_qa.py --village --report output/village-arm-depth-qa.json
       - name: Vehicle motion quality gate

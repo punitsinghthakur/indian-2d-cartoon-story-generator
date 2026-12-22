@@ -124,7 +124,7 @@ def run_village():
         assert all(v>0 for v in sums.values()),(name,sums)
         results[name]={'checked_direction_poses':cases,'production_mirror_checks':mirrors,**sums,'max_channel_error':worst}
         print(f'{name}: {cases} village depth checks passed',flush=True)
-    return {'status':'pass','rigs':results,'limitation':'Only independent forearm cutouts; earlier cuff gait is retained. No new shoulder or multi-view animation, and continuous mesh rigs are not depth-separated.'}
+    return {'status':'pass','rigs':results,'limitation':'Six village shoulder layers for free walking; held/nonwalk modes retain cuff cutouts. Continuous mesh characters are not depth-separated; single-view source only.'}
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--report',type=Path);p.add_argument('--village',action='store_true');args=p.parse_args()

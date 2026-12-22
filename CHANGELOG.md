@@ -1,4 +1,9 @@
 # Changelog
+## V0.4.23 — Automated character packs
+- Offline `onboard`: three-view extraction or separate PNGs, silhouette-based template ranking, bounded eye/lip landmark matching, QA reports and mirrored pose previews.
+- Approved custom packs become reusable templates. JSON-only `adjust` repeats checks; approved IDs cannot be overwritten. Explicit visual approval remains mandatory.
+- Optional pack voice style and generated story actor snippet. Existing renderer and original assets unchanged. No paid inference.
+
 ## V0.4.22 — Distinct character voices
 - Ten voice styles derived from the two native Hindi speakers (`voice_styles.py`), assigned per character in `channel.config.json` and overridable per story or actor. Narration and recorded audio are unchanged. Existing stories now sound different when rendered again.
 ## V0.4.21 — Long stories

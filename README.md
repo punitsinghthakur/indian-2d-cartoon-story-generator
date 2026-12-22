@@ -1,6 +1,6 @@
 # Indian 2D Cartoon Story Generator
 
-**Development milestone 0.4.22 — distinct character voices; long stories; horror cast, night locations, sound effects and data-only new characters; multi-view talking with Hindi text-guided lip sync; six village character turnarounds; measured stance/pelvis gait on six village characters. 152 ready asset IDs. Not production-ready V1.0.0.**
+**Development milestone 0.4.23 — automated data-only character onboarding; distinct character voices; long stories; horror cast, night locations, sound effects and data-only new characters; multi-view talking with Hindi text-guided lip sync; six village character turnarounds; measured stance/pelvis gait on six village characters. 152 ready asset IDs. Not production-ready V1.0.0.**
 
 Original painted environments and flat cartoon sprites. CPU/Pillow/FFmpeg, no paid API and no 3D models. Eight environments, nine human characters, nine animals/birds and six prop assets. Farmer has idle, gesture and stride poses. V0.3.0 adds original-art layered 2D pose rigs, independent limbs and two-bone IK, timed character interactions, and an exact-audio reuse mode. The V0.2.0 mesh remains as a fallback for bird and idle animals. This is a partial 2D skeletal/cutout rig; it is not multi-view or phoneme-level lip sync.
 
@@ -596,3 +596,9 @@ python render.py scripts/purani-haveli-ka-raaz.json --output output/haveli.mp4
 Each speaking character has a voice style in `channel.config.json` under `characterVoices`. Styles: `samanya` (native), `bhaari` (deep), `yuvak` (young man), `buzurg` (old man), `tantrik`, `bhoot` (male ghost), `bachcha` (boy), `bachchi` (girl), `boodhi` (old woman), `bhootiya` (female ghost).
 
 Change one story: `"settings":{"characterVoices":{"ramu":"yuvak","narrator":"bhaari"}}`. Change one actor: `"voice_style":"bhaari"`. All styles come from two Indic-TTS speakers, so accent and delivery stay the same. A line with recorded `audio` is never altered.
+
+## V0.4.23 — Automated character-pack onboarding
+
+`python tools/add_character.py onboard char_new_character artwork.png --gender female --voice-style samanya`
+
+One command accepts a transparent front/right-profile/back sheet or three PNGs in a folder. It ranks compatible measured rigs (including approved custom packs), transfers body landmarks, attempts bounded eye/mouth refinement and runs existing motion/face QA. Inspect `fit-report.json`, `onboarding-report.json`, `review-points.png` and `review-poses.png`. Then run `python tools/add_character.py approve char_new_character --reviewed`. JSON-only corrections use `adjust`; no renderer code edits for compatible upright human designs. See [Hindi guide](docs/NEW_CHARACTER_HINDI.md). Similarity ranking and technical QA are not proof of anatomically correct new art. Different anatomy/actions still require a new rig/profile. Main V0.4.22 remains unchanged.

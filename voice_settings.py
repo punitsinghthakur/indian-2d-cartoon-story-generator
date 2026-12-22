@@ -78,7 +78,7 @@ def voice_plan(story, channel=None):
             actors[name]=gender
             # Actor field, then actor ID, then the asset (canonical or legacy ID).
             canonical=(registry().resolve(a["asset"]) or {}).get("id",a["asset"])
-            style=a.get("voice_style",voices.get(name,voices.get(a["asset"],voices.get(canonical))))
+            style=a.get("voice_style",voices.get(name,voices.get(a["asset"],voices.get(canonical,(registry().resolve(canonical) or {}).get("voice_style")))))
             if style is not None:styles[name]=check(style,f"Actor {name}")
         scene_plan=[]
         for j,line in enumerate(scene.get("speech",[])):

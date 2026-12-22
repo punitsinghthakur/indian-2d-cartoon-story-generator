@@ -32,29 +32,42 @@ python tools/add_character.py look char_daadi_bhoot --base char_grandmother --lo
 
 ज़रूरी: background सच में transparent हो, क्रम front, side, back हो, और side view का मुँह दाईं ओर हो।
 
-### 2. Draft बनाएँ
-
-सबसे मिलता-जुलता character `--template` में दें: साड़ी के लिए `char_teacher_female` या `char_grandmother`, धोती-कुर्ते के लिए `char_father_village`, बच्ची के लिए `char_kid_girl`।
+### 2. एक command में character तैयार करें
 
 ```bash
-python tools/add_character.py draft char_naya_naam sheet.png --template char_teacher_female --gender female
+python tools/add_character.py onboard char_naya_naam sheet.png --gender female --voice-style samanya
 ```
 
-### 3. Points देखें और सुधारें
+Sheet की जगह ऐसा folder भी दे सकते हैं जिसमें `front.png`, `side.png`, `back.png` हों। Left-facing side image के लिए `--side-facing left` दें। Tool silhouette के आधार पर template चुनेगा (पाँच built-in rigs और पहले से approved custom packs), body points transfer करेगा और आसपास की image edges से eye/mouth alignment सुधारने की कोशिश करेगा। गलत template चुना हो तो `--template char_teacher_female` जैसा override दे सकते हैं। Input artwork नहीं बदलेगी।
 
-`assets/character_packs/char_naya_naam/review-points.png` खोलें। घेरे आँखों पर, गुलाबी आकृति मुँह पर और हरी आकृति बाँह पर होनी चाहिए। जो हटी हो, उसके numbers `pack.json` में बदलें।
+### 3. Review और JSON correction
 
-### 4. जाँचें और मंज़ूर करें
+Tool इन files को `assets/character_packs/char_naya_naam/` में बनाएगा:
+
+- `pack.json`: body/face/eye data और artwork hash
+- `fit-report.json`: template ranking, eye/mouth patch-match scores (ये accuracy probability नहीं हैं)
+- `review-points.png`: landmark overlay
+- `review-poses.png`: चलना, lip shapes, blinking, डर और दोनों travel directions (technical checks pass होने पर)
+- `onboarding-report.json`: hard QA status और errors
+
+घेरे आँखों पर, गुलाबी outline मुँह पर और हरी outline बाँह पर होनी चाहिए। अगर कुछ गलत हो तो `corrections.json` में केवल बदलने वाले points दें, उदाहरण: `{"face":{"front":{"c":[90,105]}}}` (अपने artwork की coordinates इस्तेमाल करें)।
 
 ```bash
-python tools/add_character.py check char_naya_naam
+python tools/add_character.py adjust char_naya_naam corrections.json
+```
+
+Tool दुबारा QA और preview बनाएगा। Manual pack edits के बाद `check` चलाएँ। Failed draft को नए input से बनाने के लिए वही onboard command + `--overwrite` दें; approved pack कभी overwrite नहीं होगा।
+
+### 4. Visual approval
+
+```bash
 python tools/add_character.py approve char_naya_naam --reviewed
 ```
 
-`check` के बाद `review-poses.png` ज़रूर देखें। मंज़ूरी के बाद character front, side और back में चल सकता है, बोल सकता है, पलक झपका सकता है और डर सकता है।
+Current overlay/poses देखने और सही होने पर ही command चलाएँ। यह फिर से QA चलाकर asset registry entry और `actor-example.json` बनाएगा। Voice style स्वतः इस्तेमाल होगी, लेकिन story override को प्राथमिकता मिलेगी। नया approved rig खुद आगे के templates में उपलब्ध होगा।
 
-## अभी क्या नहीं होता
+## सीमाएँ
 
-- नई drawing वाले character में हाथ के इशारे, बैठना और सामान पकड़ना नहीं है।
-- चार पैर वाले या उड़ने वाले नए जीवों के लिए अलग rig बनाना पड़ता है।
-- Tool points का अंदाज़ा लगाता है। अलग शरीर वाली drawing में सुधार करना पड़ेगा।
+- अभी upright human shapes और पाँच compatible rig families के लिए automation है; चलना, lip-sync, पलकें, डर और idle समर्थित हैं।
+- Image generation, सही anatomy की guarantee, बैठना, वस्तु पकड़ना, नए gesture/action या चार-पैर/उड़ने वाले जीवों की नई rig अपने आप नहीं बनती।
+- Approval जानबूझकर manual रखा है। अलग artwork पर landmark adjustment लग सकता है, पर supported shapes में Python code edit जरूरी नहीं है।

@@ -20,6 +20,11 @@ def read(path):
         if row['file']!=f"{FOLDER}/{pack['id']}/{v}.png" or len(row['size'])!=2 or not re.fullmatch('[0-9a-f]{64}',row['art_sha256']):raise ValueError(f"{pack['id']}/{v}: invalid view")
     for key in ('rig','face','eyes','chin_back'):
         if key not in pack:raise ValueError(f"{pack['id']}: missing {key}")
+    if pack.get('status') not in ('draft','approved') or pack.get('gender') not in ('male','female'):
+        raise ValueError(f"{pack['id']}: invalid status or gender")
+    if 'voice_style' in pack:
+        from voice_styles import check
+        check(pack['voice_style'])
     return pack
 
 def tup(x):
@@ -43,5 +48,52 @@ INSTALLED={}
 def load_approved(root=ROOT):
     for path in sorted((Path(root)/FOLDER).glob('*/pack.json')):
         pack=read(path)
-        if pack.get('status')=='approved' and pack['id'] not in INSTALLED:install(pack)
+        if pack.get('status')=='approved' and pack['id'] not in INSTALLED:
+            validate_geometry(pack);install(pack)
     return INSTALLED
+
+
+def validate_geometry(pack):
+    """Reject malformed coordinates before renderer caches or image operations."""
+    import math
+    def numeric(n):return isinstance(n,(int,float)) and not isinstance(n,bool) and math.isfinite(n)
+    def point(p,w,h):
+        if not isinstance(p,(list,tuple)) or len(p)!=2 or not all(numeric(n) for n in p) or not (0<=p[0]<=w and 0<=p[1]<=h):
+            raise ValueError(f'Point out of artwork: {p}')
+    for v in VIEWS:
+        w,h=pack['views'][v]['size']
+        if not all(isinstance(n,int) and 0<n<=2000 for n in (w,h)):raise ValueError(f'{v}: invalid dimensions')
+        if v=='back':
+            if not numeric(pack['chin_back']) or not 0<pack['chin_back']<h:raise ValueError('Invalid back chin')
+            continue
+        f=pack['face'][v]
+        for key in ('c',) if v=='front' else ('corner','upper','closed','open'):point(f[key],w,h)
+        for key in ('erase','stache'):
+            if key in f and f[key] is not None:
+                if len(f[key])<3:raise ValueError(f'{v}: invalid {key} polygon')
+                for p in f[key]:point(p,w,h)
+        if not numeric(f['chin']) or not 0<f['chin']<h:raise ValueError(f'{v}: invalid chin')
+        box=f['box']
+        if len(box)!=4 or not all(numeric(n) for n in box) or not (-w*.25<=box[0]<box[2]<=w*1.25 and -h*.25<=box[1]<box[3]<=h*1.25):
+            raise ValueError(f'{v}: invalid face crop')
+        if v=='front' and not all(numeric(f[k]) and 0<f[k]<w for k in ('w','h')):raise ValueError('Invalid mouth dimensions')
+        if len(pack['eyes'][v])!=(2 if v=='front' else 1):raise ValueError(f'{v}: wrong number of eyes')
+        for e,b in pack['eyes'][v]:
+            if len(e)!=4 or not all(numeric(n) for n in e) or not(0<e[2]<w/2 and 0<e[3]<h/2):raise ValueError(f'{v}: invalid eye ellipse')
+            point(e[:2],w,h)
+            if len(b)!=4 or not all(numeric(n) for n in b) or not(0<=b[0]<b[2]<=w and 0<=b[1]<b[3]<=h):raise ValueError(f'{v}: invalid brow')
+    w,h=pack['views']['side']['size'];r=pack['rig']
+    for key in ('arm','leg'):
+        if r[key] is None and key=='leg':continue
+        if len(r[key])!=3:raise ValueError(f'Invalid {key} chain')
+        for p in r[key]:point(p,w,h)
+        if any(math.dist(a,b)<2 for a,b in zip(r[key],r[key][1:])):raise ValueError(f'Degenerate {key} chain')
+    for key in ('poly','near'):
+        if len(r[key])<3:raise ValueError(f'Invalid {key} polygon')
+        for p in r[key]:point(p,w,h)
+    point(r['neck'],w,h)
+    for key in ('hem','shoe','cuff','lift'):
+        if not numeric(r[key]) or not 0<r[key]<=h:raise ValueError(f'Invalid rig {key}')
+    for key in ('anchor','stride'):
+        if not numeric(r[key]) or not 0<r[key]<=w:raise ValueError(f'Invalid rig {key}')
+    if len(r['depth'])!=4 or not all(numeric(n) and 0<n<=h for n in r['depth']):raise ValueError('Invalid depth parameters')

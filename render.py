@@ -11,6 +11,7 @@ from animation import frame_actor
 from choreography import directed_actor, directed_village_actor, directed_domestic_actor, directed_stride_actor, village_sockets, ACTIONS, EXPRESSIONS, cue_time
 from asset_registry import registry, write_json, HAND_PROPS
 from atmosphere import scene_atmosphere,world_effects
+from horror_cast import at_night,dim_variant
 from prop_tracks import active_state,actor_with_tracks,track_dimensions,validate_contacts
 
 ROOT = Path(__file__).resolve().parent
@@ -100,7 +101,7 @@ def idle_cutout_height(height,t,identity,kind):
     amplitude=.009 if kind=="character" else .012
     return max(1,round(height*(1+amplitude*math.sin(t*math.tau/3.4+phase))))
 
-def static_place(canvas,item,width,height,reg,t=0.,duration=None):
+def static_place(canvas,item,width,height,reg,t=0.,duration=None,night=False):
     entry=reg.entry(item["asset"]);hh=max(1,round(height*item["height"]))
     x=item["x"]
     if "motion" in item:
@@ -111,15 +112,31 @@ def static_place(canvas,item,width,height,reg,t=0.,duration=None):
         from ritual_prop_motion import sprite as flicker_sprite
         sprite=flicker_sprite(entry["id"],hh,item.get("facing","right"),t)
     else:sprite=resized_cutout(str(reg.safe_path(entry["file"])),hh,item.get("facing","right"))
+    if night and entry["id"]!="prop_old_lantern" and entry.get("prop_motion")!="flame_flicker":sprite=at_night(sprite)
     px=round(width*x);py=round(height*item["y"])
     canvas.alpha_composite(sprite,(px-sprite.width//2,py-sprite.height))
+
+def variant_sprite(actor,entry,t,scene,hh,width):
+    """Base rig pose + registered horror look. Keeps the story's actor ID."""
+    from horror_cast import apply_look,hover,visibility
+    from character_views import select_view
+    from view_eyes import blink
+    ident=actor.get("id",actor["asset"]);look=entry["look"];glow="eyes" in look;view,facing=select_view(actor)
+    lid=blink(ident,t) if glow and view!="three_quarter" else 0
+    # Glowing eyes are drawn here, so the base must not blink underneath.
+    a={**actor,"asset":entry["base"],"id":ident,**({"_glowing_eyes":True} if glow else {}),"_lid":lid if glow else blink(ident,t)}
+    sprite,anchor,foot,x,bob,action,sw=directed_village_actor(a,t,scene,hh,width)
+    sprite,anchor,foot=apply_look(sprite,anchor,foot,entry,view,facing,hh,t,lid,ident,visibility(actor,t,scene["duration"]))
+    if "spirit" in look:bob+=hover(ident,t,hh)/(width*9/16);action="float"
+    return sprite,anchor,foot,x,bob,action,sw
 
 def draw_frame(scene, t, width, height):
     d=scene["duration"]
     reg=registry();bg=reg.entry(scene["background"])
     canvas=registered_picture(str(reg.safe_path(bg["file"]))).resize((width,height),Image.Resampling.LANCZOS).copy()
+    night=bg.get("lighting")=="night"
     for item in scene.get("props",[]):
-        if item.get("layer","behind")=="behind":static_place(canvas,item,width,height,reg,t,d)
+        if item.get("layer","behind")=="behind":static_place(canvas,item,width,height,reg,t,d,night)
     for track in scene.get("prop_tracks",[]):
         st=active_state(track,t,d)
         if "ground" in st:
@@ -141,9 +158,11 @@ def draw_frame(scene, t, width, height):
             # Preserve the script actor ID for mouth sync, including canonical IDs.
             actor={**a,"asset":entry["legacy_actor"],"id":a.get("id",a["asset"])}
             sprite,anchor,foot,x,bob,action,sw=directed_actor(actor,t,scene,hh,width)
-        elif entry["renderer"]=="village_rig":
+        elif entry["renderer"] in ("village_rig","view_rig"):
             actor={**a,"asset":entry["id"],"id":a.get("id",a["asset"])}
             sprite,anchor,foot,x,bob,action,sw=directed_village_actor(actor,t,scene,hh,width)
+        elif entry["renderer"]=="variant_rig":
+            sprite,anchor,foot,x,bob,action,sw=variant_sprite(a,entry,t,scene,hh,width)
         elif entry["renderer"]=="stride_rig":
             actor={**a,"asset":entry["id"],"id":a.get("id",a["asset"])}
             sprite,anchor,foot,x,bob,action,sw=directed_stride_actor(actor,t,scene,hh,width)
@@ -158,7 +177,10 @@ def draw_frame(scene, t, width, height):
             anchor=sprite.width//2;foot=sprite.height;x=a["x"];bob=0;action="idle";sw=max(10,hh*.15)
         else:raise ValueError(f"Unsupported actor renderer: {entry['id']}")
         px=round(width*x); py=round(height*(a["y"]+bob))
-        if action!="fly":
+        # Night plates are painted dark: light ordinary people to match them.
+        if night and entry["renderer"]!="variant_rig":sprite=at_night(sprite)
+        elif night and "spirit" not in entry["look"]:sprite=dim_variant(sprite)
+        if action not in ("fly","float"):
             shadow=Image.new("RGBA",canvas.size)
             draw=ImageDraw.Draw(shadow)
             sh=max(3,hh*.024)
@@ -176,7 +198,7 @@ def draw_frame(scene, t, width, height):
                 canvas.alpha_composite(cutout,(px-anchor+gx-round(cutout.width*grip[0]),py-foot+gy-round(cutout.height*grip[1])))
         canvas.alpha_composite(sprite,(px-anchor,py-foot))
     for item in scene.get("props",[]):
-        if item.get("layer","behind")=="front":static_place(canvas,item,width,height,reg,t,d)
+        if item.get("layer","behind")=="front":static_place(canvas,item,width,height,reg,t,d,night)
     cam=scene.get("camera",{})
     progress=max(0,min(1,t/d)); smooth_progress=progress*progress*(3-2*progress)
     zoom=1+(cam.get("zoom",1)-1)*smooth_progress
@@ -246,6 +268,16 @@ def audio_for(story, out, silent, story_dir, voice="auto", model_dir=DEFAULT_MOD
                                  "scene_durations":[s["duration"] for s in runtime],"scenes":report},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     return {**story,"scenes":runtime}
 
+def add_effects(path,scenes):
+    """Mix registered procedural effects under the finished narration."""
+    from sfx import mix
+    with wave.open(str(path),"rb") as w:voice=np.frombuffer(w.readframes(w.getnframes()),dtype="<i2").astype(np.float32)/32768
+    fx=mix(scenes,lambda n:registry().entry(n)["id"]);n=max(len(voice),len(fx));out=np.zeros(n,dtype=np.float32);out[:len(voice)]+=voice;out[:len(fx)]+=fx
+    # Soft ceiling only where the sum would clip.
+    loud=np.abs(out)>.9;out[loud]=np.sign(out[loud])*(.9+.1*np.tanh((np.abs(out[loud])-.9)/.1))
+    with wave.open(str(path),"wb") as w:
+        w.setnchannels(1);w.setsampwidth(2);w.setframerate(RATE);w.writeframes((np.clip(out,-1,1)*32767).astype("<i2").tobytes())
+
 def render(story_path,output,width=1920,height=1080,fps=30,silent=False,work_width=960,voice="auto",model_dir=DEFAULT_MODEL_DIR,narration_out=None,voice_plan_out=None):
     authored=json.loads(Path(story_path).read_text(encoding="utf-8"))
     report=registry().preflight(authored)
@@ -263,7 +295,9 @@ def render(story_path,output,width=1920,height=1080,fps=30,silent=False,work_wid
             contact_rows.extend({"scene":i+1,**row} for row in validate_contacts(s,ww,wh))
         if contact_rows:write_json(output.parent/"prop-render-contact-qa.json",{"status":"passed","contacts":contact_rows})
         if narration_out is not None:
+            # Narration stays voice-only; effects are added to the video track below.
             narration_out=Path(narration_out); narration_out.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(wav,narration_out)
+        if not (silent or resolve_engine(voice)=="none") and any(s.get("sfx") for s in story["scenes"]):add_effects(wav,story["scenes"])
         cmd=["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{ww}x{wh}","-r",str(fps),"-i","-","-i",str(wav),"-vf",f"scale={width}:{height}:flags=lanczos","-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p","-c:a","aac","-b:a","128k","-movflags","+faststart",str(output)]
         proc=subprocess.Popen(cmd,stdin=subprocess.PIPE)
         try:

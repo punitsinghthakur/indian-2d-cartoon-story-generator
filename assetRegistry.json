@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "project_version": "0.4.18",
+  "project_version": "0.4.20",
   "source": "Master Cartoon & Horror Asset Registry (Mega Expanded), plus project extensions",
   "style": "Original Indian 2D story cartoon, painterly colorful backgrounds, clean outlined flat characters, no 3D, no existing copyrighted characters or art.",
   "assets": [
@@ -23,9 +23,13 @@
       "group": "rural",
       "description": "रात का गाँव, चांदनी, लालटेन की रोशनी",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "background",
-      "file": "backgrounds/rural/bg_village_night.jpg"
+      "file": "backgrounds/rural/bg_village_night.jpg",
+      "art_sha256": "610b73dd8ba34d42701553f7f459a3e74092d32490d7556d34ff91c9bb3e042e",
+      "lighting": "night",
+      "art_origin": "night conversion of project painting village.jpg",
+      "source_art_sha256": "8e2ae7b6c35acd8ec56c7abef83805cf72846739a74407c4a5f253f90942a65e"
     },
     {
       "id": "bg_village_well",
@@ -861,9 +865,13 @@
       "group": "horror",
       "description": "पुरानी भूतिया हवेली का बाहरी दृश्य, टूटी खिड़कियां, सूखे पेड़",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "background",
-      "file": "backgrounds/horror/bg_haunted_haveli_ext.jpg"
+      "file": "backgrounds/horror/bg_haunted_haveli_ext.jpg",
+      "art_sha256": "50efa85342137fd03844e0e33dac8a2997c8b0173f04f322fa2037976428e6fb",
+      "lighting": "night",
+      "art_origin": "night conversion of project painting backgrounds/palace_myth/bg_royal_palace_exterior.jpg",
+      "source_art_sha256": "89f1867744a4240017d13b85e4810ec07179ae8556fc27e01c360bbc05d464c8"
     },
     {
       "id": "bg_haunted_haveli_hall",
@@ -871,9 +879,13 @@
       "group": "horror",
       "description": "हवेली का अंधेरा मुख्य हॉल, टूटा झूमर, मकड़ी के जाले",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "background",
-      "file": "backgrounds/horror/bg_haunted_haveli_hall.jpg"
+      "file": "backgrounds/horror/bg_haunted_haveli_hall.jpg",
+      "art_sha256": "4e470d303918f699efcb61d6d0bb70f01aeefca8b43f9bf323ed2a7907a92b11",
+      "lighting": "night",
+      "art_origin": "night conversion of project painting backgrounds/palace_myth/bg_royal_court.jpg",
+      "source_art_sha256": "d49134b077e2a8866251787ca35db41aa006d82d38f416278695f1a4e63cdc65"
     },
     {
       "id": "bg_haunted_basement",
@@ -921,9 +933,13 @@
       "group": "horror",
       "description": "घना कोहरे वाला डरावना जंगल, टेढ़े-मेढ़े सूखे पेड़",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "background",
-      "file": "backgrounds/horror/bg_dark_forest_fog.jpg"
+      "file": "backgrounds/horror/bg_dark_forest_fog.jpg",
+      "art_sha256": "e521e7cd54e82ae54756c6d79e9255b7765d1bce7d000bc905ef87993e87893a",
+      "lighting": "night",
+      "art_origin": "night conversion of project painting backgrounds/nature/bg_forest_clearing.jpg",
+      "source_art_sha256": "ecb16ffdbf2eafa6a38cf192fb63cea8ba6fe219e8865233797218b2beeb5e49"
     },
     {
       "id": "bg_cursed_banyan_tree",
@@ -931,9 +947,13 @@
       "group": "horror",
       "description": "शापित बरगद का पेड़, लटकती जड़ें और लाल चुनरी/धागे",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "background",
-      "file": "backgrounds/horror/bg_cursed_banyan_tree.jpg"
+      "file": "backgrounds/horror/bg_cursed_banyan_tree.jpg",
+      "art_sha256": "a1f6b4c3239547eab9093ca7dbc83ceab5ddba93d0b80b30e86ebf7ace8ceb25",
+      "lighting": "night",
+      "art_origin": "night conversion of project painting backgrounds/rural/bg_panchayat.jpg",
+      "source_art_sha256": "fe948b91ab23b416cecdd3ccc38da0431fb009f17b9807fed173b97363937884"
     },
     {
       "id": "bg_abandoned_railway",
@@ -991,9 +1011,13 @@
       "group": "horror",
       "description": "रात में सूखा या काला पानी वाला भूतिया कुआँ",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "background",
-      "file": "backgrounds/horror/bg_abandoned_well_night.jpg"
+      "file": "backgrounds/horror/bg_abandoned_well_night.jpg",
+      "art_sha256": "e0f82f8cc944d6cd479bcc25ea4b062529a50ffacfc9cdf75399fe384f40f412",
+      "lighting": "night",
+      "art_origin": "night conversion of project painting well.jpg",
+      "source_art_sha256": "ee989462701b4ce59dfab96b4257f4111f9b1206d294880debca4b229ccf6d45"
     },
     {
       "id": "bg_tantrik_cave",
@@ -1087,7 +1111,8 @@
       "expressions": [
         "concerned",
         "happy",
-        "neutral"
+        "neutral",
+        "scared"
       ],
       "art_batch": "v0.4.1-village-family-01",
       "art_origin": "original generated 2D production art; reviewed extracted tile",
@@ -1143,7 +1168,8 @@
       "expressions": [
         "concerned",
         "happy",
-        "neutral"
+        "neutral",
+        "scared"
       ],
       "gender": "female",
       "art_batch": "v0.4.1-village-family-01",
@@ -1321,7 +1347,8 @@
         "walk"
       ],
       "expressions": [
-        "neutral"
+        "neutral",
+        "scared"
       ],
       "art_batch": "v0.4.1-village-family-01",
       "art_origin": "original generated 2D production art; reviewed extracted tile",
@@ -1470,7 +1497,8 @@
         "walk"
       ],
       "expressions": [
-        "neutral"
+        "neutral",
+        "scared"
       ],
       "gender": "female",
       "art_batch": "v0.4.1-village-family-01",
@@ -1618,7 +1646,8 @@
         "walk"
       ],
       "expressions": [
-        "neutral"
+        "neutral",
+        "scared"
       ],
       "art_batch": "v0.4.1-village-family-01",
       "art_origin": "original generated 2D production art; reviewed extracted tile",
@@ -1775,7 +1804,8 @@
       "expressions": [
         "concerned",
         "happy",
-        "neutral"
+        "neutral",
+        "scared"
       ],
       "gender": "female",
       "art_batch": "v0.4.1-village-family-01",
@@ -2568,17 +2598,69 @@
       "group": "horror",
       "description": "चुड़ैल (उल्टे पैर, बिखरे लंबे बाल, सफेद साड़ी, लाल आँखें)",
       "source": "gemini",
-      "status": "planned",
-      "renderer": "static",
-      "file": "characters/horror/char_chudail_classic.png",
-      "rig_profile": "humanoid",
+      "status": "approved",
+      "renderer": "variant_rig",
+      "file": "characters/villagers_prof/char_teacher_female.png",
+      "rig_profile": "look_on_measured_rig",
       "actions": [
-        "idle"
+        "gesture",
+        "idle",
+        "nod",
+        "talk",
+        "walk"
       ],
       "expressions": [
         "neutral"
       ],
-      "gender": "female"
+      "gender": "female",
+      "base": "char_teacher_female",
+      "look": {
+        "recolor": [
+          {
+            "from": "cloth",
+            "to": [
+              214,
+              212,
+              204
+            ],
+            "ref": 0.52
+          },
+          {
+            "from": "gold",
+            "to": [
+              116,
+              24,
+              30
+            ],
+            "ref": 0.95
+          },
+          {
+            "from": "skin",
+            "to": [
+              168,
+              184,
+              170
+            ],
+            "ref": 0.98
+          },
+          {
+            "from": "brown_hair",
+            "to": [
+              20,
+              15,
+              22
+            ],
+            "ref": 0.28
+          }
+        ],
+        "eyes": [
+          255,
+          42,
+          22
+        ],
+        "hair": "loose"
+      },
+      "art_origin": "recoloured project artwork; no new painting"
     },
     {
       "id": "char_chudail_bridal",
@@ -2586,17 +2668,59 @@
       "group": "horror",
       "description": "दुल्हन के भेष में चुड़ैल (लाल जोड़ा, घूंघट, डरावना चेहरा)",
       "source": "gemini",
-      "status": "planned",
-      "renderer": "static",
-      "file": "characters/horror/char_chudail_bridal.png",
-      "rig_profile": "humanoid",
+      "status": "approved",
+      "renderer": "variant_rig",
+      "file": "characters/myth_fantasy/char_queen.png",
+      "rig_profile": "look_on_measured_rig",
       "actions": [
-        "idle"
+        "gesture",
+        "idle",
+        "nod",
+        "talk",
+        "walk"
       ],
       "expressions": [
         "neutral"
       ],
-      "gender": "female"
+      "gender": "female",
+      "base": "char_queen",
+      "look": {
+        "recolor": [
+          {
+            "from": "cloth",
+            "to": [
+              164,
+              16,
+              30
+            ],
+            "ref": 0.45
+          },
+          {
+            "from": "skin",
+            "to": [
+              172,
+              180,
+              176
+            ],
+            "ref": 0.98
+          },
+          {
+            "from": "brown_hair",
+            "to": [
+              20,
+              15,
+              22
+            ],
+            "ref": 0.28
+          }
+        ],
+        "eyes": [
+          255,
+          48,
+          20
+        ]
+      },
+      "art_origin": "recoloured project artwork; no new painting"
     },
     {
       "id": "char_bhoot_ghost_male",
@@ -2604,16 +2728,43 @@
       "group": "horror",
       "description": "पारदर्शी उड़ता हुआ पुरुष भूत (धुएं जैसा शरीर)",
       "source": "gemini",
-      "status": "planned",
-      "renderer": "static",
-      "file": "characters/horror/char_bhoot_ghost_male.png",
-      "rig_profile": "humanoid",
+      "status": "approved",
+      "renderer": "variant_rig",
+      "file": "characters/family/char_father_village.png",
+      "rig_profile": "look_on_measured_rig",
       "actions": [
-        "idle"
+        "float",
+        "gesture",
+        "idle",
+        "nod",
+        "talk"
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "base": "char_father_village",
+      "look": {
+        "mono": [
+          186,
+          240,
+          214
+        ],
+        "eyes": [
+          190,
+          255,
+          190
+        ],
+        "spirit": {
+          "alpha": 0.78,
+          "glow": [
+            110,
+            220,
+            170
+          ]
+        }
+      },
+      "gender": "male",
+      "art_origin": "recoloured project artwork; no new painting"
     },
     {
       "id": "char_bhoot_ghost_female",
@@ -2621,17 +2772,43 @@
       "group": "horror",
       "description": "पारदर्शी उड़ती हुई महिला आत्मा",
       "source": "gemini",
-      "status": "planned",
-      "renderer": "static",
-      "file": "characters/horror/char_bhoot_ghost_female.png",
-      "rig_profile": "humanoid",
+      "status": "approved",
+      "renderer": "variant_rig",
+      "file": "characters/myth_fantasy/char_princess.png",
+      "rig_profile": "look_on_measured_rig",
       "actions": [
-        "idle"
+        "float",
+        "gesture",
+        "idle",
+        "nod",
+        "talk"
       ],
       "expressions": [
         "neutral"
       ],
-      "gender": "female"
+      "gender": "female",
+      "base": "char_princess",
+      "look": {
+        "mono": [
+          196,
+          226,
+          255
+        ],
+        "eyes": [
+          150,
+          235,
+          255
+        ],
+        "spirit": {
+          "alpha": 0.8,
+          "glow": [
+            120,
+            190,
+            255
+          ]
+        }
+      },
+      "art_origin": "recoloured project artwork; no new painting"
     },
     {
       "id": "char_shadow_entity",
@@ -2639,16 +2816,44 @@
       "group": "horror",
       "description": "काली परछाई (Shadow Figure), सिर्फ चमकती लाल/सफेद आँखें",
       "source": "gemini",
-      "status": "planned",
-      "renderer": "static",
-      "file": "characters/horror/char_shadow_entity.png",
-      "rig_profile": "humanoid",
+      "status": "approved",
+      "renderer": "variant_rig",
+      "file": "characters/villagers_prof/char_shopkeeper.png",
+      "rig_profile": "look_on_measured_rig",
       "actions": [
-        "idle"
+        "float",
+        "gesture",
+        "idle",
+        "nod",
+        "talk"
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "base": "char_shopkeeper",
+      "look": {
+        "mono": [
+          26,
+          20,
+          36
+        ],
+        "eyes": [
+          255,
+          40,
+          30
+        ],
+        "spirit": {
+          "alpha": 0.95,
+          "glow": [
+            14,
+            8,
+            24
+          ],
+          "smoke": true
+        }
+      },
+      "gender": "male",
+      "art_origin": "recoloured project artwork; no new painting"
     },
     {
       "id": "char_creepy_doll",
@@ -2759,16 +2964,68 @@
       "group": "horror",
       "description": "अघोरी / काला तांत्रिक (काला चोगा, भस्म, खोपड़ी वाली छड़ी, रुद्राक्ष)",
       "source": "gemini",
-      "status": "planned",
-      "renderer": "static",
-      "file": "characters/horror/char_tantrik_dark.png",
-      "rig_profile": "humanoid",
+      "status": "approved",
+      "renderer": "variant_rig",
+      "file": "characters/myth_fantasy/char_sage_rishi.png",
+      "rig_profile": "look_on_measured_rig",
       "actions": [
-        "idle"
+        "gesture",
+        "idle",
+        "nod",
+        "talk",
+        "walk"
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "base": "char_sage_rishi",
+      "look": {
+        "recolor": [
+          {
+            "from": "saffron",
+            "to": [
+              46,
+              38,
+              48
+            ],
+            "ref": 1.0
+          },
+          {
+            "from": "gold",
+            "to": [
+              74,
+              20,
+              26
+            ],
+            "ref": 1.0
+          },
+          {
+            "from": "skin",
+            "to": [
+              176,
+              150,
+              134
+            ],
+            "ref": 0.98
+          },
+          {
+            "from": "grey_hair",
+            "to": [
+              74,
+              66,
+              70
+            ],
+            "ref": 0.7
+          }
+        ],
+        "eyes": [
+          255,
+          120,
+          20
+        ]
+      },
+      "gender": "male",
+      "art_origin": "recoloured project artwork; no new painting"
     },
     {
       "id": "char_good_ojha_baba",
@@ -2776,16 +3033,45 @@
       "group": "horror",
       "description": "भूत भगाने वाले अच्छे ओझा/पुजारी (भभूत/मंत्र)",
       "source": "gemini",
-      "status": "planned",
-      "renderer": "static",
-      "file": "characters/horror/char_good_ojha_baba.png",
-      "rig_profile": "humanoid",
+      "status": "approved",
+      "renderer": "variant_rig",
+      "file": "characters/myth_fantasy/char_pandit_pujari.png",
+      "rig_profile": "look_on_measured_rig",
       "actions": [
-        "idle"
+        "gesture",
+        "idle",
+        "nod",
+        "talk",
+        "walk"
       ],
       "expressions": [
         "neutral"
-      ]
+      ],
+      "base": "char_pandit_pujari",
+      "look": {
+        "recolor": [
+          {
+            "from": "saffron",
+            "to": [
+              150,
+              30,
+              34
+            ],
+            "ref": 0.98
+          },
+          {
+            "from": "gold",
+            "to": [
+              214,
+              176,
+              92
+            ],
+            "ref": 0.95
+          }
+        ]
+      },
+      "gender": "male",
+      "art_origin": "recoloured project artwork; no new painting"
     },
     {
       "id": "char_mysterious_old_woman",
@@ -2793,17 +3079,72 @@
       "group": "horror",
       "description": "गाँव की रहस्यमयी बूढ़ी औरत (जो चेतावनी देती है)",
       "source": "gemini",
-      "status": "planned",
-      "renderer": "static",
-      "file": "characters/horror/char_mysterious_old_woman.png",
-      "rig_profile": "humanoid",
+      "status": "approved",
+      "renderer": "variant_rig",
+      "file": "characters/family/char_grandmother.png",
+      "rig_profile": "look_on_measured_rig",
       "actions": [
-        "idle"
+        "gesture",
+        "idle",
+        "nod",
+        "talk",
+        "walk"
       ],
       "expressions": [
         "neutral"
       ],
-      "gender": "female"
+      "gender": "female",
+      "base": "char_grandmother",
+      "look": {
+        "recolor": [
+          {
+            "from": "cloth",
+            "to": [
+              196,
+              192,
+              184
+            ],
+            "ref": 0.44
+          },
+          {
+            "from": "gold",
+            "to": [
+              62,
+              58,
+              66
+            ],
+            "ref": 0.88
+          },
+          {
+            "from": "skin",
+            "to": [
+              222,
+              172,
+              134
+            ],
+            "ref": 0.98
+          },
+          {
+            "from": "red",
+            "to": [
+              60,
+              50,
+              60
+            ],
+            "ref": 0.8
+          },
+          {
+            "from": "saffron",
+            "to": [
+              62,
+              58,
+              66
+            ],
+            "ref": 0.8
+          }
+        ]
+      },
+      "art_origin": "recoloured project artwork; no new painting"
     },
     {
       "id": "char_faceless_man",
@@ -5291,9 +5632,8 @@
       "group": "horror",
       "description": "wind howl",
       "source": "gemini",
-      "status": "planned",
-      "renderer": "unsupported",
-      "file": "audio/horror/sfx_wind_howl.wav"
+      "status": "approved",
+      "renderer": "procedural_audio"
     },
     {
       "id": "sfx_cricket_night",
@@ -5301,9 +5641,8 @@
       "group": "horror",
       "description": "cricket night",
       "source": "gemini",
-      "status": "planned",
-      "renderer": "unsupported",
-      "file": "audio/horror/sfx_cricket_night.wav"
+      "status": "approved",
+      "renderer": "procedural_audio"
     },
     {
       "id": "sfx_owl_hoot",
@@ -5311,9 +5650,8 @@
       "group": "horror",
       "description": "owl hoot",
       "source": "gemini",
-      "status": "planned",
-      "renderer": "unsupported",
-      "file": "audio/horror/sfx_owl_hoot.wav"
+      "status": "approved",
+      "renderer": "procedural_audio"
     },
     {
       "id": "sfx_creaking_door",
@@ -5321,9 +5659,8 @@
       "group": "horror",
       "description": "creaking door",
       "source": "gemini",
-      "status": "planned",
-      "renderer": "unsupported",
-      "file": "audio/horror/sfx_creaking_door.wav"
+      "status": "approved",
+      "renderer": "procedural_audio"
     },
     {
       "id": "sfx_distant_dog_cry",
@@ -5341,9 +5678,8 @@
       "group": "horror",
       "description": "thunder crack",
       "source": "gemini",
-      "status": "planned",
-      "renderer": "unsupported",
-      "file": "audio/horror/sfx_thunder_crack.wav"
+      "status": "approved",
+      "renderer": "procedural_audio"
     },
     {
       "id": "sfx_heartbeat_fast",
@@ -5351,9 +5687,8 @@
       "group": "horror",
       "description": "heartbeat fast",
       "source": "gemini",
-      "status": "planned",
-      "renderer": "unsupported",
-      "file": "audio/horror/sfx_heartbeat_fast.wav"
+      "status": "approved",
+      "renderer": "procedural_audio"
     },
     {
       "id": "sfx_ghost_whisper",
@@ -5361,9 +5696,8 @@
       "group": "horror",
       "description": "ghost whisper",
       "source": "gemini",
-      "status": "planned",
-      "renderer": "unsupported",
-      "file": "audio/horror/sfx_ghost_whisper.wav"
+      "status": "approved",
+      "renderer": "procedural_audio"
     },
     {
       "id": "sfx_evil_laugh",
@@ -5381,9 +5715,8 @@
       "group": "horror",
       "description": "ghungroo anklet",
       "source": "gemini",
-      "status": "planned",
-      "renderer": "unsupported",
-      "file": "audio/horror/sfx_ghungroo_anklet.wav"
+      "status": "approved",
+      "renderer": "procedural_audio"
     },
     {
       "id": "sfx_glass_break",
@@ -5391,9 +5724,8 @@
       "group": "horror",
       "description": "glass break",
       "source": "gemini",
-      "status": "planned",
-      "renderer": "unsupported",
-      "file": "audio/horror/sfx_glass_break.wav"
+      "status": "approved",
+      "renderer": "procedural_audio"
     },
     {
       "id": "sfx_sudden_violin_screech",
@@ -5401,9 +5733,8 @@
       "group": "horror",
       "description": "sudden violin screech",
       "source": "gemini",
-      "status": "planned",
-      "renderer": "unsupported",
-      "file": "audio/horror/sfx_sudden_violin_screech.wav"
+      "status": "approved",
+      "renderer": "procedural_audio"
     },
     {
       "id": "bg_village_path",

@@ -69,7 +69,7 @@ def pace_scene(scene, clips, plan, cfg, fps):
         reports.append({**opts,**stats,"start":round(start/RATE,4),"end":round(end/RATE,4),
                         "gap_from_previous":None if j==0 else round((start-chunks[-2][0]-len(chunks[-2][1]))/RATE,4)})
         activity.append({"character":opts["character"],"start":start/RATE,"end":end/RATE,
-                         "envelope":envelope(data),"hz":25})
+                         "envelope":envelope(data),"hz":25,"text":line.get("text","")})
         cursor=end+round(gap*RATE)
     actual=old
     if timing=="auto" and chunks:
@@ -87,7 +87,7 @@ def pace_scene(scene, clips, plan, cfg, fps):
                 if not 0<=index<len(reports) or anchor.get("edge","start") not in ("start","end"):
                     raise ValueError("Invalid actor start_on anchor")
                 a["start"]=min(actual,max(0,reports[index][anchor.get("edge","start")]+anchor.get("offset",0)))
-            if a.get("action") in ("walk","fly"):
+            if a.get("action") in ("walk","fly","float"):
                 a["move_seconds"]=max(.2,min(a.get("move_seconds",actual),actual-a["start"]))
         actors.append(a)
     new["actors"]=actors

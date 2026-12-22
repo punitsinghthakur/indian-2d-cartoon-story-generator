@@ -1,0 +1,36 @@
+{
+  "title": "मेले की तैयारी — multi-view talking and Hindi lip sync",
+  "version": "0.4.19",
+  "scenes": [
+    {"background": "bg_village_day", "duration": 6,
+     "actors": [{"asset": "char_kid_boy", "id": "chintu", "x": 0.5, "y": 1.0, "height": 0.92, "action": "talk", "character_view": "front"}],
+     "speech": [{"start": 0.2, "end": 5.8, "speaker": "chintu", "text": "नमस्ते दोस्तों! आज हमारे गाँव में मेला लगा है। आओ, सब मिलकर घूमने चलें।"}]},
+    {"background": "bg_pakka_house_veranda", "duration": 9,
+     "actors": [
+       {"asset": "char_kid_girl", "id": "munni", "x": 0.34, "y": 0.96, "height": 0.76, "action": "talk", "character_view": "side", "facing": "right"},
+       {"asset": "char_grandmother", "id": "dadi", "x": 0.66, "y": 0.98, "height": 0.90, "action": "talk", "character_view": "side", "facing": "left"}],
+     "speech": [
+       {"start": 0.2, "end": 4, "speaker": "munni", "text": "दादी, क्या मैं भी मेला देखने जाऊँ?"},
+       {"start": 4.2, "end": 8.8, "speaker": "dadi", "text": "हाँ बेटी, ज़रूर जाओ। पर शाम होने से पहले घर लौट आना।"}]},
+    {"background": "bg_village_market", "duration": 9,
+     "actors": [
+       {"asset": "char_father_village", "id": "pitaji", "x": 0.32, "y": 0.97, "height": 0.88, "action": "talk", "character_view": "side", "facing": "right"},
+       {"asset": "char_vegetable_seller", "id": "ramu", "x": 0.66, "y": 0.97, "height": 0.88, "action": "talk", "character_view": "front"}],
+     "speech": [
+       {"start": 0.2, "end": 4, "speaker": "pitaji", "text": "भैया, ये टमाटर कितने के हैं?"},
+       {"start": 4.2, "end": 8.8, "speaker": "ramu", "text": "बाबूजी, बीस रुपये किलो। बिल्कुल ताज़ा माल है, आज सुबह ही आया है।"}]},
+    {"background": "bg_village_path", "duration": 6,
+     "actors": [{"asset": "char_teacher_female", "id": "teacher", "x": 0.18, "y": 0.92, "height": 0.72, "action": "walk", "character_view": "auto", "walk_quality": "multi_view", "walk_path": {"start": 0.02, "end": 0.98, "points": [[0.18, 0.92, 0.72], [0.72, 0.92, 0.72]]}}],
+     "speech": [{"start": 0.2, "end": 5.8, "speaker": "teacher", "text": "बच्चों, धीरे चलो। मेले में सब एक दूसरे का हाथ पकड़कर रखना।"}]},
+    {"background": "bg_village_path", "duration": 6,
+     "actors": [{"asset": "char_vegetable_seller", "id": "ramu", "x": 0.5, "y": 0.80, "height": 0.52, "action": "walk", "character_view": "auto", "walk_quality": "multi_view", "walk_path": {"start": 0.02, "end": 0.98, "points": [[0.5, 0.80, 0.52], [0.5, 0.97, 0.84]]}}],
+     "speech": [{"start": 0.2, "end": 5.8, "speaker": "ramu", "text": "ताज़ी सब्ज़ी ले लो! आलू, गोभी, बैंगन, टमाटर!"}]},
+    {"background": "bg_pakka_house_veranda", "duration": 9,
+     "actors": [
+       {"asset": "char_kid_boy", "id": "chintu", "x": 0.36, "y": 0.97, "height": 0.72, "action": "talk", "character_view": "back"},
+       {"asset": "char_teacher_female", "id": "teacher", "x": 0.62, "y": 0.97, "height": 0.88, "action": "talk", "character_view": "front"}],
+     "speech": [
+       {"start": 0.2, "end": 4, "speaker": "chintu", "text": "मैडम, मेला बहुत अच्छा था!"},
+       {"start": 4.2, "end": 8.8, "speaker": "teacher", "text": "बहुत बढ़िया! अब कल इस पर एक सुंदर कहानी लिखकर लाना।"}]}
+  ]
+}

@@ -1,7 +1,7 @@
 """Verify each additional turnaround and actual composited walking poses."""
 import argparse,json,tempfile,math
 from pathlib import Path
-from PIL import ImageOps
+from PIL import Image,ImageOps
 import numpy as np
 from character_views import source,sprite,pose_source,validate_assets,select_view,phase_from_path,ASSETS
 from turnaround_art import ART,SPLITS
@@ -21,7 +21,11 @@ def audit():
         with tempfile.TemporaryDirectory() as folder:
             sheet=(ASSETS/views['side'][0]).parent/'turnaround-source.png'
             extracted=prepare(sheet,folder,views['side'][1][1],splits=SPLITS[name])
-            assert all(extracted[v]['sha256']==views[v][2] for v in views)
+            # Compare decoded pixels: PNG bytes vary with Pillow's zlib build.
+            # validate_assets() above still pins the shipped files' SHA-256.
+            for v in views:
+                with Image.open(Path(folder)/(v+'.png')) as made:
+                    assert made.size==extracted[v]['size'] and made.mode=='RGBA' and made.tobytes()==source(name,v).tobytes(),(name,v)
         result={'asset_extraction_exact':True,'views':{}}
         for view in views:
             count=mirrors=0;conn=quality=1.;max_contact=0;hidden=visible=front=0

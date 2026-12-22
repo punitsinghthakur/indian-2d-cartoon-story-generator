@@ -41,7 +41,7 @@ def layers(name):
     if name=='char_grandmother':skin[300:]&=~gold[300:]
     outline=Image.fromarray(np.uint8(skin*255),'L').filter(ImageFilter.MaxFilter(7))
     broad=np.asarray(mask.filter(ImageFilter.MaxFilter(5 if name!="char_kid_girl" else 9)))>0
-    new=np.array(mask);cut=cuffs[name];new[cut:]=np.where(broad[cut:],np.asarray(outline)[cut:],0)
+    new=np.array(mask);cut=cfg.get('cuff',cuffs.get(name));new[cut:]=np.where(broad[cut:],np.asarray(outline)[cut:],0)
     if name=='char_teacher_female':
         # The diagonal sari border is beside the fingertips, never on skin.
         for y in range(270,min(335,h)):
@@ -51,17 +51,27 @@ def layers(name):
     # Repair covered cloth using samples from the same row of the painted
     # source. Do not alter alpha, rear braids, basket or background.
     a=np.array(im);b=a.copy();m=np.array(mask.filter(ImageFilter.MaxFilter(5)))>0
-    for y in range(max(0,min(p[1] for p in cfg['poly'])),min(h-1,max(p[1] for p in cfg['poly'])+8)):
+    # Sample cloth beside the arm on every row, ignoring ink lines, then take a
+    # running median down the garment: one dark outline can no longer become a
+    # horizontal stripe behind the swinging arm.
+    top=max(0,min(p[1] for p in cfg['poly']));bottom=min(h-1,max(p[1] for p in cfg['poly'])+8);samples={}
+    for y in range(top,bottom):
         row=a[y].astype(int);r,g,bl=row[:,:3].T
         skin=(r>145)&(r>g+20)&(g>bl+20)&(bl<175)
         valid=np.flatnonzero((row[:,3]>180)&(~m[y])&(~skin))
         affected=np.flatnonzero(m[y]&(row[:,3]>0))
         if not len(valid) or not len(affected):continue
+        bright=row[valid,:3].max(1);valid=valid[bright>=.72*np.median(bright)]
         left=valid[valid<affected[0]];right=valid[valid>affected[-1]]
         # Prefer forward cloth over the braid or the basket when possible.
-        lc=np.median(row[left[-5:],:3],axis=0) if len(left) else np.median(row[valid[:5],:3],axis=0)
-        rc=np.median(row[right[:6],:3],axis=0) if len(right) else lc
+        lc=np.median(row[left[-7:],:3],axis=0) if len(left) else np.median(row[valid[:7],:3],axis=0)
+        rc=np.median(row[right[:8],:3],axis=0) if len(right) else lc
         if name in ('char_kid_girl','char_vegetable_seller','char_father_village'):lc=rc
+        samples[y]=(affected,lc,rc)
+    keys=np.array(sorted(samples))
+    for y in keys:
+        near_rows=keys[np.abs(keys-y)<=9];affected=samples[y][0]
+        lc=np.median([samples[k][1] for k in near_rows],axis=0);rc=np.median([samples[k][2] for k in near_rows],axis=0)
         for x in affected:
             f=(x-affected[0])/max(1,affected[-1]-affected[0])
             color=(1-f)*lc+f*rc

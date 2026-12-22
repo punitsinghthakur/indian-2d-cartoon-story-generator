@@ -11,15 +11,16 @@ from prop_tracks import validate_contacts
 def runtime(story,report,samples,fps=30):
     if len(story["scenes"])!=len(report["scenes"]) or len(report["scenes"])!=len(report["scene_durations"]):
         raise ValueError("Report scene count differs")
+    if any(s.get("sfx") for s in story["scenes"]):raise ValueError("Stories with sfx cannot reuse a mixed soundtrack; render normally")
     offset=0;out=[]
     for s,lines,d in zip(story["scenes"],report["scenes"],report["scene_durations"]):
         if len(lines)!=len(s.get("speech",[])):raise ValueError("Report line count differs")
         activity=[]
-        for row in lines:
+        for row,spoken in zip(lines,s.get("speech",[])):
             start,end=row["start"],row["end"]
             if not 0<=start<end<=d:raise ValueError("Invalid report line interval")
             data=samples[round((offset+start)*RATE):round((offset+end)*RATE)]
-            activity.append({"character":row["character"],"start":start,"end":end,"envelope":envelope(data),"hz":25})
+            activity.append({"character":row["character"],"start":start,"end":end,"envelope":envelope(data),"hz":25,"text":spoken.get("text","")})
         out.append({**s,"duration":d,"_speech_activity":activity})
         offset+=d
     if abs(offset-report["total_duration"])>.05:raise ValueError("Report total mismatch")

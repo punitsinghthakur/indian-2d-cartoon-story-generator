@@ -1,6 +1,6 @@
 # Indian 2D Cartoon Story Generator
 
-**Development milestone 0.4.12 — true shoulder-driven walking and full-arm quality gate. 128 ready asset IDs. Not production-ready V1.0.0.**
+**Development milestone 0.4.13 — shoulder-driven walking with whole-body arm occlusion. 128 ready asset IDs. Not production-ready V1.0.0.**
 
 Original painted environments and flat cartoon sprites. CPU/Pillow/FFmpeg, no paid API and no 3D models. Eight environments, nine human characters, nine animals/birds and six prop assets. Farmer has idle, gesture and stride poses. V0.3.0 adds original-art layered 2D pose rigs, independent limbs and two-bone IK, timed character interactions, and an exact-audio reuse mode. The V0.2.0 mesh remains as a fallback for bird and idle animals. This is a partial 2D skeletal/cutout rig; it is not multi-view or phoneme-level lip sync.
 
@@ -441,3 +441,20 @@ automatically converted into front/rear views.
 `scripts/full-shoulder-walking-showcase.json` is a close visual sample;
 `scripts/full-shoulder-walking-story.json` uses unchanged automatic Indic-TTS.
 No new asset IDs; 128/402 ready.
+
+
+## V0.4.13 — Whole-body arm occlusion
+
+Far and near are camera-relative, not anatomical left/right labels. The
+far arm must be under the entire opaque body (including the trousers/legs
+and pelvis), rather than only under the shirt. The near arm overlays the
+body, with the farmer's scarf/head still in their authored foreground.
+The renderer mirrors the completed composite when facing left, so z-order
+never changes just because travel direction changes. All three measured
+full-shoulder rigs use the same compositor. Legacy cuff/continuous mesh
+rigs still require separate, source-specific depth registration.
+
+Run `python arm_depth_qa.py --report output/arm-depth-qa.json` to measure
+actual rendered RGB interiors, lower-body occlusion, visible far-arm
+pixels, near-arm precedence and mirrored production sprites. No asset or
+voice changes. The prior full-shoulder scripts remain valid.

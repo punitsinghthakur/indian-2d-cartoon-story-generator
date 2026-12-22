@@ -8,7 +8,7 @@ from functools import lru_cache
 import math,hashlib
 import numpy as np
 from PIL import Image,ImageDraw,ImageChops,ImageOps,ImageFilter
-from rigging import PAD,chain,rigid,solve,rot,sub,add,angle,alpha_connected_fraction,require_joint_attachment
+from rigging import PAD,chain,rigid,solve,rot,sub,add,angle,alpha_connected_fraction,require_joint_attachment,compose_arm_depth
 from animation import smooth
 from shoulder_profiles import SHOULDERS
 
@@ -197,12 +197,11 @@ def kinematics(name,phase,amount):
         arms.append((A,B,C))
     return body_delta,tuple(legs),tuple(arms)
 
-@lru_cache(maxsize=192)
-def pose_source(name,phase_i,amount_i):
+def depth_layers(name,phase_i,amount_i):
+    """Return actual painted body, far and near layers for pixel-depth QA."""
+    if not amount_i:raise ValueError('rest uses the original flat source image')
     p=PROFILES[name];im=source(name);w,h=im.size;size=(w+PAD*2,h+PAD*2)
     phase=phase_i/48;amount=amount_i/16
-    if not amount:
-        out=Image.new('RGBA',size);out.alpha_composite(im,(PAD,PAD));return out,1.,0.
     body,arms,legs,feet,pelvis=layers(name)
     delta,legposes,armposes=kinematics(name,phase,amount)
     torso=rigid(body,size,(0,0),delta)
@@ -242,7 +241,17 @@ def pose_source(name,phase_i,amount_i):
                 raise ValueError(f'{name}: missing painted {label} {i}')
         armlayers.append(arm)
     out.alpha_composite(rigid(pelvis,size,(0,0),delta))
-    out.alpha_composite(armlayers[0]);out.alpha_composite(torso);out.alpha_composite(armlayers[1])
+    out.alpha_composite(torso)
+    return out,armlayers[0],armlayers[1],min_overlap,max_contact_error
+
+@lru_cache(maxsize=192)
+def pose_source(name,phase_i,amount_i):
+    p=PROFILES[name];im=source(name);w,h=im.size;size=(w+PAD*2,h+PAD*2)
+    if not amount_i:
+        out=Image.new('RGBA',size);out.alpha_composite(im,(PAD,PAD));return out,1.,0.
+    body,far,near,min_overlap,max_contact_error=depth_layers(name,phase_i,amount_i)
+    out=compose_arm_depth(body,far,near)
+    delta=kinematics(name,phase_i/48,amount_i/16)[0]
     conn=alpha_connected_fraction(out,add(p['neck'],delta))
     if conn<.997:raise ValueError(f'{name}: disconnected walking silhouette {conn:.4f}')
     if conn<1.:

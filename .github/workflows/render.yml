@@ -39,6 +39,7 @@ on:
       - 'stride_rig.py'
       - 'shoulder_profiles.py'
       - 'stride_qa.py'
+      - 'arm_depth_qa.py'
       - 'vehicle_motion_qa.py'
       - 'examples/**'
       - 'pacing.py'
@@ -125,6 +126,8 @@ jobs:
         run: python living_effects_qa.py --report output/living-effects-qa.json
       - name: Articulated walking and perspective quality gate
         run: python stride_qa.py --report output/stride-qa.json
+      - name: Whole-body arm depth quality gate
+        run: python arm_depth_qa.py --report output/arm-depth-qa.json
       - name: Vehicle motion quality gate
         run: python vehicle_motion_qa.py --report output/vehicle-motion-qa.json
       - name: Prop lifecycle contact gate

@@ -197,6 +197,18 @@ def joint_overlap(parent,child,joint,radius=10):
     b=np.asarray(child.crop((l,t,rr,bb)).getchannel("A"))
     return float(np.count_nonzero((a>=128)&(b>=128)&disk))/max(1,np.count_nonzero(disk))
 
+def compose_arm_depth(body,far_arm,near_arm,foreground=()):
+    """Compose depth in character space, before facing/mirroring.
+
+    Far arm is behind the ENTIRE body (legs, pelvis, torso), not only the
+    shirt. The near arm is in front. Antialiased edges use normal source-over.
+    Foreground accessories/head may cover the near arm as authored.
+    """
+    out=Image.alpha_composite(far_arm,body)
+    out.alpha_composite(near_arm)
+    for layer in foreground:out.alpha_composite(layer)
+    return out
+
 def require_joint_attachment(parent,child,joint,label,radius=10,minimum=.28):
     overlap=joint_overlap(parent,child,joint,radius)
     if overlap<minimum:
@@ -345,7 +357,7 @@ def farmer_arm_layers(key,size,pose):
     elbow_layer.alpha_composite(lower)
     return upper,elbow_layer
 
-def farmer_pose(action,phase,amount,mouth,blink,expression):
+def farmer_depth_layers(action,phase,amount,mouth,blink,expression):
     name="farmer_walk";w,h=source(name).size;size=(w+PAD*2,h+PAD*2)
     pic=Image.new("RGBA",size)
     walk=amount if action=="walk" else 0
@@ -369,16 +381,19 @@ def farmer_pose(action,phase,amount,mouth,blink,expression):
         require_joint_attachment(torso,upper,root,f"{key} shoulder/{action}",11,.36)
         require_joint_attachment(upper,lower,elbow,f"{key} elbow/{action}",9,.32)
         arm=lower.copy();arm.alpha_composite(upper);rendered[key]=arm
-    # Far limb behind the torso; near limb above the tunic. No loose cap
-    # sprite with an independent rotation/position remains.
-    pic.alpha_composite(rendered["front_arm"])
+    # These historical key names are gait roles, not camera depth.
+    # In the source drawing front_arm is the camera-far arm and rear_arm
+    # is near. Merge all body pieces before compositing either arm.
     pic.alpha_composite(torso)
-    pic.alpha_composite(rendered["rear_arm"])
-    pic.alpha_composite(rigid(shoulder_scarf(),size,FARMER_HIP,hip,torso_angle))
+    scarf=rigid(shoulder_scarf(),size,FARMER_HIP,hip,torso_angle)
     neck=(130,89);neckdst=parent_point(neck,FARMER_HIP,hip,torso_angle)
     nod=math.radians((4 if action in ("talk","nod","gesture") else 1.4)*math.sin(phase*TAU))
-    pic.alpha_composite(rigid(face(layer(name,"head"),name,mouth,blink,expression),size,neck,neckdst,nod+torso_angle*.65))
-    return pic,(PAD+113,PAD+421)
+    head=rigid(face(layer(name,"head"),name,mouth,blink,expression),size,neck,neckdst,nod+torso_angle*.65)
+    return pic,rendered["front_arm"],rendered["rear_arm"],(scarf,head)
+
+def farmer_pose(action,phase,amount,mouth,blink,expression):
+    body,far,near,foreground=farmer_depth_layers(action,phase,amount,mouth,blink,expression)
+    return compose_arm_depth(body,far,near,foreground),(PAD+113,PAD+421)
 
 def portrait_pose(name,action,phase,amount,mouth,blink,expression):
     w,h=source(name).size;size=(w+PAD*2,h+PAD*2)

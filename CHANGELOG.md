@@ -1,4 +1,7 @@
 # Changelog
+## V0.4.13 — Anatomical arm depth and occlusion
+- Compose the camera-far arm behind the complete character body, including torso, waist, pelvis and both legs; the near arm stays in front. The original source-space depth is preserved when facing is mirrored. Applies to the measured teen boy, modern father and farmer; no change to legacy rigs or voice.
+- Add actual rendered RGB depth regressions, including lower-body overlap, visible far-arm pixels, near-arm precedence and mirrored sprites. Previous V0.4.12: `ed3382c426a659d6d56a3c7431c14cd84ca89203`.
 ## V0.4.12 — True shoulder-driven arm swing
 - Corrected modern teen and father cuff pivots: original shoulder/sleeve, elbow and wrist all move with opposing leg phase. Restore covered torso/thigh margins; use same-character tapered far sleeve for hidden art; preserve neutral source.
 - Farmer walk uses shoulder-first FK while retaining non-walk actions and attachment tests. Added explicit full_shoulder preflight quality selection and quantitative elbow-travel plus rendered joint-alpha checks. Other actors retain their prior rigs, not automatically upgraded.

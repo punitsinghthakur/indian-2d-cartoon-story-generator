@@ -46,7 +46,9 @@
       "char_mysterious_old_woman": "boodhi",
       "char_chudail_classic": "bhootiya",
       "char_chudail_bridal": "bhootiya",
-      "char_bhoot_ghost_female": "bhootiya"
+      "char_bhoot_ghost_female": "bhootiya",
+      "char_std_kid_boy": "bachcha",
+      "char_std_grandmother": "boodhi"
     }
   }
 }

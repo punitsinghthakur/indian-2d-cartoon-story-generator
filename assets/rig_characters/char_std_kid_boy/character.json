@@ -1,0 +1,16 @@
+{
+  "schema": "standard_character/1",
+  "id": "char_std_kid_boy",
+  "gender": "male",
+  "body_type": "legs",
+  "description": "छोटा लड़का — standard layered parts (char_kid_boy की art से काटा गया)",
+  "views": [
+    "side",
+    "front"
+  ],
+  "source": {
+    "derived_from": "char_kid_boy",
+    "method": "cut from existing project turnaround art with tools/convert_to_standard.py; no new painting"
+  },
+  "voice_style": "bachcha"
+}

@@ -1,6 +1,6 @@
 # Indian 2D Cartoon Story Generator
 
-**Development milestone 0.4.23 — automated data-only character onboarding; distinct character voices; long stories; horror cast, night locations, sound effects and data-only new characters; multi-view talking with Hindi text-guided lip sync; six village character turnarounds; measured stance/pelvis gait on six village characters. 152 ready asset IDs. Not production-ready V1.0.0.**
+**Development milestone 0.5.0 — universal auto rig for standardized layered characters (see docs/STANDARD_CHARACTER_FORMAT.md); automated data-only character onboarding; distinct character voices; long stories; horror cast, night locations, sound effects and data-only new characters; multi-view talking with Hindi text-guided lip sync; six village character turnarounds; measured stance/pelvis gait on six village characters. 152 ready asset IDs. Not production-ready V1.0.0.**
 
 Original painted environments and flat cartoon sprites. CPU/Pillow/FFmpeg, no paid API and no 3D models. Eight environments, nine human characters, nine animals/birds and six prop assets. Farmer has idle, gesture and stride poses. V0.3.0 adds original-art layered 2D pose rigs, independent limbs and two-bone IK, timed character interactions, and an exact-audio reuse mode. The V0.2.0 mesh remains as a fallback for bird and idle animals. This is a partial 2D skeletal/cutout rig; it is not multi-view or phoneme-level lip sync.
 

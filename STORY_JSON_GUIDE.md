@@ -33,6 +33,16 @@ You are writing a story file for a Hindi 2D cartoon renderer. Output one valid J
 - `char_bhoot_ghost_male`: पारदर्शी उड़ता हुआ पुरुष भूत (धुएं जैसा शरीर) (float, talk)
 - `char_mysterious_old_woman`: गाँव की रहस्यमयी बूढ़ी औरत (जो चेतावनी देती है) (talk, walk)
 
+## Auto-rigged standard characters (V0.5.0)
+
+`char_std_kid_boy`, `char_std_grandmother` and any character approved with `tools/rig_character.py`:
+
+- actions: `idle`, `walk`, `talk`, `gesture`, `nod`
+- expressions: `neutral`, `scared`
+- `character_view`: `side` (default), `front`, or `auto` with `walk_path`
+- use `beats` for timed gestures and nods
+- not supported yet: no `held_props`, `sit`, `bend` or `give`
+
 ## Three-quarter characters
 
 - `char_school_boy`: स्कूल यूनिफॉर्म और बैग में बच्चे (gesture, talk, walk)

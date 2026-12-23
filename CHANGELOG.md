@@ -1,4 +1,13 @@
 # Changelog
+## V0.5.0 — Universal Auto Rig Generator (standardized layered characters)
+- New format `standard_character/1` (`standard_character.py`, `docs/STANDARD_CHARACTER_FORMAT.md`): one transparent PNG per body part on a shared canvas, side + front views (back optional), body types `legs` and `long_garment`, mouth/eye sprites and accessories.
+- `auto_rig.py` infers every joint from part overlaps and limb caps, plus ground line, body height, proportions, stride, layer order and capabilities, with no character names in code. Broken drawings get specific messages.
+- One shared movement library (`skeleton_motion.py`) and renderer (`skeleton_rig.py`, registry renderer `skeleton_rig`): idle, walk (side IK, front/back projected), talk, gesture, nod, lip-sync visemes, blinking, scared face, speech head motion, automatic view from `walk_path`. Parts and rigs are hash-pinned.
+- `tools/rig_character.py rig|approve`: draft rig, pose QA on every view and movement, review pictures, approval into `assetRegistry.json` and the character's voice into `channel.config.json` (`characterVoices`).
+- Two test characters cut from existing project art (`tools/convert_to_standard.py`): `char_std_kid_boy` (legs), `char_std_grandmother` (sari). Existing characters, renderers and stories unchanged.
+- Showcase `scripts/standard-rig-showcase.json`, tests `tests/test_skeleton_rig.py`, CI gate `skeleton_rig_qa.py`.
+- Not included: automatic rigging of a single flat image, sit/hold/give/namaste, back views of the two test characters.
+
 ## V0.4.23 — Automated character packs
 - Offline `onboard`: three-view extraction or separate PNGs, silhouette-based template ranking, bounded eye/lip landmark matching, QA reports and mirrored pose previews.
 - Approved custom packs become reusable templates. JSON-only `adjust` repeats checks; approved IDs cannot be overwritten. Explicit visual approval remains mandatory.

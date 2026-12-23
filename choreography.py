@@ -151,6 +151,43 @@ def directed_domestic_actor(actor,t,scene,height,width):
     return sprite,ax,ay,x,0,act,max(10,sprite.width*.24)
 
 
+def skeleton_parameters(actor,t,scene,height,width):
+    """V0.5.0: story beats, speech and walk paths for any auto-rigged
+    standardized character. Nothing here depends on the character's name."""
+    import skeleton_rig as sk
+    from skeleton_motion import walk_phase
+    from lipsync import mouth_state,head_motion
+    from view_eyes import blink
+    x,act,elapsed,amount,mouth,distance,expression=beat_pose(actor,t,scene)
+    name=actor['asset'];ident=actor.get('id',name);rig=sk.rig_of(name)
+    if act=='float':act,amount='idle',0.
+    if act=='idle' and is_speaking(scene,ident,t):act,amount='talk',.65
+    if act=='talk' and amount==0:amount=.65
+    if act not in rig['capabilities']['actions']:raise ValueError(f'{name}: movement {act!r} is not in its rig')
+    view,facing=sk.select_view(actor,rig);v=rig['views'][view]
+    st=actor.get('_walk_state')
+    if act=='walk':
+        travel=st['distance_heights'] if st else distance*width/max(1,height)
+        phase=walk_phase(travel,v['stride'],v['body_height'])
+    else:
+        offset=(sum((i+1)*ord(c) for i,c in enumerate(ident))%29)/29
+        phase=(elapsed*(.75 if act in ('talk','gesture','nod') else .48)+offset)%1
+    face=v['face'];scared=expression=='scared' and 'scared' in rig['capabilities']['expressions'] and bool(face)
+    mouth_sprite=eyes=None;head=(0,0)
+    if face:
+        shape=mouth_state(scene,ident,t)
+        mouth_sprite=sk.viseme(shape,face['mouths']) if shape is not None else ('mouth_scared' if scared else 'mouth_rest')
+        eyes=sk.eyes_for(rig,view,actor.get('_lid',blink(ident,t)),scared)
+        head=sk.quant_head(head_motion(scene,ident,t))
+    if scared and act!='walk':x+=.0011*math.sin(t*math.tau*8.5)
+    return x,act,(name,view,height,facing,act,round(phase*sk.PHASES)%sk.PHASES,round(max(0.,min(1.,amount))*sk.AMOUNTS),head,mouth_sprite,eyes)
+
+def directed_skeleton_actor(actor,t,scene,height,width):
+    import skeleton_rig as sk
+    x,act,params=skeleton_parameters(actor,t,scene,height,width)
+    sprite,ax,ay=sk.sprite(*params)
+    return sprite,ax,ay,x,0.,act,max(10,height*.15)
+
 def directed_stride_actor(actor,t,scene,height,width):
     from stride_rig import sprite
     x,act,elapsed,amount,_,distance,_=beat_pose(actor,t,scene)

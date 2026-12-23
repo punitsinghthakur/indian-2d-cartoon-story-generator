@@ -1,0 +1,114 @@
+{
+  "title": "दादी और मोहन — अपने-आप रिग हुए किरदार",
+  "version": "0.5.0",
+  "scenes": [
+    {
+      "background": "bg_village_day",
+      "duration": 9,
+      "actors": [
+        {
+          "asset": "char_std_kid_boy",
+          "id": "mohan",
+          "x": 0.12,
+          "y": 0.93,
+          "height": 0.56,
+          "action": "walk",
+          "facing": "right",
+          "character_view": "auto",
+          "walk_path": {"start": 0.04, "end": 0.55, "points": [[0.12, 0.93, 0.56], [0.5, 0.93, 0.56]]}
+        },
+        {
+          "asset": "char_std_grandmother",
+          "id": "dadi",
+          "x": 0.74,
+          "y": 0.94,
+          "height": 0.6,
+          "action": "idle",
+          "character_view": "front"
+        }
+      ],
+      "speech": [
+        {"start": 0.2, "end": 4.6, "speaker": "narrator", "text": "एक दिन छोटा मोहन दौड़ता हुआ दादी के पास आया।"},
+        {"start": 5.2, "end": 8.6, "speaker": "mohan", "text": "दादी! आज मैंने एक नई कहानी सुनी है।"}
+      ]
+    },
+    {
+      "background": "bg_village_day",
+      "duration": 9,
+      "actors": [
+        {
+          "asset": "char_std_kid_boy",
+          "id": "mohan",
+          "x": 0.38,
+          "y": 0.93,
+          "height": 0.56,
+          "facing": "right",
+          "character_view": "side",
+          "beats": [
+            {"at": 0, "action": "idle"},
+            {"at": {"line": 2, "edge": "start"}, "action": "gesture"},
+            {"at": {"line": 2, "edge": "end"}, "action": "idle"}
+          ]
+        },
+        {
+          "asset": "char_std_grandmother",
+          "id": "dadi",
+          "x": 0.64,
+          "y": 0.94,
+          "height": 0.6,
+          "facing": "left",
+          "character_view": "side",
+          "beats": [
+            {"at": 0, "action": "idle"},
+            {"at": {"line": 2, "edge": "end"}, "action": "nod"}
+          ]
+        }
+      ],
+      "speech": [
+        {"start": 0.2, "end": 3.4, "speaker": "dadi", "text": "अच्छा? तो मुझे भी सुनाओ, बेटा।"},
+        {"start": 3.8, "end": 8.0, "speaker": "mohan", "text": "एक प्यासा कौआ था। उसने घड़े में कंकड़ डाले और पानी पी लिया!"}
+      ]
+    },
+    {
+      "background": "bg_village_day",
+      "duration": 10,
+      "atmosphere": {"timeOfDay": "evening"},
+      "actors": [
+        {
+          "asset": "char_std_grandmother",
+          "id": "dadi",
+          "x": 0.62,
+          "y": 0.8,
+          "height": 0.44,
+          "action": "walk",
+          "facing": "right",
+          "character_view": "auto",
+          "walk_path": {"start": 0.03, "end": 0.42, "points": [[0.62, 0.8, 0.44], [0.58, 0.95, 0.62]]}
+        },
+        {
+          "asset": "char_std_kid_boy",
+          "id": "mohan",
+          "x": 0.3,
+          "y": 0.95,
+          "height": 0.56,
+          "action": "idle",
+          "expression": "scared",
+          "character_view": "front"
+        },
+        {
+          "asset": "char_kid_girl",
+          "id": "gudiya",
+          "x": 0.86,
+          "y": 0.95,
+          "height": 0.5,
+          "action": "idle"
+        }
+      ],
+      "speech": [
+        {"start": 0.3, "end": 4.2, "speaker": "mohan", "text": "दादी, अँधेरा हो रहा है। मुझे डर लग रहा है!"},
+        {"start": 4.6, "end": 7.6, "speaker": "dadi", "text": "डरो मत बेटा, चलो अंदर चलते हैं।"},
+        {"start": 7.9, "end": 9.6, "speaker": "gudiya", "text": "मैं भी आ रही हूँ!"}
+      ]
+    }
+  ]
+}

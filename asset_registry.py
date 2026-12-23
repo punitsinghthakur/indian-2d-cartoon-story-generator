@@ -43,7 +43,10 @@ PREFIX_KIND={"bg":"background","char":"character","ani":"animal","bird":"animal"
 KIND_FOLDER={"background":"backgrounds","character":"characters","animal":"animals","vehicle":"props","prop":"props","effect":"vfx","ui":"logos","audio":"audio"}
 SUPPORTED={"background":{"background"},"static":ACTOR_TYPES|{"prop","vehicle","ui"},
            "legacy_actor":ACTOR_TYPES,"village_rig":{"character"},"stride_rig":{"character"},"domestic_rig":{"animal"},"wild_rig":{"animal"},"procedural_effect":{"effect"},
-           "variant_rig":{"character"},"view_rig":{"character"},"procedural_audio":{"audio"},"unsupported":KINDS}
+           "variant_rig":{"character"},"view_rig":{"character"},"skeleton_rig":{"character"},"procedural_audio":{"audio"},"unsupported":KINDS}
+# V0.5.0 auto-rigged standardized characters: only the movements the shared
+# skeleton library implements, never the village acting/prop actions.
+SKELETON_VIEWS={"front","side","back","auto"}
 # Actual implemented capabilities, not the aspirational master action list.
 LEGACY_ACTIONS={
  "farmer":{"idle","walk","talk","gesture","nod","bend","pet"},
@@ -53,6 +56,24 @@ LEGACY_ACTIONS={
 
 class AssetPreflightError(ValueError):
     pass
+
+def skeleton_issues(a,root):
+    """Reviewed rig and every hash-pinned part must be unchanged and loaded."""
+    import skeleton_rig as sk
+    from standard_character import FOLDER
+    i=a["id"];folder=Path(root)/FOLDER/i
+    if not (folder/"rig.json").is_file():return ["rig.json is missing"]
+    if sk.rig_sha(folder)!=a["rig_sha256"]:return ["rig changed after approval; run tools/rig_character.py rig and review again"]
+    if i in sk.PROBLEMS:return [sk.PROBLEMS[i]]
+    try:
+        rig=sk.read_rig(folder);sk.verify_files(rig,folder)
+    except (ValueError,KeyError,OSError) as exc:return [str(exc)]
+    if rig.get("status")!="approved":return ["rig is not approved"]
+    caps=rig["capabilities"]
+    if not set(a["actions"])<=set(caps["actions"]) or not set(a["expressions"])<=set(caps["expressions"]):
+        return ["registered movements exceed the rig's capabilities"]
+    if i not in sk.RIGS:sk.install(rig,folder)
+    return []
 
 def read_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
@@ -111,6 +132,13 @@ class AssetRegistry:
                 from character_packs import load_approved
                 packs=load_approved()
                 if i not in packs or a["status"]!="approved" or a.get("file")!=packs[i]["views"]["front"]["file"] or not set(a.get("actions",[]))<={"idle","talk","walk"} or not set(a.get("expressions",[]))<={"neutral","scared"}:raise ValueError(f"{i}: invalid character pack entry")
+            if mode=="skeleton_rig":
+                from standard_character import FOLDER
+                if a.get("status")!="approved" or a.get("file")!=f"{FOLDER}/{i}/preview.png" or not isinstance(a.get("rig_sha256"),str) or not re.fullmatch(r"[0-9a-f]{64}",a["rig_sha256"]):
+                    raise ValueError(f"{i}: a skeleton rig entry needs approval, its preview and the reviewed rig hash")
+                from skeleton_motion import ACTIONS as SKELETON_ACTIONS
+                if not set(a.get("actions",[]))<=set(SKELETON_ACTIONS) or not set(a.get("expressions",[]))<={"neutral","scared"}:
+                    raise ValueError(f"{i}: unsupported skeleton rig capabilities")
             if mode=="procedural_audio":
                 from sfx import MAKERS
                 if i not in MAKERS or a.get("file") is not None:raise ValueError(f"{i}: unimplemented procedural sound")
@@ -237,6 +265,8 @@ class AssetRegistry:
                 expected=RABBIT_SHA256 if i=="ani_rabbit" else ART_SHA256[i]
                 if hashlib.sha256(self.safe_path(rel).read_bytes()).hexdigest()!=expected:
                     issues.append("art changed; wildlife motion must be re-registered")
+            if mode=="skeleton_rig" and not issues:
+                issues+=skeleton_issues(a,self.root)
             if i in HAND_PROP_SHA256 and not issues and hashlib.sha256(self.safe_path(rel).read_bytes()).hexdigest()!=HAND_PROP_SHA256[i]:
                 issues.append("held prop art changed; grip socket must be re-registered")
             state="invalid" if issues else "ready"
@@ -361,7 +391,8 @@ class AssetRegistry:
                 where=f"{loc}.actors[{j}]"
                 if not isinstance(a,dict):issue("invalid_schema",where,"Actor must be an object");continue
                 ent=need(a.get("asset"),ACTOR_TYPES,where,a.get("action","idle"),a.get("expression","neutral"))
-                view=a.get("character_view","three_quarter")
+                skeleton=bool(ent) and ent["renderer"]=="skeleton_rig"
+                view=a.get("character_view","side" if skeleton else "three_quarter")
                 if ent and ent["renderer"]=="variant_rig":
                     if a.get("held_props") or s.get("prop_tracks"):issue("unsupported_action",where,"A horror look cannot hold props yet",ent["id"])
                     if a.get("action")=="float" and view=="auto":issue("unsupported_character_view",where,"Drifting spirits need an explicit view")
@@ -376,7 +407,15 @@ class AssetRegistry:
                 scared=a.get("expression")=="scared" or any(isinstance(b,dict) and b.get("expression")=="scared" for b in (a.get("beats") if isinstance(a.get("beats"),list) else []))
                 if scared and view=="three_quarter":issue("unsupported_expression",where,"scared needs character_view front, side or auto",a.get("asset"))
                 if ent and ent["renderer"]=="view_rig" and view=="three_quarter":issue("unsupported_character_view",where,"This character has front, side and back art only; set character_view")
-                if "character_view" in a and view!="three_quarter":
+                if skeleton:
+                    try:
+                        allowed=(set(ent.get("character_views",[]))|{"auto"})&SKELETON_VIEWS
+                        if view not in allowed:raise ValueError(f"character_view must be one of {sorted(allowed)}")
+                        if view=="auto" and not a.get("walk_path"):raise ValueError("Automatic direction requires walk_path")
+                        if a.get("held_props") or s.get("prop_tracks") or a.get("walk_quality") is not None:
+                            raise ValueError("Auto-rigged characters do not hold props or take walk_quality yet")
+                    except ValueError as exc:issue("unsupported_character_view",where,str(exc))
+                if "character_view" in a and view!="three_quarter" and not skeleton:
                     from character_views import PROFILES as TURNAROUND,validate_assets
                     try:
                         if view not in ("front","side","back","auto") or not ent or ent["id"] not in TURNAROUND or ent["renderer"] not in ("village_rig","view_rig"):
@@ -405,7 +444,7 @@ class AssetRegistry:
                 if "walk_path" in a:
                     from walk_path import validate as validate_walk_path
                     try:
-                        if not ent or ent["type"]!="character" or ent["renderer"] not in ("stride_rig","village_rig","legacy_actor","view_rig") or "walk" not in ent.get("actions",[]):
+                        if not ent or ent["type"]!="character" or ent["renderer"] not in ("stride_rig","village_rig","legacy_actor","view_rig","skeleton_rig") or "walk" not in ent.get("actions",[]):
                             raise ValueError("walk_path needs a verified human walking rig")
                         validate_walk_path(a)
                         if s.get("prop_tracks"):raise ValueError("walk_path cannot share a scene with prop_tracks until path-aware contact sockets are verified")
@@ -422,7 +461,7 @@ class AssetRegistry:
                     for line in s.get("speech",[]):
                         if isinstance(line,dict) and (line.get("speaker")==actor_id or line.get("character")==actor_id or line.get("actor")==actor_id):
                             issue("unsupported_action",where,"Non-speaking actor cannot perform character dialogue",ent["id"])
-                if ent and ent["renderer"] in {"village_rig","stride_rig","domestic_rig","wild_rig"} and a.get("end_x",a.get("x"))!=a.get("x") and a.get("action","idle") not in ("walk","float"):
+                if ent and ent["renderer"] in {"village_rig","stride_rig","domestic_rig","wild_rig","skeleton_rig"} and a.get("end_x",a.get("x"))!=a.get("x") and a.get("action","idle") not in ("walk","float"):
                     issue("unsupported_action",where,"Village rig translation requires a walk action",ent["id"])
                 held=a.get("held_props",[])
                 if not isinstance(held,list):issue("invalid_schema",where+".held_props","held_props must be a list");held=[]
@@ -447,7 +486,7 @@ class AssetRegistry:
                         if b.get("action","idle") not in ent.get("actions",[]):issue("unsupported_action",p,f"{ent['id']}: unsupported action {b.get('action')}",ent["id"])
                         if b.get("expression","neutral") not in ent.get("expressions",[]):issue("unsupported_expression",p,f"{ent['id']}: unsupported expression {b.get('expression')}",ent["id"])
                         if ent["renderer"]=="static" and b.get("end_x",a.get("x"))!=a.get("x"):issue("unsupported_action",p,"Static actor cannot move",ent["id"])
-                        if ent["renderer"] in {"village_rig","stride_rig","domestic_rig","wild_rig"} and "end_x" in b and b.get("action","idle") not in ("walk","float"):issue("unsupported_action",p,"Village rig beat destination requires walk",ent["id"])
+                        if ent["renderer"] in {"village_rig","stride_rig","domestic_rig","wild_rig","skeleton_rig"} and "end_x" in b and b.get("action","idle") not in ("walk","float"):issue("unsupported_action",p,"Village rig beat destination requires walk",ent["id"])
             # Dynamic props are independently registered, not duplicated in
             # ordinary static/held props. Validate ownership and stage schema.
             from prop_tracks import schema_errors,validate_contacts

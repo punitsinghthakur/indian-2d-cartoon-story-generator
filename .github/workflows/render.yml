@@ -78,6 +78,11 @@ on:
       - 'village_rig_qa.py'
       - 'animal_rig.py'
       - 'animal_rig_qa.py'
+      - 'standard_character.py'
+      - 'auto_rig.py'
+      - 'skeleton_motion.py'
+      - 'skeleton_rig.py'
+      - 'skeleton_rig_qa.py'
       - 'choreography.py'
       - 'reuse_preview.py'
       - 'voice.py'
@@ -163,6 +168,8 @@ jobs:
         run: python vehicle_motion_qa.py --report output/vehicle-motion-qa.json
       - name: Prop lifecycle contact gate
         run: python prop_track_qa.py --report output/prop-contact-qa.json
+      - name: Standardized character auto-rig quality gate
+        run: python skeleton_rig_qa.py --report output/skeleton-rig-qa.json
       - name: Install Indic-TTS CPU dependencies
         if: env.PREFLIGHT_ONLY != 'true' && env.VOICE == 'indictts' && env.SILENT != 'true'
         run: |

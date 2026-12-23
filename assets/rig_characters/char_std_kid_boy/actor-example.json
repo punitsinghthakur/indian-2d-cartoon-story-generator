@@ -1,0 +1,24 @@
+{
+  "asset": "char_std_kid_boy",
+  "id": "patra",
+  "character_view": "side",
+  "facing": "right",
+  "x": 0.3,
+  "y": 0.92,
+  "height": 0.62,
+  "beats": [
+    {
+      "at": 0,
+      "action": "idle"
+    },
+    {
+      "at": 0.1,
+      "action": "walk",
+      "end_x": 0.55
+    },
+    {
+      "at": 0.55,
+      "action": "gesture"
+    }
+  ]
+}

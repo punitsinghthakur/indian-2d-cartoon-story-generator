@@ -1,0 +1,9 @@
+{
+  "rig_sha256": "f8175c3893367f143f6b3e6a318e68fc73cad0f9732aac7daaf1fb3ba51bc9b1",
+  "poses": 48,
+  "min_overlap": 0.4409,
+  "worst_joint": "side/walk/6/hip_near",
+  "max_foot_slip_px": 0.0,
+  "min_connected": 1.0,
+  "problems": []
+}

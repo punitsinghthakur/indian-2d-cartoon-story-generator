@@ -6,3 +6,4 @@ __pycache__/
 models/
 *.zip
 assets/character_packs/*/review-*.png
+assets/rig_characters/*/review-*.png

@@ -66,6 +66,17 @@ python tools/add_character.py approve char_naya_naam --reviewed
 
 Current overlay/poses देखने और सही होने पर ही command चलाएँ। यह फिर से QA चलाकर asset registry entry और `actor-example.json` बनाएगा। Voice style स्वतः इस्तेमाल होगी, लेकिन story override को प्राथमिकता मिलेगी। नया approved rig खुद आगे के templates में उपलब्ध होगा।
 
+## तरीका 3: Standard layered character (V0.5.0)
+
+अगर character के अंग अलग-अलग layers में बने हैं, तो उन्हें `assets/rig_characters/char_naya_naam/` में रखें। फिर ये दो commands चलाएँ:
+
+```bash
+python tools/rig_character.py rig char_naya_naam
+python tools/rig_character.py approve char_naya_naam --reviewed
+```
+
+Joints, height, अनुपात और layer order अपने-आप निकलते हैं। Character बिना code के चलता, बोलता, हाथ हिलाता और सिर हिलाता है। Format और drawing के नियम: [STANDARD_CHARACTER_FORMAT.md](STANDARD_CHARACTER_FORMAT.md)।
+
 ## सीमाएँ
 
 - अभी upright human shapes और पाँच compatible rig families के लिए automation है; चलना, lip-sync, पलकें, डर और idle समर्थित हैं।

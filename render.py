@@ -9,7 +9,7 @@ from voice_settings import resolve_engine, voice_plan
 import voice_styles
 from pacing import compact_silences, pace_scene
 from animation import frame_actor
-from choreography import directed_actor, directed_village_actor, directed_domestic_actor, directed_stride_actor, village_sockets, ACTIONS, EXPRESSIONS, cue_time
+from choreography import directed_actor, directed_village_actor, directed_domestic_actor, directed_stride_actor, directed_skeleton_actor, village_sockets, ACTIONS, EXPRESSIONS, cue_time
 from asset_registry import registry, write_json, HAND_PROPS
 from atmosphere import scene_atmosphere,world_effects
 from horror_cast import at_night,dim_variant
@@ -162,6 +162,10 @@ def draw_frame(scene, t, width, height):
         elif entry["renderer"] in ("village_rig","view_rig"):
             actor={**a,"asset":entry["id"],"id":a.get("id",a["asset"])}
             sprite,anchor,foot,x,bob,action,sw=directed_village_actor(actor,t,scene,hh,width)
+        elif entry["renderer"]=="skeleton_rig":
+            # V0.5.0 auto-rigged standardized character: shared movement library.
+            actor={**a,"asset":entry["id"],"id":a.get("id",a["asset"])}
+            sprite,anchor,foot,x,bob,action,sw=directed_skeleton_actor(actor,t,scene,hh,width)
         elif entry["renderer"]=="variant_rig":
             sprite,anchor,foot,x,bob,action,sw=variant_sprite(a,entry,t,scene,hh,width)
         elif entry["renderer"]=="stride_rig":

@@ -6427,6 +6427,66 @@
       "art_batch": "v0.4.7-mythology-ritualprops-01",
       "art_origin": "original generated 2D production art; reviewed extracted tile",
       "source_sheet_sha256": "29e6c17a383dbe7486478376ad336fcdbd30b4d9da50ad264cb2e84d4e8ab80b"
+    },
+    {
+      "id": "char_std_kid_boy",
+      "type": "character",
+      "group": "standard",
+      "description": "छोटा लड़का — standard layered parts (char_kid_boy की art से काटा गया)",
+      "source": "project",
+      "status": "approved",
+      "renderer": "skeleton_rig",
+      "file": "rig_characters/char_std_kid_boy/preview.png",
+      "rig_profile": "auto_rig/1",
+      "rig_sha256": "14d552c1dfc34be8fe2ef66e735f5bfb742bab654173247172587ca88f98e6ee",
+      "actions": [
+        "idle",
+        "walk",
+        "talk",
+        "gesture",
+        "nod"
+      ],
+      "expressions": [
+        "neutral",
+        "scared"
+      ],
+      "gender": "male",
+      "character_views": [
+        "side",
+        "front"
+      ],
+      "voice_style": "bachcha",
+      "art_origin": "cut from existing project turnaround art with tools/convert_to_standard.py; no new painting"
+    },
+    {
+      "id": "char_std_grandmother",
+      "type": "character",
+      "group": "standard",
+      "description": "दादीजी (साड़ी) — standard layered parts (char_grandmother की art से काटा गया)",
+      "source": "project",
+      "status": "approved",
+      "renderer": "skeleton_rig",
+      "file": "rig_characters/char_std_grandmother/preview.png",
+      "rig_profile": "auto_rig/1",
+      "rig_sha256": "d6d195e10120c842eec10f3dbb57b8e69cdec908b46b47f4023cdbb07557d505",
+      "actions": [
+        "idle",
+        "walk",
+        "talk",
+        "gesture",
+        "nod"
+      ],
+      "expressions": [
+        "neutral",
+        "scared"
+      ],
+      "gender": "female",
+      "character_views": [
+        "side",
+        "front"
+      ],
+      "voice_style": "boodhi",
+      "art_origin": "cut from existing project turnaround art with tools/convert_to_standard.py; no new painting"
     }
   ]
 }

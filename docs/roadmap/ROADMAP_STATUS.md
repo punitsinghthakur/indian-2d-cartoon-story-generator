@@ -20,7 +20,7 @@ Roadmap के नियम और हर version का तरीका वै�
 
 | Version | काम | स्थिति |
 |---|---|---|
-| V0.5.0 | Universal Auto Rig Generator | काम पूरा। Commit `fc32e9c` आपने branch `feature/v0.5.0-auto-rig` पर GitHub पर push किया (2026-12-23)। GitHub Actions run `51286227141` और local QA gates का नतीजा, अंतिम report और `main` में merge की मंजूरी बाकी। |
+| V0.5.0 | Universal Auto Rig Generator | काम और testing पूरी। Branch `feature/v0.5.0-auto-rig` पर commits `fc32e9c` और `456718e` (line ending fix) हैं। दोनों GitHub पर push हो चुके हैं। GitHub Actions run `51288760112` पूरी तरह pass हुआ (2026-12-23)। अंतिम report दी जा चुकी है। `main` में merge की मंजूरी बाकी। |
 | V0.5.1 | Reusable Action Library | शुरू नहीं हुआ |
 | V0.5.2 | Prop Interaction System | शुरू नहीं हुआ |
 | V0.5.3 | Facial Animation Engine | शुरू नहीं हुआ |
@@ -33,12 +33,11 @@ Roadmap के नियम और हर version का तरीका वै�
 
 ## अगला कदम
 
-1. V0.5.0 के सभी QA gates का नतीजा देखना:
-   - GitHub पर: `gh run view 51286227141`
-   - Local पर: `output/qa/` में log
-   - CI में gates की सूची `.github/workflows/render.yml` में है।
-2. V0.5.0 की छोटी report देना और रुकना।
-3. मंजूरी मिलने पर `feature/v0.5.0-auto-rig` को `main` में merge करना। Merge local होगा या GitHub PR से, यह आपसे पूछकर तय होगा।
+1. V0.5.0 की report पर आपकी मंजूरी का इंतज़ार।
+2. मंजूरी मिलने पर `feature/v0.5.0-auto-rig` को `main` में merge करना। Merge local होगा या GitHub PR से, यह आपसे पूछकर तय होगा।
+3. वैकल्पिक: GitHub Actions पर showcase `standard-rig-showcase.json` को असली Indic-TTS आवाज़ के साथ render करना।
+   - यह "Run workflow" से होगा।
+   - Branch `feature/v0.5.0-auto-rig` और story `standard-rig-showcase.json` चुननी होगी।
 4. फिर V0.5.1 के लिए नई branch बनाना:
    - पहले छोटा plan और जोखिम बताना;
    - फिर मंजूरी लेना।
@@ -91,7 +90,15 @@ Roadmap के नियम और हर version का तरीका वै�
 - **Sample video:** `output/standard-rig-showcase-local.mp4` (24 सेकंड)।
   - Frames निकालकर खुद देखे गए: walking, gesture, nod, lip-sync, पलक और डर वाले हिस्से सही हैं।
   - इसमें आवाज़ local Windows (SAPI) की placeholder आवाज़ है। असली Hindi Indic-TTS आवाज़ GitHub Actions पर बनती है।
-- **QA gates:** सभी 17 gates का नतीजा अभी बाकी है। अब तक `rig_qa.py` और `village_rig_qa.py` pass हुए हैं।
+- **GitHub Actions (run `51288760112`, Linux, Python 3.11):**
+  - 191 unit tests pass हुए। Local पर fail होने वाला onboarding test भी वहाँ pass हुआ।
+  - सभी 17 QA gates pass हुए।
+  - Default कहानी Indic-TTS आवाज़ के साथ render हुई: 1920×1080, 37 सेकंड। उसके frames देखे गए और पुराने सभी characters सही दिखे।
+- **पहले run (`51286227141`) में 5 नए tests fail हुए थे:**
+  - वजह: JSON files का hash line endings पर निर्भर था (Windows पर CRLF, Linux पर LF)।
+  - Commit `456718e` में ठीक किया गया।
+  - अब एक test CRLF और LF दोनों तरह की files पर यह जाँचता है।
+- **Local QA gates:** `rig_qa`, `village_rig_qa`, `animal_rig_qa` और `skeleton_rig_qa` pass हुए। बाकी gates GitHub पर चले, क्योंकि उन्हें local पर दोहराना ज़रूरी नहीं था।
 
 ## V0.5.0 की सीमाएँ
 

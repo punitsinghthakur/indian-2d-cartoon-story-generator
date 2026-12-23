@@ -13,7 +13,7 @@ How joints are found, from the alpha of the parts themselves:
 The result must still be looked at before approval: geometry that passes the
 checks can be anatomically wrong if the drawing breaks the standard.
 """
-import hashlib, json, math, sys
+import json, math, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
@@ -286,8 +286,7 @@ def rig_view(images, size, view, body_type, accessories):
             'accessories': {a['name']: {'parent': a['parent']} for a in accessories}}, warnings
 
 
-def sha(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+sha = sc.file_sha
 
 
 def build(folder):

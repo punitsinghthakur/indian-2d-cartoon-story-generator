@@ -11,7 +11,7 @@ Side labels:
   front/back  left / right    LEFT/RIGHT OF THE IMAGE, not anatomical sides
 """
 from pathlib import Path
-import json, re
+import hashlib, json, re
 import numpy as np
 from PIL import Image
 
@@ -28,6 +28,16 @@ MOUTH_OPTIONAL = ('mouth_small', 'mouth_wide', 'mouth_spread', 'mouth_round', 'm
 EYES_OPTIONAL = ('eyes_half', 'eyes_closed', 'eyes_scared')
 CUTS = ('mouth_cut',)
 MIN_BODY_HEIGHT = 240
+
+
+def file_sha(path):
+    """sha256 of a character file. JSON is text that git checks out with CRLF
+    on Windows and LF elsewhere, so its line endings do not count. Images are
+    hashed byte for byte."""
+    data = Path(path).read_bytes()
+    if Path(path).suffix.lower() == '.json':
+        data = data.replace(b'\r\n', b'\n')
+    return hashlib.sha256(data).hexdigest()
 MAX_SIDE = 3000
 
 

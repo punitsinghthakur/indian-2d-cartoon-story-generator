@@ -8,7 +8,7 @@ assets/rig_characters/*/rig.json; every part is hash-pinned.
 """
 from functools import lru_cache
 from pathlib import Path
-import hashlib, json, math
+import json, math
 import numpy as np
 from PIL import Image, ImageOps
 
@@ -23,8 +23,7 @@ TILT_STEPS, NOD_STEPS = 5, 4
 CONNECTED = .985
 
 
-def _sha(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+_sha = sc.file_sha
 
 
 def verify_files(rig, folder):

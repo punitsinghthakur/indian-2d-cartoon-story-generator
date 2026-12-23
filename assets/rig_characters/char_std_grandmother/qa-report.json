@@ -1,5 +1,5 @@
 {
-  "rig_sha256": "a3363371e4c14b38d4f6fc60fbc04e6f6301d0856900348a1418a93120f44938",
+  "rig_sha256": "e707bf1707aab04bfef896a9f92c23f5663f5c3780bb1cab9ab5358d17b99fc3",
   "poses": 48,
   "min_overlap": 0.1673,
   "worst_joint": "front/gesture/12/shoulder_right",

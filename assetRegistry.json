@@ -6438,7 +6438,7 @@
       "renderer": "skeleton_rig",
       "file": "rig_characters/char_std_kid_boy/preview.png",
       "rig_profile": "auto_rig/1",
-      "rig_sha256": "14d552c1dfc34be8fe2ef66e735f5bfb742bab654173247172587ca88f98e6ee",
+      "rig_sha256": "0bdac36ea778b2e55b37fdfc4c693e9543d31f0b71cb2d070ff0378a60fc4990",
       "actions": [
         "idle",
         "walk",
@@ -6468,7 +6468,7 @@
       "renderer": "skeleton_rig",
       "file": "rig_characters/char_std_grandmother/preview.png",
       "rig_profile": "auto_rig/1",
-      "rig_sha256": "d6d195e10120c842eec10f3dbb57b8e69cdec908b46b47f4023cdbb07557d505",
+      "rig_sha256": "c9a682b65d2145e5ddab9332c67ce200d2de35c845ca4a9caaa7a548a9facc86",
       "actions": [
         "idle",
         "walk",

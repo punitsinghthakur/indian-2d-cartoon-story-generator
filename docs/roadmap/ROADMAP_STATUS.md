@@ -20,7 +20,7 @@ Roadmap के नियम और हर version का तरीका वै�
 
 | Version | काम | स्थिति |
 |---|---|---|
-| V0.5.0 | Universal Auto Rig Generator | काम और tests लगभग पूरे। अंतिम report और आपकी मंजूरी बाकी। Commit नहीं हुआ। |
+| V0.5.0 | Universal Auto Rig Generator | काम पूरा। Commit `fc32e9c` आपने branch `feature/v0.5.0-auto-rig` पर GitHub पर push किया (2026-12-23)। GitHub Actions run `51286227141` और local QA gates का नतीजा, अंतिम report और `main` में merge की मंजूरी बाकी। |
 | V0.5.1 | Reusable Action Library | शुरू नहीं हुआ |
 | V0.5.2 | Prop Interaction System | शुरू नहीं हुआ |
 | V0.5.3 | Facial Animation Engine | शुरू नहीं हुआ |
@@ -33,11 +33,12 @@ Roadmap के नियम और हर version का तरीका वै�
 
 ## अगला कदम
 
-1. V0.5.0 के सभी QA gates का नतीजा देखना। ये gates `output/qa/` में log लिखते हैं। CI में इनकी सूची `.github/workflows/render.yml` में है।
+1. V0.5.0 के सभी QA gates का नतीजा देखना:
+   - GitHub पर: `gh run view 51286227141`
+   - Local पर: `output/qa/` में log
+   - CI में gates की सूची `.github/workflows/render.yml` में है।
 2. V0.5.0 की छोटी report देना और रुकना।
-3. मंजूरी मिलने पर:
-   - branch `feature/v0.5.0-auto-rig` पर commit करना;
-   - उसे local `main` में merge करना। Push या PR नहीं होगा (नीचे फ़ैसला 1 देखें)।
+3. मंजूरी मिलने पर `feature/v0.5.0-auto-rig` को `main` में merge करना। Merge local होगा या GitHub PR से, यह आपसे पूछकर तय होगा।
 4. फिर V0.5.1 के लिए नई branch बनाना:
    - पहले छोटा plan और जोखिम बताना;
    - फिर मंजूरी लेना।
@@ -47,7 +48,9 @@ Roadmap के नियम और हर version का तरीका वै�
 1. **V0.4.23 का आधार:**
    - Local `main` को V0.4.23 (`04b3aee`) तक fast-forward किया गया।
    - V0.5.0 का काम local branch `feature/v0.5.0-auto-rig` पर है।
-   - आपका निर्देश था "local pr hi edit kr do", इसलिए GitHub पर push या PR नहीं होगा।
+   - आपका निर्देश था "local pr hi edit kr do", इसलिए Claude खुद GitHub पर push या PR नहीं करता।
+   - 2026-12-23 को आपने V0.5.0 का commit खुद GitHub पर push किया, ताकि GitHub Actions पर tests चल सकें।
+   - Repo public है, इसलिए push हुआ code और art सबको दिखता है।
 2. **Standard character format:** अलग-अलग parts वाला format। हर अंग की अलग PNG होगी और सब एक ही canvas पर अपनी जगह रहेंगी। पूरा विवरण [docs/STANDARD_CHARACTER_FORMAT.md](../STANDARD_CHARACTER_FORMAT.md) में है।
 3. **Test characters:**
    - मौजूदा `char_kid_boy` और `char_grandmother` की art को एक बार parts में काटा गया।

@@ -205,6 +205,24 @@ class ConvertedCharacters(unittest.TestCase):
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
+    def test_line_endings_do_not_change_hashes(self):
+        """git checks the JSON files out with CRLF on Windows and LF on Linux CI."""
+        from asset_registry import AssetRegistry, DEFAULT_MANIFEST
+        for ending in (b'\n', b'\r\n'):
+            tmp = Path(tempfile.mkdtemp())
+            try:
+                for name in REAL:
+                    src = ROOT / 'assets' / sc.FOLDER / name
+                    dst = tmp / sc.FOLDER / name
+                    shutil.copytree(src, dst)
+                    for f in dst.glob('*.json'):
+                        f.write_bytes(f.read_bytes().replace(b'\r\n', b'\n').replace(b'\n', ending))
+                    self.assertEqual(sk.rig_sha(dst), sk.rig_sha(src))
+                    st = AssetRegistry(DEFAULT_MANIFEST, tmp).inspect(name)
+                    self.assertEqual(st['status'], 'ready', (ending, st))
+            finally:
+                shutil.rmtree(tmp, ignore_errors=True)
+
     def story(self, **actor):
         a = {'asset': 'char_std_kid_boy', 'id': 'kid', 'x': .3, 'y': .9, 'height': .6, **actor}
         return {'title': 't', 'scenes': [{'background': 'bg_village_day', 'duration': 3, 'actors': [a],

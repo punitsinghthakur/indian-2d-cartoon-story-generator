@@ -21,7 +21,8 @@ from stride_rig import foot_motion, STANCE
 
 V050_ACTIONS = ('idle', 'walk', 'talk', 'gesture', 'nod')
 HAND_ACTIONS = ('namaste', 'point', 'eat', 'cook', 'serve', 'give')
-ACTIONS = V050_ACTIONS + ('run', 'pick') + HAND_ACTIONS
+PROP_ACTIONS = ('drink', 'phone')       # V0.5.2: need a held prop (prop_grip.ACTION_USE)
+ACTIONS = V050_ACTIONS + ('run', 'pick') + HAND_ACTIONS + PROP_ACTIONS
 POSTURES = ('stand', 'sit', 'sleep')
 REFERENCE_HEIGHT = 483.          # the turnaround rigs the pixel constants came from
 DEPTH_FACTOR = 1.65              # walk_path foreshortening calibration
@@ -41,7 +42,7 @@ def views_for(action, body_type, views):
         return []
     if action == 'run' and body_type != 'legs':
         return []                # a long garment cannot show a running stride
-    if action in ('pick', 'eat'):
+    if action in ('pick', 'eat') + PROP_ACTIONS:
         # Bending to the ground, and a hand to the mouth (the forearm would
         # need foreshortening in the front view), read only from the side.
         return [v for v in views if v == 'side']
@@ -97,13 +98,15 @@ def lead_side(view):
     return 'near' if view == 'side' else 'right'
 
 
-def pose(view, body_type, action, phase, amount, dims, head=(0., 0.), posture=('stand', 0.)):
+def pose(view, body_type, action, phase, amount, dims, head=(0., 0.), posture=('stand', 0.), hold=()):
     """Pose deltas for one frame.
 
     dims: body_height, stride, lift (this view's pixels).
     head: speech head motion (tilt -1..1, nod 0..1) from lipsync.head_motion.
     posture: ('stand', 0) | ('sit', 0..1 sitting down) | ('sleep', 0..1 lying
     down from sitting on the bed edge).
+    hold: V0.5.2 held props as ((hand, grip), ...): hand lead/other/both,
+    grip wrap/support/handle (prop_grip). Empty keeps the V0.5.1 pose.
     Returns root offset, torso/head angles, per-arm (shoulder, elbow) angle
     deltas, per-foot ankle offsets with stance flags, leg mode and skirt sway,
     hand IK targets and the posture blend.
@@ -184,13 +187,70 @@ def pose(view, body_type, action, phase, amount, dims, head=(0., 0.), posture=('
                 out['skirt'] = .5 * sway
     elif action == 'run':
         _run(view, phase, a, dims, out, k, sign)
-    elif action in HAND_ACTIONS or action == 'pick':
+    elif action in HAND_ACTIONS or action in ('pick',) + PROP_ACTIONS:
         _hands(view, body_type, action, phase, a, out, sides, sign, lead, H)
     if out['sit'] > 0 and action == 'idle' and view == 'side':
         # Seated hands rest on the lap; lying arms rest along the body.
         rest = out['sit'] * (1 - out['lie'])
         out['arms'] = {s: (du + sign[s] * .22 * rest, dl + sign[s] * .55 * rest) for s, (du, dl) in out['arms'].items()}
+    if hold:
+        _hold(view, action, hold, a, out, sides, sign, lead)
     return out
+
+
+# V0.5.2 holding poses, measured from the shoulder in arm lengths ('reach').
+HOLD_WRAP = (.40, .44)        # forearm raised in front: a glass, a phone, a ladle
+HOLD_TRAY = (.42, .62)        # forearm level, palm up: a thali on one hand
+EAT_PLATE = (.50, .68)        # the plate held under the eating hand
+DRINK_TILT = .95              # glass tilt at the lips (radians)
+HOLD_MOVED = {'namaste': ('lead', 'other'), 'point': ('lead',), 'give': ('lead',), 'pick': ('lead',),
+              'eat': ('lead',), 'cook': ('lead', 'other'), 'serve': ('lead', 'other'),
+              'drink': ('lead',), 'phone': ('lead',)}
+
+
+def _hold(view, action, hold, a, out, sides, sign, lead):
+    """Arms that hold a prop keep a holding pose unless the movement itself
+    moves that hand (cook stirs with the ladle, serve offers the thali)."""
+    other = [s for s in sides if s != lead][0]
+    side_of = {'lead': lead, 'other': other}
+    moved = HOLD_MOVED.get(action, ())
+    T = out['targets']
+    aim = out.setdefault('aim', {})
+    x = {'left': -1., 'right': 1.}
+    for hand, grip in hold:
+        if hand == 'both':
+            if action == 'serve':
+                continue
+            if view == 'side':
+                for s, depth in ((lead, 1.), (other, .92)):
+                    out['arms'][s] = (sign[s] * .92 * depth, sign[s] * .60)
+                    T.pop(s, None)
+            else:
+                for s in sides:
+                    T[s] = ([('waist', (x[s] * .05, -.065), 1.)], 1.)
+                    aim[s] = (0. if s == 'left' else math.pi, 1.)
+            continue
+        s = side_of[hand]
+        if hand in moved:
+            continue
+        if grip == 'handle':
+            # Hangs from the fist: the arm stays down and hardly swings.
+            du, dl = out['arms'][s]
+            out['arms'][s] = (du * .25 + (0. if view == 'side' else sign[s] * .05), 0.)
+            T.pop(s, None)
+        elif grip == 'support':
+            if view == 'side':
+                T[s] = ([('reach', EAT_PLATE if action == 'eat' else HOLD_TRAY, 1.)], 1.)
+                aim[s] = (0., 1.)
+            else:
+                T[s] = ([('waist', (x[s] * .07, -.06), 1.)], 1.)
+                aim[s] = (0. if s == 'left' else math.pi, 1.)
+        else:
+            if view == 'side':
+                T[s] = ([('reach', HOLD_WRAP, 1.)], 1.)
+            else:
+                T[s] = ([('waist', (x[s] * .06, -.13), 1.)], 1.)
+            aim.pop(s, None)
 
 
 def _run(view, phase, a, dims, out, k, sign):
@@ -282,6 +342,21 @@ def _hands(view, body_type, action, phase, a, out, sides, sign, lead, H):
         out['arms'][other] = (sign[other] * .70 * a, sign[other] * .62 * a)
         out['torso'] = .03 * a
         out['eat'] = w
+    elif action == 'drink':
+        # Side view only: the glass from the holding pose to the lips and back,
+        # tilting as it rises; the head tips back a little at the sip.
+        w = _smooth(.5 - .5 * math.cos(math.tau * phase))
+        T[lead] = ([('reach', HOLD_WRAP, 1 - w), ('mouth', (-.012, .032), w)], a)
+        out['prop_tilt'] = -DRINK_TILT * w * a
+        # Held prop: solve_pose puts the glass rim (not the wrist) at the lips.
+        out['use'] = (lead, 'mouth', None, -DRINK_TILT * a)
+        out['head'] -= .07 * w * a
+    elif action == 'phone':
+        # Side view only: the phone at the ear. The hand follows the forearm
+        # (a big wrist turn folds the hand art); an upright phone stays upright.
+        T[lead] = ([('ear', (.012, 0.), 1.)], a)
+        out['use'] = (lead, 'ear', None, 0.)
+        out['head'] += .03 * a
     elif action == 'pick':
         # Side view only: bend at the waist (and knees with legs), hand to the ground.
         T[lead] = ([('ground', (.13, -.035), 1.)], a)

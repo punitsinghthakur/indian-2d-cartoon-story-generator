@@ -1,4 +1,4 @@
-# Standard layered character (V0.5.0, action library V0.5.1)
+# Standard layered character (V0.5.0, action library V0.5.1, hand props V0.5.2)
 
 इस format में बना कोई भी नया character बिना Python code लिखे चलता, बोलता, हाथ हिलाता और सिर हिलाता है। Joints, height, अनुपात और layer order `auto_rig.py` parts से खुद निकालता है। सभी movements `skeleton_motion.py` में एक बार लिखे गए हैं और हर standard character उन्हें दोबारा इस्तेमाल करता है।
 
@@ -122,24 +122,43 @@ Approve होने पर:
 
 - **Movements (V0.5.0):** `idle`, `walk`, `talk`, `gesture`, `nod`। Speech line के दौरान lip-sync अपने आप चलता है।
 - **Action library (V0.5.1):** `namaste`, `point`, `give`, `serve`, `cook` (side और front), `eat`, `pick` (सिर्फ़ side), `run` (सिर्फ़ `legs` वाले characters, side और front)।
+- **हाथ में सामान (V0.5.2, side और front, खड़े या बैठे):** `"held_props": [{"asset": "prop_steel_glass", "hand": "lead"}]`। `hand`: `lead` (side में पास वाला हाथ, front में दायाँ), `other`, या `both` (नीचे से पकड़ी थाली)। सामान का आकार, पकड़ का बिंदु, परत और उँगलियाँ grip data (`assets/props/grips.json`) से आती हैं। `drink` (गिलास होंठ तक) और `phone` (फ़ोन कान पर) सिर्फ़ side view में हैं।
 - **Posture (V0.5.1, सिर्फ़ side view):** `"posture": "sit"` या `"sleep"` और `"seat": "<prop id>"`। Seat के लिए scene के `props` में `prop_chair` या `prop_charpai` होना चाहिए, `"layer": "behind"` के साथ। Character seat के बिंदु पर खड़ा हो; सही `x`, `y` preflight बताता है। Beat में posture बदलने पर लगभग एक सेकंड में बैठना/लेटना/उठना होता है। साड़ी (`long_garment`) भी मोड़कर बैठती है।
 - **Expression:** `neutral`, और अगर `eyes_scared` व `mouth_scared` बने हों तो `scared`।
 - **`character_view`:** `side` (default), `front`, या `back` (सिर्फ़ तब, जब back art बना हो)।
   - `auto` चुनने पर `walk_path` की दिशा से view अपने-आप चुना जाता है। Back art न हो तो side view दिखता है।
 - **चलना:** beats में `end_x` के साथ `walk`, या `walk_path`।
 
-## rig.json की capabilities (`auto_rig/2`)
+## rig.json की capabilities (`auto_rig/3`)
 
 - `actions`: वे movements जो कम से कम एक view में बनती हैं।
 - `action_views`: हर movement किन views में बनती है, जैसे `"eat": ["side"]`। Preflight इसी से रोकता है।
 - `postures`: `stand`, `sit`, `sleep` किन views में बनते हैं।
+- `hold` (V0.5.2): किन views में हाथ में सामान पकड़ा जा सकता है (`side`, `front`)। पुराने rig में यह नहीं होता; `rig` और `approve` दोबारा चलाएँ।
 
 ये सब body type और मौजूद views से अपने-आप तय होते हैं, किसी character का नाम code में नहीं है।
 
-## सीमाएँ (V0.5.0, V0.5.1)
+## नया सामान पकड़ाना (V0.5.2)
+
+किसी prop के लिए code नहीं लिखना पड़ता:
+
+```
+python tools/grip_prop.py estimate prop_steel_glass --grip wrap --uses drink
+python tools/grip_prop.py approve prop_steel_glass --reviewed
+python tools/grip_prop.py check
+```
+
+- `--grip`: `wrap` (उँगलियाँ चारों ओर: गिलास, फ़ोन, कलछी), `support` (हथेली नीचे: थाली), `handle` (मुट्ठी में हैंडल: बाल्टी, लालटेन, बस्ता)।
+- `--uses`: `drink`, `phone`, `stir`, `eat_from`, `serve`, `carry`।
+- `estimate` तस्वीर से पकड़ का बिंदु निकालता है, हर approved character के हाथ में सामान रखकर जाँचता है (सामान दिखे, हाथ उसे छुए, शरीर न टूटे) और `output/prop-grips/<prop>.png` बनाता है। तस्वीर देखकर `approve` करें। Prop की तस्वीर बदली तो grip की मंज़ूरी चली जाती है।
+- नया character जुड़ने के बाद `check` सब approved grips को फिर जाँचता है।
+- ज़रूरत हो तो: `--held-height` (शरीर की ऊँचाई का हिस्सा), `--at` (wrap: ऊपर से पकड़ की ऊँचाई), `--upright` / `--turns`, `--axis`।
+
+## सीमाएँ (V0.5.0, V0.5.1, V0.5.2a)
 
 - एक सपाट तस्वीर या अनजान drawing का पूरी तरह automatic rig नहीं बनता। Parts अलग बनाने ही होंगे।
-- हाथ में असली वस्तु (थाली, बर्तन) V0.5.2 में आएगी। अभी `serve`, `cook`, `eat`, `give` बिना वस्तु के हाथ की हरकत हैं; `rig` हाथ की जगह और दिशा (`hands`) पहले से देता है।
+- सामान पूरे scene में एक ही हाथ में रहता है। उठाना, रखना और एक character से दूसरे को देना V0.5.2b में आएगा।
+- Back view में सामान नहीं पकड़ा जाता।
 - बैठना और लेटना सिर्फ़ side view में हैं। Front view में बैठना उकड़ूँ बैठने जैसा दिखा, इसलिए बंद है। ज़मीन पर पालथी मारकर बैठना बाद के version में आएगा।
 - Front view में `eat` नहीं है: मुँह तक हाथ ले जाने के लिए बाँह को छोटा (foreshortened) दिखाना पड़ता है, जो सपाट parts से अच्छा नहीं बनता।
 - सोते समय `talk` नहीं चलता (idle रहता है)।

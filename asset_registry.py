@@ -23,7 +23,7 @@ KINDS={"background","character","animal","vehicle","prop","effect","ui","audio"}
 ACTOR_TYPES={"character","animal"}
 ACTIONS={"idle","walk","run","talk","sit","jump","hide","tremble","float","fight","pray","eat",
          "fly","swim","gesture","nod","bend","pet","crawl","fall","sleep","cry","laugh","chase",
-         "pick","hold","give","carry","hug","cook","feed","transform","namaste","point","serve"}
+         "pick","hold","give","carry","hug","cook","feed","transform","namaste","point","serve","drink","phone"}
 EXPRESSIONS={"neutral","happy","sad","angry","shocked","crying","thinking","scared","evil_smile","sleeping","concerned"}
 # Grip anchor on source prop PNG: center of the raised bucket handle.
 HAND_PROPS={"prop_bucket_well":(.50,.035)}
@@ -412,8 +412,8 @@ class AssetRegistry:
                         allowed=(set(ent.get("character_views",[]))|{"auto"})&SKELETON_VIEWS
                         if view not in allowed:raise ValueError(f"character_view must be one of {sorted(allowed)}")
                         if view=="auto" and not a.get("walk_path"):raise ValueError("Automatic direction requires walk_path")
-                        if a.get("held_props") or s.get("prop_tracks") or a.get("walk_quality") is not None:
-                            raise ValueError("Auto-rigged characters do not hold props or take walk_quality yet")
+                        if s.get("prop_tracks") or a.get("walk_quality") is not None:
+                            raise ValueError("Auto-rigged characters do not take prop_tracks or walk_quality yet")
                     except ValueError as exc:issue("unsupported_character_view",where,str(exc))
                     # V0.5.1: posture, seat and per-view movement checks.
                     import skeleton_rig as sk, seating
@@ -472,7 +472,23 @@ class AssetRegistry:
                     issue("unsupported_action",where,"Village rig translation requires a walk action",ent["id"])
                 held=a.get("held_props",[])
                 if not isinstance(held,list):issue("invalid_schema",where+".held_props","held_props must be a list");held=[]
-                if held and (not ent or ent["renderer"]!="village_rig" or "hold" not in ent.get("actions",[])):
+                if skeleton and ent:
+                    # V0.5.2: standardized characters hold any prop with an
+                    # approved grip (assets/props/grips.json) in lead/other/both.
+                    import prop_grip, skeleton_rig as sk
+                    held=[{**i,"asset":(self.entry(i.get("asset")) or {}).get("id",i.get("asset"))} if isinstance(i,dict) else i for i in held]
+                    bl=[b for b in (a.get("beats") if isinstance(a.get("beats"),list) else []) if isinstance(b,dict)]
+                    acts=sorted({a.get("action","idle")}|{b.get("action","idle") for b in bl})
+                    kinds={a.get("posture","stand")}|{b.get("posture","stand") for b in bl}
+                    for suffix,message in prop_grip.held_issues(held,acts,kinds):issue("invalid_prop",where+suffix,message,ent["id"])
+                    if held and ent["id"] in sk.RIGS:
+                        hv=sk.rig_of(ent["id"])["capabilities"].get("hold",[])
+                        if not hv:issue("invalid_prop",where,"This rig predates hand props; run tools/rig_character.py rig and approve again",ent["id"])
+                        elif view not in set(hv)|{"auto"}:issue("invalid_prop",where,f"Props are held in the {', '.join(hv)} views only",ent["id"])
+                    if held:
+                        for message in prop_grip.problems():issue("invalid_prop",where,message)
+                    held=[]
+                elif held and (not ent or ent["renderer"]!="village_rig" or "hold" not in ent.get("actions",[])):
                     issue("unsupported_action",where,"Hand attachments require an approved grip-capable village rig",a.get("asset"))
                 used=set()
                 for k,item in enumerate(held):

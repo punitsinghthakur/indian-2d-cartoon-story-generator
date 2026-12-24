@@ -1,4 +1,13 @@
 # Changelog
+## V0.5.2a — Hand props (standardized characters)
+- Standardized characters hold props with `held_props` (`hand`: `lead`, `other`, `both`) in the side and front views, standing or seated. The hand finds the prop's grip point by itself; depth is per grip: fingers close over a glass, a bucket hangs behind the fist, a plate held by the far hand passes in front of the body.
+- Grip data, not code (`prop_grip.py`, `assets/props/grips.json`, hash-pinned to the art): `tools/grip_prop.py estimate|approve|check` finds the grip point from the picture, poses every approved character with the prop and checks that it stays in sight, touches the hand and leaves the body whole.
+- New actions `drink` (the glass rim goes to the lips, the glass tips) and `phone` (the speaker at the ear), side view; `cook` stirs with `prop_ladle`, `eat` from `prop_food_thali` in the other hand, `serve` it with both hands. Rig generator `auto_rig/3` adds the `hold` capability; both test characters re-rigged and re-approved, every V0.5.1 pose unchanged.
+- New code-drawn props (`tools/make_props.py`): `prop_mobile_phone` (now approved), `prop_steel_glass`, `prop_kadhai`, `prop_ladle`. Approved grips: glass, phone, ladle, thali, bucket, lantern, books bag.
+- Preflight explains a prop without a grip, `drink`/`phone` without the right prop, a movement that needs a free hand, two props in one hand and a prop while sleeping.
+- Showcase `scripts/prop-interaction-showcase.json`; tests in `tests/test_skeleton_rig.py`; `skeleton_rig_qa.py` checks props on the real and synthetic characters.
+- Not included: picking up, putting down and handing over props (V0.5.2b), props in the back view, `prop_tracks` for standardized characters.
+
 ## V0.5.1 — Reusable Action Library (standardized characters)
 - One shared library for every standardized character, with no character code: `run` (characters with legs), `namaste`, `point`, `give`, `serve`, `cook`, `eat`, `pick`, plus postures `sit` and `sleep` with eased transitions (sit down, lie down, get up). Rig generator `auto_rig/2` records which views each movement and posture supports (`action_views`, `postures`).
 - Hands reach targets by IK (palms meet for namaste, the hand goes to the mouth while the mouth chews), the wrist can turn, the spine bends when leaning, and a raised front arm keeps its shoulder covered. Posed hand positions are recorded for V0.5.2 props.

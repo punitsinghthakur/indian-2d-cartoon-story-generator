@@ -1,6 +1,6 @@
 {
   "schema": "skeleton_rig/1",
-  "generator": "auto_rig/2",
+  "generator": "auto_rig/3",
   "id": "char_std_kid_boy",
   "status": "approved",
   "gender": "male",
@@ -483,7 +483,9 @@
       "eat",
       "cook",
       "serve",
-      "give"
+      "give",
+      "drink",
+      "phone"
     ],
     "action_views": {
       "idle": [
@@ -535,6 +537,12 @@
       "give": [
         "side",
         "front"
+      ],
+      "drink": [
+        "side"
+      ],
+      "phone": [
+        "side"
       ]
     },
     "postures": {
@@ -549,6 +557,10 @@
         "side"
       ]
     },
+    "hold": [
+      "side",
+      "front"
+    ],
     "expressions": [
       "neutral",
       "scared"
@@ -572,7 +584,7 @@
   "warnings": [],
   "voice_style": "bachcha",
   "qa": {
-    "poses": 165,
+    "poses": 173,
     "min_overlap": 0.4078,
     "worst_joint": "front/namaste/0/shoulder_right",
     "max_foot_slip_px": 0.0,

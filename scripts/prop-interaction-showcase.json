@@ -1,0 +1,81 @@
+{
+  "title": "मोहन और दादी — हाथ में सामान",
+  "version": "0.5.2",
+  "scenes": [
+    {
+      "background": "bg_village_kitchen",
+      "duration": 10,
+      "props": [
+        {"asset": "prop_table", "id": "chulha_table", "x": 0.525, "y": 0.95, "height": 0.17, "layer": "behind"},
+        {"asset": "prop_kadhai", "id": "kadhai", "x": 0.525, "y": 0.80, "height": 0.07, "layer": "front"}
+      ],
+      "actors": [
+        {"asset": "char_std_grandmother", "id": "dadi", "x": 0.6, "y": 0.94, "height": 0.52, "facing": "left", "character_view": "side",
+         "held_props": [{"asset": "prop_ladle", "hand": "lead"}],
+         "beats": [{"at": 0, "action": "cook"}, {"at": 0.62, "action": "idle"}, {"at": 0.86, "action": "cook"}]},
+        {"asset": "char_std_kid_boy", "id": "mohan", "x": 0.04, "y": 0.93, "height": 0.48, "facing": "right", "character_view": "side",
+         "held_props": [{"asset": "prop_books_bag", "hand": "lead"}],
+         "beats": [{"at": 0, "action": "walk", "end_x": 0.27}, {"at": 0.36, "action": "idle"}]}
+      ],
+      "speech": [
+        {"start": 0.3, "end": 3.2, "speaker": "narrator", "text": "दादी कड़ाही में सब्ज़ी बना रही थीं। मोहन बस्ता लेकर घर आया।"},
+        {"start": 4.0, "end": 5.8, "speaker": "mohan", "text": "दादी, मैं स्कूल से आ गया!"},
+        {"start": 6.3, "end": 8.8, "speaker": "dadi", "text": "हाथ धो लो, खाना तैयार है।"}
+      ]
+    },
+    {
+      "background": "bg_village_kitchen",
+      "duration": 8,
+      "actors": [
+        {"asset": "char_std_grandmother", "id": "dadi", "x": 0.72, "y": 0.94, "height": 0.52, "facing": "left", "character_view": "side",
+         "held_props": [{"asset": "prop_food_thali", "hand": "both"}],
+         "beats": [{"at": 0, "action": "walk", "end_x": 0.5}, {"at": 0.4, "action": "serve"}, {"at": 0.9, "action": "idle"}]},
+        {"asset": "char_std_kid_boy", "id": "mohan", "x": 0.27, "y": 0.93, "height": 0.48, "facing": "right", "character_view": "side",
+         "beats": [{"at": 0, "action": "idle"}]}
+      ],
+      "speech": [
+        {"start": 0.3, "end": 2.8, "speaker": "narrator", "text": "दादी गरम-गरम थाली लेकर आईं।"},
+        {"start": 3.6, "end": 5.6, "speaker": "dadi", "text": "लो बेटा, तुम्हारी थाली।"},
+        {"start": 6.0, "end": 7.6, "speaker": "mohan", "text": "धन्यवाद दादी!"}
+      ]
+    },
+    {
+      "background": "bg_pakka_house_veranda",
+      "duration": 10,
+      "props": [
+        {"asset": "prop_charpai", "id": "dadi_charpai", "x": 0.3, "y": 0.95, "height": 0.4, "layer": "behind"},
+        {"asset": "prop_chair", "id": "mohan_chair", "x": 0.66, "y": 0.94, "height": 0.3, "layer": "behind"}
+      ],
+      "actors": [
+        {"asset": "char_std_grandmother", "id": "dadi", "x": 0.329, "y": 0.879, "height": 0.55, "facing": "right", "character_view": "side",
+         "posture": "sit", "seat": "dadi_charpai", "held_props": [{"asset": "prop_steel_glass", "hand": "lead"}],
+         "beats": [{"at": 0, "action": "idle"}, {"at": 0.12, "action": "drink"}, {"at": 0.4, "action": "idle"}]},
+        {"asset": "char_std_kid_boy", "id": "mohan", "x": 0.665, "y": 0.911, "height": 0.4, "facing": "left", "character_view": "side",
+         "posture": "sit", "seat": "mohan_chair", "held_props": [{"asset": "prop_food_thali", "hand": "other"}],
+         "beats": [{"at": 0, "action": "eat"}, {"at": 0.55, "action": "idle"}]}
+      ],
+      "speech": [
+        {"start": 0.3, "end": 3.4, "speaker": "narrator", "text": "मोहन थाली हाथ में लेकर खाने लगा। दादी ने पानी पिया।"},
+        {"start": 5.6, "end": 7.2, "speaker": "mohan", "text": "बहुत स्वादिष्ट है, दादी!"},
+        {"start": 7.6, "end": 9.6, "speaker": "dadi", "text": "पेट भर के खाओ।"}
+      ]
+    },
+    {
+      "background": "bg_village_day",
+      "duration": 9,
+      "actors": [
+        {"asset": "char_std_kid_boy", "id": "mohan", "x": 0.3, "y": 0.93, "height": 0.48, "facing": "right", "character_view": "side",
+         "held_props": [{"asset": "prop_mobile_phone", "hand": "lead"}],
+         "beats": [{"at": 0, "action": "idle"}, {"at": 0.18, "action": "phone"}]},
+        {"asset": "char_std_grandmother", "id": "dadi", "x": 0.95, "y": 0.94, "height": 0.52, "facing": "left", "character_view": "side",
+         "held_props": [{"asset": "prop_bucket_well", "hand": "lead"}],
+         "beats": [{"at": 0, "action": "walk", "end_x": 0.62}, {"at": 0.6, "action": "idle"}]}
+      ],
+      "speech": [
+        {"start": 0.3, "end": 2.6, "speaker": "narrator", "text": "शाम को पापा का फ़ोन आया।"},
+        {"start": 3.0, "end": 5.6, "speaker": "mohan", "text": "हाँ पापा, मैंने खाना खा लिया!"},
+        {"start": 6.2, "end": 8.4, "speaker": "dadi", "text": "पापा को मेरा प्रणाम कहना।"}
+      ]
+    }
+  ]
+}

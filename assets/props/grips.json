@@ -1,0 +1,174 @@
+{
+  "format": "prop_grip/1",
+  "props": {
+    "prop_steel_glass": {
+      "sha256": "f7ec6c6d961cbe9535cc348130da8026322b81f1b9bedc9c476be22e04c19f8c",
+      "size": [
+        240,
+        360
+      ],
+      "grip": "wrap",
+      "point": [
+        0.4979,
+        0.5539
+      ],
+      "held_height": 0.12,
+      "upright": true,
+      "axis": 1.5707963267948966,
+      "uses": [
+        "drink"
+      ],
+      "status": "approved",
+      "profile": "prop_grip/1",
+      "qa": {
+        "poses": 24,
+        "problems": []
+      }
+    },
+    "prop_mobile_phone": {
+      "sha256": "c263f9a3ef9ac699d7438faacbe3f224f5501dc6f8bed98bed7442357ad8e858",
+      "size": [
+        200,
+        380
+      ],
+      "grip": "wrap",
+      "point": [
+        0.4975,
+        0.6131
+      ],
+      "held_height": 0.11,
+      "upright": true,
+      "axis": -1.5707963267948966,
+      "uses": [
+        "phone"
+      ],
+      "status": "approved",
+      "profile": "prop_grip/1",
+      "qa": {
+        "poses": 18,
+        "problems": []
+      }
+    },
+    "prop_ladle": {
+      "sha256": "c4e2017d28cd115306fbdf23c5a7928ba1cc973640b35528eb06a00f8eb345cc",
+      "size": [
+        130,
+        400
+      ],
+      "grip": "wrap",
+      "point": [
+        0.4962,
+        0.2165
+      ],
+      "held_height": 0.26,
+      "upright": true,
+      "axis": 1.5707963267948966,
+      "uses": [
+        "stir"
+      ],
+      "status": "approved",
+      "profile": "prop_grip/1",
+      "qa": {
+        "poses": 24,
+        "problems": []
+      }
+    },
+    "prop_food_thali": {
+      "sha256": "acd72ccd575176a80c6712e8e9c1bc2a56a48d78933fdde519162940aa448f73",
+      "size": [
+        484,
+        369
+      ],
+      "grip": "support",
+      "point": [
+        0.499,
+        0.9228
+      ],
+      "held_height": 0.16,
+      "upright": true,
+      "axis": 1.5707963267948966,
+      "uses": [
+        "eat_from",
+        "serve"
+      ],
+      "status": "approved",
+      "profile": "prop_grip/1",
+      "qa": {
+        "poses": 32,
+        "problems": []
+      }
+    },
+    "prop_bucket_well": {
+      "sha256": "914e7782b6bbf8391d62f7ca5e2e37a08fca239f756c1750d823d4b546e0daee",
+      "size": [
+        341,
+        434
+      ],
+      "grip": "handle",
+      "point": [
+        0.5015,
+        0.0387
+      ],
+      "held_height": 0.22,
+      "upright": true,
+      "axis": 1.5707963267948966,
+      "uses": [
+        "carry"
+      ],
+      "status": "approved",
+      "profile": "prop_grip/1",
+      "qa": {
+        "poses": 16,
+        "problems": []
+      }
+    },
+    "prop_old_lantern": {
+      "sha256": "0fc360b90c0fa3b3da445edc5b67ab24b5f86b21ca45dcd92452f396fa17d29a",
+      "size": [
+        261,
+        470
+      ],
+      "grip": "handle",
+      "point": [
+        0.5019,
+        0.038
+      ],
+      "held_height": 0.22,
+      "upright": true,
+      "axis": 1.5707963267948966,
+      "uses": [
+        "carry"
+      ],
+      "status": "approved",
+      "profile": "prop_grip/1",
+      "qa": {
+        "poses": 16,
+        "problems": []
+      }
+    },
+    "prop_books_bag": {
+      "sha256": "9e6128d96256f9f951f28e2cd52ad6d87284ff52978a14fcc66a31c85acd46ca",
+      "size": [
+        387,
+        451
+      ],
+      "grip": "handle",
+      "point": [
+        0.531,
+        0.0404
+      ],
+      "held_height": 0.22,
+      "upright": true,
+      "axis": 1.5707963267948966,
+      "uses": [
+        "carry"
+      ],
+      "status": "approved",
+      "profile": "prop_grip/1",
+      "qa": {
+        "poses": 16,
+        "problems": []
+      }
+    }
+  }
+}

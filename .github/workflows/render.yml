@@ -85,6 +85,7 @@ on:
       - 'skeleton_rig_qa.py'
       - 'choreography.py'
       - 'seating.py'
+      - 'prop_grip.py'
       - 'reuse_preview.py'
       - 'voice.py'
       - 'voice_settings.py'

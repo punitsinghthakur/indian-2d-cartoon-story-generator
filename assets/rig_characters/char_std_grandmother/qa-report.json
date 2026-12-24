@@ -1,6 +1,6 @@
 {
-  "rig_sha256": "35fb1192a5baad872c45ed6c63a991f8f8ed41c75f4945c52499c7a1e0815427",
-  "poses": 149,
+  "rig_sha256": "ecc92a5883a4d29a6579996f6444aa9a538ceb3e33c7e1cf3df638d380c8accb",
+  "poses": 157,
   "min_overlap": 0.1554,
   "worst_joint": "front/cook/12/shoulder_right",
   "max_foot_slip_px": 0.0,

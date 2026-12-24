@@ -10,7 +10,7 @@ from functools import lru_cache
 from pathlib import Path
 import json, math
 import numpy as np
-from PIL import Image, ImageOps
+from PIL import Image, ImageFilter, ImageOps
 
 from rigging import PAD, add, sub, rot, length, angle, chain, rigid, solve, ik, alpha_connected_fraction, joint_overlap
 import standard_character as sc
@@ -291,23 +291,28 @@ def leg_joints(v, J, body_type, side):
     return hip, _lerp2(hip, ankle, .5), ankle
 
 
-def solve_pose(name, view, action, phase_i, amount_i, head_i=(0, 0), posture=('stand', 0), seat=None):
+def solve_pose(name, view, action, phase_i, amount_i, head_i=(0, 0), posture=('stand', 0), seat=None, hold=()):
     """Posed joint positions and per-item transforms (source pixels).
     posture: (kind, settle step of SETTLE_STEPS); seat: (seat height, lie dx,
-    lie dy, lie angle) in source pixels/radians from the seat prop."""
+    lie dy, lie angle) in source pixels/radians from the seat prop.
+    hold: V0.5.2 held props ((prop id, hand lead/other/both), ...)."""
     rig = rig_of(name)
     v = view_of(name, view)
     J = {k: tuple(p) for k, p in v['joints'].items()}
     body_type = rig['body_type']
     head = (head_i[0] / TILT_STEPS, head_i[1] / NOD_STEPS)
+    grips = tuple((hand, grip_of(pid)['grip']) for pid, hand in hold)
     m = motion.pose(view, body_type, action, phase_i / PHASES, amount_i / AMOUNTS, v, head,
-                    (posture[0], posture[1] / SETTLE_STEPS))
+                    (posture[0], posture[1] / SETTLE_STEPS), grips)
+    use = use_contact(name, view, action, m, hold)
     sides = sc.SIDES[view]
     if m['sit'] > 0:
         if seat is None:
             raise ValueError(f'{name}: sitting or sleeping needs a seat')
         pose = _seated(name, v, J, body_type, view, m, seat, margin(v, posture)[0])
+        pose['use'] = use
         _reach(pose, v, J, m)
+        pose['prop_tilt'] = m.get('prop_tilt', 0.)
         return pose
     R = m['root']
     feet = {}
@@ -357,10 +362,11 @@ def solve_pose(name, view, action, phase_i, amount_i, head_i=(0, 0), posture=('s
         arms[s] = ((S, E, W), (S2, E2, W2))
     pose = {'root': R, 'waist': (waist, waist2, ta), 'neck': (J['neck'], neck2, ta + m['head']),
             'arms': arms, 'legs': legs, 'feet': feet, 'skirt': m['skirt'], 'torso_point': T,
-            'name': name, 'view': view}
+            'name': name, 'view': view, 'use': use}
     if spine:
         pose['spine'] = spine
     _reach(pose, v, J, m)
+    pose['prop_tilt'] = m.get('prop_tilt', 0.)
     return pose
 
 
@@ -398,6 +404,9 @@ def anchor_point(pose, v, J, anchor, side):
         else:
             c = (neck[0] + .05 * v['body_height'], neck[1] - .06 * v['body_height'])
         return add(neck2, rot(sub(c, neck), ang))
+    if anchor == 'ear':
+        neck, neck2, ang = pose['neck']
+        return add(neck2, rot(sub(ear_point(pose['name'], pose['view']), neck), ang))
     T = pose['torso_point']
     if anchor == 'chest':
         c = _lerp2(J['neck'], J['waist'], .4)
@@ -414,26 +423,42 @@ def _reach(pose, v, J, m):
     H = v['body_height']
     ta = pose['waist'][2]
     pose['reach'] = {}
+    use = pose.get('use')
+    aims = m.get('aim', {})
     for s, (spec, w) in m['targets'].items():
-        target = (0., 0.)
-        S, E, W = pose['arms'][s][0]
-        unit = {'reach': length(sub(E, S)) + length(sub(W, E))}   # 'reach': offsets in arm lengths
-        for anchor, (dx, dy), share in spec:
-            p = anchor_point(pose, v, J, anchor, s)
-            u = unit.get(anchor, H)
-            off = (dx * u, dy * u) if anchor == 'ground' else rot((dx * u, dy * u), ta)
-            target = add(target, ((p[0] + off[0]) * share, (p[1] + off[1]) * share))
-        pose['reach'][s] = target
-        if w <= 0:
-            continue
         (S, E, W), (S2, E2, W2) = pose['arms'][s]
-        l1, l2 = length(sub(E, S)), length(sub(W, E))
-        mid, end = ik(S2, target, l1, l2, ARM_BEND[s])
-        E3 = _lerp2(E2, mid, w)
-        E3 = add(S2, rot((l1, 0.), angle(sub(E3, S2))))
-        W3 = _lerp2(W2, end, w)
-        W3 = add(E3, rot((l2, 0.), angle(sub(W3, E3))))
-        pose['arms'][s] = ((S, E, W), (S2, E3, W3))
+        unit = {'reach': length(sub(E, S)) + length(sub(W, E))}   # 'reach': offsets in arm lengths
+        held = use is not None and s == use[2]
+        hand = angle(sub(W2, E2))
+        # A prop action puts the prop's contact point (glass rim, phone
+        # speaker) on the body, not the wrist. The wrist-to-contact offset
+        # turns with the hand, so the arm is solved again a few times.
+        for _ in range(4 if held else 1):
+            target = (0., 0.)
+            for anchor, (dx, dy), share in spec:
+                if held and anchor == use[0]:
+                    p = sub(anchor_point(pose, v, J, anchor, s), use[1](hand))
+                    target = add(target, (p[0] * share, p[1] * share))
+                    continue
+                p = anchor_point(pose, v, J, anchor, s)
+                u = unit.get(anchor, H)
+                off = (dx * u, dy * u) if anchor == 'ground' else rot((dx * u, dy * u), ta)
+                target = add(target, ((p[0] + off[0]) * share, (p[1] + off[1]) * share))
+            if w <= 0:
+                break
+            l1, l2 = length(sub(E, S)), length(sub(W, E))
+            mid, end = ik(S2, target, l1, l2, ARM_BEND[s])
+            E3 = _lerp2(E2, mid, w)
+            E3 = add(S2, rot((l1, 0.), angle(sub(E3, S2))))
+            W3 = _lerp2(W2, end, w)
+            W3 = add(E3, rot((l2, 0.), angle(sub(W3, E3))))
+            fore = angle(sub(W3, E3))
+            hand = fore
+            if s in aims:
+                hand = fore + ((aims[s][0] - fore + math.pi) % math.tau - math.pi) * aims[s][1]
+        pose['reach'][s] = target
+        if w > 0:
+            pose['arms'][s] = ((S, E, W), (S2, E3, W3))
     pose['wrist_turn'] = {}
     for s, (aim, w) in m.get('aim', {}).items():
         (S, E, W), (S2, E2, W2) = pose['arms'][s]
@@ -545,6 +570,13 @@ def _seated(name, v, J, body_type, view, m, seat, ox=0.):
         drape = min(1., max(.4, room / back)) if back > 0 else 1.
         pose['skirt_widths'] = (1., 1. + (GARMENT_LAP - 1.) * es, 1. + (drape - 1.) * es * (1. - el))
     return pose
+
+
+@lru_cache(maxsize=16)
+def ear_point(name, view):
+    """Side view: the ear, taken as the middle of the head art (source px)."""
+    box = parts(name, view)['head'].getchannel('A').getbbox()
+    return ((box[0] + box[2]) / 2, (box[1] + box[3]) / 2)
 
 
 @lru_cache(maxsize=16)
@@ -695,20 +727,235 @@ def render_item(name, view, item, pose, size):
 
 
 @lru_cache(maxsize=96)
-def body_layers(name, view, action, phase_i, amount_i, head_i=(0, 0), posture=('stand', 0), seat=None):
-    """Composited layers below and above the head, and the head transform."""
+def body_layers(name, view, action, phase_i, amount_i, head_i=(0, 0), posture=('stand', 0), seat=None, hold=()):
+    """Composited layers below and above the head, the pose, and (holding
+    props) the same layers without the props for the body checks."""
     v = view_of(name, view)
     size = margin(v, posture)[1]
-    pose = solve_pose(name, view, action, phase_i, amount_i, head_i, posture, seat)
+    pose = solve_pose(name, view, action, phase_i, amount_i, head_i, posture, seat, hold)
+    props = [held_prop(name, view, pose, pid, hand, size) for pid, hand in hold]
     below = Image.new('RGBA', size)
     above = Image.new('RGBA', size)
-    target = below
+    body = (Image.new('RGBA', size), Image.new('RGBA', size)) if props else None
+    target, k = below, 0
+    layers = {}
     for item in v['z_order']:
         if item == 'head':
-            target = above
+            target, k = above, 1
             continue
-        target.alpha_composite(render_item(name, view, item, pose, size))
-    return below, above, pose
+        for pr in props:
+            if pr['slot'] == (item, 'before'):
+                target.alpha_composite(pr['image'])
+        layers[item] = render_item(name, view, item, pose, size)
+        target.alpha_composite(layers[item])
+        if body:
+            body[k].alpha_composite(layers[item])
+        for pr in props:
+            if pr['slot'] == (item, 'after'):
+                target.alpha_composite(pr['image'])
+                for side in pr['fingers']:
+                    target.alpha_composite(fingers(layers[f'arm_{side}'], pose, side, pr['image'], name, view))
+    return below, above, pose, body
+
+
+# V0.5.2 held props ----------------------------------------------------------
+PALM = .45          # palm centre along the hand, share of the hand length
+PLATE_LIFT = .02    # a plate rests on the palm, body heights above its centre
+
+
+def grip_of(prop_id):
+    import prop_grip
+    r = prop_grip.approved(prop_id)
+    if r is None:
+        raise ValueError(f'{prop_id}: no approved grip (tools/grip_prop.py)')
+    return r
+
+
+def use_contact(name, view, action, m, hold):
+    """(body anchor, wrist-to-contact offset by hand angle, side) for a prop action done
+    with a held prop, or None: drink puts the glass rim at the lips, phone the
+    speaker at the ear, whatever the prop's size and grip point."""
+    import prop_grip
+    need = prop_grip.ACTION_USE.get(action)
+    if not m.get('use') or not need:
+        return None
+    side, anchor, aim, tilt = m['use']
+    for pid, hand in hold:
+        r = grip_of(pid)
+        if hand == 'lead' and need in r.get('uses', []):
+            im, g = prop_grip.scaled(pid, view_of(name, view)['body_height'])
+            c = prop_grip.USE_CONTACT[need]
+            pc = (c[0] * im.width - g[0], c[1] * im.height - g[1])
+            L = PALM * hand_length(name, view, side)
+
+            def off(hand_angle, r=r, pc=pc, L=L):
+                turn = prop_grip.rotation(r, hand_angle, tilt if r['grip'] == 'wrap' else 0.)
+                return add(rot((L, 0.), hand_angle), rot(pc, turn))
+            return (anchor, off, side)
+    return None
+
+
+def body_front(name, view, pose):
+    """Side view: posed x of the torso's front edge at chest height."""
+    J = view_of(name, view)['joints']
+    c = _lerp2(tuple(J['neck']), tuple(J['waist']), .4)
+    return pose['torso_point']((chest_front(name, view), c[1]))[0]
+
+
+def palm(name, view, pose, side):
+    w, a = pose['hands'][side]
+    return add(w, rot((PALM * hand_length(name, view, side), 0.), a)), a
+
+
+def held_prop(name, view, pose, prop_id, hand, size):
+    """A held prop drawn on the pose canvas, its layer slot and the hands
+    whose fingers close over it."""
+    import prop_grip
+    r = grip_of(prop_id)
+    v = view_of(name, view)
+    H = v['body_height']
+    sides = prop_grip.hand_sides(view, motion.lead_side(view))
+    im, g = prop_grip.scaled(prop_id, H)
+    if hand == 'both':
+        (p1, _), (p2, _) = (palm(name, view, pose, s) for s in sc.SIDES[view])
+        socket, hand_angle, holders = _lerp2(p1, p2, .5), 0., tuple(sc.SIDES[view])
+    else:
+        s = sides[hand]
+        socket, hand_angle = palm(name, view, pose, s)
+        holders = (s,)
+    if r['grip'] == 'support':
+        socket = (socket[0], socket[1] - PLATE_LIFT * H)
+    turn = prop_grip.rotation(r, hand_angle, pose.get('prop_tilt', 0.) if r['grip'] == 'wrap' else 0.)
+    image = _rigid(im, size, (g, socket, turn))
+    z = v['z_order']
+    if view == 'side':
+        if hand == 'both' or holders[0] == 'near':
+            slot = ('arm_near', 'before' if r['grip'] == 'handle' else 'after')
+        elif r['grip'] != 'handle' and socket[0] > body_front(name, view, pose):
+            slot = ('torso', 'after')          # far hand reaching in front of the body
+        else:
+            slot = ('arm_far', 'after')
+    else:
+        arms = [f'arm_{s}' for s in holders]
+        last = max(arms, key=z.index)
+        slot = (last, 'before' if r['grip'] == 'handle' else 'after')
+    return {'image': image, 'slot': slot, 'socket': socket, 'angle': turn, 'record': r,
+            'fingers': holders if r['grip'] == 'wrap' else ()}
+
+
+def qa_prop(name, view, action, phase_i, amount_i, hold, posture=('stand', 0), seat=None):
+    """Per held prop: share of it left visible by the layers drawn over it,
+    and whether a holding hand touches it."""
+    v = view_of(name, view)
+    size = margin(v, posture)[1]
+    pose = solve_pose(name, view, action, phase_i, amount_i, (0, 0), posture, seat, hold)
+    layers = {item: render_item(name, view, item, pose, size) for item in v['z_order'] if item != 'head'}
+    neck, neck2, ang = pose['neck']
+    layers['head'] = _rigid(parts(name, view)['head'], size, (neck, neck2, ang))
+    z = v['z_order']
+    out = {}
+    for pid, hand in hold:
+        pr = held_prop(name, view, pose, pid, hand, size)
+        pa = np.asarray(pr['image'].getchannel('A')) >= 128
+        item, when = pr['slot']
+        later = z[z.index(item) + (1 if when == 'after' else 0):]
+        cover = np.zeros(pa.shape, bool)
+        for it in later:
+            if pr['slot'][1] == 'before' or it != item:
+                cover |= np.asarray(layers[it].getchannel('A')) >= 128
+        touch = 0
+        for side in (sc.SIDES[view] if hand == 'both' else (prop_holder(view, hand),)):
+            hm = hand_mask(layers[f'arm_{side}'], pose, side, name, view).astype(np.uint8) * 255
+            hm = np.asarray(Image.fromarray(hm).filter(ImageFilter.MaxFilter(5))) > 0
+            touch += int((hm & (np.asarray(pr['image'].getchannel('A')) >= 32)).any())
+        need = 2 if hand == 'both' else 1
+        out[f'{pid}/{hand}'] = {'visible': float((pa & ~cover).sum() / max(1, pa.sum())), 'touching': touch >= need}
+    return out
+
+
+def prop_holder(view, hand):
+    import prop_grip
+    return prop_grip.hand_sides(view, motion.lead_side(view))[hand]
+
+
+QA_PROP_VISIBLE = .45   # at least this share of a held prop stays in sight
+# Prop uses and the movements (phase) they are checked in.
+QA_HOLD_USES = {'drink': [('drink', 0), ('drink', 24)], 'phone': [('phone', 0)], 'stir': [('cook', 0), ('cook', 12)],
+                'eat_from': [('eat', 0), ('eat', 24)], 'serve': [('serve', 0)]}
+
+
+def qa_hold_poses(record, rig, view):
+    """(action, phase, hand, posture) a held prop is checked in, for one view."""
+    uses = record.get('uses', [])
+    hand = 'both' if 'serve' in uses and record['grip'] == 'support' else 'lead'
+    stand = ('stand', 0)
+    out = [('idle', 0, hand, stand), ('walk', 12, hand, stand), ('talk', 18, hand, stand)]
+    if record['grip'] == 'support':
+        out.append(('idle', 0, 'other', stand))
+    for use in uses:
+        h = 'other' if use == 'eat_from' else 'both' if use == 'serve' else 'lead'
+        out += [(act, ph, h, stand) for act, ph in QA_HOLD_USES.get(use, [])]
+    if view in rig['capabilities'].get('postures', {}).get('sit', []):
+        sit = ('sit', SETTLE_STEPS)
+        out += [('idle', 0, hand if hand != 'both' else 'both', sit), ('talk', 18, hand, sit)]
+        out += [(act, ph, 'other', sit) for act, ph in QA_HOLD_USES['eat_from'] if 'eat_from' in uses]
+        out += [(act, ph, 'lead', sit) for act, ph in QA_HOLD_USES['drink'] if 'drink' in uses]
+    return [p for p in out if view in motion.views_for(p[0], rig['body_type'], list(rig['views']))]
+
+
+def qa_props(name, prop_ids=None):
+    """Every approved hand prop in a character's hands, in every view it can
+    hold props and every movement the prop is for (standing and seated): the
+    prop must stay in sight, a hand must touch it and the body must hold
+    together. Returns the report and the poses for a review picture."""
+    import prop_grip
+    rig = rig_of(name)
+    H = {v: rig['views'][v]['body_height'] for v in rig['views']}
+    problems, shots = [], []
+    for pid in prop_ids or sorted(prop_grip.records()):
+        r = prop_grip.approved(pid)
+        if r is None:
+            continue
+        for view in rig['capabilities'].get('hold', []):
+            for act, ph, hand, posture in qa_hold_poses(r, rig, view):
+                hold = ((pid, hand),)
+                seat = None
+                if posture[0] == 'sit':
+                    st = QA_SEATS['chair']
+                    seat = tuple(round(c * H[view], 2) for c in st[:3]) + (st[3],)
+                where = f'{name} {view} {act}{" seated" if seat else ""} phase {ph} ({pid}, {hand} hand)'
+                try:
+                    q = qa_prop(name, view, act, ph, AMOUNTS, hold, posture, seat)[f'{pid}/{hand}']
+                    pose_image(name, view, act, ph, AMOUNTS, (0, 0), 'mouth_rest', None, posture, seat, hold)
+                except ValueError as exc:
+                    problems.append(f'{where}: {exc}')
+                    continue
+                if q['visible'] < QA_PROP_VISIBLE:
+                    problems.append(f'{where}: only {q["visible"]:.0%} of the prop is in sight')
+                if not q['touching']:
+                    problems.append(f'{where}: the hand does not touch the prop')
+                shots.append((name, view, act, ph, hold, posture, seat))
+    return {'poses': len(shots) + len(problems), 'problems': problems}, shots
+
+
+def hand_mask(arm_layer, pose, side, name, view):
+    """Opaque arm pixels past the wrist (the hand), as a bool array."""
+    w, a = pose['hands'][side]
+    L = hand_length(name, view, side)
+    hgt, wid = arm_layer.height, arm_layer.width
+    ys, xs = np.mgrid[0:hgt, 0:wid]
+    dx, dy = xs - (w[0] + PAD), ys - (w[1] + PAD)
+    along = dx * math.cos(a) + dy * math.sin(a)
+    near = dx * dx + dy * dy <= (1.6 * L) ** 2
+    return (np.asarray(arm_layer.getchannel('A')) >= 128) & (along >= -.1 * L) & near
+
+
+def fingers(arm_layer, pose, side, prop_image, name, view):
+    """The hand drawn again over the prop where they overlap (a wrap grip)."""
+    m = hand_mask(arm_layer, pose, side, name, view) & (np.asarray(prop_image.getchannel('A')) >= 32)
+    arr = np.array(arm_layer)
+    arr[..., 3] = np.where(m, arr[..., 3], 0)
+    return Image.fromarray(arr, 'RGBA')
 
 
 @lru_cache(maxsize=64)
@@ -730,13 +977,20 @@ def head_image(name, view, mouth='mouth_rest', eyes=None):
 
 @lru_cache(maxsize=192)
 def pose_image(name, view, action, phase_i, amount_i, head_i=(0, 0), mouth='mouth_rest', eyes=None,
-               posture=('stand', 0), seat=None):
-    below, above, pose = body_layers(name, view, action, phase_i, amount_i, head_i, posture, seat)
+               posture=('stand', 0), seat=None, hold=()):
+    below, above, pose, body = body_layers(name, view, action, phase_i, amount_i, head_i, posture, seat, hold)
     out = below.copy()
     neck, neck2, ang = pose['neck']
-    out.alpha_composite(_rigid(head_image(name, view, mouth if view != 'back' else None, eyes if view != 'back' else None), out.size, (neck, neck2, ang)))
+    head = _rigid(head_image(name, view, mouth if view != 'back' else None, eyes if view != 'back' else None), out.size, (neck, neck2, ang))
+    out.alpha_composite(head)
     out.alpha_composite(above)
-    conn = connected(out, neck2)
+    check = out
+    if body:
+        # The body must hold together on its own; props are checked apart.
+        check = body[0].copy()
+        check.alpha_composite(head)
+        check.alpha_composite(body[1])
+    conn = connected(check, neck2)
     if conn < CONNECTED:
         raise ValueError(f'{name}/{view}/{action}: pose breaks the body apart ({conn:.4f} connected)')
     return out
@@ -744,11 +998,11 @@ def pose_image(name, view, action, phase_i, amount_i, head_i=(0, 0), mouth='mout
 
 @lru_cache(maxsize=256)
 def sprite(name, view, height, facing, action, phase_i, amount_i, head_i=(0, 0), mouth='mouth_rest', eyes=None,
-           posture=('stand', 0), seat=None):
+           posture=('stand', 0), seat=None, hold=()):
     """Scaled sprite and its ground anchor (x, y) in sprite pixels. A seated
     or lying character keeps the anchor on the ground below its seat point."""
     v = view_of(name, view)
-    im = pose_image(name, view, action, phase_i, amount_i, head_i, mouth, eyes, posture, seat)
+    im = pose_image(name, view, action, phase_i, amount_i, head_i, mouth, eyes, posture, seat, hold)
     scale = height / v['body_height']
     im = im.resize((max(1, round(im.width * scale)), max(1, round(im.height * scale))), Image.Resampling.LANCZOS)
     x = round((PAD + margin(v, posture)[0] + v['anchor_x']) * scale)

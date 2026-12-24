@@ -1,6 +1,6 @@
 {
-  "rig_sha256": "4ca68ce24a03a2c1f0f9173db878861534b58c28413d41ee646050b0f18c0da1",
-  "poses": 165,
+  "rig_sha256": "79407bedbfa356da0802a597888e15b78eb0d542939aea5003385e4f5919cb1d",
+  "poses": 173,
   "min_overlap": 0.4078,
   "worst_joint": "front/namaste/0/shoulder_right",
   "max_foot_slip_px": 0.0,

@@ -4929,9 +4929,43 @@
       "group": "general",
       "description": "mobile phone",
       "source": "gemini",
-      "status": "planned",
+      "status": "approved",
       "renderer": "static",
-      "file": "props/general/prop_mobile_phone.png"
+      "file": "props/general/prop_mobile_phone.png",
+      "art_origin": "procedural 2D art (tools/make_props.py), V0.5.2"
+    },
+    {
+      "id": "prop_steel_glass",
+      "type": "prop",
+      "group": "general",
+      "description": "steel glass (tumbler)",
+      "source": "project",
+      "status": "approved",
+      "renderer": "static",
+      "file": "props/general/prop_steel_glass.png",
+      "art_origin": "procedural 2D art (tools/make_props.py), V0.5.2"
+    },
+    {
+      "id": "prop_kadhai",
+      "type": "prop",
+      "group": "general",
+      "description": "iron kadhai with sabzi",
+      "source": "project",
+      "status": "approved",
+      "renderer": "static",
+      "file": "props/general/prop_kadhai.png",
+      "art_origin": "procedural 2D art (tools/make_props.py), V0.5.2"
+    },
+    {
+      "id": "prop_ladle",
+      "type": "prop",
+      "group": "general",
+      "description": "steel ladle (karchi)",
+      "source": "project",
+      "status": "approved",
+      "renderer": "static",
+      "file": "props/general/prop_ladle.png",
+      "art_origin": "procedural 2D art (tools/make_props.py), V0.5.2"
     },
     {
       "id": "prop_laptop",
@@ -6437,8 +6471,8 @@
       "status": "approved",
       "renderer": "skeleton_rig",
       "file": "rig_characters/char_std_kid_boy/preview.png",
-      "rig_profile": "auto_rig/2",
-      "rig_sha256": "f9e3bbeacbcdb198a5ad429f9f5ab91c3bf1cea8db299f57191f4684fc2f694c",
+      "rig_profile": "auto_rig/3",
+      "rig_sha256": "536e31f61c4d8900ee50e416f7c82077f67f4986d1e9cf62643a165e4fbd3400",
       "actions": [
         "idle",
         "walk",
@@ -6452,7 +6486,9 @@
         "eat",
         "cook",
         "serve",
-        "give"
+        "give",
+        "drink",
+        "phone"
       ],
       "expressions": [
         "neutral",
@@ -6475,8 +6511,8 @@
       "status": "approved",
       "renderer": "skeleton_rig",
       "file": "rig_characters/char_std_grandmother/preview.png",
-      "rig_profile": "auto_rig/2",
-      "rig_sha256": "9f3e260fd8e50a6ec58e56a1b5d0a8a5fc674ccf4493a8899f79c9b4b32533b7",
+      "rig_profile": "auto_rig/3",
+      "rig_sha256": "bf7508e1bedf42866a73a79a8bb2a3f116143d329931c7d12ddf32992ce1aada",
       "actions": [
         "idle",
         "walk",
@@ -6489,7 +6525,9 @@
         "eat",
         "cook",
         "serve",
-        "give"
+        "give",
+        "drink",
+        "phone"
       ],
       "expressions": [
         "neutral",

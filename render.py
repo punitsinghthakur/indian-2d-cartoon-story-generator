@@ -193,7 +193,8 @@ def draw_frame(scene, t, width, height):
             shadow_y=round(height*a["y"]) if action=="jump" else py
             draw.ellipse((px-sw,shadow_y-sh,px+sw,shadow_y+sh),fill=(42,33,18,65))
             canvas=Image.alpha_composite(canvas,shadow)
-        if a.get("held_props"):
+        if a.get("held_props") and entry["renderer"]!="skeleton_rig":
+            # V0.5.2: a standardized character draws its props itself (depth, fingers).
             sockets=village_sockets(actor,t,scene,hh,width)
             for item in a["held_props"]:
                 prop=reg.entry(item["asset"]);grip=HAND_PROPS[prop["id"]]

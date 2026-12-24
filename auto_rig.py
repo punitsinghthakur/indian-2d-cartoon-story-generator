@@ -20,7 +20,7 @@ from PIL import Image, ImageDraw
 
 import standard_character as sc
 
-GENERATOR = 'auto_rig/2'   # V0.5.1: action library capabilities per view and posture
+GENERATOR = 'auto_rig/3'   # V0.5.2: views that hold hand props, drink and phone
 RIG_SCHEMA = 'skeleton_rig/1'
 ALPHA = 128
 
@@ -329,6 +329,7 @@ def build(folder):
            'description': manifest.get('description', ''),
            'manifest_sha256': sha(folder / 'character.json'), 'views': views,
            'capabilities': {'actions': actions, 'action_views': action_views, 'postures': postures,
+                            'hold': [v for v in views if v in ('side', 'front')],
                             'expressions': expressions, 'views': list(views), 'blink': blink,
                             'visemes': sorted(set.intersection(*(set(f['mouths']) for f in faces)))},
            'warnings': warnings}

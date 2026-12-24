@@ -1,6 +1,6 @@
 {
   "schema": "skeleton_rig/1",
-  "generator": "auto_rig/2",
+  "generator": "auto_rig/3",
   "id": "char_std_grandmother",
   "status": "approved",
   "gender": "female",
@@ -406,7 +406,9 @@
       "eat",
       "cook",
       "serve",
-      "give"
+      "give",
+      "drink",
+      "phone"
     ],
     "action_views": {
       "idle": [
@@ -454,6 +456,12 @@
       "give": [
         "side",
         "front"
+      ],
+      "drink": [
+        "side"
+      ],
+      "phone": [
+        "side"
       ]
     },
     "postures": {
@@ -468,6 +476,10 @@
         "side"
       ]
     },
+    "hold": [
+      "side",
+      "front"
+    ],
     "expressions": [
       "neutral",
       "scared"
@@ -491,7 +503,7 @@
   "warnings": [],
   "voice_style": "boodhi",
   "qa": {
-    "poses": 149,
+    "poses": 157,
     "min_overlap": 0.1554,
     "worst_joint": "front/cook/12/shoulder_right",
     "max_foot_slip_px": 0.0,

@@ -12,7 +12,7 @@ from natural_performance import natural_pose
 from walk_path import phase as stride_phase
 
 ACTIONS={"idle","float","walk","fly","gesture","talk","nod","bend","pet","hold","pick","give","sit","jump",
-         "run","namaste","point","eat","cook","serve"}   # V0.5.1 library; preflight checks each asset
+         "run","namaste","point","eat","cook","serve","drink","phone"}   # V0.5.1/V0.5.2 library; preflight checks each asset
 EXPRESSIONS={"neutral","happy","concerned","scared"}
 
 def cue_time(cue,scene):
@@ -246,7 +246,16 @@ def skeleton_parameters(actor,t,scene,height,width,frame_h=None):
         head=sk.quant_head(head_motion(scene,ident,t))
     if scared and act not in ('walk','run') and kind=='stand':x+=.0011*math.sin(t*math.tau*8.5)
     posture=('stand',0) if kind=='stand' else (kind,round(max(0.,min(1.,settle))*sk.SETTLE_STEPS))
-    return x,act,(name,view,height,facing,act,round(phase*sk.PHASES)%sk.PHASES,round(max(0.,min(1.,amount))*sk.AMOUNTS),head,mouth_sprite,eyes,posture,seat),bob
+    hold=held_props(actor)
+    if hold and view not in rig['capabilities'].get('hold',[]):raise ValueError(f'{name}: props are not held in the {view} view')
+    return x,act,(name,view,height,facing,act,round(phase*sk.PHASES)%sk.PHASES,round(max(0.,min(1.,amount))*sk.AMOUNTS),head,mouth_sprite,eyes,posture,seat,hold),bob
+
+def held_props(actor):
+    """V0.5.2: a standardized character's held props as (registry id, hand)
+    pairs, in a fixed order (sprite cache key)."""
+    from asset_registry import registry
+    reg=registry()
+    return tuple(sorted((reg.entry(i['asset'])['id'],i['hand']) for i in actor.get('held_props',[])))
 
 def directed_skeleton_actor(actor,t,scene,height,width,frame_h=None):
     import skeleton_rig as sk

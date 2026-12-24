@@ -21,8 +21,8 @@ Roadmap के नियम और हर version का तरीका वै�
 | Version | काम | स्थिति |
 |---|---|---|
 | V0.5.0 | Universal Auto Rig Generator | काम और testing पूरी। Branch `feature/v0.5.0-auto-rig` पर commits `fc32e9c` और `456718e` (line ending fix) हैं। दोनों GitHub पर push हो चुके हैं। GitHub Actions run `51288760112` पूरी तरह pass हुआ (2026-12-23)। अंतिम report दी जा चुकी है। आपका फ़ैसला: `main` में merge **नहीं** होगा। Branch जैसी है वैसी रहेगी। |
-| V0.5.1 | Reusable Action Library | Branch `feature/v0.5.1-action-library` (`feature/v0.5.0-auto-rig` के `6e92780` से)। काम पूरा हुआ और local जाँच pass (2026-12-24)। आपकी मंजूरी का इंतज़ार है। कुछ भी commit नहीं हुआ। विवरण नीचे "V0.5.1: प्रगति" में है। |
-| V0.5.2 | Prop Interaction System | शुरू नहीं हुआ |
+| V0.5.1 | Reusable Action Library | पूरा। Branch `feature/v0.5.1-action-library` पर आपका commit `e8aaf95`, push हो चुका, GitHub Actions run `51577992622` pass (2026-12-24)। विवरण नीचे "V0.5.1: प्रगति" में है। |
+| V0.5.2 | Prop Interaction | दो हिस्सों में। **V0.5.2a** (पकड़ना, depth, सामान वाली actions): branch `feature/v0.5.2-prop-interaction` (`e8aaf95` से) पर काम पूरा और local जाँच pass (2026-12-24); आपकी मंजूरी का इंतज़ार, कुछ भी commit नहीं हुआ। विवरण नीचे "V0.5.2a: प्रगति" में। **V0.5.2b** (उठाना, रखना, देना): शुरू नहीं हुआ। |
 | V0.5.3 | Facial Animation Engine | शुरू नहीं हुआ |
 | V0.5.4 | Background & Environment Engine | शुरू नहीं हुआ |
 | V0.5.5 | Multi-character Interaction | शुरू नहीं हुआ |
@@ -34,10 +34,49 @@ Roadmap के नियम और हर version का तरीका वै�
 ## अगला कदम
 
 1. V0.5.0 `main` में merge नहीं होगा। यह आपका फ़ैसला है (2026-12-23)। `main` को न छुएँ।
-2. V0.5.1 पूरा है और मंजूरी का इंतज़ार है (branch `feature/v0.5.1-action-library`, commit नहीं हुआ)। मंजूरी के बाद V0.5.2 (Prop Interaction) का plan बनाना है।
+2. V0.5.2a पूरा है (branch `feature/v0.5.2-prop-interaction`, कुछ भी commit नहीं)। आप report देखकर मंजूरी देंगे और commit/push खुद करेंगे। उसके बाद उसी branch पर V0.5.2b (उठाना, रखना, देना) शुरू करना है।
+   - इस version के लिए `.claude/settings.local.json` में `"Bash"`, `"PowerShell"`, `"Edit(./**)"` की मंजूरी जोड़ी गई है (आपके कहने पर, 2026-12-24)। V0.5.2 पूरा होने पर इन्हें हटाना है।
 3. वैकल्पिक: GitHub Actions पर showcase `standard-rig-showcase.json` को असली Indic-TTS आवाज़ के साथ render करना।
    - यह "Run workflow" से होगा।
    - Branch `feature/v0.5.0-auto-rig` और story `standard-rig-showcase.json` चुननी होगी।
+
+## V0.5.2a: प्रगति (2026-12-24)
+
+- **नए files:** `prop_grip.py` (grip data पढ़ना, जाँचना, story checks), `tools/grip_prop.py` (`estimate`, `approve`, `check`), `tools/make_props.py` (मोबाइल, गिलास, कड़ाही, कलछी के PNG), `assets/props/grips.json`, `scripts/prop-interaction-showcase.json`।
+- **Approved grips:** `prop_steel_glass` (wrap, drink), `prop_mobile_phone` (wrap, phone), `prop_ladle` (wrap, stir), `prop_food_thali` (support, eat_from और serve), `prop_bucket_well`, `prop_old_lantern`, `prop_books_bag` (handle, carry)। सब सीधे (upright) रहते हैं।
+- **`skeleton_rig.py`:** `held_prop()` (हथेली पर grip बिंदु, परत का slot, उँगलियाँ), `use_contact()` और `_reach()` में दोहराकर हल: `drink` में गिलास का किनारा होंठ पर, `phone` में फ़ोन का ऊपरी हिस्सा कान पर। `qa_prop()`, `qa_props()`, `hand_mask()`, `fingers()`। शरीर टूटने की जाँच props के बिना होती है।
+- **`skeleton_motion.py`:** `_hold()` (पकड़ने की pose: wrap, support, handle), नई `drink` और `phone` (side only)। दोनों में हाथ बाँह की सीध में रहता है: बड़ा wrist turn हाथ की art को मोड़कर तोड़ देता था।
+- **`auto_rig.py`:** `auto_rig/3`, capability `hold` (side, front)। दोनों characters फिर से rig और approve हुए।
+- **Story:** `held_props` (`lead`/`other`/`both`); `choreography.held_props()` sprite को देता है; registry में `invalid_prop` preflight; render का पुराना village held-props block skeleton के लिए नहीं चलता।
+- **जाँच:** V0.5.1 के 210 poses (हर action, बैठना, लेटना) pixel-दर-pixel वही (पुराने commit के worktree से तुलना); 144 golden frames वही; 36 पुराने scripts का preflight वही, नया showcase साफ़। सभी 7 grips की pose QA (खड़े और बैठे) में कोई समस्या नहीं। `tests/test_skeleton_rig.py` के सभी 35 tests pass (9 नए `PropInteraction`); `test_asset_registry`, `test_render`, `test_posture_tracks`, `test_pacing_animation`, `test_voice_styles` pass। `skeleton_rig_qa.py` gate pass: दोनों असली और तीनों synthetic characters पर 73-73 prop poses बिना समस्या। Local video `output/prop-interaction-showcase-local.mp4` (720p, 29.4 s, Windows placeholder आवाज़) के frames देखे, ठीक हैं।
+- **एक गलती पकड़ी और ठीक की:** `prop_mobile_phone` master list की entry है, उसका `source` `gemini` ही रहना चाहिए (registry test 360 गिनता है); `tools/make_props.py` अब मौजूदा entry का source नहीं बदलता।
+- **सीमाएँ:** सामान पूरे scene में एक हाथ में रहता है (उठाना/रखना/देना V0.5.2b में)। Back view में सामान नहीं। Phone पर बात करते समय पास वाली बाँह चेहरे के निचले हिस्से के आगे से गुज़रती है।
+
+## V0.5.2 plan (2026-12-24)
+
+आपके फ़ैसले (2026-12-24):
+- **मोबाइल, गिलास, कढ़ाई, कलछी की art:** code से सादे cartoon style में PNG बनेंगे। बाद में आपकी art आए तो सिर्फ़ तस्वीर बदलकर दोबारा approve होगा, code नहीं।
+- **Scope:** पकड़ना, ज़मीन/मेज़ से उठाना और रखना, और एक character से दूसरे को देना। तीनों V0.5.2 में।
+- **Commit:** V0.5.1 का commit और push आप खुद करेंगे। उसके बाद V0.5.2 की branch `feature/v0.5.2-prop-interaction` उसी commit से बनेगी और काम शुरू होगा।
+- **दो हिस्से (2026-12-24):** V0.5.2 दो हिस्सों में होगा, हर हिस्से के बाद video, report और आपकी मंजूरी।
+  - **V0.5.2a:** हाथ में पकड़ना (grip data, `prop_grip` tool, code से बने props), हाथ का अपने-आप सही बैठना, सही परत (उँगलियाँ सामान के ऊपर), और सामान वाली actions: `eat` थाली से, `serve`, `cook` कलछी से, नई `drink` और `phone`।
+  - **V0.5.2b:** ज़मीन/मेज़ से उठाना और रखना, और एक character से दूसरे को देना (सामान हवा में न तैरे)।
+
+
+Roadmap: मोबाइल, प्लेट, गिलास, बर्तन और दूसरा सामान पकड़ना; हाथ का अपने-आप सही बैठना; शरीर और सामान की सही depth/layering।
+
+- **Grip data, code नहीं:** हर पकड़ने लायक prop की grip जानकारी data में होगी, art के sha256 के साथ: पकड़ का बिंदु, पकड़ का प्रकार (`wrap` गिलास/मोबाइल/कलछी, `support` थाली/टोकरी नीचे से, `handle` बाल्टी/लालटेन/बस्ता लटकते हुए), character की ऊँचाई के हिसाब से आकार, और सीधा रहे (gravity) या हाथ के साथ घूमे।
+  - `tools/grip_prop.py estimate|approve`: alpha से पकड़ का बिंदु अपने-आप निकालेगा, review तस्वीर (दोनों characters के हाथ में) बनाएगा; देखकर approve।
+- **हाथ का अपने-आप सही बैठना:** V0.5.1 के hand socket (`pose['hands']`) पर prop का grip बिंदु रखा जाएगा, हाथ के कोण से घुमाया जाएगा और character के आकार से scale होगा। हर character और हर action पर अपने-आप।
+- **Depth:** prop हाथ और शरीर के बीच सही परत में।
+  - `wrap` पकड़ में उँगलियाँ prop के ऊपर दिखेंगी (arm part से हाथ वाला हिस्सा अलग परत में)।
+  - Side view में पीछे वाले हाथ का सामान शरीर के सामने हो तो शरीर के ऊपर, नहीं तो पीछे।
+- **Story JSON:** standard characters के लिए `held_props` (`hand`: `near`/`far`/`left`/`right`/`both`); beats में उठाना/रखना/देना (मौजूदा `prop_tracks` वाला एक-मालिक model, अब skeleton characters के लिए भी)।
+- **Actions के साथ सामान:** `eat` (थाली), `serve` (थाली दोनों हाथ), `cook` (कलछी, कढ़ाई scene में), `give`/`pick` से सामान हाथ बदलता है। नई actions: `drink` (गिलास मुँह तक), `phone` (मोबाइल कान पर; side view)। चलते-बात करते सामान हाथ में रहता है।
+- **QA:** हर frame में grip बिंदु हाथ पर (0 px drift); उठाते/रखते/देते समय सामान हवा में न तैरे; ज़मीन/मेज़ पर रखा सामान सतह पर टिके; गिलास/बाल्टी सीधे रहें; review तस्वीरें।
+- **Regression:** बिना सामान वाले V0.5.1 poses के hashes न बदलें; पुराने village rig के `held_props`/`prop_tracks` और golden frames न बदलें।
+- **Showcase:** रसोई में दादी कढ़ाई में कलछी चलाएँ, थाली मोहन को दें, मोहन बैठकर थाली से खाए, गिलास से पानी पिए; मोहन मोबाइल पर बात करे; बस्ता उठाकर चले।
+- **Art की कमी:** मोबाइल, गिलास, कढ़ाई और कलछी की art project में नहीं है (`prop_mobile_phone` सिर्फ़ planned)। यह फ़ैसला आपसे पूछा गया है।
 
 ## V0.5.1 plan (2026-12-23 को मंज़ूर)
 

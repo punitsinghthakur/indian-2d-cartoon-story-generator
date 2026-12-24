@@ -387,5 +387,136 @@ class ActionLibrary(unittest.TestCase):
         self.assertNotEqual(frames[0].tobytes(), frames[1].tobytes())     # eating moves the hand
 
 
+
+class PropInteraction(unittest.TestCase):
+    """V0.5.2a hand props: grip data, automatic hand alignment and depth."""
+
+    GLASS = (('prop_steel_glass', 'lead'),)
+
+    def test_capabilities_and_grips(self):
+        import prop_grip
+        for name in REAL:
+            caps = sk.rig_of(name)['capabilities']
+            self.assertEqual(caps['hold'], ['side', 'front'])
+            self.assertEqual(caps['action_views']['drink'], ['side'])
+            self.assertEqual(caps['action_views']['phone'], ['side'])
+        for pid in ('prop_steel_glass', 'prop_mobile_phone', 'prop_ladle', 'prop_food_thali',
+                    'prop_bucket_well', 'prop_old_lantern', 'prop_books_bag'):
+            r = prop_grip.approved(pid)
+            self.assertIsNotNone(r, pid)
+            self.assertEqual(r['sha256'], prop_grip.sha(pid))
+            self.assertFalse(r['qa']['problems'], pid)
+        self.assertEqual(prop_grip.problems(), [])
+        self.assertIsNone(prop_grip.approved('prop_matka'))       # no grip record: cannot be held
+
+    def test_changed_picture_loses_its_grip(self):
+        from unittest import mock
+        import prop_grip
+        rec = dict(prop_grip.records()['prop_steel_glass'], sha256='0' * 64)
+        with mock.patch.object(prop_grip, 'records', return_value={'prop_steel_glass': rec}):
+            self.assertIsNone(prop_grip.approved('prop_steel_glass'))
+            self.assertTrue(prop_grip.problems())
+
+    def test_estimate_reads_the_grip_from_the_art(self):
+        import prop_grip
+        glass = prop_grip.estimate('prop_steel_glass', 'wrap', ('drink',))
+        self.assertAlmostEqual(glass['point'][0], .5, delta=.03)
+        self.assertTrue(.45 < glass['point'][1] < .65)
+        self.assertTrue(glass['upright'])
+        self.assertLess(prop_grip.estimate('prop_bucket_well', 'handle', ('carry',))['point'][1], .08)
+        self.assertGreater(prop_grip.estimate('prop_food_thali', 'support', ('serve',))['point'][1], .85)
+        self.assertEqual(glass['status'], 'draft')
+
+    def test_prop_in_hand_in_sight_and_body_whole(self):
+        for name in REAL:
+            qa, shots = sk.qa_props(name, ['prop_steel_glass', 'prop_food_thali', 'prop_bucket_well'])
+            self.assertFalse(qa['problems'], (name, qa['problems']))
+            self.assertGreater(len(shots), 20)
+
+    def contact(self, name, action, phase, hold, use):
+        import prop_grip
+        v = sk.view_of(name, 'side')
+        size = sk.margin(v, ('stand', 0))[1]
+        pose = sk.solve_pose(name, 'side', action, phase, sk.AMOUNTS, (0, 0), ('stand', 0), None, hold)
+        pr = sk.held_prop(name, 'side', pose, hold[0][0], hold[0][1], size)
+        im, g = prop_grip.scaled(hold[0][0], v['body_height'])
+        c = prop_grip.USE_CONTACT[use]
+        p = sk.add(pr['socket'], sk.rot((c[0] * im.width - g[0], c[1] * im.height - g[1]), pr['angle']))
+        return pose, v, p
+
+    def test_drink_puts_the_rim_at_the_lips_and_phone_at_the_ear(self):
+        for name in REAL:
+            pose, v, rim = self.contact(name, 'drink', 24, self.GLASS, 'drink')
+            J = {k: tuple(p) for k, p in v['joints'].items()}
+            lips = sk.anchor_point(pose, v, J, 'mouth', 'near')
+            self.assertLess(math.dist(rim, lips) / v['body_height'], .02, name)
+            self.assertLess(pose['prop_tilt'], -.5)                  # tipped toward the face
+            pose, v, speaker = self.contact(name, 'phone', 0, (('prop_mobile_phone', 'lead'),), 'phone')
+            ear = sk.anchor_point(pose, v, J, 'ear', 'near')
+            self.assertLess(math.dist(speaker, ear) / v['body_height'], .02, name)
+            self.assertEqual(pose['wrist_turn'], {})                 # the hand follows the forearm
+
+    def test_depth_fingers_over_a_glass_bucket_behind_the_fist(self):
+        name = 'char_std_kid_boy'
+        size = sk.margin(sk.view_of(name, 'side'), ('stand', 0))[1]
+        def held(view, pid, hand, action='idle'):
+            pose = sk.solve_pose(name, view, action, 0, sk.AMOUNTS, (0, 0), ('stand', 0), None, ((pid, hand),))
+            return sk.held_prop(name, view, pose, pid, hand, size)
+        glass = held('side', 'prop_steel_glass', 'lead')
+        self.assertEqual((glass['slot'], glass['fingers']), (('arm_near', 'after'), ('near',)))
+        self.assertEqual(held('side', 'prop_bucket_well', 'lead')['slot'], ('arm_near', 'before'))
+        self.assertEqual(held('side', 'prop_food_thali', 'other', 'eat')['slot'], ('torso', 'after'))
+        self.assertEqual(held('front', 'prop_food_thali', 'both')['fingers'], ())
+
+    def test_holding_leaves_the_other_arm_and_old_frames_alone(self):
+        for name in REAL:
+            free = sk.solve_pose(name, 'side', 'walk', 12, sk.AMOUNTS)
+            busy = sk.solve_pose(name, 'side', 'walk', 12, sk.AMOUNTS, (0, 0), ('stand', 0), None, self.GLASS)
+            self.assertEqual(free['arms']['far'], busy['arms']['far'])
+            self.assertNotEqual(free['arms']['near'], busy['arms']['near'])
+            a = sk.sprite(name, 'side', 200, 'left', 'talk', 18, sk.AMOUNTS)[0]
+            b = sk.sprite(name, 'side', 200, 'left', 'talk', 18, sk.AMOUNTS, (0, 0), 'mouth_rest', None, ('stand', 0), None, ())[0]
+            self.assertEqual(a.tobytes(), b.tobytes())
+
+    def held_errors(self, reg, change):
+        actor = {'asset': 'char_std_kid_boy', 'id': 'kid', 'x': .4, 'y': .93, 'height': .45, 'facing': 'right',
+                 'character_view': 'side', **change}
+        story = {'title': 't', 'scenes': [{'background': 'bg_hut_interior', 'duration': 4, 'actors': [actor]}]}
+        return [e['message'] for e in reg.preflight(story)['errors'] if e['code'] == 'invalid_prop']
+
+    def test_preflight_explains_prop_mistakes(self):
+        from asset_registry import registry
+        import prop_grip
+        reg = registry()
+        ok = {'glass to drink': dict(action='drink', held_props=[{'asset': 'prop_steel_glass', 'hand': 'lead'}]),
+              'eat from a thali': dict(action='eat', held_props=[{'asset': 'prop_food_thali', 'hand': 'other'}]),
+              'serve with both hands': dict(action='serve', held_props=[{'asset': 'prop_food_thali', 'hand': 'both'}]),
+              'stir with the ladle': dict(action='cook', held_props=[{'asset': 'prop_ladle', 'hand': 'lead'}]),
+              'walk with a bag': dict(beats=[{'at': 0, 'action': 'walk', 'end_x': .6}],
+                                      held_props=[{'asset': 'prop_books_bag', 'hand': 'lead'}])}
+        for why, change in ok.items():
+            self.assertEqual(self.held_errors(reg, change), [], why)
+        bad = {'no grip': dict(held_props=[{'asset': 'prop_matka', 'hand': 'lead'}]),
+               'drink with nothing': dict(action='drink'),
+               'phone with a glass': dict(action='phone', held_props=[{'asset': 'prop_steel_glass', 'hand': 'lead'}]),
+               'eat with a full hand': dict(action='eat', held_props=[{'asset': 'prop_steel_glass', 'hand': 'lead'}]),
+               'glass in both hands': dict(held_props=[{'asset': 'prop_steel_glass', 'hand': 'both'}]),
+               'two props in one hand': dict(held_props=[{'asset': 'prop_steel_glass', 'hand': 'lead'},
+                                                         {'asset': 'prop_ladle', 'hand': 'lead'}]),
+               'unknown hand': dict(held_props=[{'asset': 'prop_steel_glass', 'hand': 'left'}])}
+        for why, change in bad.items():
+            self.assertTrue(self.held_errors(reg, change), why)
+        self.assertTrue(prop_grip.held_issues([{'asset': 'prop_steel_glass', 'hand': 'lead'}], ['idle'], {'sleep'}))
+
+    def test_showcase_passes_the_render_checks_and_moves_the_props(self):
+        import render
+        story = render.read_story(ROOT / 'scripts' / 'prop-interaction-showcase.json')
+        for k, times in ((0, (.5, 1.4)), (2, (1., 2.5))):
+            scene = dict(story['scenes'][k])
+            scene['_speech_activity'] = []
+            frames = [render.draw_frame(scene, t, 480, 270) for t in times]
+            self.assertNotEqual(frames[0].tobytes(), frames[1].tobytes())
+
+
 if __name__ == '__main__':
     unittest.main()

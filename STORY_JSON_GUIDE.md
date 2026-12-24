@@ -33,13 +33,13 @@ You are writing a story file for a Hindi 2D cartoon renderer. Output one valid J
 - `char_bhoot_ghost_male`: पारदर्शी उड़ता हुआ पुरुष भूत (धुएं जैसा शरीर) (float, talk)
 - `char_mysterious_old_woman`: गाँव की रहस्यमयी बूढ़ी औरत (जो चेतावनी देती है) (talk, walk)
 
-## Auto-rigged standard characters (V0.5.0, V0.5.1 action library)
+## Auto-rigged standard characters (V0.5.0, V0.5.1 action library, V0.5.2 hand props)
 
 `char_std_kid_boy`, `char_std_grandmother` and any character approved with `tools/rig_character.py`:
 
 - actions in every view: `idle`, `walk`, `talk`, `gesture`, `nod`
 - actions in `side` and `front`: `namaste`, `point`, `give`, `serve` (both hands forward as if holding a plate), `cook` (stirring)
-- actions in `side` only: `eat` (hand to the mouth, the mouth chews), `pick` (bend down to the ground)
+- actions in `side` only: `eat` (hand to the mouth, the mouth chews), `pick` (bend down to the ground), `drink` (needs a glass, see below), `phone` (needs a phone)
 - `run` with `end_x`: only characters with visible legs (not `char_std_grandmother`)
 - expressions: `neutral`, `scared`
 - `character_view`: `side` (default), `front`, or `auto` with `walk_path`
@@ -50,7 +50,15 @@ You are writing a story file for a Hindi 2D cartoon renderer. Output one valid J
   - a chair is sat on from its open front: preflight says which `facing` to use
   - a beat changes posture over about one second: `{"at":0.4,"posture":"sit","seat":"bed"}`, then `{"at":0.6,"posture":"sleep"}`, and `{"posture":"stand"}` before walking again
   - seated: `idle`, `talk`, `nod`, `gesture`, `namaste`, `point`, `give`, `serve`, `cook`, `eat`; asleep: `idle` only (eyes closed)
-- not supported yet: sitting in the front view, sitting on the floor, objects in the hands (`held_props`)
+- objects in the hands (V0.5.2, `side` and `front` views, standing or seated):
+  - `"held_props": [{"asset": "prop_steel_glass", "hand": "lead"}]` for the whole scene
+  - `hand`: `lead` (the hand that acts: near hand in the side view, right hand in the front view), `other`, or `both` (a plate held from below)
+  - props with an approved grip: `prop_steel_glass` (drink), `prop_mobile_phone` (phone), `prop_ladle` (stir with `cook`), `prop_food_thali` (`eat` from it in the `other` hand, `serve` it with `both`), `prop_bucket_well`, `prop_old_lantern`, `prop_books_bag` (carried by the handle)
+  - size, grip point, depth and fingers come from the grip data: no `height` here
+  - `drink` puts the glass rim at the lips; `phone` puts the phone at the ear
+  - preflight explains: a prop without a grip, `drink`/`phone` without the right prop, a movement that needs a free hand (`eat`, `namaste`, `point`, `pick`), two props in one hand, a prop while sleeping
+  - a new prop needs no code: `python tools/grip_prop.py estimate <prop> --grip wrap|support|handle --uses ...`, look at the picture, then `approve <prop> --reviewed`
+- not supported yet: sitting in the front view, sitting on the floor, picking up, putting down and handing over props (V0.5.2b), `prop_tracks`
 
 ## Three-quarter characters
 

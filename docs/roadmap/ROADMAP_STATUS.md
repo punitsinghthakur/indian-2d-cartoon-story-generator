@@ -34,11 +34,31 @@ Roadmap के नियम और हर version का तरीका वै�
 ## अगला कदम
 
 1. V0.5.0 `main` में merge नहीं होगा। यह आपका फ़ैसला है (2026-12-23)। `main` को न छुएँ।
-2. V0.5.2a पूरा है (branch `feature/v0.5.2-prop-interaction`, कुछ भी commit नहीं)। आप report देखकर मंजूरी देंगे और commit/push खुद करेंगे। उसके बाद उसी branch पर V0.5.2b (उठाना, रखना, देना) शुरू करना है।
+2. V0.5.2a पूरा है (branch `feature/v0.5.2-prop-interaction`, कुछ भी commit नहीं)। आप report देखकर मंजूरी देंगे और commit/push खुद करेंगे।
+3. उसके बाद, V0.5.2b से **पहले**: code layout सुधार (आपका फ़ैसला, 2026-12-24)। V0.5.2a के commit से नई branch `refactor/code-layout` बनाकर नीचे "Code layout सुधार: plan" के अनुसार। Report और आपकी मंजूरी के बाद V0.5.2b उसी पर शुरू होगा।
    - इस version के लिए `.claude/settings.local.json` में `"Bash"`, `"PowerShell"`, `"Edit(./**)"` की मंजूरी जोड़ी गई है (आपके कहने पर, 2026-12-24)। V0.5.2 पूरा होने पर इन्हें हटाना है।
-3. वैकल्पिक: GitHub Actions पर showcase `standard-rig-showcase.json` को असली Indic-TTS आवाज़ के साथ render करना।
+4. वैकल्पिक: GitHub Actions पर showcase `standard-rig-showcase.json` को असली Indic-TTS आवाज़ के साथ render करना।
    - यह "Run workflow" से होगा।
    - Branch `feature/v0.5.0-auto-rig` और story `standard-rig-showcase.json` चुननी होगी।
+
+## Code layout सुधार: plan (2026-12-24)
+
+आपकी शिकायत: "code files proper manage nahi h"। आपने चुना: root की files को folders में बाँटना, अलग branch पर, V0.5.2b से पहले।
+
+अभी की हालत: root में 61 Python files एक साथ (rigs, motion, voice, render और 16 QA gates मिले-जुले), 21 files `__file__` से रास्ते निकालती हैं, लगभग 440 import lines, CI (`.github/workflows/render.yml`) हर root file का नाम अलग से लिखता है।
+
+- **नई बनावट:** एक package `cartoon/` और उसमें folders:
+  - `rigs/`: rigging, village_rig, village_turnaround_rigs, village_shoulders, shoulder_profiles, stride_rig, animal_rig, rabbit_rig, expansion_rig_profiles, royal_rig_profiles, skeleton_rig, auto_rig, standard_character, character_views, view_eyes, view_faces, turnaround_art, prepare_turnaround, horror_cast
+  - `motion/`: skeleton_motion, village_gait, walk_path, posture, seating, choreography, pacing, natural_performance, animation
+  - `props/`: prop_grip, prop_tracks, vehicle_motion, ritual_prop_motion
+  - `voice/`: voice, voice_batch, voice_settings, voice_styles, lipsync, prepare_indic
+  - `scene/`: render का असली code, atmosphere, living_effects, sfx, reuse_preview
+  - `assets/` (code के लिए नाम `catalog/` होगा, ताकि असली `assets/` folder से न टकराए): asset_registry, character_packs
+  - `qa/` (root पर): सभी 16 `*_qa.py` gates
+  - root पर सिर्फ़ छोटा `render.py` entry point रहेगा, ताकि `python render.py story.json` वैसे ही चले
+- **कैसे:** एक script हर `import X` को नए रास्ते (`from cartoon.rigs import skeleton_rig as sk` जैसा) में बदलेगी; `__file__` वाले रास्ते project root से निकलेंगे; tests, tools, CI paths और commands, docs की commands update होंगी।
+- **जाँच (behaviour बिल्कुल नहीं बदलना चाहिए):** सभी tests, सभी QA gates, 144 golden frames, V0.5.1/V0.5.2a pose hashes, सभी scripts का preflight, और एक sample render; सब पुराने commit से pixel-दर-pixel तुलना।
+- **नहीं होगा:** कोई feature बदलाव, assets या JSON का format बदलाव, `skeleton_rig.py` को तोड़ना (आपने सिर्फ़ folders चुना)।
 
 ## V0.5.2a: प्रगति (2026-12-24)
 

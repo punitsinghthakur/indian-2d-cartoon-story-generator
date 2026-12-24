@@ -1,8 +1,8 @@
 import json,tempfile,unittest
 from pathlib import Path
-import voice_batch
-from asset_registry import registry
-from render import draw_frame,scene_frames
+from cartoon.voice import voice_batch
+from cartoon.catalog.asset_registry import registry
+from cartoon.scene.render import draw_frame,scene_frames
 ROOT=Path(__file__).resolve().parents[1]
 class LongStoryTests(unittest.TestCase):
     def test_batches_resume_and_skip_repeats(self):

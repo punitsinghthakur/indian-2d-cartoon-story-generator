@@ -5,10 +5,10 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 from PIL import Image,ImageDraw,ImageChops
-import render
-import voice_settings
-from asset_registry import AssetRegistry,AssetPreflightError,registry,read_json,ROOT
-from atmosphere import scene_atmosphere
+from cartoon.scene import render
+from cartoon.voice import voice_settings
+from cartoon.catalog.asset_registry import AssetRegistry,AssetPreflightError,registry,read_json,ROOT
+from cartoon.scene.atmosphere import scene_atmosphere
 
 def story(bg="village",**kw):
     return {"scenes":[{"background":bg,"duration":3,"actors":[],**kw}]}
@@ -94,7 +94,7 @@ class RegistryTests(unittest.TestCase):
             self.assertEqual(r.inspect(i)["status"],"ready")
             self.assertIsNone(r.entry(i)["file"])
     def test_failed_preflight_never_calls_tts(self):
-        with tempfile.TemporaryDirectory() as d,patch("render.audio_for") as synth:
+        with tempfile.TemporaryDirectory() as d,patch("cartoon.scene.render.audio_for") as synth:
             p=Path(d);s=story("bg_intentionally_missing_for_test");(p/"story.json").write_text(json.dumps(s),encoding="utf-8")
             with self.assertRaises(AssetPreflightError):render.render(p/"story.json",p/"video.mp4")
             synth.assert_not_called();self.assertFalse((p/"video.mp4").exists())
@@ -116,7 +116,7 @@ class DynamicPackTests(unittest.TestCase):
             r=self.build(p,entries);s=story("bg_new",actors=[actor("char_new")],
                                            props=[{"asset":"prop_new","x":.2,"y":.9,"height":.3,"layer":"front"}])
             self.assertTrue(r.preflight(s)["ready_to_render"])
-            with patch("render.registry",return_value=r):
+            with patch("cartoon.scene.render.registry",return_value=r):
                 frame=render.draw_frame(s["scenes"][0],1,160,90)
             self.assertIn((255,0,0),frame.getdata())
             s["scenes"][0]["actors"][0]["action"]="walk"

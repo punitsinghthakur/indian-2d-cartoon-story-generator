@@ -22,7 +22,7 @@ Roadmap के नियम और हर version का तरीका वै�
 |---|---|---|
 | V0.5.0 | Universal Auto Rig Generator | काम और testing पूरी। Branch `feature/v0.5.0-auto-rig` पर commits `fc32e9c` और `456718e` (line ending fix) हैं। दोनों GitHub पर push हो चुके हैं। GitHub Actions run `51288760112` पूरी तरह pass हुआ (2026-12-23)। अंतिम report दी जा चुकी है। आपका फ़ैसला: `main` में merge **नहीं** होगा। Branch जैसी है वैसी रहेगी। |
 | V0.5.1 | Reusable Action Library | पूरा। Branch `feature/v0.5.1-action-library` पर आपका commit `e8aaf95`, push हो चुका, GitHub Actions run `51577992622` pass (2026-12-24)। विवरण नीचे "V0.5.1: प्रगति" में है। |
-| V0.5.2 | Prop Interaction | दो हिस्सों में। **V0.5.2a** (पकड़ना, depth, सामान वाली actions): branch `feature/v0.5.2-prop-interaction` (`e8aaf95` से) पर काम पूरा और local जाँच pass (2026-12-24); आपकी मंजूरी का इंतज़ार, कुछ भी commit नहीं हुआ। विवरण नीचे "V0.5.2a: प्रगति" में। **V0.5.2b** (उठाना, रखना, देना): शुरू नहीं हुआ। |
+| V0.5.2 | Prop Interaction | दो हिस्सों में। **V0.5.2a** (पकड़ना, depth, सामान वाली actions): पूरा। Branch `feature/v0.5.2-prop-interaction` पर आपके commits `7820714` और `e31ac3a`, push हो चुके (2026-12-24)। विवरण नीचे "V0.5.2a: प्रगति" में। **Code layout सुधार** (V0.5.2a और V0.5.2b के बीच): branch `refactor/code-layout` (`e31ac3a` से) पर काम पूरा, कुछ भी commit नहीं; विवरण नीचे "Code layout सुधार" में। **V0.5.2b** (उठाना, रखना, देना): शुरू नहीं हुआ। |
 | V0.5.3 | Facial Animation Engine | शुरू नहीं हुआ |
 | V0.5.4 | Background & Environment Engine | शुरू नहीं हुआ |
 | V0.5.5 | Multi-character Interaction | शुरू नहीं हुआ |
@@ -34,31 +34,34 @@ Roadmap के नियम और हर version का तरीका वै�
 ## अगला कदम
 
 1. V0.5.0 `main` में merge नहीं होगा। यह आपका फ़ैसला है (2026-12-23)। `main` को न छुएँ।
-2. V0.5.2a पूरा है (branch `feature/v0.5.2-prop-interaction`, कुछ भी commit नहीं)। आप report देखकर मंजूरी देंगे और commit/push खुद करेंगे।
-3. उसके बाद, V0.5.2b से **पहले**: code layout सुधार (आपका फ़ैसला, 2026-12-24)। V0.5.2a के commit से नई branch `refactor/code-layout` बनाकर नीचे "Code layout सुधार: plan" के अनुसार। Report और आपकी मंजूरी के बाद V0.5.2b उसी पर शुरू होगा।
+2. V0.5.2a पूरा और push हो चुका (`7820714`, `e31ac3a`)।
+3. Code layout सुधार branch `refactor/code-layout` पर पूरा है, कुछ भी commit नहीं। आप report देखकर मंजूरी देंगे और commit/push खुद करेंगे। उसके बाद V0.5.2b (उठाना, रखना, देना) इसी branch से शुरू होगा, नीचे "V0.5.2 plan" के अनुसार। नए layout में files कहाँ हैं, यह README के "Code layout" में है।
    - इस version के लिए `.claude/settings.local.json` में `"Bash"`, `"PowerShell"`, `"Edit(./**)"` की मंजूरी जोड़ी गई है (आपके कहने पर, 2026-12-24)। V0.5.2 पूरा होने पर इन्हें हटाना है।
 4. वैकल्पिक: GitHub Actions पर showcase `standard-rig-showcase.json` को असली Indic-TTS आवाज़ के साथ render करना।
    - यह "Run workflow" से होगा।
    - Branch `feature/v0.5.0-auto-rig` और story `standard-rig-showcase.json` चुननी होगी।
 
-## Code layout सुधार: plan (2026-12-24)
+## Code layout सुधार (2026-12-24)
 
 आपकी शिकायत: "code files proper manage nahi h"। आपने चुना: root की files को folders में बाँटना, अलग branch पर, V0.5.2b से पहले।
 
 अभी की हालत: root में 61 Python files एक साथ (rigs, motion, voice, render और 16 QA gates मिले-जुले), 21 files `__file__` से रास्ते निकालती हैं, लगभग 440 import lines, CI (`.github/workflows/render.yml`) हर root file का नाम अलग से लिखता है।
 
-- **नई बनावट:** एक package `cartoon/` और उसमें folders:
-  - `rigs/`: rigging, village_rig, village_turnaround_rigs, village_shoulders, shoulder_profiles, stride_rig, animal_rig, rabbit_rig, expansion_rig_profiles, royal_rig_profiles, skeleton_rig, auto_rig, standard_character, character_views, view_eyes, view_faces, turnaround_art, prepare_turnaround, horror_cast
-  - `motion/`: skeleton_motion, village_gait, walk_path, posture, seating, choreography, pacing, natural_performance, animation
-  - `props/`: prop_grip, prop_tracks, vehicle_motion, ritual_prop_motion
+- **जो बना (plan से थोड़ा अलग, ताकि files अपने असली काम के folder में रहें):** package `cartoon/` में:
+  - `rigs/`: पुराने characters के layered rigs (rigging, village_*, stride, animal, rabbit, royal/expansion profiles, shoulder_profiles, horror_cast), animation, posture
+  - `views/`: character_views, turnaround_art, view_faces, view_eyes, prepare_turnaround
+  - `skeleton/`: standardized characters का सारा code: standard_character, auto_rig, skeleton_motion, skeleton_rig, seating, prop_grip
+  - `story/`: choreography, pacing, natural_performance, walk_path, prop_tracks
   - `voice/`: voice, voice_batch, voice_settings, voice_styles, lipsync, prepare_indic
-  - `scene/`: render का असली code, atmosphere, living_effects, sfx, reuse_preview
-  - `assets/` (code के लिए नाम `catalog/` होगा, ताकि असली `assets/` folder से न टकराए): asset_registry, character_packs
-  - `qa/` (root पर): सभी 16 `*_qa.py` gates
-  - root पर सिर्फ़ छोटा `render.py` entry point रहेगा, ताकि `python render.py story.json` वैसे ही चले
-- **कैसे:** एक script हर `import X` को नए रास्ते (`from cartoon.rigs import skeleton_rig as sk` जैसा) में बदलेगी; `__file__` वाले रास्ते project root से निकलेंगे; tests, tools, CI paths और commands, docs की commands update होंगी।
-- **जाँच (behaviour बिल्कुल नहीं बदलना चाहिए):** सभी tests, सभी QA gates, 144 golden frames, V0.5.1/V0.5.2a pose hashes, सभी scripts का preflight, और एक sample render; सब पुराने commit से pixel-दर-pixel तुलना।
-- **नहीं होगा:** कोई feature बदलाव, assets या JSON का format बदलाव, `skeleton_rig.py` को तोड़ना (आपने सिर्फ़ folders चुना)।
+  - `scene/`: render का असली code, atmosphere, living_effects, sfx, vehicle_motion, ritual_prop_motion, reuse_preview
+  - `catalog/`: asset_registry, character_packs
+  - `paths.py`: `PROJECT_ROOT`; सब data रास्ते इसी से निकलते हैं (data folders root पर ही हैं)
+  - `qa/` (root पर, package): सभी 16 gates, चलाना `python -m qa.<gate>`
+  - root पर छोटा `render.py`: `python render.py scripts/<story>.json` पहले जैसा चलता है
+- **Commands बदले:** gates `python -m qa.skeleton_rig_qa`; module commands `python -m cartoon.catalog.asset_registry preflight ...`, `python -m cartoon.voice.prepare_indic`। `tools/` और tests की commands वही हैं।
+- **कैसे:** script (`git mv` + AST से 103 files में 416 import बदले); `__file__` वाले रास्ते `PROJECT_ROOT` से; `voice_batch` अब `python -m cartoon.voice.voice_batch` से चलता है; tests में `patch("render.X")` जैसे नाम नए रास्ते पर; CI paths (`cartoon/**`, `qa/**`, `render.py`) और commands; README, `docs/STANDARD_CHARACTER_FORMAT.md`, CHANGELOG।
+- **जाँच:** JAANCH_PENDING
+- **नहीं हुआ:** कोई feature बदलाव, assets या JSON format बदलाव, `skeleton_rig.py` को तोड़ना।
 
 ## V0.5.2a: प्रगति (2026-12-24)
 
@@ -230,7 +233,7 @@ Roadmap: मोबाइल, प्लेट, गिलास, बर्तन �
   `C:\Users\win\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.1-full_build\bin`
 - Indic-TTS model local पर नहीं है, इसलिए असली Hindi आवाज़ वाला render GitHub Actions पर होता है।
 - Local Python 3.13 है और CI में 3.11। Code 3.11 पर चलने लायक होना चाहिए।
-- `village_rig_qa.py` अकेला लगभग 20 मिनट लेता है।
+- `python -m qa.village_rig_qa` अकेला लगभग 20 मिनट लेता है। (Code layout सुधार के बाद gates `qa/` में हैं; ऊपर के पुराने विवरणों में root file नाम उस समय के हैं।)
 
 ## नया standard character कैसे जोड़ें (छोटा सार)
 

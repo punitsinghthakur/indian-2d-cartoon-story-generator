@@ -11,10 +11,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / 'tools'))
 from PIL import Image, ImageOps
-import auto_rig
-import skeleton_motion as motion
-import skeleton_rig as sk
-import standard_character as sc
+from cartoon.skeleton import auto_rig
+from cartoon.skeleton import skeleton_motion as motion
+from cartoon.skeleton import skeleton_rig as sk
+from cartoon.skeleton import standard_character as sc
 from synthetic_character import make_character
 
 REAL = ('char_std_kid_boy', 'char_std_grandmother')
@@ -103,7 +103,7 @@ class Synthetic(unittest.TestCase):
 
     def test_generator_contains_no_character_names(self):
         for f in ('auto_rig.py', 'skeleton_rig.py', 'skeleton_motion.py', 'standard_character.py'):
-            text = (ROOT / f).read_text(encoding='utf-8')
+            text = (ROOT / 'cartoon' / 'skeleton' / f).read_text(encoding='utf-8')
             self.assertIsNone(re.search(r"['\"]char_[a-z]", text), f)
 
 
@@ -164,7 +164,7 @@ class ConvertedCharacters(unittest.TestCase):
     """Two real painted characters, cut into parts once and auto-rigged."""
 
     def test_registered_ready_and_unchanged(self):
-        from asset_registry import registry
+        from cartoon.catalog.asset_registry import registry
         reg = registry()
         for name in REAL:
             st = reg.inspect(name)
@@ -179,8 +179,8 @@ class ConvertedCharacters(unittest.TestCase):
         self.assertEqual(sk.rig_of('char_std_grandmother')['body_type'], 'long_garment')
 
     def test_auto_joints_agree_with_hand_measured_rigs(self):
-        import character_views as cv
-        import village_turnaround_rigs as vt
+        from cartoon.views import character_views as cv
+        from cartoon.rigs import village_turnaround_rigs as vt
         kid = sk.rig_of('char_std_kid_boy')['views']['side']['joints']
         for j, ref in (('elbow_near', cv.SIDE_ARM[1]), ('wrist_near', cv.SIDE_ARM[2]), ('knee_near', cv.SIDE_LEG[1]), ('neck', cv.SIDE_NECK)):
             self.assertLess(math.dist(kid[j], ref), 4, j)
@@ -192,7 +192,7 @@ class ConvertedCharacters(unittest.TestCase):
             self.assertLess(math.dist(gm[j], ref), 8, j)
 
     def test_tampered_part_is_refused(self):
-        from asset_registry import AssetRegistry, DEFAULT_MANIFEST
+        from cartoon.catalog.asset_registry import AssetRegistry, DEFAULT_MANIFEST
         tmp = Path(tempfile.mkdtemp())
         try:
             src = ROOT / 'assets' / sc.FOLDER / 'char_std_kid_boy'
@@ -209,7 +209,7 @@ class ConvertedCharacters(unittest.TestCase):
 
     def test_line_endings_do_not_change_hashes(self):
         """git checks the JSON files out with CRLF on Windows and LF on Linux CI."""
-        from asset_registry import AssetRegistry, DEFAULT_MANIFEST
+        from cartoon.catalog.asset_registry import AssetRegistry, DEFAULT_MANIFEST
         for ending in (b'\n', b'\r\n'):
             tmp = Path(tempfile.mkdtemp())
             try:
@@ -231,7 +231,7 @@ class ConvertedCharacters(unittest.TestCase):
                                           'speech': [{'speaker': 'kid', 'text': 'नमस्ते'}]}]}
 
     def test_preflight_accepts_supported_and_refuses_the_rest(self):
-        from asset_registry import registry, AssetPreflightError
+        from cartoon.catalog.asset_registry import registry, AssetPreflightError
         reg = registry()
         ok = self.story(beats=[{'at': 0, 'action': 'walk', 'end_x': .5}, {'at': .5, 'action': 'gesture'}], character_view='side')
         reg.assert_ready(ok)
@@ -242,7 +242,7 @@ class ConvertedCharacters(unittest.TestCase):
                 reg.assert_ready(self.story(**bad))
 
     def test_frames_render_walk_and_lip_sync(self):
-        import render
+        from cartoon.scene import render
         scene = {'background': 'bg_village_day', 'duration': 4.,
                  'actors': [{'asset': 'char_std_grandmother', 'id': 'dadi', 'x': .25, 'y': .92, 'height': .62, 'character_view': 'front'},
                             {'asset': 'char_std_kid_boy', 'id': 'kid', 'x': .5, 'y': .93, 'height': .55, 'character_view': 'side',
@@ -252,7 +252,8 @@ class ConvertedCharacters(unittest.TestCase):
         frames = [render.draw_frame(scene, t, 480, 270) for t in (.5, .62, 1.5)]
         self.assertNotEqual(frames[0].tobytes(), frames[1].tobytes())
         self.assertNotEqual(frames[0].tobytes(), frames[2].tobytes())
-        x = __import__('choreography').skeleton_parameters
+        from cartoon.story import choreography
+        x = choreography.skeleton_parameters
         a = scene['actors'][1]
         _, act, p, bob = x(a, 1.5, scene, 150, 480)
         self.assertEqual(act, 'walk')
@@ -335,7 +336,7 @@ class ActionLibrary(unittest.TestCase):
             self.assertGreater(l, 0)
 
     def test_posture_timeline(self):
-        import choreography as ch
+        from cartoon.story import choreography as ch
         scene = {'duration': 10.}
         a = {'asset': 'char_std_kid_boy', 'beats': [{'at': 0, 'action': 'idle'}, {'at': .2, 'posture': 'sit', 'seat': 'bed'},
                                                     {'at': .5, 'posture': 'sleep'}, {'at': .8, 'posture': 'stand'}]}
@@ -357,8 +358,8 @@ class ActionLibrary(unittest.TestCase):
         return [e for e in reg.preflight(self.story(actor, props))['errors'] if e['code'] == 'invalid_posture']
 
     def test_preflight_explains_posture_mistakes(self):
-        from asset_registry import registry
-        import seating
+        from cartoon.catalog.asset_registry import registry
+        from cartoon.skeleton import seating
         reg = registry()
         self.assertEqual(seating.check_art(reg), [])
         chair = {'asset': 'prop_chair', 'id': 'c', 'x': .5, 'y': .94, 'height': .30, 'layer': 'behind'}
@@ -379,7 +380,7 @@ class ActionLibrary(unittest.TestCase):
         self.assertTrue(any('short' in e['message'] for e in errors), errors)
 
     def test_showcase_passes_preflight_and_renders_seated_frames(self):
-        import render
+        from cartoon.scene import render
         story = render.read_story(ROOT / 'scripts' / 'action-library-showcase.json')   # the render's own checks
         scene = dict(story['scenes'][2])
         scene['_speech_activity'] = []
@@ -394,7 +395,7 @@ class PropInteraction(unittest.TestCase):
     GLASS = (('prop_steel_glass', 'lead'),)
 
     def test_capabilities_and_grips(self):
-        import prop_grip
+        from cartoon.skeleton import prop_grip
         for name in REAL:
             caps = sk.rig_of(name)['capabilities']
             self.assertEqual(caps['hold'], ['side', 'front'])
@@ -411,14 +412,14 @@ class PropInteraction(unittest.TestCase):
 
     def test_changed_picture_loses_its_grip(self):
         from unittest import mock
-        import prop_grip
+        from cartoon.skeleton import prop_grip
         rec = dict(prop_grip.records()['prop_steel_glass'], sha256='0' * 64)
         with mock.patch.object(prop_grip, 'records', return_value={'prop_steel_glass': rec}):
             self.assertIsNone(prop_grip.approved('prop_steel_glass'))
             self.assertTrue(prop_grip.problems())
 
     def test_estimate_reads_the_grip_from_the_art(self):
-        import prop_grip
+        from cartoon.skeleton import prop_grip
         glass = prop_grip.estimate('prop_steel_glass', 'wrap', ('drink',))
         self.assertAlmostEqual(glass['point'][0], .5, delta=.03)
         self.assertTrue(.45 < glass['point'][1] < .65)
@@ -434,7 +435,7 @@ class PropInteraction(unittest.TestCase):
             self.assertGreater(len(shots), 20)
 
     def contact(self, name, action, phase, hold, use):
-        import prop_grip
+        from cartoon.skeleton import prop_grip
         v = sk.view_of(name, 'side')
         size = sk.margin(v, ('stand', 0))[1]
         pose = sk.solve_pose(name, 'side', action, phase, sk.AMOUNTS, (0, 0), ('stand', 0), None, hold)
@@ -485,8 +486,8 @@ class PropInteraction(unittest.TestCase):
         return [e['message'] for e in reg.preflight(story)['errors'] if e['code'] == 'invalid_prop']
 
     def test_preflight_explains_prop_mistakes(self):
-        from asset_registry import registry
-        import prop_grip
+        from cartoon.catalog.asset_registry import registry
+        from cartoon.skeleton import prop_grip
         reg = registry()
         ok = {'glass to drink': dict(action='drink', held_props=[{'asset': 'prop_steel_glass', 'hand': 'lead'}]),
               'eat from a thali': dict(action='eat', held_props=[{'asset': 'prop_food_thali', 'hand': 'other'}]),
@@ -509,7 +510,7 @@ class PropInteraction(unittest.TestCase):
         self.assertTrue(prop_grip.held_issues([{'asset': 'prop_steel_glass', 'hand': 'lead'}], ['idle'], {'sleep'}))
 
     def test_showcase_passes_the_render_checks_and_moves_the_props(self):
-        import render
+        from cartoon.scene import render
         story = render.read_story(ROOT / 'scripts' / 'prop-interaction-showcase.json')
         for k, times in ((0, (.5, 1.4)), (2, (1., 2.5))):
             scene = dict(story['scenes'][k])

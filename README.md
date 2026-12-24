@@ -17,12 +17,12 @@ python -m venv .venv
 # Activate .venv using your shell (Windows: .venv\Scripts\activate)
 python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.5.1 torchaudio==2.5.1
 python -m pip install -r requirements-indic.txt
-python prepare_indic.py
+python -m cartoon.voice.prepare_indic
 python -m unittest discover -s tests -v
 python render.py scripts/gaon-ki-neki.json --output output/cartoon.mp4 --narration-out output/narration.wav
 ```
 
-If the Hindi archive was downloaded manually, use `python prepare_indic.py --archive PATH_TO_HI_ZIP`. Use `--model-dir` on both commands to change the checkpoint folder. eSpeak-NG is available only by explicitly selecting `--voice espeak`; `--silent` is visual-only and does not require any voice model. Recorded WAV can be supplied as speech.audio (relative to the script directory), which takes precedence over synthesis. The renderer does not silently substitute another engine if Indic-TTS fails.
+If the Hindi archive was downloaded manually, use `python -m cartoon.voice.prepare_indic --archive PATH_TO_HI_ZIP`. Use `--model-dir` on both commands to change the checkpoint folder. eSpeak-NG is available only by explicitly selecting `--voice espeak`; `--silent` is visual-only and does not require any voice model. Recorded WAV can be supplied as speech.audio (relative to the script directory), which takes precedence over synthesis. The renderer does not silently substitute another engine if Indic-TTS fails.
 
 ## GitHub Actions
 
@@ -31,6 +31,26 @@ Run "Render 2D cartoon" with the desired JSON filename. Voice defaults to auto �
 ## Script
 
 Each scene has background, duration, actors, camera and speech. Actor x/y are normalized center-of-feet position; height is normalized. Actions: idle, walk, talk, gesture, nod, fly, bend, pet. Optional start, end_x and move_seconds schedule movement; facing is left/right. Speech has start, end, text, optional speaker and optional recorded audio. See automatic voice configuration below. The default duration-driven scheduler uses actual synthesized line duration, removes prolonged silence without speeding up speech, and retimes the scene and its actions. Explicit fixed timing remains available. Use Devanagari Hindi text; write numbers as words for better pronunciation.
+
+## Code layout
+
+Code lives in the `cartoon` package; data (`assets/`, `scripts/`, `config/`, `channel.config.json`) stays at the project root. Run commands from the project root.
+
+| Folder | What is there |
+|---|---|
+| `cartoon/rigs/` | layered pose rigs of the original characters (village, stride, animal, rabbit, royal, horror cast), animation, posture |
+| `cartoon/views/` | multi-view turnarounds, view faces and eyes |
+| `cartoon/skeleton/` | standardized characters: format, auto rig, movement library, renderer, seating, prop grips |
+| `cartoon/story/` | choreography, pacing, natural performance, walk paths, prop tracks |
+| `cartoon/voice/` | Indic-TTS and other engines, voice settings and styles, lip sync |
+| `cartoon/scene/` | the renderer (`cartoon/scene/render.py`), atmosphere, living effects, sound effects, vehicles |
+| `cartoon/catalog/` | asset registry and character packs |
+| `cartoon/paths.py` | `PROJECT_ROOT`, from which every data path is found |
+| `qa/` | QA gates: `python -m qa.<gate>` (for example `python -m qa.skeleton_rig_qa`) |
+| `tools/` | asset and rig tools (`python tools/rig_character.py ...`) |
+| `render.py` | entry point: `python render.py scripts/<story>.json` |
+
+Other modules with a command line run as modules, for example `python -m cartoon.catalog.asset_registry preflight scripts/<story>.json`.
 
 ## Roadmap
 
@@ -71,7 +91,7 @@ Continuous animation preserves the original art. Human legs/arms have alternatin
 
 ## V0.3.0 articulated animation and directed acting
 
-- Original PNG/JPG assets are unmodified. `rigging.py` defines measured body-part masks and joint positions on the existing art: independent farmer arms/legs/head, calf/cow locomotion chains, woman's near-stationary body with a moving forearm and head, elder head gestures. Two-bone inverse kinematics and triangular skinning permit knee/elbow bends. This remains cutout-based; some limb overlaps/foot sliding and small mask seams can occur, and idle animals/bird use the previous raster animation.
+- Original PNG/JPG assets are unmodified. `cartoon/rigs/rigging.py` defines measured body-part masks and joint positions on the existing art: independent farmer arms/legs/head, calf/cow locomotion chains, woman's near-stationary body with a moving forearm and head, elder head gestures. Two-bone inverse kinematics and triangular skinning permit knee/elbow bends. This remains cutout-based; some limb overlaps/foot sliding and small mask seams can occur, and idle animals/bird use the previous raster animation.
 - Walk phase depends on world travel distance relative to sprite height; the stance and lifted swing alternate. Fixed registration avoids shifting the whole actor as the arm extends. Speech activity drives mouth shapes; expressions support neutral/happy/concerned. No phoneme aligner is included.
 - `beats` on an actor are optional. Each `at` is a fraction of scene duration (0–1) or a speech-relative cue. A beat lasts until the next beat or the scene end. `end_x` controls a walk/fly destination; subsequent beats hold that destination. Numeric offsets on line cues are seconds, not fractions.
 - Example: a farmer walks to the calf during narration, then reaches toward it:
@@ -86,7 +106,7 @@ Continuous animation preserves the original art. Human legs/arms have alternatin
 ```
 - Prior speech settings and the Indic-TTS voice pipeline are unmodified. For an animation-only revision of the same narration, use the previous approved MP4 and its `voice-plan.json`:
 ```sh
-python reuse_preview.py scripts/gaon-ki-neki.json old/cartoon.mp4 old/voice-plan.json output/visual-revision.mp4
+python -m cartoon.scene.reuse_preview scripts/gaon-ki-neki.json old/cartoon.mp4 old/voice-plan.json output/visual-revision.mp4
 ```
 The audio stream is copied with FFmpeg, preserving the voice and pacing exactly. This tool assumes unchanged speech text and scene order; line counts, durations and report intervals are checked, but semantic text equality is the caller's responsibility.
 - Test suite: 26 tests, including articulation, pose registration, stance/swing, speech-relative acting, and reused timing. Previous stable snapshot: `1b19e6d38c0e4aee3b975644c0c36e56a85571d2`.
@@ -98,10 +118,10 @@ In V0.3.0, the farmer's shoulder offset was estimated separately from torso rota
 
 Three automatic protections are now in place:
 1. On every newly generated farmer pose, the renderer checks real alpha overlap between torso and sleeve, sleeve and elbow/forearm, and the original painted forearm and elbow socket. An invalid connection raises a descriptive error instead of silently exporting the broken pose.
-2. Before rendering in GitHub Actions, `python rig_qa.py --report output/rig-qa.json` sweeps idle/walk/talk/gesture/nod/bend/pet at 12 animation phases and three intensities: 252 pose cases, 504 arm chains. It checks parent-relative shoulder anchors, bone lengths, joint alpha coverage, and the connected opaque component of each arm. The audit blocks the render on failure; the report is included in successful artifacts.
+2. Before rendering in GitHub Actions, `python -m qa.rig_qa --report output/rig-qa.json` sweeps idle/walk/talk/gesture/nod/bend/pet at 12 animation phases and three intensities: 252 pose cases, 504 arm chains. It checks parent-relative shoulder anchors, bone lengths, joint alpha coverage, and the connected opaque component of each arm. The audit blocks the render on failure; the report is included in successful artifacts.
 3. Regression unit tests intentionally displace the shoulder, introduce a transparent joint gap and floating pixels, and check left/right mirroring. These run alongside existing tests before model download/render.
 
-For future character rigs: define joints in source art coordinates, transform child roots using `parent_point` with the exact parent's pivot/pose, ensure painted parts overlap at the joints, and use `require_joint_attachment`, `alpha_connected_fraction` and the pose audit pattern in `rig_qa.py` for each new articulated chain. Do not define an independent screen-space shoulder offset or rely only on a coincident numerical pivot. Extend the quality gate to new rigs before shipping; alpha checks cannot judge every possible visual defect (e.g. incorrect art, occlusion or natural hand posture). The current automated full sweep is for the farmer, not other character models.
+For future character rigs: define joints in source art coordinates, transform child roots using `parent_point` with the exact parent's pivot/pose, ensure painted parts overlap at the joints, and use `require_joint_attachment`, `alpha_connected_fraction` and the pose audit pattern in `qa/rig_qa.py` for each new articulated chain. Do not define an independent screen-space shoulder offset or rely only on a coincident numerical pivot. Extend the quality gate to new rigs before shipping; alpha checks cannot judge every possible visual defect (e.g. incorrect art, occlusion or natural hand posture). The current automated full sweep is for the farmer, not other character models.
 
 V0.3.1 retains the approved V0.3.0 audio track in the visual comparison preview. Prior version snapshot: `5c396c9988f5512a52160a389e37ed5010f0f9f9`, plus runner fix `2bc3c8b0393f11617862f17371ab962472ad2e39`.
 
@@ -115,21 +135,21 @@ The renderer resolves canonical IDs through the registry instead of using a fixe
 ### Asset workflow (run at repo root)
 
 ```sh
-python asset_registry.py stats --report output/asset-catalog-status.json
-python asset_registry.py init-folders
-python asset_registry.py export-missing --output output/missing_assets_prompts.json
-python asset_registry.py preflight scripts/gaon-ki-neki.json --report output/asset-preflight.json --prompts output/missing_assets_prompts.json
+python -m cartoon.catalog.asset_registry stats --report output/asset-catalog-status.json
+python -m cartoon.catalog.asset_registry init-folders
+python -m cartoon.catalog.asset_registry export-missing --output output/missing_assets_prompts.json
+python -m cartoon.catalog.asset_registry preflight scripts/gaon-ki-neki.json --report output/asset-preflight.json --prompts output/missing_assets_prompts.json
 ```
 
 Place new artwork at the registered expected path, review image quality, consistent character identity, rights/license and dimensions. Explicitly approve compatible raster media:
 
 ```sh
-python asset_registry.py approve bg_royal_court --reviewed
+python -m cartoon.catalog.asset_registry approve bg_royal_court --reviewed
 ```
 
 Approval verifies media decoding, image size, transparency for cutouts and supported renderer. File presence alone does not authorize an asset. For a new ID not yet in the catalog, a valid prefixed ID in a story exports a registration-required prompt; add its reviewed registry entry before approval. A planned static character must not claim unsupported animations. For new rig designs, add the matching renderer and robust part/joint audit after creating the required source cutouts. Keep the assets folder paths relative; traversal and alias collisions are rejected.
 
-For a deliberately incomplete example, run `python asset_registry.py preflight examples/asset-planning-demo.json --report output/asset-preflight.json --prompts output/missing_assets_prompts.json`. The CLI writes missing prompts and returns exit code 2; unknown IDs and unsupported actions are recorded separately. The production renderer stops before invoking TTS if preflight fails. GitHub Actions exports reports before downloading the TTS model, supports `preflight_only` for stories in scripts/, and uploads diagnostics even when a render is blocked.
+For a deliberately incomplete example, run `python -m cartoon.catalog.asset_registry preflight examples/asset-planning-demo.json --report output/asset-preflight.json --prompts output/missing_assets_prompts.json`. The CLI writes missing prompts and returns exit code 2; unknown IDs and unsupported actions are recorded separately. The production renderer stops before invoking TTS if preflight fails. GitHub Actions exports reports before downloading the TTS model, supports `preflight_only` for stories in scripts/, and uploads diagnostics even when a render is blocked.
 
 ### Scene fields
 
@@ -166,7 +186,7 @@ Visual-only showcase across all 22 new assets (no model download):
 python render.py scripts/village-asset-showcase.json --silent --output output/village-asset-showcase.mp4 --width 1280 --height 720 --fps 24
 ```
 
-`examples/gaon-ki-neki-village-pack.json` uses the same narration as the existing story, with new locations, supporting actors and props. `reuse_preview.py` can reuse the original approved Indic-TTS audio and timing. For a fresh synthesized render, use the normal CLI.
+`examples/gaon-ki-neki-village-pack.json` uses the same narration as the existing story, with new locations, supporting actors and props. `cartoon/scene/reuse_preview.py` can reuse the original approved Indic-TTS audio and timing. For a fresh synthesized render, use the normal CLI.
 
 Artwork authoring tool: `tools/import_asset_sheet.py` technically extracts raster tiles and rejects clipped/opaque cutouts. Its historical props extraction also uses scipy for foreground connected-component cleanup (`pip install scipy`, optional only for artwork importing). It never approves artwork; every installed tile must be individually reviewed. Runtime does not need scipy or image generation services. Original source sheets are not needed by the renderer.
 
@@ -184,7 +204,7 @@ The 22 original V0.4.1 asset files are unchanged; this milestone upgrades six al
 
 - Each profile pins an original PNG SHA-256 and dimensions to measured cuff, elbow, wrist, neck, eyes, mouth and (where appropriate) lower-body coordinates. If the artwork changes, preflight blocks the use of the old profile.
 - The visible arm uses independent two-bone rotations about the garment cuff, retaining the source-painted hand and a fixed garment overlap. The head nod and gait use a continuous inverse mesh; one source foot is in stance during the alternating gait. No 3D model, paid API, external runtime assets, or additional dependencies.
-- New validation: runtime tests actual alpha overlap at each cuff, rejects a folded mesh or disconnected silhouette, and discards only tiny isolated antialias fragments. CI executes `village_rig_qa.py` in addition to the unchanged farmer rig QA. Source-pixel checks do not replace visual review or guarantee world-space foot locking.
+- New validation: runtime tests actual alpha overlap at each cuff, rejects a folded mesh or disconnected silhouette, and discards only tiny isolated antialias fragments. CI executes `qa/village_rig_qa.py` in addition to the unchanged farmer rig QA. Source-pixel checks do not replace visual review or guarantee world-space foot locking.
 - Narration and voice profiles are unchanged; audio-envelope mouth cues attach to the actual speaking actor ID. Boy and girl use the existing adult male/female model voices, not a special child TTS model. Expressions are kept neutral pending separately validated expression poses.
 - Limitations: only one visible arm is articulated per new profile; head/mouth cues and gait are limited single-view techniques, not phoneme-level lips, full-body two-arm or full IK animation. Long-sari walking remains blocked until a suitable leg/garment rig has been authored. Domestic animals added in V0.4.1 remain idle-only. Prop holding/carrying is not yet implemented.
 
@@ -196,9 +216,9 @@ python render.py scripts/village-acting-showcase.json --silent --width 1280 --he
 # Actual native Hindi dialogue using the same automatic Indic-TTS pipeline
 python render.py scripts/village-family-dialogue.json --output output/dialogue.mp4
 # Reused approved voice can be applied to the new version of the original story
-python reuse_preview.py examples/gaon-ki-neki-village-rig.json old/cartoon.mp4 old/voice-plan.json output/village-rig.mp4
+python -m cartoon.scene.reuse_preview examples/gaon-ki-neki-village-rig.json old/cartoon.mp4 old/voice-plan.json output/village-rig.mp4
 # Independent source-space rig verification
-python village_rig_qa.py --report output/village-rig-qa.json
+python -m qa.village_rig_qa --report output/village-rig-qa.json
 ```
 
 V0.4.1 preserved at `3a27e631fba01716ef2e0ff4cf27171f99acd02a`.
@@ -227,11 +247,11 @@ Hand labels refer to the unmirrored source art (left/right of the source picture
 ```sh
 python render.py scripts/village-interaction-showcase.json --silent --width 1280 --height 720 --fps 24 --output output/interaction.mp4
 python render.py scripts/village-water-dialogue.json --output output/water-dialogue.mp4
-python village_rig_qa.py --report output/village-rig-qa.json
-python animal_rig_qa.py --report output/animal-rig-qa.json
+python -m qa.village_rig_qa --report output/village-rig-qa.json
+python -m qa.animal_rig_qa --report output/animal-rig-qa.json
 ```
 
-The default push-triggered workflow now exercises `village-water-dialogue.json`; manual story selection is unchanged. `examples/gaon-ki-neki-village-interaction.json` retains the original story's exact dialogue for visual-only comparison with approved audio via `reuse_preview.py`. No change to Indic-TTS models, configuration or pause handling. Prior version V0.4.2 remains on main at `8f253473a75218c0f28215b69fdef3e4d6d1a08b`.
+The default push-triggered workflow now exercises `village-water-dialogue.json`; manual story selection is unchanged. `examples/gaon-ki-neki-village-interaction.json` retains the original story's exact dialogue for visual-only comparison with approved audio via `cartoon/scene/reuse_preview.py`. No change to Indic-TTS models, configuration or pause handling. Prior version V0.4.2 remains on main at `8f253473a75218c0f28215b69fdef3e4d6d1a08b`.
 
 ## V0.4.4 — grounded prop lifecycle, poses and sari walking
 
@@ -261,8 +281,8 @@ State times are strictly increasing fractions of the scene beginning at zero. Th
 ```sh
 python render.py scripts/village-prop-story.json --silent --width 1280 --height 720 --fps 24 --output output/prop-story.mp4
 python render.py scripts/village-prop-dialogue.json --output output/prop-dialogue.mp4
-python prop_track_qa.py --report output/prop-contact-qa.json
-python village_rig_qa.py --report output/village-rig-qa.json
+python -m qa.prop_track_qa --report output/prop-contact-qa.json
+python -m qa.village_rig_qa --report output/village-rig-qa.json
 ```
 
 Push-triggered CI now exercises `village-prop-dialogue.json` via the unchanged auto Indic-TTS configuration. `examples/gaon-ki-neki-village-postures.json` retains the old approved story lines for exact audio reuse. V0.4.3 remains on main at `ae37cffe1c555062a993012934313fd241e4a65d`. The catalog remains 37/396 approved assets; this milestone extends capabilities rather than adding new art.
@@ -275,8 +295,8 @@ Push-triggered CI now exercises `village-prop-dialogue.json` via the unchanged a
 The twelve new people/animals are approved for **idle/neutral and gentle whole-cutout breathing only**. Articulated acting, speech, walking and grip profiles must be measured and tested in a later milestone. Existing V0.4.4 rigs and dialogue can be mixed with these assets. New raster approval stores a SHA-256 review fingerprint; replacement art fails fresh preflight until explicitly reviewed. The held bucket still requires its dedicated grip QA. All rendering remains offline after setup.
 
 ```bash
-python asset_registry.py stats
-python asset_registry.py preflight scripts/school-forest-temple-showcase.json
+python -m cartoon.catalog.asset_registry stats
+python -m cartoon.catalog.asset_registry preflight scripts/school-forest-temple-showcase.json
 python render.py scripts/school-forest-temple-showcase.json --silent --output output/new-assets.mp4
 python render.py scripts/school-forest-temple-dialogue.json --voice auto --output output/cartoon.mp4
 ```
@@ -291,7 +311,7 @@ The V0.4.5 artwork is unchanged. Six new people (school boy, school girl, shopke
 Lion, elephant, monkey, deer and fox now have bounded source-view four-limb gait with measured lower-leg landmarks and alternating stance/swing. The seated rabbit has an independent stationary squash/hop and ear twitch, not a fake walking pose. Run, new hand-grip actions, pickup/handoff, other poses, different views and full world-space foot IK are not implemented. Preflight rejects these instead of substituting a poor pose. New actor art is hash-pinned and existing artwork/legacy rigs/voice settings are preserved.
 
 ```bash
-python expansion_rig_qa.py --report output/expansion-rig-qa.json
+python -m qa.expansion_rig_qa --report output/expansion-rig-qa.json
 python render.py scripts/school-forest-temple-acting.json --silent --output output/acting-showcase.mp4
 python render.py scripts/school-forest-temple-acting-dialogue.json --voice auto --output output/dialogue.mp4
 ```
@@ -311,7 +331,7 @@ CI exercises the new dialogue script with the unchanged native Indic-TTS CPU set
 ```
 
 ```bash
-python living_effects_qa.py --report output/living-effects-qa.json
+python -m qa.living_effects_qa --report output/living-effects-qa.json
 python render.py scripts/rural-living-effects-showcase.json --silent --output output/living-preview.mp4
 python render.py scripts/rural-living-dialogue.json --voice auto --output output/rural-living-story.mp4
 ```
@@ -323,7 +343,7 @@ python render.py scripts/rural-living-dialogue.json --voice auto --output output
 - No new asset or voice model required. The fictional sample story uses the existing automatic Hindi Indic-TTS gender routing and pacing.
 
 ```bash
-python royal_rig_qa.py --report output/royal-rig-qa.json
+python -m qa.royal_rig_qa --report output/royal-rig-qa.json
 python render.py scripts/royal-devotional-acting.json --silent --output output/royal-preview.mp4
 python render.py scripts/royal-devotional-dialogue.json --voice auto --output output/royal-story.mp4
 ```
@@ -337,8 +357,8 @@ The catalog has 402 registered IDs (the original 396 plus six new story-specific
 The 18 new characters are approved for idle/neutral only. The human-form figures use gentle whole-sprite breathing; the Jagannath, Balabhadra and Subhadra images are fixed wooden icons, without breathing, and the original orientation of the 12 devotional figures is locked (no mirrored attributes). No hand grips, articulated movement, or character dialogue have been registered for these new sprites. Existing animated priest and other original rigs can still speak and move. The new props are static; a diya flame is painted into its artwork, not animated. Existing V0.4.6 art, rig behavior, voice settings and prior story files are preserved.
 
 ```bash
-python asset_registry.py stats
-python asset_registry.py preflight scripts/mythology-devotional-showcase.json
+python -m cartoon.catalog.asset_registry stats
+python -m cartoon.catalog.asset_registry preflight scripts/mythology-devotional-showcase.json
 python render.py scripts/mythology-devotional-showcase.json --silent --output output/mythology-preview.mp4
 python render.py scripts/mythology-devotional-dialogue.json --voice auto --output output/mythology-story.mp4
 ```
@@ -369,7 +389,7 @@ Front fork/occluded motorcycle wheels remain fixed, so motorcycle is
 translation-only, parked in the showcase. No rider/driver animation,
 collision detection, turning, steering, or suspension; authors select lane,
 scale and timing. The hub mask preserves chassis and the entire source alpha.
-Run `python vehicle_motion_qa.py --report output/vehicle-motion-qa.json`.
+Run `python -m qa.vehicle_motion_qa --report output/vehicle-motion-qa.json`.
 Run `python render.py scripts/city-family-vehicles-showcase.json --silent --voice none`
 for a visual-only sample; `scripts/city-family-story.json` is a narrated Hindi demo.
 Automatic Indic-TTS and previous audio pacing are unchanged.
@@ -410,7 +430,7 @@ are verified. No collisions or automatic route finding.
 
 Visual: `python render.py scripts/walking-perspective-showcase.json --silent --voice none`.
 Native narration: `scripts/perspective-walking-story.json`.
-QA: `python stride_qa.py --report output/stride-qa.json`. Voice model and
+QA: `python -m qa.stride_qa --report output/stride-qa.json`. Voice model and
 silence gaps are unchanged.
 
 ## V0.4.12 — True shoulder-driven walking
@@ -454,7 +474,7 @@ never changes just because travel direction changes. All three measured
 full-shoulder rigs use the same compositor. Legacy cuff/continuous mesh
 rigs still require separate, source-specific depth registration.
 
-Run `python arm_depth_qa.py --report output/arm-depth-qa.json` to measure
+Run `python -m qa.arm_depth_qa --report output/arm-depth-qa.json` to measure
 actual rendered RGB interiors, lower-body occlusion, visible far-arm
 pixels, near-arm precedence and mirrored production sprites. No asset or
 voice changes. The prior full-shoulder scripts remain valid.
@@ -474,7 +494,7 @@ upgraded to the full-shoulder quality tier. Other continuous-mesh
 characters cannot be separated without authoring and reviewing actual
 occluded garment pixels. No art, voice or prop socket geometry changes.
 
-`python arm_depth_qa.py --village --report output/village-arm-depth-qa.json`
+`python -m qa.arm_depth_qa --village --report output/village-arm-depth-qa.json`
 covers actual color precedence and registered mirrored poses with
 walking, acting and held-hand variants. The existing village rig and
 prop-contact quality gates continue to run. Use `"walk_quality":"depth_layered"`
@@ -496,7 +516,7 @@ Six original village characters now rotate the true shoulder-to-elbow-to-wrist c
 
 The quality flag `"walk_quality":"full_shoulder"` now permits free walking for all nine measured characters. Village held-prop or non-walking scripts must not claim this quality. It does not imply real world-space foot IK: the original six village lower-body mesh and limited source view are retained.
 
-Run `python village_shoulder_qa.py --report output/village-shoulder-qa.json` to test animated painted shoulder, upper arm, elbow, forearm, wrist, fixed roots/bone lengths, depth and mirrors. Review the repeatable silent visual sample with `python render.py scripts/village-full-shoulder-showcase.json --silent --width 1280 --height 720 --fps 24 --output output/village-full-shoulder.mp4`.
+Run `python -m qa.village_shoulder_qa --report output/village-shoulder-qa.json` to test animated painted shoulder, upper arm, elbow, forearm, wrist, fixed roots/bone lengths, depth and mirrors. Review the repeatable silent visual sample with `python render.py scripts/village-full-shoulder-showcase.json --silent --width 1280 --height 720 --fps 24 --output output/village-full-shoulder.mp4`.
 
 ## V0.4.16 — natural village walking
 
@@ -505,7 +525,7 @@ The six original village actors now use a source-specific, forward-defined and i
 Use `"walk_quality":"natural_gait"` with `walk_path` on these six characters to require this preflight capability. The improved free walk is also the default for those actors without the flag. Run:
 
 ```bash
-python village_gait_qa.py --report output/village-gait-qa.json
+python -m qa.village_gait_qa --report output/village-gait-qa.json
 python render.py scripts/village-natural-walking-showcase.json --silent --width 1280 --height 720 --fps 24 --output output/village-natural-walking.mp4
 ```
 
@@ -517,10 +537,10 @@ The original child `char_kid_boy` now has **three independently painted, transpa
 
 Opt in using the actor field `"character_view": "front" | "side" | "back" | "auto"`. With a free `walk_path`, automatic mode uses the local screen-space path heading to choose the real view and the correct side direction. For front/back, path depth and authored projected height should agree. Direction switches are deliberate discrete sprite cuts, not interpolated 3D rotations; use a turn shot or scene cut when refinement is needed. Explicit side uses the authored `facing`. Existing stories without the flag continue to use exactly the previous three-quarter renderer. New views support neutral idle and free walk only: speech, props, gestures, other characters and full front/back IK remain separate work. `"walk_quality":"multi_view"` requires a registered new view and path.
 
-The full generated turnaround sheet is retained in `assets/characters/views/kid_boy/turnaround-source.png`; the three shipped sprite files are individually hash-pinned, and the original family portrait is unchanged. `prepare_turnaround.py` extracts correctly separated RGBA panels but does not automatically register a new character's bones. No runtime paid API or GPU requirement.
+The full generated turnaround sheet is retained in `assets/characters/views/kid_boy/turnaround-source.png`; the three shipped sprite files are individually hash-pinned, and the original family portrait is unchanged. `cartoon/views/prepare_turnaround.py` extracts correctly separated RGBA panels but does not automatically register a new character's bones. No runtime paid API or GPU requirement.
 
 ```bash
-python character_views_qa.py --report output/character-views-qa.json
+python -m qa.character_views_qa --report output/character-views-qa.json
 python render.py scripts/multi-view-walking-showcase.json --silent --width 1280 --height 720 --fps 24 --output output/multi-view-walking.mp4
 ```
 
@@ -528,11 +548,11 @@ python render.py scripts/multi-view-walking-showcase.json --silent --width 1280 
 
 The five remaining measured village family characters (girl, father, grandmother, vegetable seller and female teacher) now have independently painted front, side and rear artwork. With the V0.4.17 boy, six characters support neutral idle and free walking in all directions via `character_view` and `walk_quality: multi_view`. For the new five, profile art uses independently moving shoulder layers and separate footwear. The girl, father and seller use articulated visible leg sections; the two sari wearers retain the full garment silhouette and animate visible ankles/shoes without inventing exposed knees. Foreground/background arm ordering is unchanged on mirrored profiles. Ballistic/turning/face morphs are not implemented. Front/back gait is a projected mesh, not a full IK rig; covered-fabric reconstruction may show small texture seams. The original three-quarter art and actions, voices and props are unchanged.
 
-The five full turnaround source sheets are retained beside their three hash-pinned transparent sprite files. Extraction panel boundaries and dimensions are in `turnaround_art.py`; use `prepare_turnaround.py --splits A B --height H` to reproduce. No runtime paid API, GPU or new dependencies.
+The five full turnaround source sheets are retained beside their three hash-pinned transparent sprite files. Extraction panel boundaries and dimensions are in `cartoon/views/turnaround_art.py`; use `cartoon/views/prepare_turnaround.py --splits A B --height H` to reproduce. No runtime paid API, GPU or new dependencies.
 
 ```bash
 python render.py scripts/village-multi-view-walking-showcase.json --output output/village-multi-view.mp4 --width 1280 --height 720 --fps 24 --silent
-python village_turnaround_qa.py --report output/village-turnaround-qa.json
+python -m qa.village_turnaround_qa --report output/village-turnaround-qa.json
 ```
 
 Previous release: V0.4.17, commit `cee48ba1319883a31720205baf6f573f606a7342`.
@@ -553,7 +573,7 @@ The six turnaround characters (boy, girl, father, grandmother, vegetable seller,
 
 ```bash
 python render.py scripts/multi-view-talking-showcase.json --output output/multi-view-talking.mp4 --width 1280 --height 720
-python multi_view_talk_qa.py --report output/multi-view-talk-qa.json
+python -m qa.multi_view_talk_qa --report output/multi-view-talk-qa.json
 ```
 
 Previous release: V0.4.18, commit `d3db2a3c7e0ccf79ffa2f7f560a1ad1acac3d052`.
@@ -583,7 +603,7 @@ python render.py scripts/purani-haveli-ka-raaz.json --output output/haveli.mp4
 ```
 
 - `expression: scared` works with `character_view` front, side or auto. It applies to the whole scene.
-- Scene `sfx`: `{"asset":"sfx_owl_hoot","at":0.3,"volume":0.8}`. `at` is a scene fraction or `{"line":1,"edge":"end"}`; `until` stops a sound early. Not played with `--silent`. Stories with `sfx` cannot use `reuse_preview.py`.
+- Scene `sfx`: `{"asset":"sfx_owl_hoot","at":0.3,"volume":0.8}`. `at` is a scene fraction or `{"line":1,"edge":"end"}`; `until` stops a sound early. Not played with `--silent`. Stories with `sfx` cannot use `cartoon/scene/reuse_preview.py`.
 - Do not add `atmosphere.timeOfDay: night` to a night plate: it is already dark.
 - A look keeps the body shape of its base character. The chudail does not have reversed feet. Looks cannot hold props.
 

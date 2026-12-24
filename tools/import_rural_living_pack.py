@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image,ImageOps
 import argparse,sys,hashlib
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-from asset_registry import AssetRegistry
+from cartoon.catalog.asset_registry import AssetRegistry
 IDS=('bg_panchayat','bg_farm_harvest_barn','bg_village_school_ext','bg_village_kitchen')
 
 def stage(source,reg=None):

@@ -23,8 +23,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from PIL import Image, ImageDraw
-import prop_grip
-import skeleton_rig as sk
+from cartoon.skeleton import prop_grip
+from cartoon.skeleton import skeleton_rig as sk
 
 REVIEW_DIR = ROOT / 'output' / 'prop-grips'
 

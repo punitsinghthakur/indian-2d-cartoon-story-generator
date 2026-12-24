@@ -16,12 +16,12 @@ from pathlib import Path
 import numpy as np
 from PIL import Image,ImageDraw
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-import character_packs as packs
-import character_views as cv
-from asset_registry import DEFAULT_MANIFEST,read_json,write_json
-from prepare_turnaround import prepare
+from cartoon.catalog import character_packs as packs
+from cartoon.views import character_views as cv
+from cartoon.catalog.asset_registry import DEFAULT_MANIFEST,read_json,write_json
+from cartoon.views.prepare_turnaround import prepare
 from character_onboarding import prepare_input, rank_templates, refine_face, eye_white_mask
-from voice_styles import STYLES,check as check_voice
+from cartoon.voice.voice_styles import STYLES,check as check_voice
 CUFFS={'char_kid_girl':213,'char_father_village':239,'char_grandmother':222,'char_vegetable_seller':239,'char_teacher_female':194}
 POINTS={'c','corner','upper','closed','open','neck'};LISTS={'erase','stache','poly','near','leg','arm'}
 XS={'w','hinge','anchor','stride'};YS={'h','smile','chin','hem','shoe','lift','cuff'}
@@ -57,9 +57,9 @@ def folder(name):return cv.ASSETS/packs.FOLDER/name
 
 def templates():
     """Built-ins plus already approved data packs; no draft can seed another."""
-    from village_turnaround_rigs import RIGS
-    from view_faces import FRONT,SIDE,CHIN_BACK
-    from view_eyes import EYES
+    from cartoon.rigs.village_turnaround_rigs import RIGS
+    from cartoon.views.view_faces import FRONT,SIDE,CHIN_BACK
+    from cartoon.views.view_eyes import EYES
     pool={n:{'profile':cv.PROFILES[n],'rig':{**RIGS[n],'cuff':CUFFS[n]},
              'front':FRONT[n],'side':SIDE[n],'eyes':EYES[n],'chin_back':CHIN_BACK[n]}
           for n in CUFFS}
@@ -175,12 +175,12 @@ def review(name):
 
 def _check(name):
     """Hard failures raise; the returned contact sheet still needs human eyes."""
-    from character_views import pose_source,talking_source,neck_point,source,sprite
-    from rigging import alpha_connected_fraction,PAD
+    from cartoon.views.character_views import pose_source,talking_source,neck_point,source,sprite
+    from cartoon.rigs.rigging import alpha_connected_fraction,PAD
     d=folder(name);pack=packs.read(d/'pack.json')
     if name in packs.INSTALLED:
         for f in (cv.source,cv.pose_source,cv.sprite,cv.side_layers):f.cache_clear()
-    import village_turnaround_rigs as vt,view_faces as vf,view_eyes as ve
+    from cartoon.rigs import village_turnaround_rigs as vt; from cartoon.views import view_faces as vf; from cartoon.views import view_eyes as ve
     for f in (vt.layers,vf.clean_face,vf.face_patch,vf.chin_join,ve._parts,ve.eye_patch):f.cache_clear()
     packs.install(pack);cv.validate_assets(name,cv.ASSETS);problems=[]
     for v in ('front','side'):
@@ -211,7 +211,7 @@ def _check(name):
 
 def check(name):
     """Check without leaking draft registrations; persist actionable QA."""
-    import village_turnaround_rigs as vt,view_faces as vf,view_eyes as ve
+    from cartoon.rigs import village_turnaround_rigs as vt; from cartoon.views import view_faces as vf; from cartoon.views import view_eyes as ve
     tables=(cv.PROFILES,vt.RIGS,vf.FRONT,vf.SIDE,ve.EYES,vf.CHIN_BACK,packs.INSTALLED)
     previous=[(name in t,t.get(name)) for t in tables]
     d=folder(name);(d/'review-poses.png').unlink(missing_ok=True)
@@ -248,9 +248,9 @@ def approve(name,reviewed=False,manifest=DEFAULT_MANIFEST,description=''):
     entry.update(status='approved',renderer='view_rig',file=pack['views']['front']['file'],art_sha256=pack['views']['front']['art_sha256'],gender=pack['gender'],actions=['idle','talk','walk'],expressions=['neutral','scared'],rig_profile='data_pack')
     if 'voice_style' in pack:entry['voice_style']=pack['voice_style']
     if not old:data['assets'].append(entry)
-    from asset_registry import AssetRegistry
+    from cartoon.catalog.asset_registry import AssetRegistry
     original=path.read_bytes();staged=Path(str(manifest)+'.character-pack.tmp')
-    import village_turnaround_rigs as vt,view_faces as vf,view_eyes as ve
+    from cartoon.rigs import village_turnaround_rigs as vt; from cartoon.views import view_faces as vf; from cartoon.views import view_eyes as ve
     tables=(cv.PROFILES,vt.RIGS,vf.FRONT,vf.SIDE,ve.EYES,vf.CHIN_BACK,packs.INSTALLED)
     previous=[(name in t,t.get(name)) for t in tables]
     try:
@@ -268,9 +268,9 @@ def approve(name,reviewed=False,manifest=DEFAULT_MANIFEST,description=''):
 
 def add_look(name,base,look,gender,manifest=DEFAULT_MANIFEST,description=''):
     """Register a look; AssetRegistry then validates the whole file."""
-    from asset_registry import AssetRegistry
-    from horror_cast import validate_look
-    from village_rig import ALL_PROFILES,capabilities
+    from cartoon.catalog.asset_registry import AssetRegistry
+    from cartoon.rigs.horror_cast import validate_look
+    from cartoon.rigs.village_rig import ALL_PROFILES,capabilities
     validate_look(look);data=read_json(manifest);old=[a for a in data['assets'] if a['id']==name]
     if not packs.ID.fullmatch(name) or base not in ALL_PROFILES:raise ValueError('Use a char_ id and a talking village-rig base')
     if old and old[0]['status']=='approved' and old[0]['renderer']!='variant_rig':raise ValueError(f'{name} is already an approved asset')

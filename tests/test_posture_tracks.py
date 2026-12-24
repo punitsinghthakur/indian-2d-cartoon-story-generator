@@ -2,13 +2,13 @@
 import copy,json,unittest,tempfile
 from pathlib import Path
 from PIL import ImageChops,ImageOps
-from asset_registry import registry,ROOT,read_json
-from village_rig import (PROFILES,capabilities,expressions,pose_source,
+from cartoon.catalog.asset_registry import registry,ROOT,read_json
+from cartoon.rigs.village_rig import (PROFILES,capabilities,expressions,pose_source,
     postured_arm_pose,arm_joints,grip_socket,village_sprite,facial_patch)
-from posture import forward_point,row_map,POSTURE_ACTIONS,SEATED
-from prop_tracks import active_state,actor_with_tracks,validate_contacts,state_contact
-from rigging import alpha_connected_fraction,length,sub
-from render import read_story,draw_frame
+from cartoon.rigs.posture import forward_point,row_map,POSTURE_ACTIONS,SEATED
+from cartoon.story.prop_tracks import active_state,actor_with_tracks,validate_contacts,state_contact
+from cartoon.rigs.rigging import alpha_connected_fraction,length,sub
+from cartoon.scene.render import read_story,draw_frame
 
 class PostureTrackTests(unittest.TestCase):
     def setUp(self):

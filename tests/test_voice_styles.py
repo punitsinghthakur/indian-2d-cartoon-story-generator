@@ -1,9 +1,9 @@
 import json,subprocess,tempfile,unittest,wave
 from pathlib import Path
 import numpy as np
-import voice_styles as vs
-from asset_registry import registry
-from voice_settings import voice_plan
+from cartoon.voice import voice_styles as vs
+from cartoon.catalog.asset_registry import registry
+from cartoon.voice.voice_settings import voice_plan
 ROOT=Path(__file__).resolve().parents[1]
 def plan(actors,lines,settings=None):return voice_plan({'settings':settings or {},'scenes':[{'actors':actors,'speech':lines}]})[0]
 class VoiceStyleTests(unittest.TestCase):

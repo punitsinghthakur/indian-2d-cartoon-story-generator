@@ -1,6 +1,6 @@
 # Standard layered character (V0.5.0, action library V0.5.1, hand props V0.5.2)
 
-इस format में बना कोई भी नया character बिना Python code लिखे चलता, बोलता, हाथ हिलाता और सिर हिलाता है। Joints, height, अनुपात और layer order `auto_rig.py` parts से खुद निकालता है। सभी movements `skeleton_motion.py` में एक बार लिखे गए हैं और हर standard character उन्हें दोबारा इस्तेमाल करता है।
+इस format में बना कोई भी नया character बिना Python code लिखे चलता, बोलता, हाथ हिलाता और सिर हिलाता है। Joints, height, अनुपात और layer order `cartoon/skeleton/auto_rig.py` parts से खुद निकालता है। सभी movements `cartoon/skeleton/skeleton_motion.py` में एक बार लिखे गए हैं और हर standard character उन्हें दोबारा इस्तेमाल करता है।
 
 यह **एक सपाट तस्वीर से automatic rigging नहीं है।** Character को अलग-अलग parts (layers) में बनाना ज़रूरी है, जैसे Krita या Photoshop की layered file से export किया जाता है।
 

@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse,sys
 from PIL import Image, ImageOps
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-from asset_registry import AssetRegistry
+from cartoon.catalog.asset_registry import AssetRegistry
 from tools.import_asset_sheet import extract_cutout
 PACKS={
  'city_a':('bg_city_street','bg_school_playground','bg_modern_house_exterior','bg_modern_house_living'),

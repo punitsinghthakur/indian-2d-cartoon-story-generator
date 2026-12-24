@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageChops
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-import standard_character as sc
+from cartoon.skeleton import standard_character as sc
 
 FACE_SHAPES = {'mouth_closed': (0, 0), 'mouth_small': (2, 1), 'mouth_open': (5, 0), 'mouth_wide': (9, 0),
                'mouth_spread': (3, 3), 'mouth_round': (3, -4)}
@@ -25,8 +25,8 @@ FACE_SHAPES = {'mouth_closed': (0, 0), 'mouth_small': (2, 1), 'mouth_open': (5, 
 
 def sources(name, view):
     """Original view art plus, for side views, the arm-free reconstruction."""
-    import character_views as cv
-    import village_turnaround_rigs as vt
+    from cartoon.views import character_views as cv
+    from cartoon.rigs import village_turnaround_rigs as vt
     out = {'source': cv.source(name, view)}
     if view == 'side':
         if name in vt.RIGS:
@@ -149,7 +149,7 @@ def face_sprites(name, view, size, head=None):
     out = _face_sprites(name, view, size)
     if head is None:
         return out
-    import character_views as cv
+    from cartoon.views import character_views as cv
     src, ha = cv.source(name, view), np.asarray(head.getchannel('A'))
     for n in list(out):
         if n == 'mouth_cut':
@@ -162,9 +162,9 @@ def face_sprites(name, view, size, head=None):
 
 
 def _face_sprites(name, view, size):
-    import character_views as cv
-    import view_faces as vf
-    import view_eyes as ve
+    from cartoon.views import character_views as cv
+    from cartoon.views import view_faces as vf
+    from cartoon.views import view_eyes as ve
     out = {}
     box = vf.FACES[view][name]['box']
     canvas = lambda: Image.new('RGBA', size)

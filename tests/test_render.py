@@ -1,6 +1,6 @@
 import json, tempfile, unittest
 from pathlib import Path
-import render
+from cartoon.scene import render
 class RendererTests(unittest.TestCase):
     def test_preview_story_and_assets(self):
         story = render.read_story(render.ROOT / "scripts/gaon-ki-neki.json")

@@ -171,7 +171,7 @@ DRAW = {'prop_mobile_phone': phone, 'prop_steel_glass': glass, 'prop_kadhai': ka
 
 def register(manifest=ROOT / 'assetRegistry.json'):
     import json
-    from auto_rig import write_json
+    from cartoon.skeleton.auto_rig import write_json
     data = json.loads(Path(manifest).read_text(encoding='utf-8'))
     ids = [a['id'] for a in data['assets']]
     at = ids.index('prop_mobile_phone') if 'prop_mobile_phone' in ids else len(ids) - 1

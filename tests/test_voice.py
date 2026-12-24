@@ -5,9 +5,9 @@ from pathlib import Path
 from unittest.mock import patch
 import wave
 import numpy as np
-from voice import patched_config, MODEL_FILES
-from prepare_indic import prepare
-import render
+from cartoon.voice.voice import patched_config, MODEL_FILES
+from cartoon.voice.prepare_indic import prepare
+from cartoon.scene import render
 import zipfile
 
 class VoiceTests(unittest.TestCase):
@@ -23,14 +23,14 @@ class VoiceTests(unittest.TestCase):
             self.assertEqual(got["speakers_file"],got["model_args"]["speakers_file"])
     def test_silent_never_loads_model(self):
         story={"settings":{"pacing":{"timing":"fixed"}},"scenes":[{"duration":1,"speech":[{"start":0,"end":1,"text":"नमस्ते"}]}]}
-        with tempfile.TemporaryDirectory() as td, patch("render.IndicVoice",side_effect=AssertionError("loaded")):
+        with tempfile.TemporaryDirectory() as td, patch("cartoon.scene.render.IndicVoice",side_effect=AssertionError("loaded")):
             p=Path(td)/"silent.wav"; render.audio_for(story,p,True,Path(td))
             with wave.open(str(p)) as w:
                 self.assertEqual(w.getnframes(),render.RATE)
                 self.assertFalse(any(w.readframes(render.RATE)))
     def test_default_indic_and_speaker_selection(self):
         story={"settings":{"pacing":{"timing":"fixed"}},"scenes":[{"duration":2,"speech":[{"start":0,"end":.9,"text":"नमस्ते"},{"start":1,"end":1.9,"text":"स्वागत है","speaker":"female"}]}]}
-        with tempfile.TemporaryDirectory() as td, patch("render.IndicVoice") as factory:
+        with tempfile.TemporaryDirectory() as td, patch("cartoon.scene.render.IndicVoice") as factory:
             def write_audio(text, out, speaker):
                 with wave.open(str(out),"wb") as w:
                     w.setnchannels(1); w.setsampwidth(2); w.setframerate(render.RATE)

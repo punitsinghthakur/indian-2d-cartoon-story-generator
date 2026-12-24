@@ -1,9 +1,9 @@
 import unittest
 from PIL import ImageChops
-from asset_registry import registry
-from character_views import PROFILES,sprite
-from lipsync import head_motion,line_shape,mouth_state,phrases,timeline
-from render import draw_frame
+from cartoon.catalog.asset_registry import registry
+from cartoon.views.character_views import PROFILES,sprite
+from cartoon.voice.lipsync import head_motion,line_shape,mouth_state,phrases,timeline
+from cartoon.scene.render import draw_frame
 
 def scene(name='char_kid_boy',view='front',text='आम पापा',speech=True,**extra):
     actor={'asset':name,'id':'bolne_wala','x':.5,'y':.95,'height':.8,'action':'talk','character_view':view,**extra}

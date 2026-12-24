@@ -1,12 +1,12 @@
 """Regression tests for the V0.3.0 detached/incorrect farmer shoulder."""
 import unittest
 from PIL import Image,ImageDraw,ImageChops,ImageOps
-from rigging import (
+from cartoon.rigs.rigging import (
     PAD,FARMER_ARMS,FARMER_HIP,farmer_kinematics,farmer_torso,farmer_arm_layers,
     rigid,parent_point,require_joint_attachment,alpha_connected_fraction,
     joint_overlap,rig_sprite,length,sub,
 )
-from rig_qa import audit_farmer
+from qa.rig_qa import audit_farmer
 
 class ArmAttachmentTests(unittest.TestCase):
     def test_leaning_shoulders_use_exact_torso_transform(self):

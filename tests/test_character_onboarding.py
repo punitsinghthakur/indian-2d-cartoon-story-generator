@@ -13,11 +13,11 @@ from PIL import Image, ImageOps
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools'))
 import add_character as tool
-import character_packs as packs
-import character_views as cv
+from cartoon.catalog import character_packs as packs
+from cartoon.views import character_views as cv
 from character_onboarding import rank_templates, _offset, _eye_white_offset, eye_white_mask
-from asset_registry import DEFAULT_MANIFEST, AssetRegistry
-from voice_settings import voice_plan
+from cartoon.catalog.asset_registry import DEFAULT_MANIFEST, AssetRegistry
+from cartoon.voice.voice_settings import voice_plan
 
 
 class OnboardingTests(unittest.TestCase):
@@ -37,7 +37,7 @@ class OnboardingTests(unittest.TestCase):
     def test_small_resampled_eye_refinement(self):
         image=cv.source('char_father_village','front')
         image=image.resize((round(image.width*1.35),round(image.height*1.35))).resize(image.size,Image.Resampling.LANCZOS)
-        from view_eyes import EYES
+        from cartoon.views.view_eyes import EYES
         e=EYES['char_father_village']['front'][1][0]
         dx,dy=_eye_white_offset(image,e,0,0)
         a=np.asarray(image);Y,X=np.mgrid[:a.shape[0],:a.shape[1]]+.5
@@ -76,7 +76,7 @@ class OnboardingTests(unittest.TestCase):
                 (dest/'pack.json').write_text(json.dumps(changed))
                 with self.assertRaisesRegex(ValueError,'Run check'):tool.approve(name,True,manifest)
                 # Restore original serialization and run approval against current reviewed pack.
-                from asset_registry import write_json
+                from cartoon.catalog.asset_registry import write_json
                 write_json(dest/'pack.json',pack)
                 entry=tool.approve(name,True,manifest)
                 self.assertEqual(entry['voice_style'],'boodhi')
@@ -84,7 +84,7 @@ class OnboardingTests(unittest.TestCase):
                 self.assertIn(name,tool.templates())
                 reg=AssetRegistry(manifest,d)
                 story={'scenes':[{'actors':[{'asset':name,'id':'patra'}],'speech':[{'speaker':'patra','text':'नमस्ते'}]}]}
-                with patch('asset_registry.registry',return_value=reg):
+                with patch('cartoon.catalog.asset_registry.registry',return_value=reg):
                     self.assertEqual(voice_plan(story)[0][0]['style'],'boodhi')
                     story['scenes'][0]['actors'][0]['voice_style']='samanya'
                     self.assertEqual(voice_plan(story)[0][0]['style'],'samanya')
@@ -93,7 +93,7 @@ class OnboardingTests(unittest.TestCase):
                 self.assertGreater(cv.sprite(name,'side',300,'left',6,16,(5,2),(0,0),(0,False))[0].width,50)
             finally:
                 cv.ASSETS=original
-                import village_turnaround_rigs as vt,view_faces as vf,view_eyes as ve
+                from cartoon.rigs import village_turnaround_rigs as vt; from cartoon.views import view_faces as vf; from cartoon.views import view_eyes as ve
                 for table in (cv.PROFILES,vt.RIGS,vf.FRONT,vf.SIDE,vf.CHIN_BACK,ve.EYES,packs.INSTALLED):table.pop(name,None)
                 for f in (cv.source,cv.pose_source,cv.sprite,cv.side_layers,vt.layers,vf.clean_face,vf.face_patch,vf.chin_join,ve._parts,ve.eye_patch):f.cache_clear()
 

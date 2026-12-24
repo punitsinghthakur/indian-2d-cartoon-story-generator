@@ -2,14 +2,14 @@
 import copy,hashlib,json,unittest,tempfile
 from pathlib import Path
 from PIL import Image,ImageChops
-from asset_registry import registry,read_json
-from atmosphere import apply_item,world_effects,scene_atmosphere,effect_strength
-from living_effects import LIVING_EFFECTS,DISTORTIONS
-from natural_performance import natural_pose
-from living_effects_qa import fixture
+from cartoon.catalog.asset_registry import registry,read_json
+from cartoon.scene.atmosphere import apply_item,world_effects,scene_atmosphere,effect_strength
+from cartoon.scene.living_effects import LIVING_EFFECTS,DISTORTIONS
+from cartoon.story.natural_performance import natural_pose
+from qa.living_effects_qa import fixture
 from tools.import_rural_living_pack import IDS,stage
-from render import read_story,draw_frame
-from choreography import village_parameters
+from cartoon.scene.render import read_story,draw_frame
+from cartoon.story.choreography import village_parameters
 ROOT=Path(__file__).resolve().parents[1]
 
 class LivingEffectsTests(unittest.TestCase):

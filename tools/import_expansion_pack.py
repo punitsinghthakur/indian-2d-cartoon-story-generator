@@ -6,7 +6,7 @@ from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from asset_registry import AssetRegistry
+from cartoon.catalog.asset_registry import AssetRegistry
 from tools.import_asset_sheet import extract_cutout
 
 EXPANSION_PACKS = {

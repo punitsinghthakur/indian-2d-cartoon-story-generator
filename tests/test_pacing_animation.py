@@ -2,9 +2,9 @@ import json, tempfile, unittest, wave
 from pathlib import Path
 from unittest.mock import patch
 import numpy as np
-from pacing import compact_silences, pace_scene, active_voice, is_speaking, RATE
-from animation import animated_sprite, actor_motion, frame_actor
-import render
+from cartoon.story.pacing import compact_silences, pace_scene, active_voice, is_speaking, RATE
+from cartoon.rigs.animation import animated_sprite, actor_motion, frame_actor
+from cartoon.scene import render
 
 def tone(seconds,amp=.2):
     return (np.sin(np.arange(round(seconds*RATE))*.14)*amp).astype(np.float32)
@@ -32,7 +32,7 @@ class PacingAnimationTests(unittest.TestCase):
         self.assertGreater(active_voice(new,"farmer",3),0)
     def test_auto_mixer_duration(self):
         s={"scenes":[{"duration":15,"speech":[{"start":0,"end":6,"text":"नमस्ते"},{"start":7,"end":14,"text":"स्वागत है"}]}]}
-        with tempfile.TemporaryDirectory() as td,patch("render.IndicVoice") as factory:
+        with tempfile.TemporaryDirectory() as td,patch("cartoon.scene.render.IndicVoice") as factory:
             def audio(text,p,gender):
                 data=np.concatenate([np.zeros(RATE),tone(.8),np.zeros(RATE)])
                 with wave.open(str(p),"wb") as w:

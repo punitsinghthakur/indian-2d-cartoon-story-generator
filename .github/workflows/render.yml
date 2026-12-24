@@ -27,70 +27,12 @@ on:
     paths:
       - 'scripts/**'
       - 'assets/**'
+      - 'cartoon/**'
+      - 'qa/**'
       - 'render.py'
       - 'assetRegistry.json'
-      - 'asset_registry.py'
-      - 'atmosphere.py'
-      - 'living_effects.py'
-      - 'living_effects_qa.py'
-      - 'natural_performance.py'
-      - 'vehicle_motion.py'
-      - 'walk_path.py'
-      - 'stride_rig.py'
-      - 'shoulder_profiles.py'
-      - 'village_shoulders.py'
-      - 'village_gait.py'
-      - 'village_gait_qa.py'
-      - 'character_views.py'
-      - 'character_views_qa.py'
-      - 'turnaround_art.py'
-      - 'village_turnaround_rigs.py'
-      - 'lipsync.py'
-      - 'view_faces.py'
-      - 'multi_view_talk_qa.py'
-      - 'view_eyes.py'
-      - 'horror_cast.py'
-      - 'character_packs.py'
-      - 'sfx.py'
-      - 'voice_batch.py'
-      - 'voice_styles.py'
-      - 'village_turnaround_qa.py'
-      - 'prepare_turnaround.py'
-      - 'village_shoulder_qa.py'
-      - 'stride_qa.py'
-      - 'arm_depth_qa.py'
-      - 'vehicle_motion_qa.py'
       - 'examples/**'
-      - 'pacing.py'
-      - 'animation.py'
-      - 'rigging.py'
-      - 'rig_qa.py'
-      - 'village_rig.py'
-      - 'expansion_rig_profiles.py'
-      - 'expansion_rig_qa.py'
-      - 'royal_rig_profiles.py'
-      - 'royal_rig_qa.py'
-      - 'ritual_prop_motion.py'
-      - 'rabbit_rig.py'
-      - 'posture.py'
-      - 'prop_tracks.py'
-      - 'prop_track_qa.py'
-      - 'village_rig_qa.py'
-      - 'animal_rig.py'
-      - 'animal_rig_qa.py'
-      - 'standard_character.py'
-      - 'auto_rig.py'
-      - 'skeleton_motion.py'
-      - 'skeleton_rig.py'
-      - 'skeleton_rig_qa.py'
-      - 'choreography.py'
-      - 'seating.py'
-      - 'prop_grip.py'
-      - 'reuse_preview.py'
-      - 'voice.py'
-      - 'voice_settings.py'
       - 'channel.config.json'
-      - 'prepare_indic.py'
       - 'tests/**'
       - 'tools/**'
       - 'requirements*.txt'
@@ -114,7 +56,7 @@ jobs:
           python-version: '3.11'
       - name: Resolve voice engine (Sanatan-style auto)
         run: |
-          VOICE=$(python -c 'import os; from voice_settings import resolve_engine; print(resolve_engine(os.environ["REQUESTED_VOICE"]))')
+          VOICE=$(python -c 'import os; from cartoon.voice.voice_settings import resolve_engine; print(resolve_engine(os.environ["REQUESTED_VOICE"]))')
           echo "VOICE=$VOICE" >> "$GITHUB_ENV"
           echo "Voice engine: $VOICE"
       - name: Install system dependencies
@@ -134,44 +76,44 @@ jobs:
           STORY: ${{ inputs.story || 'purani-haveli-ka-raaz.json' }}
         run: |
           [[ "$STORY" == *.json && "$STORY" != */* && "$STORY" != *..* ]] || exit 1
-          python asset_registry.py stats --report output/asset-catalog-status.json
-          python asset_registry.py preflight "scripts/$STORY" --report output/asset-preflight.json --prompts output/missing_assets_prompts.json
+          python -m cartoon.catalog.asset_registry stats --report output/asset-catalog-status.json
+          python -m cartoon.catalog.asset_registry preflight "scripts/$STORY" --report output/asset-preflight.json --prompts output/missing_assets_prompts.json
       - name: Run regression tests
         run: python -m unittest discover -s tests -v
       - name: Rig attachment quality gate
-        run: python rig_qa.py --report output/rig-qa.json
+        run: python -m qa.rig_qa --report output/rig-qa.json
       - name: Village character rig quality gate
-        run: python village_rig_qa.py --report output/village-rig-qa.json
+        run: python -m qa.village_rig_qa --report output/village-rig-qa.json
       - name: Domestic animal rig quality gate
-        run: python animal_rig_qa.py --report output/animal-rig-qa.json
+        run: python -m qa.animal_rig_qa --report output/animal-rig-qa.json
       - name: School and wildlife rig quality gate
-        run: python expansion_rig_qa.py --report output/expansion-rig-qa.json
+        run: python -m qa.expansion_rig_qa --report output/expansion-rig-qa.json
       - name: Royal rig and ritual flame quality gate
-        run: python royal_rig_qa.py --report output/royal-rig-qa.json
+        run: python -m qa.royal_rig_qa --report output/royal-rig-qa.json
       - name: Living environment and dialogue quality gate
-        run: python living_effects_qa.py --report output/living-effects-qa.json
+        run: python -m qa.living_effects_qa --report output/living-effects-qa.json
       - name: Articulated walking and perspective quality gate
-        run: python stride_qa.py --report output/stride-qa.json
+        run: python -m qa.stride_qa --report output/stride-qa.json
       - name: Whole-body arm depth quality gate
-        run: python arm_depth_qa.py --report output/arm-depth-qa.json
+        run: python -m qa.arm_depth_qa --report output/arm-depth-qa.json
       - name: Village shoulder walking quality gate
-        run: python village_shoulder_qa.py --report output/village-shoulder-qa.json
+        run: python -m qa.village_shoulder_qa --report output/village-shoulder-qa.json
       - name: Village stance and walking quality gate
-        run: python village_gait_qa.py --report output/village-gait-qa.json
+        run: python -m qa.village_gait_qa --report output/village-gait-qa.json
       - name: Character turnaround and direction quality gate
-        run: python character_views_qa.py --report output/character-views-qa.json
+        run: python -m qa.character_views_qa --report output/character-views-qa.json
       - name: Audit remaining village character turnarounds
-        run: python village_turnaround_qa.py --report output/village-turnaround-qa.json
+        run: python -m qa.village_turnaround_qa --report output/village-turnaround-qa.json
       - name: Multi-view talking and lip sync quality gate
-        run: python multi_view_talk_qa.py --report output/multi-view-talk-qa.json
+        run: python -m qa.multi_view_talk_qa --report output/multi-view-talk-qa.json
       - name: Village arm depth quality gate
-        run: python arm_depth_qa.py --village --report output/village-arm-depth-qa.json
+        run: python -m qa.arm_depth_qa --village --report output/village-arm-depth-qa.json
       - name: Vehicle motion quality gate
-        run: python vehicle_motion_qa.py --report output/vehicle-motion-qa.json
+        run: python -m qa.vehicle_motion_qa --report output/vehicle-motion-qa.json
       - name: Prop lifecycle contact gate
-        run: python prop_track_qa.py --report output/prop-contact-qa.json
+        run: python -m qa.prop_track_qa --report output/prop-contact-qa.json
       - name: Standardized character auto-rig quality gate
-        run: python skeleton_rig_qa.py --report output/skeleton-rig-qa.json
+        run: python -m qa.skeleton_rig_qa --report output/skeleton-rig-qa.json
       - name: Install Indic-TTS CPU dependencies
         if: env.PREFLIGHT_ONLY != 'true' && env.VOICE == 'indictts' && env.SILENT != 'true'
         run: |
@@ -185,7 +127,7 @@ jobs:
           key: indic-tts-hi-v1-checkpoints-release
       - name: Prepare official Indic-TTS model
         if: env.PREFLIGHT_ONLY != 'true' && env.VOICE == 'indictts' && env.SILENT != 'true'
-        run: python prepare_indic.py
+        run: python -m cartoon.voice.prepare_indic
       - name: Render
         if: env.PREFLIGHT_ONLY != 'true'
         env:

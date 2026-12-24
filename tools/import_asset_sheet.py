@@ -12,7 +12,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from asset_registry import AssetRegistry
+from cartoon.catalog.asset_registry import AssetRegistry
 
 PACKS = {
     'rural': (2, 2, ['bg_pakka_house_veranda','bg_farm_field','bg_hut_interior','bg_village_market']),

@@ -2,9 +2,9 @@
 import copy,hashlib,tempfile,unittest
 from pathlib import Path
 from PIL import Image,ImageChops
-from asset_registry import AssetRegistry,registry,ROOT,read_json,write_json,DEVOTIONAL_ORIENTATION_LOCKED,FIXED_DEVOTIONAL_ICONS
+from cartoon.catalog.asset_registry import AssetRegistry,registry,ROOT,read_json,write_json,DEVOTIONAL_ORIENTATION_LOCKED,FIXED_DEVOTIONAL_ICONS
 from tools.import_mythology_pack import MYTH_PACKS,extract_pack,validated_edges,FIXED_ICONS
-from render import read_story,draw_frame
+from cartoon.scene.render import read_story,draw_frame
 
 IDS={i for _,_,ids in MYTH_PACKS.values() for i in ids}
 

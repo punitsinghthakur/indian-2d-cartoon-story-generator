@@ -1,4 +1,9 @@
 # Changelog
+## Code layout (between V0.5.2a and V0.5.2b)
+- The 61 Python modules that sat together at the project root now live in the `cartoon` package (`rigs`, `views`, `skeleton`, `story`, `voice`, `scene`, `catalog`) and the 16 QA gates in `qa/`. Data folders stay where they were; data paths come from `cartoon/paths.py`.
+- Commands: `python render.py ...` works as before; gates run as `python -m qa.<gate>`; other module commands as `python -m cartoon.<folder>.<module>` (see README "Code layout"). CI, tests, tools and docs updated.
+- No behaviour change: every golden frame, pose hash and preflight result matches the previous commit.
+
 ## V0.5.2a — Hand props (standardized characters)
 - Standardized characters hold props with `held_props` (`hand`: `lead`, `other`, `both`) in the side and front views, standing or seated. The hand finds the prop's grip point by itself; depth is per grip: fingers close over a glass, a bucket hangs behind the fist, a plate held by the far hand passes in front of the body.
 - Grip data, not code (`prop_grip.py`, `assets/props/grips.json`, hash-pinned to the art): `tools/grip_prop.py estimate|approve|check` finds the grip point from the picture, poses every approved character with the prop and checks that it stays in sight, touches the hand and leaves the body whole.

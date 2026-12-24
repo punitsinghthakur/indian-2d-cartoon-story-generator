@@ -1,9 +1,9 @@
 import unittest
-from village_shoulders import PROFILES,bones,pose
-from village_rig import arm_joints,pose_source,cutout_depth_layers
+from cartoon.rigs.village_shoulders import PROFILES,bones,pose
+from cartoon.rigs.village_rig import arm_joints,pose_source,cutout_depth_layers
 from PIL import ImageOps
-from rigging import length,sub
-from asset_registry import registry
+from cartoon.rigs.rigging import length,sub
+from cartoon.catalog.asset_registry import registry
 
 class VillageShoulderTests(unittest.TestCase):
     def test_full_arm_rotation_and_real_pixels(self):

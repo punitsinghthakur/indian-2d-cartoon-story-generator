@@ -1,15 +1,15 @@
 """New scene-aware animation capabilities; preserve previous rig scope."""
 import unittest,copy,hashlib
 from PIL import ImageOps,ImageChops
-from asset_registry import registry,ROOT,read_json
-from expansion_rig_profiles import HUMANS,WILDLIFE,HUMAN_SHA256,WILDLIFE_SHA256
-from village_rig import pose_source,village_sprite,capabilities,arm_joints,arm_pose
-from animal_rig import pose_source as wild_pose,animal_sprite
-from rabbit_rig import pose_source as rabbit_pose,hop_height
-from choreography import directed_village_actor,directed_domestic_actor
-from voice_settings import voice_plan
-from rigging import length,sub,alpha_connected_fraction
-from render import read_story,draw_frame
+from cartoon.catalog.asset_registry import registry,ROOT,read_json
+from cartoon.rigs.expansion_rig_profiles import HUMANS,WILDLIFE,HUMAN_SHA256,WILDLIFE_SHA256
+from cartoon.rigs.village_rig import pose_source,village_sprite,capabilities,arm_joints,arm_pose
+from cartoon.rigs.animal_rig import pose_source as wild_pose,animal_sprite
+from cartoon.rigs.rabbit_rig import pose_source as rabbit_pose,hop_height
+from cartoon.story.choreography import directed_village_actor,directed_domestic_actor
+from cartoon.voice.voice_settings import voice_plan
+from cartoon.rigs.rigging import length,sub,alpha_connected_fraction
+from cartoon.scene.render import read_story,draw_frame
 
 class ExpansionRigTests(unittest.TestCase):
     def test_exact_art_capability_and_joint_coverage(self):

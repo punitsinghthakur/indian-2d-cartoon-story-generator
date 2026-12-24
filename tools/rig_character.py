@@ -17,9 +17,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from PIL import Image
-import auto_rig
-import skeleton_rig as sk
-import standard_character as sc
+from cartoon.skeleton import auto_rig
+from cartoon.skeleton import skeleton_rig as sk
+from cartoon.skeleton import standard_character as sc
 
 DEFAULT_MANIFEST = ROOT / 'assetRegistry.json'
 DEFAULT_CHANNEL = ROOT / 'channel.config.json'
@@ -151,7 +151,7 @@ def approve(name, reviewed=False, manifest=DEFAULT_MANIFEST, assets=sk.ASSETS, c
         else:
             data['assets'].append(entry)
         auto_rig.write_json(staged, data)
-        from asset_registry import AssetRegistry
+        from cartoon.catalog.asset_registry import AssetRegistry
         AssetRegistry(staged, assets)
         auto_rig.write_json(staged_channel, channel_data)
         staged.replace(manifest)

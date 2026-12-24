@@ -1,11 +1,11 @@
 import copy,hashlib,unittest
 from pathlib import Path
 from PIL import Image,ImageChops
-from asset_registry import registry
+from cartoon.catalog.asset_registry import registry
 from tools.import_city_pack import PACKS,stage
-from vehicle_motion import PROFILES,position,sprite,source,pose
-from render import read_story,draw_frame
-from voice_settings import voice_plan
+from cartoon.scene.vehicle_motion import PROFILES,position,sprite,source,pose
+from cartoon.scene.render import read_story,draw_frame
+from cartoon.voice.voice_settings import voice_plan
 ROOT=Path(__file__).resolve().parents[1]
 
 class CityPackTests(unittest.TestCase):

@@ -5,9 +5,9 @@ from pathlib import Path
 from unittest.mock import patch
 import wave
 import numpy as np
-from voice import pick_speaker, normalize_speech
-from voice_settings import voice_plan, resolve_engine
-import render
+from cartoon.voice.voice import pick_speaker, normalize_speech
+from cartoon.voice.voice_settings import voice_plan, resolve_engine
+from cartoon.scene import render
 
 def story(speech, settings=None, scene_voice=None):
     scene={"duration":10,"actors":[{"asset":"woman"},{"asset":"farmer","id":"mohan"},{"asset":"elder","gender":"male"}],"speech":speech}
@@ -44,7 +44,7 @@ class AutoVoiceTests(unittest.TestCase):
         self.assertEqual(normalize_speech("जय हो। ॐ॥"),"जय हो. ॐ.")
     def test_character_plan_reaches_synthesizer(self):
         s=story([{"start":0,"end":1,"text":"नमस्ते"},{"start":1,"end":2,"text":"स्वागत","speaker":"woman"}],{"pacing":{"timing":"fixed"}})
-        with tempfile.TemporaryDirectory() as td, patch("render.IndicVoice") as factory:
+        with tempfile.TemporaryDirectory() as td, patch("cartoon.scene.render.IndicVoice") as factory:
             def audio(text,path,gender):
                 with wave.open(str(path),"wb") as w:
                     w.setnchannels(1);w.setsampwidth(2);w.setframerate(render.RATE)

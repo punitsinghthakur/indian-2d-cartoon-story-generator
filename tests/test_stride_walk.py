@@ -1,11 +1,11 @@
 import copy,math,unittest
 from pathlib import Path
 from PIL import ImageChops
-from asset_registry import registry
-from walk_path import state,phase,validate
-from stride_rig import PROFILES,pose_source,kinematics,foot_motion,STANCE
-from render import read_story,draw_frame
-from village_rig import arm_pose,arm_joints
+from cartoon.catalog.asset_registry import registry
+from cartoon.story.walk_path import state,phase,validate
+from cartoon.rigs.stride_rig import PROFILES,pose_source,kinematics,foot_motion,STANCE
+from cartoon.scene.render import read_story,draw_frame
+from cartoon.rigs.village_rig import arm_pose,arm_joints
 ROOT=Path(__file__).resolve().parents[1]
 def actor():
     return {'asset':'char_father_modern','action':'walk','x':.75,'y':.48,'height':.12,'facing':'left','walk_path':{'start':.1,'end':.9,'points':[[.75,.48,.12],[.67,.62,.23],[.34,.93,.53]]}}

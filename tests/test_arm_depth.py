@@ -1,9 +1,9 @@
 import unittest
 from PIL import Image
-from rigging import compose_arm_depth
-from arm_depth_qa import compare_depth
-from stride_rig import PROFILES,depth_layers,pose_source
-from rigging import farmer_depth_layers,farmer_pose
+from cartoon.rigs.rigging import compose_arm_depth
+from qa.arm_depth_qa import compare_depth
+from cartoon.rigs.stride_rig import PROFILES,depth_layers,pose_source
+from cartoon.rigs.rigging import farmer_depth_layers,farmer_pose
 
 class ArmDepthTests(unittest.TestCase):
     def test_pixel_layer_order(self):
@@ -25,9 +25,9 @@ class ArmDepthTests(unittest.TestCase):
         row=compare_depth(result,body,far,near,fg,waist=250)
         self.assertGreater(row['hidden_lower_body_pixels'],20)
     def test_village_actual_camera_depth(self):
-        from village_rig import PROFILES,ARM_DEPTH_SIDES,cutout_depth_layers,pose_source,village_sprite
-        from posture import forward_point
-        from rigging import PAD
+        from cartoon.rigs.village_rig import PROFILES,ARM_DEPTH_SIDES,cutout_depth_layers,pose_source,village_sprite
+        from cartoon.rigs.posture import forward_point
+        from cartoon.rigs.rigging import PAD
         from PIL import ImageOps
         self.assertEqual(set(PROFILES),set(ARM_DEPTH_SIDES))
         for name,p in PROFILES.items():
@@ -42,7 +42,7 @@ class ArmDepthTests(unittest.TestCase):
             self.assertEqual(ImageOps.mirror(right).tobytes(),left.tobytes())
             self.assertEqual(rx+lx,right.width);self.assertEqual(ry,ly)
     def test_depth_quality_preflight(self):
-        from asset_registry import registry
+        from cartoon.catalog.asset_registry import registry
         r=registry()
         for name,quality,ready in [('char_kid_boy','depth_layered',True),('char_kid_boy','full_shoulder',True),('char_father_modern','depth_layered',True),('char_school_boy','depth_layered',False),('char_king','depth_layered',False),('char_teen_boy','invalid',False)]:
             actor={'asset':name,'action':'walk','x':.5,'y':.9,'height':.5,'walk_quality':quality}

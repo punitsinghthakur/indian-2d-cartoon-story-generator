@@ -1,11 +1,11 @@
 import copy, unittest
 from PIL import ImageChops,ImageOps
-from asset_registry import ROOT,registry,read_json
-from village_rig import PROFILES,arm_joints,arm_pose,pose_source,grip_socket,village_sprite
-from animal_rig import PROFILES as ANIMALS,pose_source as animal_pose,animal_sprite,foot_offsets
-from choreography import village_sockets
-from rigging import length,sub
-from render import draw_frame
+from cartoon.catalog.asset_registry import ROOT,registry,read_json
+from cartoon.rigs.village_rig import PROFILES,arm_joints,arm_pose,pose_source,grip_socket,village_sprite
+from cartoon.rigs.animal_rig import PROFILES as ANIMALS,pose_source as animal_pose,animal_sprite,foot_offsets
+from cartoon.story.choreography import village_sockets
+from cartoon.rigs.rigging import length,sub
+from cartoon.scene.render import draw_frame
 
 class InteractionRigTests(unittest.TestCase):
     def test_both_cuff_roots_and_bones(self):

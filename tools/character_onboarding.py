@@ -9,9 +9,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageOps
 
-import character_packs as packs
-import character_views as cv
-from prepare_turnaround import prepare
+from cartoon.catalog import character_packs as packs
+from cartoon.views import character_views as cv
+from cartoon.views.prepare_turnaround import prepare
 
 
 def fingerprint(im):

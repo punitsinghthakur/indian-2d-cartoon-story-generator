@@ -2,10 +2,10 @@ import copy,json,sys,tempfile,unittest,wave
 from pathlib import Path
 import numpy as np
 from PIL import Image
-from asset_registry import AssetRegistry,DEFAULT_MANIFEST,registry
-from render import add_effects,draw_frame
-from horror_cast import validate_look,visibility
-import sfx
+from cartoon.catalog.asset_registry import AssetRegistry,DEFAULT_MANIFEST,registry
+from cartoon.scene.render import add_effects,draw_frame
+from cartoon.rigs.horror_cast import validate_look,visibility
+from cartoon.scene import sfx
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'tools'))
 LOOKS=[i for i,a in registry().entries.items() if a['renderer']=='variant_rig']
 def scene(*actors,bg='bg_haunted_haveli_ext',**k):return {'background':bg,'duration':4,'actors':list(actors),**k}
@@ -37,8 +37,8 @@ class HorrorCastTests(unittest.TestCase):
         for bad in ({},{'eyes':[1,2]},{'hair':'red'},{'spirit':{'alpha':5}},{'recolor':[{'from':'x','to':[0,0,0]}]}):
             with self.assertRaises(ValueError):validate_look(bad)
     def test_scared_and_blink_change_only_the_face(self):
-        from character_views import PROFILES,talking_source
-        from rigging import PAD
+        from cartoon.views.character_views import PROFILES,talking_source
+        from cartoon.rigs.rigging import PAD
         for name in PROFILES:
             for view in ('front','side'):
                 plain=np.asarray(talking_source(name,view,0,0)).astype(int)
@@ -52,7 +52,7 @@ class HorrorCastTests(unittest.TestCase):
                 src=a['art_origin'].rsplit(' ',1)[1];self.assertEqual(hashlib.sha256((ROOT/'assets'/src).read_bytes()).hexdigest(),a['source_art_sha256'],i)
 
     def test_scrolling_fog_has_no_vertical_seam(self):
-        from atmosphere import fog_texture
+        from cartoon.scene.atmosphere import fog_texture
         x=fog_texture((640,360)).astype(int);self.assertLess(np.abs(x[:,0]-x[:,-1]).max(),8)
 
 class SoundTests(unittest.TestCase):
@@ -74,7 +74,7 @@ class SoundTests(unittest.TestCase):
 class NewCharacterTests(unittest.TestCase):
     """A never-seen ID goes from sheet to rendered dialogue without code edits."""
     def test_sheet_to_story(self):
-        import add_character as tool,character_packs as packs,character_views as cv,asset_registry as ar,render
+        import add_character as tool; from cartoon.catalog import character_packs as packs; from cartoon.views import character_views as cv; from cartoon.catalog import asset_registry as ar; from cartoon.scene import render
         name='char_test_newcomer';sheet=Image.new('RGBA',(1500,1060));x=60
         for v in packs.VIEWS:
             im=Image.open(ROOT/f'assets/characters/views/teacher_female/{v}.png');im=im.resize((round(im.width*2.16),round(im.height*1.96)),Image.Resampling.LANCZOS);sheet.alpha_composite(im,(x,30));x+=im.width+70
@@ -92,7 +92,7 @@ class NewCharacterTests(unittest.TestCase):
                 im=cv.sprite(name,'side',300,'right',6,16,(6,0),(1,1),(0,True))[0];self.assertGreater(im.width,50)
             finally:
                 cv.ASSETS=old;packs.INSTALLED.pop(name,None)
-                import village_turnaround_rigs as vt,view_faces as vf,view_eyes as ve
+                from cartoon.rigs import village_turnaround_rigs as vt; from cartoon.views import view_faces as vf; from cartoon.views import view_eyes as ve
                 for t in (cv.PROFILES,vt.RIGS,vf.FRONT,vf.SIDE,ve.EYES,vf.CHIN_BACK):t.pop(name,None)
     def test_new_look_needs_only_data(self):
         import add_character as tool

@@ -1,10 +1,10 @@
 import unittest
 from PIL import ImageOps
-from character_views import ART,source,pose_source,sprite,select_view,phase_from_path,validate_assets
-from asset_registry import registry
-from village_turnaround_rigs import RIGS,kinematics
-from rigging import length,sub
-from walk_path import state
+from cartoon.views.character_views import ART,source,pose_source,sprite,select_view,phase_from_path,validate_assets
+from cartoon.catalog.asset_registry import registry
+from cartoon.rigs.village_turnaround_rigs import RIGS,kinematics
+from cartoon.rigs.rigging import length,sub
+from cartoon.story.walk_path import state
 class VillageTurnaroundTests(unittest.TestCase):
     def test_all_five_sources_and_mirror(self):
         for name in ART:

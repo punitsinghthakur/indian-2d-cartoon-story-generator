@@ -1,10 +1,10 @@
 import unittest
 from PIL import ImageOps
-from character_views import PROFILES,validate_assets,source,sprite,select_view,side_kinematics,phase_from_path
-from asset_registry import registry
-from walk_path import state
-from render import draw_frame
-from rigging import length,sub
+from cartoon.views.character_views import PROFILES,validate_assets,source,sprite,select_view,side_kinematics,phase_from_path
+from cartoon.catalog.asset_registry import registry
+from cartoon.story.walk_path import state
+from cartoon.scene.render import draw_frame
+from cartoon.rigs.rigging import length,sub
 NAME='char_kid_boy'
 def actor(view='auto',name=NAME):
     return {'asset':name,'x':.2,'y':.9,'height':.6,'action':'walk','character_view':view,'walk_quality':'multi_view','walk_path':{'start':0,'end':1,'points':[[.2,.9,.6],[.8,.9,.6]]}}

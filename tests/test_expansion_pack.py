@@ -5,8 +5,8 @@ import tempfile
 import unittest
 from pathlib import Path
 from PIL import Image,ImageChops
-from asset_registry import ROOT, AssetRegistry, registry, read_json, write_json
-from render import draw_frame
+from cartoon.catalog.asset_registry import ROOT, AssetRegistry, registry, read_json, write_json
+from cartoon.scene.render import draw_frame
 from tools.import_expansion_pack import EXPANSION_PACKS,extract_pack
 from tools.import_asset_sheet import PACKS
 

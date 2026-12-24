@@ -1,12 +1,12 @@
 import copy,json,unittest,tempfile
 from pathlib import Path
 from PIL import ImageChops,ImageOps
-from asset_registry import registry,AssetRegistry,ROOT,read_json
-from village_rig import PROFILES,capabilities,pose_source,village_sprite,arm_pose,gait_offsets,source,ART_SHA256
-from choreography import directed_village_actor
-from rigging import alpha_connected_fraction,length,sub
-from render import draw_frame
-from voice_settings import voice_plan
+from cartoon.catalog.asset_registry import registry,AssetRegistry,ROOT,read_json
+from cartoon.rigs.village_rig import PROFILES,capabilities,pose_source,village_sprite,arm_pose,gait_offsets,source,ART_SHA256
+from cartoon.story.choreography import directed_village_actor
+from cartoon.rigs.rigging import alpha_connected_fraction,length,sub
+from cartoon.scene.render import draw_frame
+from cartoon.voice.voice_settings import voice_plan
 
 class VillageRigTests(unittest.TestCase):
     def test_verified_capabilities_and_original_art(self):

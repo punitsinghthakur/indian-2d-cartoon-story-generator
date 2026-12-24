@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-import standard_character as sc
+from cartoon.skeleton import standard_character as sc
 
 DEFAULT = dict(height=480, head=.22, shoulder=.16, torso=.30, upper_arm=.17, forearm=.15, hand=.07,
                thigh=.22, shin=.20, limb=.028, body_width=.20, skirt_hem=.08)

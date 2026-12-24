@@ -2,11 +2,11 @@ import math, unittest,json
 from pathlib import Path
 from PIL import Image
 import numpy as np
-from rigging import ik,length,sub,rig_sprite,animal_sprite,foot_target
-from choreography import beat_pose,cue_time
-from render import read_story,ROOT
-from reuse_preview import runtime
-from pacing import RATE
+from cartoon.rigs.rigging import ik,length,sub,rig_sprite,animal_sprite,foot_target
+from cartoon.story.choreography import beat_pose,cue_time
+from cartoon.scene.render import read_story,ROOT
+from cartoon.scene.reuse_preview import runtime
+from cartoon.story.pacing import RATE
 
 class RiggingTests(unittest.TestCase):
     def test_two_bone_ik_preserves_lengths_and_clamps(self):

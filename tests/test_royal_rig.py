@@ -2,11 +2,11 @@
 import unittest,hashlib,copy,tempfile
 from pathlib import Path
 from PIL import ImageChops
-from asset_registry import registry,AssetRegistry,write_json
-from royal_rig_profiles import ROYAL_HUMANS,ROYAL_SHA256
-from village_rig import source,capabilities,pose_source,expressions
-from ritual_prop_motion import PROFILES,source as flame_source,pose as flame_pose
-from render import read_story,draw_frame
+from cartoon.catalog.asset_registry import registry,AssetRegistry,write_json
+from cartoon.rigs.royal_rig_profiles import ROYAL_HUMANS,ROYAL_SHA256
+from cartoon.rigs.village_rig import source,capabilities,pose_source,expressions
+from cartoon.scene.ritual_prop_motion import PROFILES,source as flame_source,pose as flame_pose
+from cartoon.scene.render import read_story,draw_frame
 ROOT=Path(__file__).resolve().parents[1]
 
 class RoyalRigTests(unittest.TestCase):
@@ -29,7 +29,7 @@ class RoyalRigTests(unittest.TestCase):
                 self.assertGreaterEqual(cov,.60)
                 self.assertGreaterEqual(area,.28)
     def test_prince_mouth_repair_preserves_skin_tone(self):
-        from village_rig import expansion_face
+        from cartoon.rigs.village_rig import expansion_face
         name='char_prince';src=source(name);p=ROYAL_HUMANS[name]
         repaired=expansion_face(src,name,1,0,'neutral')
         # The area beneath the lip should remain skin rather than a copied

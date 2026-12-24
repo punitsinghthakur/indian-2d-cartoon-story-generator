@@ -1,9 +1,9 @@
 import unittest,math
 from PIL import ImageOps
-from village_gait import PROFILES,feet,forward_point,STANCE
-from village_rig import ALL_PROFILES,village_sprite
-from walk_path import cycle_ratio,state,phase
-from asset_registry import registry
+from cartoon.rigs.village_gait import PROFILES,feet,forward_point,STANCE
+from cartoon.rigs.village_rig import ALL_PROFILES,village_sprite
+from cartoon.story.walk_path import cycle_ratio,state,phase
+from cartoon.catalog.asset_registry import registry
 
 class VillageGaitTests(unittest.TestCase):
     def test_distance_linked_sole_plant(self):

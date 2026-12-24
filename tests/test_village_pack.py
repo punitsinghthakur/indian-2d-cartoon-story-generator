@@ -3,8 +3,8 @@ import copy
 import hashlib
 import unittest
 from PIL import Image,ImageChops
-from asset_registry import ROOT,registry,read_json
-from render import draw_frame,idle_cutout_height
+from cartoon.catalog.asset_registry import ROOT,registry,read_json
+from cartoon.scene.render import draw_frame,idle_cutout_height
 from tools.import_asset_sheet import PACKS,extract_cutout
 
 class VillagePackTests(unittest.TestCase):

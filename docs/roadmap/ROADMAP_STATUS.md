@@ -60,7 +60,7 @@ Roadmap के नियम और हर version का तरीका वै�
   - root पर छोटा `render.py`: `python render.py scripts/<story>.json` पहले जैसा चलता है
 - **Commands बदले:** gates `python -m qa.skeleton_rig_qa`; module commands `python -m cartoon.catalog.asset_registry preflight ...`, `python -m cartoon.voice.prepare_indic`। `tools/` और tests की commands वही हैं।
 - **कैसे:** script (`git mv` + AST से 103 files में 416 import बदले); `__file__` वाले रास्ते `PROJECT_ROOT` से; `voice_batch` अब `python -m cartoon.voice.voice_batch` से चलता है; tests में `patch("render.X")` जैसे नाम नए रास्ते पर; CI paths (`cartoon/**`, `qa/**`, `render.py`) और commands; README, `docs/STANDARD_CHARACTER_FORMAT.md`, CHANGELOG।
-- **जाँच:** JAANCH_PENDING
+- **जाँच (पुराने commit `e31ac3a` के worktree से तुलना, सब एक जैसे):** 148 golden frames, V0.5.1 के 210 poses, V0.5.2a के 146 prop poses, 37 scripts का preflight। पूरा test suite (29 files, 208 tests): 207 pass; `test_character_onboarding` का `test_small_resampled_eye_refinement` local पर fail (0.1378 < 0.14), पर पुराने commit पर भी बिल्कुल यही fail होता है: local Pillow/numpy versions का फ़र्क, CI पर pinned versions के साथ pass होता आया है। `python -m qa.skeleton_rig_qa` pass (2 असली, 3 synthetic characters)। Showcase `python render.py` से render: 882 frames और आवाज़ पुराने video से byte-दर-byte एक जैसे; frames देखे। `tools/` और `python -m cartoon.catalog.asset_registry` commands चलते हैं। बाकी gates GitHub Actions पर push के बाद चलेंगे।
 - **नहीं हुआ:** कोई feature बदलाव, assets या JSON format बदलाव, `skeleton_rig.py` को तोड़ना।
 
 ## V0.5.2a: प्रगति (2026-12-24)

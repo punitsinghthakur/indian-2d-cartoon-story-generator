@@ -1,0 +1,106 @@
+{
+  "title": "मोहन और दादी का दिन — साझा action library",
+  "version": "0.5.1",
+  "scenes": [
+    {
+      "background": "bg_village_day",
+      "duration": 10,
+      "actors": [
+        {"asset": "char_std_kid_boy", "id": "mohan", "x": 0.06, "y": 0.93, "height": 0.48, "facing": "right", "character_view": "side",
+         "beats": [
+           {"at": 0, "action": "run", "end_x": 0.5},
+           {"at": 0.32, "action": "idle"},
+           {"at": 0.42, "action": "namaste"},
+           {"at": 0.62, "action": "idle"}
+         ]},
+        {"asset": "char_std_grandmother", "id": "dadi", "x": 0.74, "y": 0.94, "height": 0.52, "facing": "left", "character_view": "side",
+         "beats": [
+           {"at": 0, "action": "idle"},
+           {"at": 0.5, "action": "namaste"},
+           {"at": 0.68, "action": "idle"},
+           {"at": 0.76, "action": "point"},
+           {"at": 0.95, "action": "idle"}
+         ]}
+      ],
+      "speech": [
+        {"start": 0.2, "end": 3.0, "speaker": "narrator", "text": "मोहन दौड़ता हुआ दादी के पास आया।"},
+        {"start": 4.2, "end": 5.8, "speaker": "mohan", "text": "प्रणाम दादी!"},
+        {"start": 6.0, "end": 9.4, "speaker": "dadi", "text": "जीते रहो बेटा। चलो, अंदर चलो।"}
+      ]
+    },
+    {
+      "background": "bg_village_kitchen",
+      "duration": 10,
+      "actors": [
+        {"asset": "char_std_kid_boy", "id": "mohan", "x": 0.28, "y": 0.93, "height": 0.48, "facing": "right", "character_view": "side",
+         "beats": [
+           {"at": 0, "action": "idle"},
+           {"at": 0.12, "action": "pick"},
+           {"at": 0.34, "action": "idle"},
+           {"at": 0.4, "action": "give"},
+           {"at": 0.58, "action": "idle"}
+         ]},
+        {"asset": "char_std_grandmother", "id": "dadi", "x": 0.68, "y": 0.94, "height": 0.52, "facing": "left", "character_view": "side",
+         "beats": [
+           {"at": 0, "action": "cook"},
+           {"at": 0.62, "action": "serve"},
+           {"at": 0.92, "action": "idle"}
+         ]}
+      ],
+      "speech": [
+        {"start": 0.3, "end": 3.2, "speaker": "narrator", "text": "दादी खाना बना रही थीं। मोहन ने लकड़ी उठाई।"},
+        {"start": 4.0, "end": 5.6, "speaker": "mohan", "text": "यह लो दादी।"},
+        {"start": 6.4, "end": 9.4, "speaker": "dadi", "text": "शाबाश! अब गरम खाना खाओ।"}
+      ]
+    },
+    {
+      "background": "bg_pakka_house_veranda",
+      "duration": 10,
+      "props": [
+        {"asset": "prop_charpai", "id": "dadi_charpai", "x": 0.30, "y": 0.95, "height": 0.40, "layer": "behind"},
+        {"asset": "prop_chair", "id": "mohan_chair", "x": 0.66, "y": 0.94, "height": 0.30, "layer": "behind"}
+      ],
+      "actors": [
+        {"asset": "char_std_grandmother", "id": "dadi", "x": 0.329, "y": 0.879, "height": 0.55, "facing": "right", "character_view": "side",
+         "posture": "sit", "seat": "dadi_charpai",
+         "beats": [
+           {"at": 0, "action": "idle"},
+           {"at": 0.62, "action": "nod"},
+           {"at": 0.8, "action": "idle"}
+         ]},
+        {"asset": "char_std_kid_boy", "id": "mohan", "x": 0.665, "y": 0.911, "height": 0.40, "facing": "left", "character_view": "side",
+         "posture": "sit", "seat": "mohan_chair",
+         "beats": [
+           {"at": 0, "action": "eat"},
+           {"at": 0.55, "action": "idle"}
+         ]}
+      ],
+      "speech": [
+        {"start": 0.3, "end": 3.4, "speaker": "narrator", "text": "मोहन कुर्सी पर बैठकर खाना खाने लगा।"},
+        {"start": 5.6, "end": 7.2, "speaker": "mohan", "text": "बहुत स्वादिष्ट है, दादी!"},
+        {"start": 7.6, "end": 9.6, "speaker": "dadi", "text": "और लो, बेटा।"}
+      ]
+    },
+    {
+      "background": "bg_hut_interior",
+      "duration": 10,
+      "atmosphere": {"timeOfDay": "night"},
+      "props": [
+        {"asset": "prop_charpai", "id": "bed", "x": 0.56, "y": 0.95, "height": 0.44, "layer": "behind"}
+      ],
+      "actors": [
+        {"asset": "char_std_kid_boy", "id": "mohan", "x": 0.16, "y": 0.872, "height": 0.40, "facing": "right", "character_view": "side",
+         "beats": [
+           {"at": 0, "action": "walk", "end_x": 0.593},
+           {"at": 0.34, "action": "idle"},
+           {"at": 0.38, "posture": "sit", "seat": "bed"},
+           {"at": 0.56, "posture": "sleep"}
+         ]}
+      ],
+      "speech": [
+        {"start": 0.3, "end": 3.2, "speaker": "narrator", "text": "रात हुई तो मोहन चारपाई पर गया।"},
+        {"start": 6.8, "end": 9.4, "speaker": "narrator", "text": "और मीठे सपनों में सो गया।"}
+      ]
+    }
+  ]
+}

@@ -65,7 +65,9 @@ class Synthetic(unittest.TestCase):
     def test_every_movement_reuses_without_character_code(self):
         for name, (_, _, rig) in self.chars.items():
             for view in rig['views']:
-                for action in motion.ACTIONS:
+                for action, views in rig['capabilities']['action_views'].items():
+                    if view not in views:
+                        continue
                     for ph in (0, 12, 24, 36):
                         q = sk.qa_pose(name, view, action, ph, sk.AMOUNTS)
                         self.assertGreaterEqual(q['min_overlap'], sk.QA_MIN_OVERLAP, (name, view, action, ph, q['joint_overlap']))
@@ -252,8 +254,137 @@ class ConvertedCharacters(unittest.TestCase):
         self.assertNotEqual(frames[0].tobytes(), frames[2].tobytes())
         x = __import__('choreography').skeleton_parameters
         a = scene['actors'][1]
-        _, act, p = x(a, 1.5, scene, 150, 480)
+        _, act, p, bob = x(a, 1.5, scene, 150, 480)
         self.assertEqual(act, 'walk')
+
+
+
+class ActionLibrary(unittest.TestCase):
+    """V0.5.1 reusable actions and postures on every standardized character."""
+
+    SEAT = (.30, 0., 0., 0.)
+    BED = (.30, -.12, -.42, -.2)
+
+    def seat(self, name, st):
+        h = sk.rig_of(name)['views']['side']['body_height']
+        return tuple(round(c * h, 2) for c in st[:3]) + (st[3],)
+
+    def test_capabilities_follow_body_type_and_view(self):
+        kid, dadi = (sk.rig_of(n)['capabilities'] for n in REAL)
+        self.assertIn('run', kid['actions'])
+        self.assertNotIn('run', dadi['actions'])            # a long garment shows no running stride
+        for caps in (kid, dadi):
+            self.assertEqual(caps['action_views']['pick'], ['side'])
+            self.assertEqual(caps['action_views']['eat'], ['side'])
+            self.assertEqual(caps['action_views']['namaste'], ['side', 'front'])
+            self.assertEqual(caps['postures']['sit'], ['side'])
+            self.assertEqual(caps['postures']['sleep'], ['side'])
+            self.assertTrue({'namaste', 'point', 'eat', 'cook', 'serve', 'give'} <= set(caps['actions']))
+        self.assertTrue(motion.posture_allows('sit', 'eat'))
+        self.assertFalse(motion.posture_allows('sit', 'walk'))
+        self.assertFalse(motion.posture_allows('sleep', 'talk'))
+
+    def test_v050_movements_keep_their_rigid_path(self):
+        # Upright movements never bend the spine, turn a wrist or use IK.
+        for name in REAL:
+            for view in ('side', 'front'):
+                for action in motion.V050_ACTIONS:
+                    pose = sk.solve_pose(name, view, action, 12, sk.AMOUNTS)
+                    self.assertNotIn('spine', pose)
+                    self.assertEqual(pose['reach'], {})
+                    self.assertEqual(pose['wrist_turn'], {})
+
+    def test_hands_meet_and_reach(self):
+        for name in REAL:
+            for view in ('side', 'front'):
+                q = sk.qa_pose(name, view, 'namaste', 0, sk.AMOUNTS)
+                self.assertLess(q['hands_apart'], sk.QA_MAX_HANDS_APART, (name, view))
+                self.assertLess(max(q['reach'].values()), sk.QA_MAX_REACH, (name, view))
+                for act in ('point', 'give'):                         # raised front arm stays attached
+                    q = sk.qa_pose(name, view, act, 0, sk.AMOUNTS)
+                    self.assertGreaterEqual(q['min_overlap'], sk.QA_MIN_OVERLAP, (name, view, act))
+            for ph in (0, sk.PHASES // 2):                            # plate, then hand at the mouth
+                bite = sk.qa_pose(name, 'side', 'eat', ph, sk.AMOUNTS)
+                self.assertLess(max(bite['reach'].values()), sk.QA_MAX_REACH, (name, ph))
+            pick = sk.solve_pose(name, 'side', 'pick', 0, sk.AMOUNTS)
+            self.assertGreater(pick['waist'][2], .5)                 # bends forward
+
+    def test_sitting_rests_on_the_seat(self):
+        for name in REAL:
+            for st in (self.SEAT, (.18, 0., 0., 0.)):
+                q = sk.qa_pose(name, 'side', 'idle', 0, 0, ('sit', sk.SETTLE_STEPS), self.seat(name, st))
+                self.assertLess(abs(q['seat_gap']), sk.QA_MAX_SEAT_GAP, (name, st))
+                self.assertGreaterEqual(q['min_overlap'], sk.QA_MIN_OVERLAP, (name, st, q['joint_overlap']))
+        # A child's feet hang from a high seat and stand on a low one.
+        v = sk.rig_of('char_std_kid_boy')['views']['side']
+        high = sk.solve_pose('char_std_kid_boy', 'side', 'idle', 0, 0, (0, 0), ('sit', 32), self.seat('char_std_kid_boy', (.40, 0, 0, 0)))
+        low = sk.solve_pose('char_std_kid_boy', 'side', 'idle', 0, 0, (0, 0), ('sit', 32), self.seat('char_std_kid_boy', (.18, 0, 0, 0)))
+        ankle = v['joints']['ankle_near'][1]
+        self.assertLess(high['feet']['near'][1][1], ankle - 5)
+        self.assertAlmostEqual(low['feet']['near'][1][1], ankle, delta=1.)
+
+    def test_lying_on_the_bed(self):
+        for name in REAL:
+            seat = self.seat(name, self.BED)
+            pose = sk.solve_pose(name, 'side', 'idle', 0, 0, (0, 0), ('sleep', 32), seat)
+            self.assertAlmostEqual(pose['pelvis'], -math.pi / 2 + self.BED[3], places=6)
+            im = sk.pose_image(name, 'side', 'idle', 0, 0, (0, 0), 'mouth_rest', 'eyes_closed', ('sleep', 32), seat)
+            self.assertGreaterEqual(sk.connected(im, pose['neck'][1]), sk.CONNECTED)
+            l, t, r, b = im.getbbox()
+            self.assertGreater(r - l, b - t)                          # lies across, head inside the canvas
+            self.assertGreater(l, 0)
+
+    def test_posture_timeline(self):
+        import choreography as ch
+        scene = {'duration': 10.}
+        a = {'asset': 'char_std_kid_boy', 'beats': [{'at': 0, 'action': 'idle'}, {'at': .2, 'posture': 'sit', 'seat': 'bed'},
+                                                    {'at': .5, 'posture': 'sleep'}, {'at': .8, 'posture': 'stand'}]}
+        self.assertEqual(ch.posture_at(a, 1., scene)[:2], ('stand', 0.))
+        kind, settle, seat, changing, _ = ch.posture_at(a, 2. + ch.SIT_TIME / 2, scene)
+        self.assertEqual((kind, seat, changing), ('sit', 'bed', True))
+        self.assertAlmostEqual(settle, .5)
+        self.assertEqual(ch.posture_at(a, 4., scene)[:4], ('sit', 1., 'bed', False))
+        self.assertEqual(ch.posture_at(a, 7., scene)[:4], ('sleep', 1., 'bed', False))
+        # Getting up from sleeping: lie -> sit -> stand, in order.
+        self.assertEqual(ch.posture_at(a, 8. + ch.RISE_TIME / 2, scene)[0], 'sleep')
+        self.assertEqual(ch.posture_at(a, 8. + ch.RISE_TIME + ch.STAND_TIME / 2, scene)[0], 'sit')
+        self.assertEqual(ch.posture_at(a, 9.9, scene)[:2], ('stand', 0.))
+
+    def story(self, actor, props):
+        return {'title': 't', 'scenes': [{'background': 'bg_hut_interior', 'duration': 4, 'props': props, 'actors': [actor]}]}
+
+    def posture_errors(self, reg, actor, props):
+        return [e for e in reg.preflight(self.story(actor, props))['errors'] if e['code'] == 'invalid_posture']
+
+    def test_preflight_explains_posture_mistakes(self):
+        from asset_registry import registry
+        import seating
+        reg = registry()
+        self.assertEqual(seating.check_art(reg), [])
+        chair = {'asset': 'prop_chair', 'id': 'c', 'x': .5, 'y': .94, 'height': .30, 'layer': 'behind'}
+        g = seating.geometry(chair, 960, 540)
+        sitter = {'asset': 'char_std_kid_boy', 'id': 'kid', 'x': round(g['sit'][0] / 960, 3), 'y': round(g['ground'] / 540, 3),
+                  'height': .40, 'facing': 'left', 'character_view': 'side', 'posture': 'sit', 'seat': 'c'}
+        self.assertTrue(reg.preflight(self.story(sitter, [chair]))['ready_to_render'])
+        bad = {'facing the backrest': dict(facing='right'), 'front view': dict(character_view='front'),
+               'no seat prop': dict(seat='missing'), 'away from the seat': dict(x=.1),
+               'walking while seated': dict(beats=[{'at': .5, 'action': 'walk', 'end_x': .3}]),
+               'sleeping on a chair': dict(posture='sleep'), 'eating is fine but pick is not': dict(action='pick')}
+        for why, change in bad.items():
+            self.assertTrue(self.posture_errors(reg, {**sitter, **change}, [chair]), why)
+        bed = {'asset': 'prop_charpai', 'id': 'b', 'x': .5, 'y': .95, 'height': .20, 'layer': 'behind'}
+        g = seating.geometry(bed, 960, 540)
+        sleeper = {**sitter, 'x': round(g['sit'][0] / 960, 3), 'y': round(g['ground'] / 540, 3), 'posture': 'sleep', 'seat': 'b'}
+        errors = self.posture_errors(reg, sleeper, [bed])          # bed too short for the sleeper
+        self.assertTrue(any('short' in e['message'] for e in errors), errors)
+
+    def test_showcase_passes_preflight_and_renders_seated_frames(self):
+        import render
+        story = render.read_story(ROOT / 'scripts' / 'action-library-showcase.json')   # the render's own checks
+        scene = dict(story['scenes'][2])
+        scene['_speech_activity'] = []
+        frames = [render.draw_frame(scene, t, 480, 270) for t in (1., 2.)]
+        self.assertNotEqual(frames[0].tobytes(), frames[1].tobytes())     # eating moves the hand
 
 
 if __name__ == '__main__':

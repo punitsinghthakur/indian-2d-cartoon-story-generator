@@ -12,7 +12,7 @@ import json, math
 import numpy as np
 from PIL import Image, ImageOps
 
-from rigging import PAD, add, sub, rot, length, angle, chain, rigid, solve, alpha_connected_fraction, joint_overlap
+from rigging import PAD, add, sub, rot, length, angle, chain, rigid, solve, ik, alpha_connected_fraction, joint_overlap
 import standard_character as sc
 import skeleton_motion as motion
 
@@ -153,19 +153,162 @@ def skirt_layer(im, size, waist, hem_y, dst_waist, sway):
     return padded.transform(size, Image.Transform.MESH, mesh, Image.Resampling.BILINEAR)
 
 
+def _smooth(x):
+    x = max(0., min(1., x))
+    return x * x * (3 - 2 * x)
+
+
+def _lerp2(p, q, t):
+    return (p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t)
+
+
+def _raster(im, size, xs, ys, grid):
+    """Draw a deformed regular mesh: each source triangle is mapped back from
+    its destination triangle (rigging.chain's sampling, any grid mapping)."""
+    minx = max(0, math.floor(min(p[0] for p in grid.values())) - 2); maxx = min(size[0], math.ceil(max(p[0] for p in grid.values())) + 2)
+    miny = max(0, math.floor(min(p[1] for p in grid.values())) - 2); maxy = min(size[1], math.ceil(max(p[1] for p in grid.values())) + 2)
+    w, h = maxx - minx, maxy - miny
+    if w <= 0 or h <= 0:
+        return Image.new('RGBA', size)
+    mx = np.full((h, w), -1., dtype=np.float32); my = mx.copy()
+    for y, Y in zip(ys, ys[1:]):
+        for x, X in zip(xs, xs[1:]):
+            for src in (((x, y), (X, y), (X, Y)), ((x, y), (X, Y), (x, Y))):
+                p, q, r = [sub(grid[i], (minx, miny)) for i in src]
+                v = sub(q, p); z = sub(r, p); det = v[0] * z[1] - v[1] * z[0]
+                if abs(det) < .001:
+                    continue
+                l = max(0, math.floor(min(p[0], q[0], r[0]))); rr = min(w, math.ceil(max(p[0], q[0], r[0])) + 1)
+                t = max(0, math.floor(min(p[1], q[1], r[1]))); bb = min(h, math.ceil(max(p[1], q[1], r[1])) + 1)
+                if l >= rr or t >= bb:
+                    continue
+                gy, gx = np.ogrid[t:bb, l:rr]; xx = gx - p[0]; yy = gy - p[1]
+                u = (xx * z[1] - yy * z[0]) / det; k = (v[0] * yy - v[1] * xx) / det
+                ok = (u >= -1e-5) & (k >= -1e-5) & (u + k <= 1.00001)
+                s, ss, sss = src
+                mx[t:bb, l:rr][ok] = (s[0] + u * (ss[0] - s[0]) + k * (sss[0] - s[0]))[ok]
+                my[t:bb, l:rr][ok] = (s[1] + u * (ss[1] - s[1]) + k * (sss[1] - s[1]))[ok]
+    ar = np.asarray(im, dtype=np.float32) / 255
+    ar[:, :, :3] *= ar[:, :, 3:4]
+    valid = (mx >= 0) & (my >= 0) & (mx < im.width) & (my < im.height)
+    x = np.clip(mx, 0, im.width - 1); y = np.clip(my, 0, im.height - 1)
+    X = x.astype(int); Y = y.astype(int); xf = (x - X)[..., None]; yf = (y - Y)[..., None]
+    X1 = np.minimum(X + 1, im.width - 1); Y1 = np.minimum(Y + 1, im.height - 1)
+    pixels = (ar[Y, X] * (1 - xf) + ar[Y, X1] * xf) * (1 - yf) + (ar[Y1, X] * (1 - xf) + ar[Y1, X1] * xf) * yf
+    pixels[~valid] = 0
+    pixels[:, :, :3] /= np.maximum(pixels[:, :, 3:4], 1e-6)
+    out = Image.new('RGBA', size)
+    out.alpha_composite(Image.fromarray(np.uint8(np.clip(pixels * 255, 0, 255)), 'RGBA'), (minx, miny))
+    return out
+
+
+def skin(im, size, src, dst, soft=12, step=8, widths=None):
+    """V0.5.1 forward skinning along a joint chain src[0..n] -> dst[0..n].
+    Each segment moves rigidly, with a stretch along its bone when the
+    destination bone is shorter (a thigh foreshortened toward the camera);
+    neighbouring segments blend over +-soft px around each inner joint. Used
+    for a long garment bending at the hip and knee and for front-view seated
+    legs. Points before the first joint follow the first segment, points past
+    the last joint (a hem, a foot) follow the last one unstretched. widths:
+    optional per-segment thickness scale across the bone (a garment lap).
+    soft: one blend width, or one per inner joint (a wide garment needs a
+    wide blend at a sharp bend, or its mesh folds over and opens a hole)."""
+    n = len(src) - 1
+    softs = tuple(soft) if isinstance(soft, (tuple, list)) else (soft,) * max(1, n - 1)
+    widths = widths or (1.,) * n
+    segs = []
+    for i in range(n):
+        a, b, A, B = src[i], src[i + 1], dst[i], dst[i + 1]
+        L = max(1e-6, length(sub(b, a)))
+        segs.append((a, A, sub(b, a), sub(B, A), L, length(sub(B, A)) / L, widths[i]))
+    axes = []
+    for j in range(1, n):
+        u0, u1 = segs[j - 1][2], segs[j][2]
+        ax = add((u0[0] / segs[j - 1][4], u0[1] / segs[j - 1][4]), (u1[0] / segs[j][4], u1[1] / segs[j][4]))
+        n_ = length(ax)
+        axes.append((ax[0] / n_, ax[1] / n_) if n_ > .1 else (u1[0] / segs[j][4], u1[1] / segs[j][4]))
+
+    def seg_map(i, p):
+        a, A, b, B, L, k, wk = segs[i]
+        u = (b[0] / L, b[1] / L)
+        LB = max(1e-6, length(B)); U = (B[0] / LB, B[1] / LB)
+        q = sub(p, a)
+        al = q[0] * u[0] + q[1] * u[1]; pe = (-q[0] * u[1] + q[1] * u[0]) * wk
+        if i == n - 1 and al > L:
+            al2 = L * k + (al - L)
+        elif i == 0 and al < 0:
+            al2 = al
+        else:
+            al2 = al * k
+        return add(A, (al2 * U[0] - pe * U[1], al2 * U[1] + pe * U[0]))
+
+    x0, y0, x1, y1 = im.getbbox()
+    xs = list(range(x0, x1, step)) + [x1]; ys = list(range(y0, y1, step)) + [y1]
+    grid = {}
+    for y in ys:
+        for x in xs:
+            f = seg_map(0, (x, y))
+            for j in range(1, n):
+                ax = axes[j - 1]; q = sub((x, y), src[j]); sf = softs[j - 1]
+                w = _smooth((q[0] * ax[0] + q[1] * ax[1] + sf) / (2 * sf))
+                if w > 0:
+                    f = _lerp2(f, seg_map(j, (x, y)), w)
+            grid[x, y] = add(f, (PAD, PAD))
+    return _raster(im, size, xs, ys, grid)
+
+
 def quant_head(head):
     return (round(max(-1., min(1., head[0])) * TILT_STEPS), round(max(0., min(1., head[1])) * NOD_STEPS))
 
 
-def solve_pose(name, view, action, phase_i, amount_i, head_i=(0, 0)):
-    """Posed joint positions and per-item transforms (source pixels)."""
+SETTLE_STEPS = 32        # posture (sit down / lie down) quantization
+SLEEP_MARGIN = 1.        # lying bodies are long: extra canvas each side (body heights)
+
+
+def margin(v, posture):
+    """(x shift, canvas size) of the drawing canvas. A sleeping body lies
+    across the canvas, so its canvas is wider and every point moves right
+    by the shift; the sprite anchor moves with it."""
+    w, h = v['size']
+    ox = round(SLEEP_MARGIN * v['body_height']) if posture and posture[0] == 'sleep' else 0
+    return ox, (w + 2 * PAD + 2 * ox, h + 2 * PAD)
+ARM_BEND = {'near': 1., 'far': 1., 'left': 1., 'right': -1.}   # elbows down and outward
+LIE_DEPTH = .065         # half the body depth (body heights): lying back rests on the bed
+HIP_BELOW_WAIST = .05    # long garment virtual hip (body heights below the waist)
+DRAPE_CLEAR = .02         # seated drape: hem's back edge this far in front of the hip (body heights)
+GARMENT_LAP = .70        # seated long garment: lap thickness relative to the hanging garment
+GARMENT_HIP_SOFT = .11   # seated long garment: blend width at the hip bend (body heights)
+GARMENT_DRAPE = 1.6      # a garment may fall this much longer than the shin to reach the floor
+
+
+def leg_joints(v, J, body_type, side):
+    """Hip, knee, ankle of one leg; a long garment gets virtual joints from
+    its waist and ankle, so the garment can bend where the legs would."""
+    if body_type == 'legs':
+        return J[f'hip_{side}'], J[f'knee_{side}'], J[f'ankle_{side}']
+    w, ankle = J['waist'], J[f'ankle_{side}']
+    hip = (w[0] + (ankle[0] - w[0]) * .6 if side in ('left', 'right') else w[0], w[1] + HIP_BELOW_WAIST * v['body_height'])
+    return hip, _lerp2(hip, ankle, .5), ankle
+
+
+def solve_pose(name, view, action, phase_i, amount_i, head_i=(0, 0), posture=('stand', 0), seat=None):
+    """Posed joint positions and per-item transforms (source pixels).
+    posture: (kind, settle step of SETTLE_STEPS); seat: (seat height, lie dx,
+    lie dy, lie angle) in source pixels/radians from the seat prop."""
     rig = rig_of(name)
     v = view_of(name, view)
     J = {k: tuple(p) for k, p in v['joints'].items()}
     body_type = rig['body_type']
     head = (head_i[0] / TILT_STEPS, head_i[1] / NOD_STEPS)
-    m = motion.pose(view, body_type, action, phase_i / PHASES, amount_i / AMOUNTS, v, head)
+    m = motion.pose(view, body_type, action, phase_i / PHASES, amount_i / AMOUNTS, v, head,
+                    (posture[0], posture[1] / SETTLE_STEPS))
     sides = sc.SIDES[view]
+    if m['sit'] > 0:
+        if seat is None:
+            raise ValueError(f'{name}: sitting or sleeping needs a seat')
+        pose = _seated(name, v, J, body_type, view, m, seat, margin(v, posture)[0])
+        _reach(pose, v, J, m)
+        return pose
     R = m['root']
     feet = {}
     legs = {}
@@ -180,7 +323,8 @@ def solve_pose(name, view, action, phase_i, amount_i, head_i=(0, 0)):
             # Hips may sink (knees bend) but never rise past straight legs:
             # a planted foot must not be pulled off the ground (idle breath).
             drop = max(drop, t[1] - (hip[1] + R[1]) - math.sqrt(max(1., reach ** 2 - (t[0] - hip[0] - R[0]) ** 2)))
-        R = (R[0], R[1] + drop + (.9 * a * v['body_height'] / motion.REFERENCE_HEIGHT if action == 'walk' else 0.))
+        crouch = .9 if action == 'walk' else 3.0 if action == 'run' else 0.
+        R = (R[0], R[1] + drop + (crouch * a * v['body_height'] / motion.REFERENCE_HEIGHT if crouch else 0.))
         for s in sides:
             bones = (J[f'hip_{s}'], J[f'knee_{s}'], J[f'ankle_{s}'])
             legs[s] = ('chain', bones, solve(bones, add(bones[0], R), targets[s], -1))
@@ -196,27 +340,283 @@ def solve_pose(name, view, action, phase_i, amount_i, head_i=(0, 0)):
     waist = J['waist']
     waist2 = add(waist, R)
     ta = m['torso']
-    T = lambda p: add(waist2, rot(sub(p, waist), ta))
+    T, spine = trunk(J, waist2, 0., ta, v['body_height'])
     neck2 = add(T(J['neck']), (0., m['head_dy']))
     arms = {}
     for s in sides:
         S, E, W = J[f'shoulder_{s}'], J[f'elbow_{s}'], J[f'wrist_{s}']
         du, dl = m['arms'][s]
         S2 = T(S)
+        tuck = m.get('tuck', {}).get(s, 0.)
+        if tuck:
+            # A raised front arm slides its shoulder toward the body midline so
+            # the sleeve keeps covering the armpit edge of the torso art.
+            S2 = add(S2, (math.copysign(tuck * v['body_height'], J['waist'][0] - S[0]), 0.))
         E2 = add(S2, rot(sub(E, S), ta + du))
         W2 = add(E2, rot(sub(W, E), ta + du + dl))
         arms[s] = ((S, E, W), (S2, E2, W2))
-    return {'root': R, 'waist': (waist, waist2, ta), 'neck': (J['neck'], neck2, ta + m['head']),
-            'arms': arms, 'legs': legs, 'feet': feet, 'skirt': m['skirt'], 'torso_point': T}
+    pose = {'root': R, 'waist': (waist, waist2, ta), 'neck': (J['neck'], neck2, ta + m['head']),
+            'arms': arms, 'legs': legs, 'feet': feet, 'skirt': m['skirt'], 'torso_point': T,
+            'name': name, 'view': view}
+    if spine:
+        pose['spine'] = spine
+    _reach(pose, v, J, m)
+    return pose
+
+
+SEATED_THIGH_SLOPE = .35   # a thigh may slope this far down (rad) to set the foot on the floor
+SPINE = .45      # share of a forward lean bent below the chest
+
+
+def trunk(J, waist2, pa, lean, H):
+    """Upper-body transform. Upright (lean 0) the torso turns rigidly with the
+    pelvis exactly as in V0.5.0. A lean bends the spine: the torso's lower
+    edge stays on the pelvis (no gap at the back of the waist), the chest
+    takes part of the lean and the shoulders, neck and head all of it."""
+    waist = J['waist']
+    if lean == 0:
+        return (lambda p: add(waist2, rot(sub(p, waist), pa))), None
+    chest = _lerp2(waist, J['neck'], .5)
+    chest2 = add(waist2, rot(sub(chest, waist), pa + SPINE * lean))
+    low = (waist[0], waist[1] + .04 * H)
+    T = lambda p: add(chest2, rot(sub(p, chest), pa + lean))
+    return T, ((low, waist, chest, J['neck']), (add(waist2, rot(sub(low, waist), pa)), waist2, chest2, T(J['neck'])))
+
+
+def anchor_point(pose, v, J, anchor, side):
+    """Posed body point an IK hand target is measured from."""
+    if anchor == 'ground':
+        return (v['anchor_x'], v['ground'])
+    if anchor in ('shoulder', 'reach'):
+        return pose['arms'][side][1][0]
+    if anchor == 'mouth':
+        neck, neck2, ang = pose['neck']
+        face = v.get('face')
+        if face and face.get('mouth_region'):
+            r = face['mouth_region']
+            c = ((r[0] + r[2]) / 2, (r[1] + r[3]) / 2)
+        else:
+            c = (neck[0] + .05 * v['body_height'], neck[1] - .06 * v['body_height'])
+        return add(neck2, rot(sub(c, neck), ang))
+    T = pose['torso_point']
+    if anchor == 'chest':
+        c = _lerp2(J['neck'], J['waist'], .4)
+        return T((chest_front(pose['name'], pose['view']), c[1]) if pose['view'] == 'side' else c)
+    if anchor == 'waist':
+        return T(J['waist'])
+    raise ValueError(f'unknown hand anchor {anchor!r}')
+
+
+def _reach(pose, v, J, m):
+    """Blend arms toward IK hand targets (namaste, eat, pick). Bone lengths
+    are kept; elbows bend down and outward. Records each target for QA and
+    the posed wrist and forearm direction as a hand socket for props."""
+    H = v['body_height']
+    ta = pose['waist'][2]
+    pose['reach'] = {}
+    for s, (spec, w) in m['targets'].items():
+        target = (0., 0.)
+        S, E, W = pose['arms'][s][0]
+        unit = {'reach': length(sub(E, S)) + length(sub(W, E))}   # 'reach': offsets in arm lengths
+        for anchor, (dx, dy), share in spec:
+            p = anchor_point(pose, v, J, anchor, s)
+            u = unit.get(anchor, H)
+            off = (dx * u, dy * u) if anchor == 'ground' else rot((dx * u, dy * u), ta)
+            target = add(target, ((p[0] + off[0]) * share, (p[1] + off[1]) * share))
+        pose['reach'][s] = target
+        if w <= 0:
+            continue
+        (S, E, W), (S2, E2, W2) = pose['arms'][s]
+        l1, l2 = length(sub(E, S)), length(sub(W, E))
+        mid, end = ik(S2, target, l1, l2, ARM_BEND[s])
+        E3 = _lerp2(E2, mid, w)
+        E3 = add(S2, rot((l1, 0.), angle(sub(E3, S2))))
+        W3 = _lerp2(W2, end, w)
+        W3 = add(E3, rot((l2, 0.), angle(sub(W3, E3))))
+        pose['arms'][s] = ((S, E, W), (S2, E3, W3))
+    pose['wrist_turn'] = {}
+    for s, (aim, w) in m.get('aim', {}).items():
+        (S, E, W), (S2, E2, W2) = pose['arms'][s]
+        turn = (aim - angle(sub(W2, E2)) + math.pi) % math.tau - math.pi
+        if abs(turn * w) > 1e-6:
+            pose['wrist_turn'][s] = turn * w
+    pose['hands'] = {s: (dst[2], angle(sub(dst[2], dst[1])) + pose['wrist_turn'].get(s, 0.))
+                     for s, (src, dst) in pose['arms'].items()}
+
+
+def _seated(name, v, J, body_type, view, m, seat, ox=0.):
+    """Sit on a seat (and lie down on a bed) from the standing rest pose, in
+    the side view. s: 0 standing .. 1 seated; l: 0 seated on the bed edge ..
+    1 lying. The hip lands on the seat above the sprite anchor; feet stay on
+    the ground when the shin reaches it, otherwise they hang (a child on a
+    chair); a long garment drapes to the floor. ox: canvas shift (margin)."""
+    if view != 'side':
+        raise ValueError(f'{name}: sitting and sleeping are drawn in the side view only')
+    H = v['body_height']
+    s, l = m['sit'], m['lie']
+    es, el = _smooth(s), _smooth(l)
+    seat_h, lie_dx, lie_dy, lie_angle = seat
+    sides = sc.SIDES[view]
+    ground = v['ground']
+    theta = -math.pi / 2 + lie_angle          # lying body direction
+    legsrc = {side: leg_joints(v, J, body_type, side) for side in sides}
+    rest_hip = legsrc[sides[0]][0]
+    # The thigh's (or garment's) back edge rests on the seat.
+    hip_seat = (v['anchor_x'] + ox, ground - seat_h - seat_clearance(name, view))
+    # Sit down: hips travel back and down, the trunk leans forward and returns.
+    hip = _lerp2(rest_hip, hip_seat, es)
+    hip = (hip[0] - .05 * H * math.sin(math.pi * es), hip[1])
+    lean = .38 * math.sin(math.pi * es)
+    pa = 0.
+    if l > 0:
+        # Lie down: the pelvis turns back about the hip until the body lies
+        # along the bed; the body centre lands on the bed's sleeping line.
+        centre = (v['anchor_x'], ground - H / 2)
+        lie_c = (v['anchor_x'] + ox + lie_dx, ground + lie_dy)
+        hip_lie = sub(add(lie_c, rot((0., -LIE_DEPTH * H), lie_angle)), rot(sub(centre, rest_hip), theta))
+        hip = _lerp2(hip_seat, hip_lie, el)
+        pa = theta * el
+        lean = 0.
+    waist = J['waist']
+    waist2 = add(hip, rot(sub(waist, rest_hip), pa))
+    ta = pa + lean + m['torso']
+    T, spine = trunk(J, waist2, pa, lean + m['torso'], H)
+    legs, feet, chains = {}, {}, {}
+    for side in sides:
+        h0, k0, a0 = bones = legsrc[side]
+        l1, l2 = length(sub(k0, h0)), length(sub(a0, k0))
+        h2 = add(hip, rot(sub(h0, rest_hip), pa))
+        depth = -.022 * H if side == 'far' else 0.
+        foot_y = a0[1]                         # ankle height when the foot is on the ground
+        knee_s = add(hip_seat, rot((l1, 0.), .05))
+        drop = foot_y - knee_s[1]
+        if body_type != 'legs' and drop < l2 * GARMENT_DRAPE:
+            ankle_s = (knee_s[0] + .12 * l2, foot_y)      # the drape reaches the floor
+        elif drop >= l2 * .995 + l1 * math.sin(SEATED_THIGH_SLOPE):
+            ankle_s = add(knee_s, rot((0., l2), .12))     # feet hang
+        else:
+            ankle_s = (hip_seat[0] + l1 + .15 * l2, foot_y)
+        hanging = ankle_s[1] < foot_y - .5
+        ankle_s = (ankle_s[0] + depth, ankle_s[1] + depth * .3)
+        # Seated leg: bones keep their lengths; cloth stretches to the floor.
+        seated = solve(bones, hip_seat, ankle_s, -1) if body_type == 'legs' else (hip_seat, knee_s, ankle_s)
+        if l > 0:
+            # Lying: thigh along the body, knee slightly raised.
+            knee_l = add(h2, rot((0., l1), theta))
+            ankle_l = add(knee_l, rot((0., l2), theta + .14))
+            s1 = length(sub(seated[1], seated[0])) * (1 - el) + l1 * el
+            s2 = length(sub(seated[2], seated[1])) * (1 - el) + l2 * el
+            knee2 = _lerp2(add(h2, sub(seated[1], hip_seat)), knee_l, el)
+            knee2 = add(h2, rot((s1, 0.), angle(sub(knee2, h2))))
+            ankle2 = _lerp2(add(h2, sub(seated[2], hip_seat)), ankle_l, el)
+            dst = (h2, knee2, add(knee2, rot((s2, 0.), angle(sub(ankle2, knee2)))))
+        elif body_type == 'legs':
+            dst = solve(bones, h2, _lerp2(a0, ankle_s, es), -1)
+        else:
+            dst = (h2, _lerp2(add(k0, sub(h2, h0)), knee_s, es), _lerp2(a0, ankle_s, es))
+        # Planted feet stay flat; hanging or lying feet follow the shin.
+        shin_turn = angle(sub(dst[2], dst[1])) - angle(sub(a0, k0))
+        foot_angle = shin_turn * (el if l > 0 else es if hanging else 0.)
+        if body_type == 'legs':
+            legs[side] = ('chain', bones, dst)
+        feet[side] = (a0, dst[2], foot_angle, dst[2], True)
+        chains[side] = (bones, dst)
+    neck2 = add(T(J['neck']), (0., m['head_dy']))
+    arms = {}
+    for side in sides:
+        S, E, W = J[f'shoulder_{side}'], J[f'elbow_{side}'], J[f'wrist_{side}']
+        du, dl = m['arms'][side]
+        S2 = T(S)
+        E2 = add(S2, rot(sub(E, S), ta + du))
+        arms[side] = ((S, E, W), (S2, E2, add(E2, rot(sub(W, E), ta + du + dl))))
+    pose = {'root': sub(hip, rest_hip), 'waist': (waist, waist2, ta), 'pelvis': pa,
+            'neck': (J['neck'], neck2, ta + m['head']), 'arms': arms, 'legs': legs, 'feet': feet,
+            'skirt': 0., 'torso_point': T, 'seated': (s, l), 'name': name, 'view': view}
+    if spine:
+        pose['spine'] = spine
+    if body_type == 'long_garment':
+        # The garment bends with the virtual leg: waist, hip, knee, hem.
+        (h0, k0, a0), (h2, k2, a2) = chains[sides[0]]
+        pose['skirt_chain'] = ((waist, h0, k0, a0), (waist2, h2, k2, a2))
+        # The lap thins as she sits; a hem wider than the lap is gathered so
+        # the drape hangs in front of the seat instead of under the hip.
+        back = hem_back(name, view)
+        room = a2[0] - h2[0] - DRAPE_CLEAR * H
+        drape = min(1., max(.4, room / back)) if back > 0 else 1.
+        pose['skirt_widths'] = (1., 1. + (GARMENT_LAP - 1.) * es, 1. + (drape - 1.) * es * (1. - el))
+    return pose
+
+
+@lru_cache(maxsize=16)
+def hem_back(name, view):
+    """Side view: how far a long garment reaches behind its knee-ankle line
+    between knee and hem (source px), the widest row."""
+    v = view_of(name, view)
+    h0, k0, a0 = leg_joints(v, v['joints'], 'long_garment', sc.SIDES[view][0])
+    a = np.asarray(parts(name, view)['skirt'].getchannel('A')) >= 128
+    best = 0.
+    for y in range(max(0, round(k0[1])), a.shape[0]):
+        xs = np.nonzero(a[y])[0]
+        if len(xs):
+            line = k0[0] + (a0[0] - k0[0]) * (y - k0[1]) / max(1e-6, a0[1] - k0[1])
+            best = max(best, line - float(xs.min()))
+    return best
+
+
+@lru_cache(maxsize=16)
+def chest_front(name, view):
+    """Side view: x of the torso's front edge at chest height (hands meet
+    in front of the body, not inside it)."""
+    v = view_of(name, view)
+    c = _lerp2(tuple(v['joints']['neck']), tuple(v['joints']['waist']), .4)
+    a = np.asarray(parts(name, view)['torso'].getchannel('A')) >= 128
+    xs = np.nonzero(a[min(a.shape[0] - 1, round(c[1]))])[0]
+    return float(xs.max()) if len(xs) else c[0]
+
+
+@lru_cache(maxsize=32)
+def hand_length(name, view, side):
+    """Wrist to fingertip along the forearm direction, from the hand art."""
+    v = view_of(name, view)
+    E, W = tuple(v['joints'][f'elbow_{side}']), tuple(v['joints'][f'wrist_{side}'])
+    u = rot((1., 0.), angle(sub(W, E)))
+    a = np.asarray(parts(name, view)[f'hand_{side}'].getchannel('A')) >= 128
+    ys, xs = np.nonzero(a)
+    if not len(xs):
+        return .04 * v['body_height']
+    return float(max(1., np.max((xs - W[0]) * u[0] + (ys - W[1]) * u[1])))
+
+
+@lru_cache(maxsize=16)
+def seat_clearance(name, view):
+    """How far below the hip the thigh (or garment) reaches once it turns
+    forward: its back edge at the hip row, so the seated hip sits that much
+    above the seat instead of sinking the lap into it."""
+    rig = rig_of(name)
+    v = view_of(name, view)
+    J = {k: tuple(p) for k, p in v['joints'].items()}
+    side = sc.SIDES[view][0]
+    hip = leg_joints(v, J, rig['body_type'], side)[0]
+    im = chain_image(name, view, f'leg_{side}') if rig['body_type'] == 'legs' else parts(name, view)['skirt']
+    a = np.asarray(im.getchannel('A')) >= 128
+    row = min(a.shape[0] - 1, round(hip[1] + .02 * v['body_height']))
+    xs = np.nonzero(a[row])[0]
+    if not len(xs):
+        return 0.
+    lap = 1. if rig['body_type'] == 'legs' else GARMENT_LAP
+    return float(max(0., hip[0] - xs.min()) * .85 * lap)
 
 
 def part_transform(pose, part):
     """(pivot, dst, angle) rigid equivalent for attaching an accessory."""
     if part == 'head':
         return pose['neck']
+    if part == 'torso' and 'spine' in pose:
+        src, dst = pose['spine']
+        return (src[2], dst[2], pose['waist'][2])
     if part in ('torso', 'pelvis', 'skirt'):
         w, w2, ta = pose['waist']
-        return (w, w2, ta if part == 'torso' else 0.)
+        return (w, w2, ta if part == 'torso' else pose.get('pelvis', 0.))
     kind, side = part.rsplit('_', 1)
     if kind in ('upper_arm', 'forearm', 'hand'):
         (S, E, W), (S2, E2, W2) = pose['arms'][side]
@@ -258,6 +658,14 @@ def render_item(name, view, item, pose, size):
     if item.startswith('arm_'):
         side = item[4:]
         src, dst = pose['arms'][side]
+        turn = pose.get('wrist_turn', {}).get(side)
+        if turn:
+            # Hand bends at the wrist (namaste palms up, a plate held level).
+            S, E, W = src
+            tip = add(W, rot((hand_length(name, view, side), 0.), angle(sub(W, E))))
+            fore = angle(sub(dst[2], dst[1])) - angle(sub(W, E))
+            tip2 = add(dst[2], rot(sub(tip, W), fore + turn))
+            return skin(chain_image(name, view, item), size, (S, E, W, tip), dst + (tip2,), soft=10)
         return chain(chain_image(name, view, item), size, src, dst, soft=10)
     if item.startswith('leg_'):
         side = item[4:]
@@ -271,8 +679,14 @@ def render_item(name, view, item, pose, size):
         f = pose['feet'][item[5:]]
         return _rigid(p[item], size, (f[0], f[1], f[2]))
     if item == 'skirt':
+        if 'skirt_chain' in pose:
+            src, dst = pose['skirt_chain']
+            return skin(p['skirt'], size, src, dst, soft=(GARMENT_HIP_SOFT * v['body_height'], 14),
+                        widths=pose['skirt_widths'])
         w, w2, _ = pose['waist']
         return skirt_layer(p['skirt'], size, w, v['ground'], w2, pose['skirt'])
+    if item == 'torso' and 'spine' in pose:
+        return skin(p['torso'], size, *pose['spine'], soft=16)
     if item in ('torso', 'pelvis'):
         return _rigid(p[item], size, part_transform(pose, item))
     if item in v.get('accessories', {}):
@@ -281,12 +695,11 @@ def render_item(name, view, item, pose, size):
 
 
 @lru_cache(maxsize=96)
-def body_layers(name, view, action, phase_i, amount_i, head_i=(0, 0)):
+def body_layers(name, view, action, phase_i, amount_i, head_i=(0, 0), posture=('stand', 0), seat=None):
     """Composited layers below and above the head, and the head transform."""
     v = view_of(name, view)
-    w, h = v['size']
-    size = (w + 2 * PAD, h + 2 * PAD)
-    pose = solve_pose(name, view, action, phase_i, amount_i, head_i)
+    size = margin(v, posture)[1]
+    pose = solve_pose(name, view, action, phase_i, amount_i, head_i, posture, seat)
     below = Image.new('RGBA', size)
     above = Image.new('RGBA', size)
     target = below
@@ -316,8 +729,9 @@ def head_image(name, view, mouth='mouth_rest', eyes=None):
 
 
 @lru_cache(maxsize=192)
-def pose_image(name, view, action, phase_i, amount_i, head_i=(0, 0), mouth='mouth_rest', eyes=None):
-    below, above, pose = body_layers(name, view, action, phase_i, amount_i, head_i)
+def pose_image(name, view, action, phase_i, amount_i, head_i=(0, 0), mouth='mouth_rest', eyes=None,
+               posture=('stand', 0), seat=None):
+    below, above, pose = body_layers(name, view, action, phase_i, amount_i, head_i, posture, seat)
     out = below.copy()
     neck, neck2, ang = pose['neck']
     out.alpha_composite(_rigid(head_image(name, view, mouth if view != 'back' else None, eyes if view != 'back' else None), out.size, (neck, neck2, ang)))
@@ -329,13 +743,15 @@ def pose_image(name, view, action, phase_i, amount_i, head_i=(0, 0), mouth='mout
 
 
 @lru_cache(maxsize=256)
-def sprite(name, view, height, facing, action, phase_i, amount_i, head_i=(0, 0), mouth='mouth_rest', eyes=None):
-    """Scaled sprite and its ground anchor (x, y) in sprite pixels."""
+def sprite(name, view, height, facing, action, phase_i, amount_i, head_i=(0, 0), mouth='mouth_rest', eyes=None,
+           posture=('stand', 0), seat=None):
+    """Scaled sprite and its ground anchor (x, y) in sprite pixels. A seated
+    or lying character keeps the anchor on the ground below its seat point."""
     v = view_of(name, view)
-    im = pose_image(name, view, action, phase_i, amount_i, head_i, mouth, eyes)
+    im = pose_image(name, view, action, phase_i, amount_i, head_i, mouth, eyes, posture, seat)
     scale = height / v['body_height']
     im = im.resize((max(1, round(im.width * scale)), max(1, round(im.height * scale))), Image.Resampling.LANCZOS)
-    x = round((PAD + v['anchor_x']) * scale)
+    x = round((PAD + margin(v, posture)[0] + v['anchor_x']) * scale)
     y = round((PAD + v['ground']) * scale)
     if view == 'side' and facing == 'left':
         im = ImageOps.mirror(im)
@@ -402,12 +818,12 @@ def select_view(actor, rig):
     return v, 'right'
 
 
-def qa_pose(name, view, action, phase_i, amount_i):
-    """Attachment, connectivity and planted-foot error for one pose."""
+def qa_pose(name, view, action, phase_i, amount_i, posture=('stand', 0), seat=None):
+    """Attachment, connectivity and planted-foot error for one pose, plus
+    the V0.5.1 contact measures: hand to IK target, hands together, seat."""
     v = view_of(name, view)
-    w, h = v['size']
-    size = (w + 2 * PAD, h + 2 * PAD)
-    pose = solve_pose(name, view, action, phase_i, amount_i)
+    size = margin(v, posture)[1]
+    pose = solve_pose(name, view, action, phase_i, amount_i, (0, 0), posture, seat)
     layers = {item: render_item(name, view, item, pose, size) for item in v['z_order'] if item != 'head'}
     neck, neck2, ang = pose['neck']
     layers['head'] = _rigid(parts(name, view)['head'], size, (neck, neck2, ang))
@@ -425,35 +841,96 @@ def qa_pose(name, view, action, phase_i, amount_i):
             checks[f'ankle_{s}'] = joint_overlap(layers[f'leg_{s}'], layers[f'foot_{s}'], f[1], r)
         if f[4]:
             slip = max(slip, length(sub(f[1], f[3])))
-    out = pose_image(name, view, action, phase_i, amount_i)
-    return {'joint_overlap': checks, 'min_overlap': min(checks.values()), 'foot_slip_px': slip,
-            'connected': connected(out, neck2)}
+    out = pose_image(name, view, action, phase_i, amount_i, (0, 0), 'mouth_rest', None, posture, seat)
+    H = v['body_height']
+    reach = {s: length(sub(pose['arms'][s][1][2], t)) / H for s, t in pose.get('reach', {}).items()}
+    q = {'joint_overlap': checks, 'min_overlap': min(checks.values()), 'foot_slip_px': slip,
+         'connected': connected(out, neck2), 'reach': reach}
+    if action == 'namaste':
+        w = [dst[2] for src, dst in pose['arms'].values()]
+        q['hands_apart'] = length(sub(w[0], w[1])) / H
+    if posture[0] == 'sit' and posture[1] == SETTLE_STEPS:
+        # Lowest painted pixel of the body right under the hip vs the seat.
+        hip = pose['legs'][sc.SIDES[view][0]][2][0] if 'pelvis' in layers else pose['skirt_chain'][1][1]
+        a = np.zeros(size[::-1], bool)
+        for item in ('pelvis', 'leg_near', 'leg_far', 'skirt'):
+            if item in layers:
+                a |= np.asarray(layers[item].getchannel('A')) >= 128
+        cx = round(hip[0] + PAD)
+        cols = a[:, max(0, cx - round(.05 * H)):cx + round(.005 * H) + 1]
+        rows = np.nonzero(cols.any(1))[0]
+        seat_y = v['ground'] - seat[0] + PAD
+        q['seat_gap'] = (float(rows.max()) - seat_y) / H if len(rows) else 1.
+    return q
 
 
 QA_MIN_OVERLAP = .12     # same joint-cover floor as the V0.4.17 turnaround rigs
 QA_MAX_SLIP = 1.
+QA_MAX_REACH = .035      # an IK hand within this many body heights of its target
+QA_MAX_HANDS_APART = .07 # namaste: palms together
+QA_MAX_SEAT_GAP = .035   # seated lap within this of the seat surface (above or below)
+QA_SEATS = {'chair': (.30, 0., 0., 0.), 'low stool': (.18, 0., 0., 0.)}
+QA_BED = (.30, -.12, -.42, -.2)
+REACH_REQUIRED = {'namaste', 'eat'}   # pick may stop short (a long garment cannot bend far)
 
 
 def qa_sweep(name, walk_step=6, other_step=12):
-    """Every view x movement over a phase grid. A broken pose (body falling
-    apart) raises inside pose_image; weak joints and sliding feet are listed."""
+    """Every view x supported movement over a phase grid, and the postures.
+    A broken pose (body falling apart) raises inside pose_image; weak joints,
+    sliding feet, hands that miss and laps off the seat are listed."""
     rig = rig_of(name)
-    worst = {'min_overlap': 1., 'worst_joint': None, 'max_foot_slip_px': 0., 'min_connected': 1.}
+    caps = rig['capabilities']
+    worst = {'min_overlap': 1., 'worst_joint': None, 'max_foot_slip_px': 0., 'min_connected': 1.,
+             'max_reach': 0., 'max_hands_apart': 0., 'max_seat_gap': 0.}
     problems, count = [], 0
+
+    def run(view, action, ph, posture=('stand', 0), seat=None, label=''):
+        nonlocal count
+        q = qa_pose(name, view, action, ph, AMOUNTS, posture, seat)
+        count += 1
+        where = f'{view} {action}{label} phase {ph}'
+        joint = min(q['joint_overlap'], key=q['joint_overlap'].get)
+        if q['min_overlap'] < worst['min_overlap']:
+            worst.update(min_overlap=q['min_overlap'], worst_joint=f'{view}/{action}{label}/{ph}/{joint}')
+        worst['max_foot_slip_px'] = max(worst['max_foot_slip_px'], q['foot_slip_px'])
+        worst['min_connected'] = min(worst['min_connected'], q['connected'])
+        if q['min_overlap'] < QA_MIN_OVERLAP:
+            problems.append(f'{where}: {joint} is barely attached ({q["min_overlap"]:.2f})')
+        if q['foot_slip_px'] > QA_MAX_SLIP:
+            problems.append(f'{where}: planted foot slides {q["foot_slip_px"]:.1f}px')
+        if action in REACH_REQUIRED:
+            for s, d in q['reach'].items():
+                worst['max_reach'] = max(worst['max_reach'], d)
+                if d > QA_MAX_REACH:
+                    problems.append(f'{where}: {s} hand misses its target by {d:.3f} body heights')
+        if 'hands_apart' in q:
+            worst['max_hands_apart'] = max(worst['max_hands_apart'], q['hands_apart'])
+            if q['hands_apart'] > QA_MAX_HANDS_APART:
+                problems.append(f'{where}: namaste hands {q["hands_apart"]:.3f} body heights apart')
+        if 'seat_gap' in q:
+            worst['max_seat_gap'] = max(worst['max_seat_gap'], abs(q['seat_gap']))
+            if abs(q['seat_gap']) > QA_MAX_SEAT_GAP:
+                problems.append(f'{where}: lap is {q["seat_gap"]:+.3f} body heights from the seat')
+
     for view in rig['views']:
-        for action in motion.ACTIONS:
-            for ph in range(0, PHASES, walk_step if action == 'walk' else other_step):
-                q = qa_pose(name, view, action, ph, AMOUNTS)
-                count += 1
-                joint = min(q['joint_overlap'], key=q['joint_overlap'].get)
-                if q['min_overlap'] < worst['min_overlap']:
-                    worst.update(min_overlap=q['min_overlap'], worst_joint=f'{view}/{action}/{ph}/{joint}')
-                worst['max_foot_slip_px'] = max(worst['max_foot_slip_px'], q['foot_slip_px'])
-                worst['min_connected'] = min(worst['min_connected'], q['connected'])
-                if q['min_overlap'] < QA_MIN_OVERLAP:
-                    problems.append(f'{view} {action} phase {ph}: {joint} is barely attached ({q["min_overlap"]:.2f})')
-                if q['foot_slip_px'] > QA_MAX_SLIP:
-                    problems.append(f'{view} {action} phase {ph}: planted foot slides {q["foot_slip_px"]:.1f}px')
+        for action, views in caps.get('action_views', {a: list(rig['views']) for a in caps['actions']}).items():
+            if view in views:
+                for ph in range(0, PHASES, walk_step if action in ('walk', 'run') else other_step):
+                    run(view, action, ph)
+    H = {v: rig['views'][v]['body_height'] for v in rig['views']}
+    for view in caps.get('postures', {}).get('sit', []):
+        for label, st in QA_SEATS.items():
+            seat = tuple(round(c * H[view], 2) for c in st[:3]) + (st[3],)
+            for k in (0, 8, 16, 24):
+                run(view, 'idle', 0, ('sit', k), seat, f' sitting down ({label})')
+            for action in ('idle', 'talk', 'eat', 'namaste', 'give'):
+                if action in caps['actions'] and view in caps['action_views'][action]:
+                    for ph in range(0, PHASES, other_step):
+                        run(view, action, ph, ('sit', SETTLE_STEPS), seat, f' seated ({label})')
+    for view in caps.get('postures', {}).get('sleep', []):
+        seat = tuple(round(c * H[view], 2) for c in QA_BED[:3]) + (QA_BED[3],)
+        for k in (0, 8, 16, 24, 32):
+            run(view, 'idle', 0, ('sleep', k), seat, ' lying down')
     return {'poses': count, **{k: (round(float(v), 4) if isinstance(v, float) else v) for k, v in worst.items()},
             'problems': problems}
 

@@ -23,7 +23,7 @@ KINDS={"background","character","animal","vehicle","prop","effect","ui","audio"}
 ACTOR_TYPES={"character","animal"}
 ACTIONS={"idle","walk","run","talk","sit","jump","hide","tremble","float","fight","pray","eat",
          "fly","swim","gesture","nod","bend","pet","crawl","fall","sleep","cry","laugh","chase",
-         "pick","hold","give","carry","hug","cook","feed","transform"}
+         "pick","hold","give","carry","hug","cook","feed","transform","namaste","point","serve"}
 EXPRESSIONS={"neutral","happy","sad","angry","shocked","crying","thinking","scared","evil_smile","sleeping","concerned"}
 # Grip anchor on source prop PNG: center of the raised bucket handle.
 HAND_PROPS={"prop_bucket_well":(.50,.035)}
@@ -415,6 +415,13 @@ class AssetRegistry:
                         if a.get("held_props") or s.get("prop_tracks") or a.get("walk_quality") is not None:
                             raise ValueError("Auto-rigged characters do not hold props or take walk_quality yet")
                     except ValueError as exc:issue("unsupported_character_view",where,str(exc))
+                    # V0.5.1: posture, seat and per-view movement checks.
+                    import skeleton_rig as sk, seating
+                    if ent["id"] in sk.RIGS:
+                        for suffix,message in seating.story_issues(a,s,sk.rig_of(ent["id"])["capabilities"]):
+                            issue("invalid_posture",where+suffix,message,ent["id"])
+                        if a.get("posture","stand")!="stand" or any(isinstance(b,dict) and b.get("posture","stand")!="stand" for b in (a.get("beats") if isinstance(a.get("beats"),list) else [])):
+                            for message in seating.check_art(self):issue("invalid_posture",where,message)
                 if "character_view" in a and view!="three_quarter" and not skeleton:
                     from character_views import PROFILES as TURNAROUND,validate_assets
                     try:
@@ -461,7 +468,7 @@ class AssetRegistry:
                     for line in s.get("speech",[]):
                         if isinstance(line,dict) and (line.get("speaker")==actor_id or line.get("character")==actor_id or line.get("actor")==actor_id):
                             issue("unsupported_action",where,"Non-speaking actor cannot perform character dialogue",ent["id"])
-                if ent and ent["renderer"] in {"village_rig","stride_rig","domestic_rig","wild_rig","skeleton_rig"} and a.get("end_x",a.get("x"))!=a.get("x") and a.get("action","idle") not in ("walk","float"):
+                if ent and ent["renderer"] in {"village_rig","stride_rig","domestic_rig","wild_rig","skeleton_rig"} and a.get("end_x",a.get("x"))!=a.get("x") and a.get("action","idle") not in (("walk","float","run") if skeleton else ("walk","float")):
                     issue("unsupported_action",where,"Village rig translation requires a walk action",ent["id"])
                 held=a.get("held_props",[])
                 if not isinstance(held,list):issue("invalid_schema",where+".held_props","held_props must be a list");held=[]
@@ -486,7 +493,7 @@ class AssetRegistry:
                         if b.get("action","idle") not in ent.get("actions",[]):issue("unsupported_action",p,f"{ent['id']}: unsupported action {b.get('action')}",ent["id"])
                         if b.get("expression","neutral") not in ent.get("expressions",[]):issue("unsupported_expression",p,f"{ent['id']}: unsupported expression {b.get('expression')}",ent["id"])
                         if ent["renderer"]=="static" and b.get("end_x",a.get("x"))!=a.get("x"):issue("unsupported_action",p,"Static actor cannot move",ent["id"])
-                        if ent["renderer"] in {"village_rig","stride_rig","domestic_rig","wild_rig","skeleton_rig"} and "end_x" in b and b.get("action","idle") not in ("walk","float"):issue("unsupported_action",p,"Village rig beat destination requires walk",ent["id"])
+                        if ent["renderer"] in {"village_rig","stride_rig","domestic_rig","wild_rig","skeleton_rig"} and "end_x" in b and b.get("action","idle") not in (("walk","float","run") if skeleton else ("walk","float")):issue("unsupported_action",p,"Village rig beat destination requires walk",ent["id"])
             # Dynamic props are independently registered, not duplicated in
             # ordinary static/held props. Validate ownership and stage schema.
             from prop_tracks import schema_errors,validate_contacts

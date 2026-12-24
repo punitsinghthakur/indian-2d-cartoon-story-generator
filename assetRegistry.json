@@ -6437,14 +6437,22 @@
       "status": "approved",
       "renderer": "skeleton_rig",
       "file": "rig_characters/char_std_kid_boy/preview.png",
-      "rig_profile": "auto_rig/1",
-      "rig_sha256": "0bdac36ea778b2e55b37fdfc4c693e9543d31f0b71cb2d070ff0378a60fc4990",
+      "rig_profile": "auto_rig/2",
+      "rig_sha256": "f9e3bbeacbcdb198a5ad429f9f5ab91c3bf1cea8db299f57191f4684fc2f694c",
       "actions": [
         "idle",
         "walk",
         "talk",
         "gesture",
-        "nod"
+        "nod",
+        "run",
+        "pick",
+        "namaste",
+        "point",
+        "eat",
+        "cook",
+        "serve",
+        "give"
       ],
       "expressions": [
         "neutral",
@@ -6467,14 +6475,21 @@
       "status": "approved",
       "renderer": "skeleton_rig",
       "file": "rig_characters/char_std_grandmother/preview.png",
-      "rig_profile": "auto_rig/1",
-      "rig_sha256": "c9a682b65d2145e5ddab9332c67ce200d2de35c845ca4a9caaa7a548a9facc86",
+      "rig_profile": "auto_rig/2",
+      "rig_sha256": "9f3e260fd8e50a6ec58e56a1b5d0a8a5fc674ccf4493a8899f79c9b4b32533b7",
       "actions": [
         "idle",
         "walk",
         "talk",
         "gesture",
-        "nod"
+        "nod",
+        "pick",
+        "namaste",
+        "point",
+        "eat",
+        "cook",
+        "serve",
+        "give"
       ],
       "expressions": [
         "neutral",

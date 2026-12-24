@@ -20,7 +20,7 @@ from PIL import Image, ImageDraw
 
 import standard_character as sc
 
-GENERATOR = 'auto_rig/1'
+GENERATOR = 'auto_rig/2'   # V0.5.1: action library capabilities per view and posture
 RIG_SCHEMA = 'skeleton_rig/1'
 ALPHA = 128
 
@@ -314,7 +314,12 @@ def build(folder):
     if max(hs) > 1.06 * min(hs):
         raise RigError([f'views have different body heights {hs}; draw every view at the same scale'])
     faces = [v['face'] for v in views.values() if v['face']]
-    actions = ['idle', 'walk', 'talk', 'gesture', 'nod']
+    from skeleton_motion import ACTIONS, POSTURES, views_for, posture_views
+    action_views = {a: views_for(a, manifest['body_type'], list(views)) for a in ACTIONS}
+    action_views = {a: vs for a, vs in action_views.items() if vs}
+    actions = list(action_views)
+    postures = {p: posture_views(p, manifest['body_type'], list(views)) for p in POSTURES}
+    postures = {p: vs for p, vs in postures.items() if vs}
     expressions = ['neutral']
     if all({'eyes_scared'} <= set(f['eyes']) and 'mouth_scared' in f['mouths'] for f in faces):
         expressions.append('scared')
@@ -323,7 +328,8 @@ def build(folder):
            'gender': manifest['gender'], 'body_type': manifest['body_type'],
            'description': manifest.get('description', ''),
            'manifest_sha256': sha(folder / 'character.json'), 'views': views,
-           'capabilities': {'actions': actions, 'expressions': expressions, 'views': list(views), 'blink': blink,
+           'capabilities': {'actions': actions, 'action_views': action_views, 'postures': postures,
+                            'expressions': expressions, 'views': list(views), 'blink': blink,
                             'visemes': sorted(set.intersection(*(set(f['mouths']) for f in faces)))},
            'warnings': warnings}
     if 'voice_style' in manifest:

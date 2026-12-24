@@ -1,4 +1,4 @@
-# Standard layered character (V0.5.0)
+# Standard layered character (V0.5.0, action library V0.5.1)
 
 इस format में बना कोई भी नया character बिना Python code लिखे चलता, बोलता, हाथ हिलाता और सिर हिलाता है। Joints, height, अनुपात और layer order `auto_rig.py` parts से खुद निकालता है। सभी movements `skeleton_motion.py` में एक बार लिखे गए हैं और हर standard character उन्हें दोबारा इस्तेमाल करता है।
 
@@ -92,6 +92,8 @@ QA हर view और हर movement को जाँचता है:
 - जोड़ जुड़े रहें
 - शरीर टुकड़ों में न बिखरे
 - ज़मीन पर टिका पैर न फिसले
+- (V0.5.1) हाथ अपने लक्ष्य तक पहुँचे: नमस्ते में दोनों हथेलियाँ मिलें, खाते समय हाथ मुँह तक जाए
+- (V0.5.1) बैठने पर कूल्हा seat पर टिके, न हवा में रहे न seat में धँसे; लेटा हुआ शरीर पूरा दिखे
 
 कोई नियम टूटा हो तो साफ़ संदेश आता है, जैसे "forearm_near and hand_near do not overlap at the wrist"।
 
@@ -103,6 +105,7 @@ python tools/rig_character.py approve char_naya_naam --reviewed
 
 Approve होने पर:
 - art दोबारा जाँची जाती है
+- नए generator (जैसे `auto_rig/1` से `auto_rig/2`) से वही art दोबारा rig करके approve की जाए, तो registry में उसी character की entry बदल जाती है। किसी दूसरे asset की entry कभी नहीं बदलती।
 - `preview.png` और `actor-example.json` बनते हैं
 - `assetRegistry.json` में `renderer: skeleton_rig` वाली entry जुड़ती है
 - `channel.config.json` के `characterVoices` में character की आवाज़ जुड़ती है: `voice_style` दिया हो तो वही, नहीं तो `samanya`। वहाँ पहले से कोई आवाज़ हो तो उसे नहीं बदला जाता।
@@ -117,15 +120,28 @@ Approve होने पर:
  "beats": [{"at": 0, "action": "idle"}, {"at": {"line": 1, "edge": "end"}, "action": "nod"}]}
 ```
 
-- **Movements:** `idle`, `walk`, `talk`, `gesture`, `nod`। Speech line के दौरान lip-sync अपने आप चलता है।
+- **Movements (V0.5.0):** `idle`, `walk`, `talk`, `gesture`, `nod`। Speech line के दौरान lip-sync अपने आप चलता है।
+- **Action library (V0.5.1):** `namaste`, `point`, `give`, `serve`, `cook` (side और front), `eat`, `pick` (सिर्फ़ side), `run` (सिर्फ़ `legs` वाले characters, side और front)।
+- **Posture (V0.5.1, सिर्फ़ side view):** `"posture": "sit"` या `"sleep"` और `"seat": "<prop id>"`। Seat के लिए scene के `props` में `prop_chair` या `prop_charpai` होना चाहिए, `"layer": "behind"` के साथ। Character seat के बिंदु पर खड़ा हो; सही `x`, `y` preflight बताता है। Beat में posture बदलने पर लगभग एक सेकंड में बैठना/लेटना/उठना होता है। साड़ी (`long_garment`) भी मोड़कर बैठती है।
 - **Expression:** `neutral`, और अगर `eyes_scared` व `mouth_scared` बने हों तो `scared`।
 - **`character_view`:** `side` (default), `front`, या `back` (सिर्फ़ तब, जब back art बना हो)।
   - `auto` चुनने पर `walk_path` की दिशा से view अपने-आप चुना जाता है। Back art न हो तो side view दिखता है।
 - **चलना:** beats में `end_x` के साथ `walk`, या `walk_path`।
 
-## सीमाएँ (V0.5.0)
+## rig.json की capabilities (`auto_rig/2`)
+
+- `actions`: वे movements जो कम से कम एक view में बनती हैं।
+- `action_views`: हर movement किन views में बनती है, जैसे `"eat": ["side"]`। Preflight इसी से रोकता है।
+- `postures`: `stand`, `sit`, `sleep` किन views में बनते हैं।
+
+ये सब body type और मौजूद views से अपने-आप तय होते हैं, किसी character का नाम code में नहीं है।
+
+## सीमाएँ (V0.5.0, V0.5.1)
 
 - एक सपाट तस्वीर या अनजान drawing का पूरी तरह automatic rig नहीं बनता। Parts अलग बनाने ही होंगे।
-- अभी बैठना, झुकना, वस्तु पकड़ना/देना, नमस्ते और खाना बनाना नहीं हैं (V0.5.1 और V0.5.2 में आएँगे)। Preflight इन्हें रोक देता है।
+- हाथ में असली वस्तु (थाली, बर्तन) V0.5.2 में आएगी। अभी `serve`, `cook`, `eat`, `give` बिना वस्तु के हाथ की हरकत हैं; `rig` हाथ की जगह और दिशा (`hands`) पहले से देता है।
+- बैठना और लेटना सिर्फ़ side view में हैं। Front view में बैठना उकड़ूँ बैठने जैसा दिखा, इसलिए बंद है। ज़मीन पर पालथी मारकर बैठना बाद के version में आएगा।
+- Front view में `eat` नहीं है: मुँह तक हाथ ले जाने के लिए बाँह को छोटा (foreshortened) दिखाना पड़ता है, जो सपाट parts से अच्छा नहीं बनता।
+- सोते समय `talk` नहीं चलता (idle रहता है)।
 - Image generators सपाट तस्वीर देते हैं, इसलिए parts में काटना और छिपे हिस्से बनाना manual काम है।
 - `char_std_kid_boy` और `char_std_grandmother` पुरानी art को काटकर बनाए गए हैं (`tools/convert_to_standard.py`)। उनमें बगल और कंधे के नीचे का छिपा हिस्सा नहीं बना है, इसलिए front view में gesture के समय छोटी दरार दिख सकती है। उनका back view नहीं है।

@@ -29,10 +29,10 @@ def actor_motion(actor,t,duration,scene):
     action=actor.get("action","idle") if t>=start else "idle"
     move=max(.15,actor.get("move_seconds",duration-start))
     p=max(0,min(1,elapsed/move))
-    active=action in ("walk","fly","float") and p<1
+    active=action in ("walk","run","fly","float") and p<1
     follow=smooth(p)
     x=actor["x"]+(actor.get("end_x",actor["x"])-actor["x"])*follow
-    if action in ("walk","fly","float") and not active:action="idle"
+    if action in ("walk","run","fly","float") and not active:action="idle"
     ident=actor.get("id",actor["asset"])
     mouth=active_voice(scene,ident,t)
     # Dialogue drives mouth and restrained gesture, never narrator speech.

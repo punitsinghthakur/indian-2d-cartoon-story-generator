@@ -1,9 +1,12 @@
 {
-  "rig_sha256": "cc16aaf86b2cd1eb71bec21b5762e814402db0f435738973a86b8a683a5707c2",
-  "poses": 48,
-  "min_overlap": 0.4409,
-  "worst_joint": "side/walk/6/hip_near",
+  "rig_sha256": "4ca68ce24a03a2c1f0f9173db878861534b58c28413d41ee646050b0f18c0da1",
+  "poses": 165,
+  "min_overlap": 0.4078,
+  "worst_joint": "front/namaste/0/shoulder_right",
   "max_foot_slip_px": 0.0,
-  "min_connected": 1.0,
+  "min_connected": 0.9999,
+  "max_reach": 0.0,
+  "max_hands_apart": 0.044,
+  "max_seat_gap": 0.022,
   "problems": []
 }

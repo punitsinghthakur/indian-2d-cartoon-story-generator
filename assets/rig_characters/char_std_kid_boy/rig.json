@@ -1,6 +1,6 @@
 {
   "schema": "skeleton_rig/1",
-  "generator": "auto_rig/1",
+  "generator": "auto_rig/2",
   "id": "char_std_kid_boy",
   "status": "approved",
   "gender": "male",
@@ -475,8 +475,80 @@
       "walk",
       "talk",
       "gesture",
-      "nod"
+      "nod",
+      "run",
+      "pick",
+      "namaste",
+      "point",
+      "eat",
+      "cook",
+      "serve",
+      "give"
     ],
+    "action_views": {
+      "idle": [
+        "side",
+        "front"
+      ],
+      "walk": [
+        "side",
+        "front"
+      ],
+      "talk": [
+        "side",
+        "front"
+      ],
+      "gesture": [
+        "side",
+        "front"
+      ],
+      "nod": [
+        "side",
+        "front"
+      ],
+      "run": [
+        "side",
+        "front"
+      ],
+      "pick": [
+        "side"
+      ],
+      "namaste": [
+        "side",
+        "front"
+      ],
+      "point": [
+        "side",
+        "front"
+      ],
+      "eat": [
+        "side"
+      ],
+      "cook": [
+        "side",
+        "front"
+      ],
+      "serve": [
+        "side",
+        "front"
+      ],
+      "give": [
+        "side",
+        "front"
+      ]
+    },
+    "postures": {
+      "stand": [
+        "side",
+        "front"
+      ],
+      "sit": [
+        "side"
+      ],
+      "sleep": [
+        "side"
+      ]
+    },
     "expressions": [
       "neutral",
       "scared"
@@ -500,11 +572,14 @@
   "warnings": [],
   "voice_style": "bachcha",
   "qa": {
-    "poses": 48,
-    "min_overlap": 0.4409,
-    "worst_joint": "side/walk/6/hip_near",
+    "poses": 165,
+    "min_overlap": 0.4078,
+    "worst_joint": "front/namaste/0/shoulder_right",
     "max_foot_slip_px": 0.0,
-    "min_connected": 1.0,
+    "min_connected": 0.9999,
+    "max_reach": 0.0,
+    "max_hands_apart": 0.044,
+    "max_seat_gap": 0.022,
     "problems": []
   }
 }

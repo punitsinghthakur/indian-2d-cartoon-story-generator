@@ -1,5 +1,6 @@
 """V0.5.0 auto-rig quality gate: every approved standardized character, plus
-synthetic figures of very different proportions, re-inferred and posed."""
+synthetic figures of very different proportions, re-inferred and posed in
+every movement of the V0.5.1 action library, seated and lying included."""
 import argparse, json, math, shutil, sys, tempfile
 from pathlib import Path
 

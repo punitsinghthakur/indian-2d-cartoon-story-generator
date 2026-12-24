@@ -1,4 +1,12 @@
 # Changelog
+## V0.5.1 — Reusable Action Library (standardized characters)
+- One shared library for every standardized character, with no character code: `run` (characters with legs), `namaste`, `point`, `give`, `serve`, `cook`, `eat`, `pick`, plus postures `sit` and `sleep` with eased transitions (sit down, lie down, get up). Rig generator `auto_rig/2` records which views each movement and posture supports (`action_views`, `postures`).
+- Hands reach targets by IK (palms meet for namaste, the hand goes to the mouth while the mouth chews), the wrist can turn, the spine bends when leaning, and a raised front arm keeps its shoulder covered. Posed hand positions are recorded for V0.5.2 props.
+- Sitting on `prop_chair` and `prop_charpai` and sleeping on the charpai (`seating.py`): the hip rests on the seat, feet stand or hang, a sari bends into a lap and drapes to the floor. Preflight explains wrong facing, wrong view, missing seat, a bed too short, and a character away from the seat (with the right `x`, `y`).
+- `tools/rig_character.py`: review sheet shows the new movements and postures; a rig made again with a newer generator replaces its own registry entry. `char_std_kid_boy` and `char_std_grandmother` re-rigged and re-approved; their V0.5.0 movements are unchanged.
+- Showcase `scripts/action-library-showcase.json`; new tests in `tests/test_skeleton_rig.py`; `skeleton_rig_qa.py` covers the library.
+- Not included: sitting in the front view, floor sitting, `eat` in the front view, objects in the hands (V0.5.2).
+
 ## V0.5.0 — Universal Auto Rig Generator (standardized layered characters)
 - New format `standard_character/1` (`standard_character.py`, `docs/STANDARD_CHARACTER_FORMAT.md`): one transparent PNG per body part on a shared canvas, side + front views (back optional), body types `legs` and `long_garment`, mouth/eye sprites and accessories.
 - `auto_rig.py` infers every joint from part overlaps and limb caps, plus ground line, body height, proportions, stride, layer order and capabilities, with no character names in code. Broken drawings get specific messages.

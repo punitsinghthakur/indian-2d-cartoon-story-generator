@@ -165,7 +165,7 @@ def draw_frame(scene, t, width, height):
         elif entry["renderer"]=="skeleton_rig":
             # V0.5.0 auto-rigged standardized character: shared movement library.
             actor={**a,"asset":entry["id"],"id":a.get("id",a["asset"])}
-            sprite,anchor,foot,x,bob,action,sw=directed_skeleton_actor(actor,t,scene,hh,width)
+            sprite,anchor,foot,x,bob,action,sw=directed_skeleton_actor(actor,t,scene,hh,width,height)
         elif entry["renderer"]=="variant_rig":
             sprite,anchor,foot,x,bob,action,sw=variant_sprite(a,entry,t,scene,hh,width)
         elif entry["renderer"]=="stride_rig":

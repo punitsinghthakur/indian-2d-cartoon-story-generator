@@ -11,7 +11,8 @@ from PIL import Image,ImageOps
 from natural_performance import natural_pose
 from walk_path import phase as stride_phase
 
-ACTIONS={"idle","float","walk","fly","gesture","talk","nod","bend","pet","hold","pick","give","sit","jump"}
+ACTIONS={"idle","float","walk","fly","gesture","talk","nod","bend","pet","hold","pick","give","sit","jump",
+         "run","namaste","point","eat","cook","serve"}   # V0.5.1 library; preflight checks each asset
 EXPRESSIONS={"neutral","happy","concerned","scared"}
 
 def cue_time(cue,scene):
@@ -48,7 +49,7 @@ def beat_pose(actor,t,scene):
             attack=smooth(min(1,elapsed/ramp)); release=smooth(min(1,max(0,end-t)/ramp))
             amt=attack*release
             if action=="idle" and is_speaking(scene,ident,t):action="talk";amt=.65
-            movement=smooth(p) if action in ("walk","fly","float") else 0
+            movement=smooth(p) if action in ("walk","run","fly","float") else 0
             return x+(dest-x)*movement,action,elapsed,amt,mouth,abs(dest-x)*movement,b.get("expression",actor.get("expression","neutral"))
         x=dest
     return x,"idle",0,0,mouth,0,actor.get("expression","neutral")
@@ -151,11 +152,51 @@ def directed_domestic_actor(actor,t,scene,height,width):
     return sprite,ax,ay,x,0,act,max(10,sprite.width*.24)
 
 
-def skeleton_parameters(actor,t,scene,height,width):
+SIT_TIME,STAND_TIME,LIE_TIME,RISE_TIME=.9,.8,1.,1.   # seconds for posture changes
+SETTLE_RAMP=.32                                      # hand action eases in after a posture change
+
+def posture_track(actor,scene):
+    """V0.5.1: posture changes of a standardized character as
+    [(time, posture, seat)]. The actor's own posture/seat hold from the
+    start; a beat keeps the previous posture unless it names one."""
+    cur=actor.get('posture','stand');seat=actor.get('seat') if cur!='stand' else None
+    track=[(0.,cur,seat)]
+    for b in actor.get('beats') or []:
+        p=b.get('posture',cur);st=b.get('seat',seat) if p!='stand' else None
+        if (p,st)!=(cur,seat):
+            track.append((cue_time(b['at'],scene),p,st));cur,seat=p,st
+    return track
+
+def posture_steps(old,new,old_seat,seat):
+    """Transition steps (kind, settle from, settle to, seconds, seat)."""
+    sit,lie=('sit',0.,1.,SIT_TIME,seat),('sleep',0.,1.,LIE_TIME,seat)
+    up,rise=('sit',1.,0.,STAND_TIME,old_seat),('sleep',1.,0.,RISE_TIME,old_seat)
+    return {('stand','sit'):[sit],('sit','stand'):[up],('sit','sleep'):[lie],('sleep','sit'):[rise],
+            ('stand','sleep'):[sit,lie],('sleep','stand'):[rise,up]}[(old,new)]
+
+def posture_at(actor,t,scene):
+    """(posture, settle 0..1, seat, changing, when the last change ended)."""
+    track=posture_track(actor,scene)
+    i=max(k for k,(t0,_,_) in enumerate(track) if t0<=t or k==0)
+    t0,p,seat=track[i]
+    final=(p,0. if p=='stand' else 1.,seat)
+    if i==0:return final+(False,-1e9)
+    _,old,old_seat=track[i-1]
+    e=t-t0
+    for kind,a,b,dur,st in posture_steps(old,p,old_seat,seat):
+        if e<dur:return kind,a+(b-a)*e/dur,st,True,t0
+        e-=dur;t0+=dur
+    return final+(False,t0)
+
+def skeleton_parameters(actor,t,scene,height,width,frame_h=None):
     """V0.5.0: story beats, speech and walk paths for any auto-rigged
-    standardized character. Nothing here depends on the character's name."""
+    standardized character. Nothing here depends on the character's name.
+    V0.5.1: action library, and posture (sit on a seat prop, sleep on a bed)
+    with eased transitions. Returns x, movement, sprite parameters and the
+    y offset (frame share) that puts a seated character on its seat."""
     import skeleton_rig as sk
-    from skeleton_motion import walk_phase
+    import seating
+    from skeleton_motion import walk_phase,run_phase,posture_allows
     from lipsync import mouth_state,head_motion
     from view_eyes import blink
     x,act,elapsed,amount,mouth,distance,expression=beat_pose(actor,t,scene)
@@ -165,28 +206,53 @@ def skeleton_parameters(actor,t,scene,height,width):
     if act=='talk' and amount==0:amount=.65
     if act not in rig['capabilities']['actions']:raise ValueError(f'{name}: movement {act!r} is not in its rig')
     view,facing=sk.select_view(actor,rig);v=rig['views'][view]
+    kind,settle,seat_ref,changing,settled=posture_at(actor,t,scene)
+    if changing:act,amount='idle',0.
+    elif t-settled<SETTLE_RAMP:amount*=smooth((t-settled)/SETTLE_RAMP)
+    if not posture_allows(kind,act):
+        if act=='talk':act,amount='idle',0.
+        else:raise ValueError(f'{name}: {act} cannot be played while in posture {kind}')
+    if view not in rig['capabilities']['action_views'].get(act,[]):raise ValueError(f'{name}: {act} is not drawn in the {view} view')
+    seat=None;bob=0.
+    if kind!='stand':
+        if kind not in rig['capabilities']['postures'] or view not in rig['capabilities']['postures'][kind]:
+            raise ValueError(f'{name}: posture {kind} is not drawn in the {view} view')
+        fh=frame_h or round(height/actor['height'])
+        geo=seating.geometry(seating.find_seat(scene,seat_ref),width,fh)
+        seat=seating.seat_params(geo,height,v['body_height'],facing)
+        es=1. if kind=='sleep' else smooth(settle)
+        x+=(geo['sit'][0]/width-x)*es;bob=(geo['ground']/fh-actor['y'])*es
     st=actor.get('_walk_state')
     if act=='walk':
         travel=st['distance_heights'] if st else distance*width/max(1,height)
         phase=walk_phase(travel,v['stride'],v['body_height'])
+    elif act=='run':
+        phase=run_phase(distance*width/max(1,height),v['stride'],v['body_height'])
     else:
         offset=(sum((i+1)*ord(c) for i,c in enumerate(ident))%29)/29
         phase=(elapsed*(.75 if act in ('talk','gesture','nod') else .48)+offset)%1
     face=v['face'];scared=expression=='scared' and 'scared' in rig['capabilities']['expressions'] and bool(face)
+    asleep=kind=='sleep' and settle>.4
     mouth_sprite=eyes=None;head=(0,0)
     if face:
         shape=mouth_state(scene,ident,t)
         mouth_sprite=sk.viseme(shape,face['mouths']) if shape is not None else ('mouth_scared' if scared else 'mouth_rest')
-        eyes=sk.eyes_for(rig,view,actor.get('_lid',blink(ident,t)),scared)
+        if act=='eat' and shape is None:
+            # A bite when the hand reaches the mouth, then chewing.
+            w=smooth(.5-.5*math.cos(math.tau*phase))
+            if w>.85:mouth_sprite=sk.viseme((.5,0.),face['mouths'])
+            elif w<.55:mouth_sprite=sk.viseme((.2 if int(t*7)%2 else .05,0.),face['mouths'])
+        eyes=sk.eyes_for(rig,view,3 if asleep else actor.get('_lid',blink(ident,t)),scared and not asleep)
         head=sk.quant_head(head_motion(scene,ident,t))
-    if scared and act!='walk':x+=.0011*math.sin(t*math.tau*8.5)
-    return x,act,(name,view,height,facing,act,round(phase*sk.PHASES)%sk.PHASES,round(max(0.,min(1.,amount))*sk.AMOUNTS),head,mouth_sprite,eyes)
+    if scared and act not in ('walk','run') and kind=='stand':x+=.0011*math.sin(t*math.tau*8.5)
+    posture=('stand',0) if kind=='stand' else (kind,round(max(0.,min(1.,settle))*sk.SETTLE_STEPS))
+    return x,act,(name,view,height,facing,act,round(phase*sk.PHASES)%sk.PHASES,round(max(0.,min(1.,amount))*sk.AMOUNTS),head,mouth_sprite,eyes,posture,seat),bob
 
-def directed_skeleton_actor(actor,t,scene,height,width):
+def directed_skeleton_actor(actor,t,scene,height,width,frame_h=None):
     import skeleton_rig as sk
-    x,act,params=skeleton_parameters(actor,t,scene,height,width)
+    x,act,params,bob=skeleton_parameters(actor,t,scene,height,width,frame_h)
     sprite,ax,ay=sk.sprite(*params)
-    return sprite,ax,ay,x,0.,act,max(10,height*.15)
+    return sprite,ax,ay,x,bob,act,max(10,height*.15)
 
 def directed_stride_actor(actor,t,scene,height,width):
     from stride_rig import sprite

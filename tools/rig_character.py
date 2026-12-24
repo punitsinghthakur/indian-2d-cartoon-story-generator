@@ -24,6 +24,9 @@ import standard_character as sc
 DEFAULT_MANIFEST = ROOT / 'assetRegistry.json'
 DEFAULT_CHANNEL = ROOT / 'channel.config.json'
 REVIEW_POSES = [('idle', 0), ('walk', 0), ('walk', 12), ('walk', 24), ('walk', 36), ('talk', 18), ('gesture', 6), ('nod', 12)]
+# V0.5.1 action library: one telling frame per movement, shown where the view supports it.
+REVIEW_ACTIONS = [('run', 6), ('run', 30), ('namaste', 0), ('point', 0), ('give', 0), ('serve', 0),
+                  ('cook', 0), ('eat', 24), ('pick', 0)]
 
 
 def folder(name, assets=sk.ASSETS):
@@ -35,10 +38,21 @@ def folder(name, assets=sk.ASSETS):
 def review_poses(name, path, height=300):
     """One row per view of the reusable movements, for the human review."""
     rig = sk.rig_of(name)
+    caps = rig['capabilities']
     rows = []
     for view in rig['views']:
         mouth = 'mouth_rest' if rig['views'][view]['face'] else None
         tiles = [sk.sprite(name, view, height, 'right', a, ph, sk.AMOUNTS, (0, 0), mouth)[0] for a, ph in REVIEW_POSES]
+        tiles += [sk.sprite(name, view, height, 'right', a, ph, sk.AMOUNTS, (0, 0), mouth)[0]
+                  for a, ph in REVIEW_ACTIONS if view in caps.get('action_views', {}).get(a, ())]
+        H = rig['views'][view]['body_height']
+        seats = [('sit', st) for st in sk.QA_SEATS.values()] + [('sleep', sk.QA_BED)]
+        for kind, st in seats:
+            if view in caps.get('postures', {}).get(kind, ()):
+                seat = tuple(c * H for c in st[:3]) + (st[3],)
+                eyes = sk.eyes_for(rig, view, 3, False) if kind == 'sleep' else None
+                tiles.append(sk.sprite(name, view, height, 'right', 'idle', 0, 0, (0, 0), mouth, eyes,
+                                       (kind, sk.SETTLE_STEPS), seat)[0])
         row = Image.new('RGB', (sum(t.width for t in tiles), max(t.height for t in tiles)), (150, 170, 190))
         x = 0
         for t in tiles:
@@ -99,7 +113,10 @@ def approve(name, reviewed=False, manifest=DEFAULT_MANIFEST, assets=sk.ASSETS, c
     if report.get('rig_sha256') != sk.rig_sha(d) or report.get('problems'):
         raise ValueError('Pose QA did not pass for this rig: ' + '; '.join(report.get('problems') or ['run rig again']))
     data = json.loads(Path(manifest).read_text(encoding='utf-8'))
-    if any(a['id'] == name for a in data['assets']):
+    # A rig made again with a newer generator (same art) replaces its own
+    # registry entry; any other asset with this id is never overwritten.
+    known = [i for i, a in enumerate(data['assets']) if a['id'] == name]
+    if known and data['assets'][known[0]].get('renderer') != 'skeleton_rig':
         raise ValueError(f'{name} is already a registered asset')
     approved = {**draft, 'status': 'approved', 'qa': {k: v for k, v in report.items() if k != 'rig_sha256'}}
     # Every speaking character keeps its voice in the channel settings, like
@@ -110,6 +127,8 @@ def approve(name, reviewed=False, manifest=DEFAULT_MANIFEST, assets=sk.ASSETS, c
     rig_path = d / 'rig.json'
     original = rig_path.read_bytes()
     original_manifest = Path(manifest).read_bytes()
+    preview_path = d / 'preview.png'
+    original_preview = preview_path.read_bytes() if preview_path.is_file() else None
     staged = Path(str(manifest) + '.skeleton-rig.tmp')
     staged_channel = Path(str(channel) + '.skeleton-rig.tmp')
     try:
@@ -127,7 +146,10 @@ def approve(name, reviewed=False, manifest=DEFAULT_MANIFEST, assets=sk.ASSETS, c
             entry['voice_style'] = approved['voice_style']
         if 'source' in manifest_data:
             entry['art_origin'] = manifest_data['source'].get('method', '')
-        data['assets'].append(entry)
+        if known:
+            data['assets'][known[0]] = entry
+        else:
+            data['assets'].append(entry)
         auto_rig.write_json(staged, data)
         from asset_registry import AssetRegistry
         AssetRegistry(staged, assets)
@@ -139,7 +161,10 @@ def approve(name, reviewed=False, manifest=DEFAULT_MANIFEST, assets=sk.ASSETS, c
         Path(manifest).write_bytes(original_manifest)
         staged.unlink(missing_ok=True)
         staged_channel.unlink(missing_ok=True)
-        (d / 'preview.png').unlink(missing_ok=True)
+        if original_preview is None:
+            preview_path.unlink(missing_ok=True)
+        else:
+            preview_path.write_bytes(original_preview)
         sk.uninstall(name)
         raise
     view = 'side'

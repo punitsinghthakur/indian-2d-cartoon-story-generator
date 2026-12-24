@@ -20,8 +20,8 @@ Roadmap के नियम और हर version का तरीका वै�
 
 | Version | काम | स्थिति |
 |---|---|---|
-| V0.5.0 | Universal Auto Rig Generator | काम और testing पूरी। Branch `feature/v0.5.0-auto-rig` पर commits `fc32e9c` और `456718e` (line ending fix) हैं। दोनों GitHub पर push हो चुके हैं। GitHub Actions run `51288760112` पूरी तरह pass हुआ (2026-12-23)। अंतिम report दी जा चुकी है। `main` में merge की मंजूरी बाकी। |
-| V0.5.1 | Reusable Action Library | शुरू नहीं हुआ |
+| V0.5.0 | Universal Auto Rig Generator | काम और testing पूरी। Branch `feature/v0.5.0-auto-rig` पर commits `fc32e9c` और `456718e` (line ending fix) हैं। दोनों GitHub पर push हो चुके हैं। GitHub Actions run `51288760112` पूरी तरह pass हुआ (2026-12-23)। अंतिम report दी जा चुकी है। आपका फ़ैसला: `main` में merge **नहीं** होगा। Branch जैसी है वैसी रहेगी। |
+| V0.5.1 | Reusable Action Library | Branch `feature/v0.5.1-action-library` (`feature/v0.5.0-auto-rig` के `6e92780` से)। काम पूरा हुआ और local जाँच pass (2026-12-24)। आपकी मंजूरी का इंतज़ार है। कुछ भी commit नहीं हुआ। विवरण नीचे "V0.5.1: प्रगति" में है। |
 | V0.5.2 | Prop Interaction System | शुरू नहीं हुआ |
 | V0.5.3 | Facial Animation Engine | शुरू नहीं हुआ |
 | V0.5.4 | Background & Environment Engine | शुरू नहीं हुआ |
@@ -33,14 +33,67 @@ Roadmap के नियम और हर version का तरीका वै�
 
 ## अगला कदम
 
-1. V0.5.0 की report पर आपकी मंजूरी का इंतज़ार।
-2. मंजूरी मिलने पर `feature/v0.5.0-auto-rig` को `main` में merge करना। Merge local होगा या GitHub PR से, यह आपसे पूछकर तय होगा।
+1. V0.5.0 `main` में merge नहीं होगा। यह आपका फ़ैसला है (2026-12-23)। `main` को न छुएँ।
+2. V0.5.1 पूरा है और मंजूरी का इंतज़ार है (branch `feature/v0.5.1-action-library`, commit नहीं हुआ)। मंजूरी के बाद V0.5.2 (Prop Interaction) का plan बनाना है।
 3. वैकल्पिक: GitHub Actions पर showcase `standard-rig-showcase.json` को असली Indic-TTS आवाज़ के साथ render करना।
    - यह "Run workflow" से होगा।
    - Branch `feature/v0.5.0-auto-rig` और story `standard-rig-showcase.json` चुननी होगी।
-4. फिर V0.5.1 के लिए नई branch बनाना:
-   - पहले छोटा plan और जोखिम बताना;
-   - फिर मंजूरी लेना।
+
+## V0.5.1 plan (2026-12-23 को मंज़ूर)
+
+आपके फ़ैसले:
+- **साड़ी (दादी) का बैठना:** साड़ी की art को mesh से मोड़कर कोशिश होगी। अच्छा न दिखा तो दादी के लिए sit बंद रहेगा और preflight साफ़ संदेश देगा।
+- **पालथी (ज़मीन पर बैठना):** V0.5.1 में नहीं, बाद के version में।
+- **खाना बनाना, खाना, परोसना:** V0.5.1 में सिर्फ़ हाथ की हरकत (mime)। असली बर्तन और थाली V0.5.2 में।
+
+- **नई actions:** `run`, `sit` (कुर्सी या चारपाई पर), `sleep` (चारपाई पर लेटना), `namaste`, `point`, `pick`, `eat`, `cook`, `serve`, `give`।
+  - ये सब standard characters की साझा library में होंगी।
+  - Action पहले से चल रहे साझा movement code (`skeleton_motion.py`) में जुड़ेंगी।
+- **कौन-सी action कहाँ चलेगी:** हर action के लिए दर्ज होगा कि वह किस view (side/front) और किस body type (पैर/साड़ी) पर काम करती है।
+  - यह जानकारी rig की capabilities में जाएगी।
+  - Preflight असमर्थित जोड़ी को साफ़ संदेश के साथ रोकेगा।
+- **Story JSON:**
+  - नया `posture` (`stand`, `sit`, `sleep`) जोड़ा जाएगा, ताकि बैठे-बैठे खाना या बात करना हो सके।
+  - नया `seat` बताएगा कि character किस chair या charpai prop पर बैठेगा। उस prop की सीट की ऊँचाई data में दर्ज होगी।
+- **Transitions:** एक action से दूसरी action पर joints लगभग 0.3–0.4 सेकंड में धीरे-धीरे बदलेंगे।
+- **Props अभी नहीं:** `cook`, `eat`, `serve` और `pick` अभी सिर्फ़ शरीर की हरकत होंगी। बर्तन, थाली और चीज़ें पकड़ना V0.5.2 में आएगा।
+  - V0.5.1 हाथ की पकड़ के बिंदु (hand sockets) तैयार रखेगा, ताकि V0.5.2 उन्हें इस्तेमाल कर सके।
+- **जाँच:**
+  - V0.5.0 की movements के 144 pose hashes बदलने नहीं चाहिए।
+  - पुराने characters के golden frames बदलने नहीं चाहिए।
+  - हर नई action की geometry QA होगी: सीट से संपर्क, नमस्ते में हाथ मिलें, खाते समय हाथ मुँह तक पहुँचे, पैर न फिसलें, जोड़ों पर दरार न हो।
+  - नया showcase बनेगा और GitHub CI पर भी चलेगा।
+
+## V0.5.1: प्रगति (2026-12-24)
+
+सारे बदलाव branch `feature/v0.5.1-action-library` पर हैं, कुछ भी commit नहीं हुआ।
+
+**हो चुका:**
+- `skeleton_motion.py`: नई actions `run`, `pick`, `namaste`, `point`, `give`, `serve`, `cook`, `eat` और postures `stand`, `sit`, `sleep`। `views_for()`, `posture_views()`, `posture_allows()` बताते हैं कि क्या कहाँ चलता है।
+  - `eat` और `pick` सिर्फ़ side view में। Front में मुँह तक हाथ ले जाने पर कोहनी बहुत मुड़ती है और बाँह का mesh टूटता था।
+  - `run` सिर्फ़ पैरों वाले characters के लिए।
+  - खाने की थाली की जगह बाँह की लंबाई के हिसाब से (`'reach'` anchor), ताकि हर character पहुँच सके।
+  - Front `point`/`give` में बाँह उठाने पर कंधा थोड़ा अंदर खिसकता है (`FRONT_TUCK`), ताकि बगल में दरार न दिखे।
+- `skeleton_rig.py`: `skin()` mesh, `_reach()` IK और wrist turn, hand sockets (`pose['hands']`, V0.5.2 के लिए), `_seated()` बैठना और लेटना (साड़ी भी), `trunk()` कमर का मुड़ना, लेटने के लिए चौड़ा canvas (`SLEEP_MARGIN`)। QA में reach, हाथ मिलना और seat gap की जाँच।
+- `seating.py`: कुर्सी और चारपाई के नाप (art के sha256 के साथ), placement और preflight संदेश।
+- `choreography.py`: posture timeline और transitions, seat पर x/y, खाते समय मुँह चलना, सोते समय आँखें बंद।
+- `auto_rig.py` (`auto_rig/2`): capabilities में `action_views` और `postures`।
+- `asset_registry.py`: preflight में `invalid_posture`; action सूची में `namaste`, `point`, `serve` जोड़े।
+- `tools/rig_character.py`: review sheet में नई actions और बैठना/लेटना; नए generator से उसी art का rig दोबारा approve करने पर अपनी ही registry entry बदलती है।
+- दोनों characters दोबारा rig और approve हुए (2026-12-24): QA में कोई problem नहीं (बच्चा 165 poses, दादी 149 poses)। Preview तस्वीर पहले जैसी।
+- Showcase `scripts/action-library-showcase.json` (4 scenes), tests (`ActionLibrary` class), docs (`STORY_JSON_GUIDE.md`, `STANDARD_CHARACTER_FORMAT.md`, `CHANGELOG.md`), CI paths में `seating.py`।
+- Regression: V0.5.0 के 144 pose hashes पहले जैसे; पुराने characters के 136 golden frames पहले जैसे; सभी 36 scripts का preflight साफ़, पुराने 34 में कोई बदलाव नहीं।
+- Tests: `test_skeleton_rig.py` (नई `ActionLibrary` class सहित) और `test_asset_registry`, `test_render`, `test_posture_tracks`, `test_pacing_animation`, `test_voice_styles` pass। पूरा suite local पर नहीं चलाया (समय बचाने के लिए); वह GitHub Actions पर push के बाद चलेगा।
+- बाद के सुधार: नीची seat पर जाँघ थोड़ी झुककर पैर ज़मीन पर रखती है (`SEATED_THIGH_SLOPE`); बहुत चौड़े घेरे वाली साड़ी बैठने पर सिमटती है ताकि कपड़ा seat के नीचे न जाए (`hem_back`, `DRAPE_CLEAR`); render की story जाँच (`choreography.ACTIONS`) में नई actions जोड़ीं।
+- Showcase local render: `output/action-library-showcase-local.mp4` (720p, Windows की placeholder English आवाज़, 25.7 सेकंड; छोटी आवाज़ की वजह से scenes छोटे हुए)। Frames देखे: दौड़ना, नमस्ते, इशारा, झुककर उठाना, खाना बनाना, कुर्सी पर बैठकर खाना, चारपाई पर बैठना और लेटना ठीक दिखे।
+
+- Renderer बदलने के बाद दोनों characters फिर rig और approve हुए। `skeleton_rig_qa.py` pass: दोनों असली characters और 3 synthetic (child, tall, sari), कोई problem नहीं। `test_skeleton_rig.py` के 26 tests pass।
+
+**आगे करना है:**
+1. आपकी मंजूरी। फिर आप commit और push करें; GitHub Actions पूरा suite और असली Hindi आवाज़ वाला render चलाएगा।
+2. उसके बाद V0.5.2 (Prop Interaction) का plan।
+
+नोट: review और hash जाँच की scripts scratchpad में हैं, जो मिट सकता है। Hash जाँच का तरीका: दोनों characters के लिए `auto_rig.build` और `sk.install` चलाएँ, फिर हर view में idle/walk/talk/gesture/nod के sprites कुछ phases, mouths और heights पर बनाकर उनके sha256 को V0.5.0 branch वाले hashes से मिलाएँ।
 
 ## अब तक लिए गए फ़ैसले (आपकी मंजूरी से)
 

@@ -1,4 +1,13 @@
 # Changelog
+## V0.5.2b — Pick up, put down and hand over props (standardized characters)
+- `prop_tracks` now work for standardized characters (`cartoon/skeleton/prop_handoff.py`), side view: a prop rests on the floor or a table (`ground`: bottom centre) or is held by one named character and hand. It keeps the size it had in its first owner's hand, also in a smaller character's hand.
+- Pick up / put down: in a `pick` beat the hand goes to the prop's grip point by IK; the bend follows the grip height, characters with legs crouch as far as needed (hips stay above the knees), a sari bends but never crouches. Hand-over: both characters `give` and the prop changes hands at a point between them, chosen from their shoulder distance and arm lengths. The arm blends from the held position to the grip, so nothing jumps at a change.
+- Preflight checks every change on the rendered poses (gap under max(3, .009 × frame height) px) and says what to fix: where to stand (`x`, or the `end_x` of the walk that brings the character there), where to put the prop, a table instead of the floor for a sari, which way to face, the beat window for the change, plus format errors (no grip, `height`, two ground states, a hand change within one character, `walk_path` owners, front view).
+- Reaching low: the thigh bends out of the pelvis and rigid thigh/shin pieces close the knee, so wide shorts no longer open a see-through gap in a deep crouch (only in these new poses: every V0.5.1/V0.5.2a pose is unchanged).
+- Village `prop_tracks` (V0.4.x) unchanged; a track nobody owns yet belongs to the standardized model when the whole cast is standardized.
+- Showcase `scripts/prop-handoff-showcase.json` (thali from a table, thali to Mohan, glass to seated Mohan, bag from the floor, bucket put down); tests `PropHandoff` in `tests/test_skeleton_rig.py`.
+- Not included: moving a prop between two hands of one character, props that turn in the hand, hand-overs in the front view.
+
 ## Code layout (between V0.5.2a and V0.5.2b)
 - The 61 Python modules that sat together at the project root now live in the `cartoon` package (`rigs`, `views`, `skeleton`, `story`, `voice`, `scene`, `catalog`) and the 16 QA gates in `qa/`. Data folders stay where they were; data paths come from `cartoon/paths.py`.
 - Commands: `python render.py ...` works as before; gates run as `python -m qa.<gate>`; other module commands as `python -m cartoon.<folder>.<module>` (see README "Code layout"). CI, tests, tools and docs updated.

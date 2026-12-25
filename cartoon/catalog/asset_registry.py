@@ -413,8 +413,8 @@ class AssetRegistry:
                         allowed=(set(ent.get("character_views",[]))|{"auto"})&SKELETON_VIEWS
                         if view not in allowed:raise ValueError(f"character_view must be one of {sorted(allowed)}")
                         if view=="auto" and not a.get("walk_path"):raise ValueError("Automatic direction requires walk_path")
-                        if s.get("prop_tracks") or a.get("walk_quality") is not None:
-                            raise ValueError("Auto-rigged characters do not take prop_tracks or walk_quality yet")
+                        if a.get("walk_quality") is not None:
+                            raise ValueError("Auto-rigged characters do not take walk_quality")
                     except ValueError as exc:issue("unsupported_character_view",where,str(exc))
                     # V0.5.1: posture, seat and per-view movement checks.
                     from cartoon.skeleton import skeleton_rig as sk; from cartoon.skeleton import seating
@@ -481,6 +481,9 @@ class AssetRegistry:
                     bl=[b for b in (a.get("beats") if isinstance(a.get("beats"),list) else []) if isinstance(b,dict)]
                     acts=sorted({a.get("action","idle")}|{b.get("action","idle") for b in bl})
                     kinds={a.get("posture","stand")}|{b.get("posture","stand") for b in bl}
+                    from cartoon.skeleton.prop_handoff import tracks as skeleton_tracks
+                    if any(isinstance(st,dict) and st.get("actor")==a.get("id",a.get("asset")) for _,tr in skeleton_tracks(s,self) for st in tr["states"]):
+                        acts,kinds=[],{"stand"}   # V0.5.2b: free hands are checked beat by beat with the track props
                     for suffix,message in prop_grip.held_issues(held,acts,kinds):issue("invalid_prop",where+suffix,message,ent["id"])
                     if held and ent["id"] in sk.RIGS:
                         hv=sk.rig_of(ent["id"])["capabilities"].get("hold",[])

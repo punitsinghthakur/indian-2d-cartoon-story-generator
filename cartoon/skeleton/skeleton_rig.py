@@ -279,6 +279,7 @@ HIP_BELOW_WAIST = .05    # long garment virtual hip (body heights below the wais
 DRAPE_CLEAR = .02         # seated drape: hem's back edge this far in front of the hip (body heights)
 GARMENT_LAP = .70        # seated long garment: lap thickness relative to the hanging garment
 GARMENT_HIP_SOFT = .11   # seated long garment: blend width at the hip bend (body heights)
+HIP_BEND_SOFT = .05      # V0.5.2b reach poses: thigh-from-pelvis blend width at the hip (body heights)
 GARMENT_DRAPE = 1.6      # a garment may fall this much longer than the shin to reach the floor
 
 
@@ -292,26 +293,39 @@ def leg_joints(v, J, body_type, side):
     return hip, _lerp2(hip, ankle, .5), ankle
 
 
-def solve_pose(name, view, action, phase_i, amount_i, head_i=(0, 0), posture=('stand', 0), seat=None, hold=()):
+def hold_items(hold):
+    """(prop id, hand, size factor) per held prop. V0.5.2b: a prop handed
+    between characters of different heights keeps one size, so its entry
+    carries a third value (the first holder's height over this one's)."""
+    return [(h[0], h[1], h[2] if len(h) > 2 else 1.) for h in hold]
+
+
+def solve_pose(name, view, action, phase_i, amount_i, head_i=(0, 0), posture=('stand', 0), seat=None, hold=(), reach=None):
     """Posed joint positions and per-item transforms (source pixels).
     posture: (kind, settle step of SETTLE_STEPS); seat: (seat height, lie dx,
     lie dy, lie angle) in source pixels/radians from the seat prop.
-    hold: V0.5.2 held props ((prop id, hand lead/other/both), ...)."""
+    hold: V0.5.2 held props ((prop id, hand lead/other/both[, size]), ...).
+    reach: V0.5.2b (hand, grip, x, y[, crouch]) for pick and give: the grip
+    point of the prop being taken or handed over goes to (x, y); a pick may
+    crouch (body heights) to reach low."""
     rig = rig_of(name)
     v = view_of(name, view)
     J = {k: tuple(p) for k, p in v['joints'].items()}
     body_type = rig['body_type']
     head = (head_i[0] / TILT_STEPS, head_i[1] / NOD_STEPS)
-    grips = tuple((hand, grip_of(pid)['grip']) for pid, hand in hold)
+    grips = tuple((hand, grip_of(pid)['grip']) for pid, hand, _ in hold_items(hold))
     m = motion.pose(view, body_type, action, phase_i / PHASES, amount_i / AMOUNTS, v, head,
-                    (posture[0], posture[1] / SETTLE_STEPS), grips)
+                    (posture[0], posture[1] / SETTLE_STEPS), grips,
+                    (reach[0], (reach[2], reach[3])) + tuple(reach[4:]) if reach else None)
     use = use_contact(name, view, action, m, hold)
+    take = reach[1] if reach else None      # grip of the prop being taken or handed over
     sides = sc.SIDES[view]
     if m['sit'] > 0:
         if seat is None:
             raise ValueError(f'{name}: sitting or sleeping needs a seat')
         pose = _seated(name, v, J, body_type, view, m, seat, margin(v, posture)[0])
         pose['use'] = use
+        pose['take'] = take
         _reach(pose, v, J, m)
         pose['prop_tilt'] = m.get('prop_tilt', 0.)
         return pose
@@ -334,6 +348,10 @@ def solve_pose(name, view, action, phase_i, amount_i, head_i=(0, 0), posture=('s
         for s in sides:
             bones = (J[f'hip_{s}'], J[f'knee_{s}'], J[f'ankle_{s}'])
             legs[s] = ('chain', bones, solve(bones, add(bones[0], R), targets[s], -1))
+            if take is not None:
+                # V0.5.2b: reaching low swings the thigh far forward; its top
+                # bends out of the (upright) pelvis instead of pulling off it.
+                legs[s] += ((J['waist'], add(J['waist'], R)),)
             feet[s] = (J[f'ankle_{s}'], legs[s][2][2], m['feet'][s][2], targets[s], m['feet'][s][3])
     else:
         for s in sides:
@@ -363,7 +381,7 @@ def solve_pose(name, view, action, phase_i, amount_i, head_i=(0, 0), posture=('s
         arms[s] = ((S, E, W), (S2, E2, W2))
     pose = {'root': R, 'waist': (waist, waist2, ta), 'neck': (J['neck'], neck2, ta + m['head']),
             'arms': arms, 'legs': legs, 'feet': feet, 'skirt': m['skirt'], 'torso_point': T,
-            'name': name, 'view': view, 'use': use}
+            'name': name, 'view': view, 'use': use, 'take': take}
     if spine:
         pose['spine'] = spine
     _reach(pose, v, J, m)
@@ -430,15 +448,22 @@ def _reach(pose, v, J, m):
         (S, E, W), (S2, E2, W2) = pose['arms'][s]
         unit = {'reach': length(sub(E, S)) + length(sub(W, E))}   # 'reach': offsets in arm lengths
         held = use is not None and s == use[2]
+        point = any(anchor == 'point' for anchor, _, _ in spec)
         hand = angle(sub(W2, E2))
         # A prop action puts the prop's contact point (glass rim, phone
         # speaker) on the body, not the wrist. The wrist-to-contact offset
         # turns with the hand, so the arm is solved again a few times.
-        for _ in range(4 if held else 1):
+        # V0.5.2b: taking or handing over, the prop's grip point (the palm,
+        # a plate just above it) goes to the 'point' anchor the same way.
+        for _ in range(4 if held or point else 1):
             target = (0., 0.)
             for anchor, (dx, dy), share in spec:
                 if held and anchor == use[0]:
                     p = sub(anchor_point(pose, v, J, anchor, s), use[1](hand))
+                    target = add(target, (p[0] * share, p[1] * share))
+                    continue
+                if anchor == 'point':
+                    p = sub((dx, dy), take_offset(pose, v, s, hand))
                     target = add(target, (p[0] * share, p[1] * share))
                     continue
                 p = anchor_point(pose, v, J, anchor, s)
@@ -667,6 +692,32 @@ def part_transform(pose, part):
     return (a, A, angle(sub(C, A)) - angle(sub(c, a)))
 
 
+KNEE_FILL = 1.           # V0.5.2b reach poses: share of thigh and shin (from the knee) drawn rigidly underneath
+
+
+def _knee_fill(im, size, bones, dst):
+    """Rigid thigh and shin pieces, drawn under a sharply bent leg: on the
+    inner side of the bend they overlap and close the wedge the skinned mesh
+    leaves between a wide garment's thigh and the calf (a deep crouch presses
+    calf against thigh). Nothing above the hip turns with the thigh."""
+    h, k, a = bones
+    H2, K2, A2 = dst
+    ut, us = sub(k, h), sub(a, k)
+    lt, ls = length(ut), length(us)
+    ax = add((ut[0] / lt, ut[1] / lt), (us[0] / ls, us[1] / ls))
+    n = length(ax)
+    alpha = np.asarray(im.getchannel('A'))
+    ys, xs = np.mgrid[0:alpha.shape[0], 0:alpha.shape[1]]
+    d = ((xs - k[0]) * ax[0] + (ys - k[1]) * ax[1]) / n
+    out = Image.new('RGBA', size)
+    for keep, pivot, P, turn in (((d >= 0) & (d <= KNEE_FILL * ls), k, K2, angle(sub(A2, K2)) - angle(us)),
+                                 ((d < 0) & (d >= -KNEE_FILL * lt), h, H2, angle(sub(K2, H2)) - angle(ut))):
+        piece = im.copy()
+        piece.putalpha(Image.fromarray(np.where(keep, alpha, 0).astype(np.uint8)))
+        out.alpha_composite(rigid(piece, size, pivot, P, turn))
+    return out
+
+
 def _rigid(im, size, t):
     """rigging.rigid maps p -> dst + rot(p - pivot, angle), like rot()."""
     pivot, dst, ang = t
@@ -703,6 +754,13 @@ def render_item(name, view, item, pose, size):
     if item.startswith('leg_'):
         side = item[4:]
         leg = pose['legs'][side]
+        if leg[0] == 'chain' and len(leg) > 3:
+            (w, W2) = leg[3]
+            im = chain_image(name, view, item)
+            out = _knee_fill(im, size, leg[1], leg[2])
+            out.alpha_composite(skin(im, size, (w,) + leg[1], (W2,) + leg[2],
+                                     soft=(HIP_BEND_SOFT * v['body_height'], 12)))
+            return out
         if leg[0] == 'chain':
             return chain(chain_image(name, view, item), size, leg[1], leg[2], soft=12)
         (a, c), (A, C) = leg[1], leg[2]
@@ -728,13 +786,13 @@ def render_item(name, view, item, pose, size):
 
 
 @lru_cache(maxsize=96)
-def body_layers(name, view, action, phase_i, amount_i, head_i=(0, 0), posture=('stand', 0), seat=None, hold=()):
+def body_layers(name, view, action, phase_i, amount_i, head_i=(0, 0), posture=('stand', 0), seat=None, hold=(), reach=None):
     """Composited layers below and above the head, the pose, and (holding
     props) the same layers without the props for the body checks."""
     v = view_of(name, view)
     size = margin(v, posture)[1]
-    pose = solve_pose(name, view, action, phase_i, amount_i, head_i, posture, seat, hold)
-    props = [held_prop(name, view, pose, pid, hand, size) for pid, hand in hold]
+    pose = solve_pose(name, view, action, phase_i, amount_i, head_i, posture, seat, hold, reach)
+    props = [held_prop(name, view, pose, pid, hand, size, k) for pid, hand, k in hold_items(hold)]
     below = Image.new('RGBA', size)
     above = Image.new('RGBA', size)
     body = (Image.new('RGBA', size), Image.new('RGBA', size)) if props else None
@@ -781,10 +839,10 @@ def use_contact(name, view, action, m, hold):
     if not m.get('use') or not need:
         return None
     side, anchor, aim, tilt = m['use']
-    for pid, hand in hold:
+    for pid, hand, k in hold_items(hold):
         r = grip_of(pid)
         if hand == 'lead' and need in r.get('uses', []):
-            im, g = prop_grip.scaled(pid, view_of(name, view)['body_height'])
+            im, g = prop_grip.scaled(pid, view_of(name, view)['body_height'] * k)
             c = prop_grip.USE_CONTACT[need]
             pc = (c[0] * im.width - g[0], c[1] * im.height - g[1])
             L = PALM * hand_length(name, view, side)
@@ -808,24 +866,42 @@ def palm(name, view, pose, side):
     return add(w, rot((PALM * hand_length(name, view, side), 0.), a)), a
 
 
-def held_prop(name, view, pose, prop_id, hand, size):
-    """A held prop drawn on the pose canvas, its layer slot and the hands
-    whose fingers close over it."""
+def take_offset(pose, v, side, hand_angle):
+    """V0.5.2b: wrist to the grip point of the prop being taken or handed
+    over (the palm centre; a plate rests just above it), by hand angle."""
+    off = rot((PALM * hand_length(pose['name'], pose['view'], side), 0.), hand_angle)
+    if pose.get('take') == 'support':
+        off = (off[0], off[1] - PLATE_LIFT * v['body_height'])
+    return off
+
+
+def prop_socket(name, view, pose, prop_id, hand):
+    """Where a held prop's grip point is on the pose (source pixels), the
+    hand angle and the holding sides."""
     from cartoon.skeleton import prop_grip
     r = grip_of(prop_id)
-    v = view_of(name, view)
-    H = v['body_height']
-    sides = prop_grip.hand_sides(view, motion.lead_side(view))
-    im, g = prop_grip.scaled(prop_id, H)
+    H = view_of(name, view)['body_height']
     if hand == 'both':
         (p1, _), (p2, _) = (palm(name, view, pose, s) for s in sc.SIDES[view])
         socket, hand_angle, holders = _lerp2(p1, p2, .5), 0., tuple(sc.SIDES[view])
     else:
-        s = sides[hand]
+        s = prop_grip.hand_sides(view, motion.lead_side(view))[hand]
         socket, hand_angle = palm(name, view, pose, s)
         holders = (s,)
     if r['grip'] == 'support':
         socket = (socket[0], socket[1] - PLATE_LIFT * H)
+    return socket, hand_angle, holders
+
+
+def held_prop(name, view, pose, prop_id, hand, size, k=1.):
+    """A held prop drawn on the pose canvas, its layer slot and the hands
+    whose fingers close over it. k: size factor (hold_items)."""
+    from cartoon.skeleton import prop_grip
+    r = grip_of(prop_id)
+    v = view_of(name, view)
+    H = v['body_height']
+    im, g = prop_grip.scaled(prop_id, H * k)
+    socket, hand_angle, holders = prop_socket(name, view, pose, prop_id, hand)
     turn = prop_grip.rotation(r, hand_angle, pose.get('prop_tilt', 0.) if r['grip'] == 'wrap' else 0.)
     image = _rigid(im, size, (g, socket, turn))
     z = v['z_order']
@@ -855,8 +931,8 @@ def qa_prop(name, view, action, phase_i, amount_i, hold, posture=('stand', 0), s
     layers['head'] = _rigid(parts(name, view)['head'], size, (neck, neck2, ang))
     z = v['z_order']
     out = {}
-    for pid, hand in hold:
-        pr = held_prop(name, view, pose, pid, hand, size)
+    for pid, hand, k in hold_items(hold):
+        pr = held_prop(name, view, pose, pid, hand, size, k)
         pa = np.asarray(pr['image'].getchannel('A')) >= 128
         item, when = pr['slot']
         later = z[z.index(item) + (1 if when == 'after' else 0):]
@@ -978,8 +1054,8 @@ def head_image(name, view, mouth='mouth_rest', eyes=None):
 
 @lru_cache(maxsize=192)
 def pose_image(name, view, action, phase_i, amount_i, head_i=(0, 0), mouth='mouth_rest', eyes=None,
-               posture=('stand', 0), seat=None, hold=()):
-    below, above, pose, body = body_layers(name, view, action, phase_i, amount_i, head_i, posture, seat, hold)
+               posture=('stand', 0), seat=None, hold=(), reach=None):
+    below, above, pose, body = body_layers(name, view, action, phase_i, amount_i, head_i, posture, seat, hold, reach)
     out = below.copy()
     neck, neck2, ang = pose['neck']
     head = _rigid(head_image(name, view, mouth if view != 'back' else None, eyes if view != 'back' else None), out.size, (neck, neck2, ang))
@@ -999,11 +1075,11 @@ def pose_image(name, view, action, phase_i, amount_i, head_i=(0, 0), mouth='mout
 
 @lru_cache(maxsize=256)
 def sprite(name, view, height, facing, action, phase_i, amount_i, head_i=(0, 0), mouth='mouth_rest', eyes=None,
-           posture=('stand', 0), seat=None, hold=()):
+           posture=('stand', 0), seat=None, hold=(), reach=None):
     """Scaled sprite and its ground anchor (x, y) in sprite pixels. A seated
     or lying character keeps the anchor on the ground below its seat point."""
     v = view_of(name, view)
-    im = pose_image(name, view, action, phase_i, amount_i, head_i, mouth, eyes, posture, seat, hold)
+    im = pose_image(name, view, action, phase_i, amount_i, head_i, mouth, eyes, posture, seat, hold, reach)
     scale = height / v['body_height']
     im = im.resize((max(1, round(im.width * scale)), max(1, round(im.height * scale))), Image.Resampling.LANCZOS)
     x = round((PAD + margin(v, posture)[0] + v['anchor_x']) * scale)

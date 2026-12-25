@@ -1,4 +1,4 @@
-# Standard layered character (V0.5.0, action library V0.5.1, hand props V0.5.2)
+# Standard layered character (V0.5.0, action library V0.5.1, props V0.5.2)
 
 इस format में बना कोई भी नया character बिना Python code लिखे चलता, बोलता, हाथ हिलाता और सिर हिलाता है। Joints, height, अनुपात और layer order `cartoon/skeleton/auto_rig.py` parts से खुद निकालता है। सभी movements `cartoon/skeleton/skeleton_motion.py` में एक बार लिखे गए हैं और हर standard character उन्हें दोबारा इस्तेमाल करता है।
 
@@ -123,6 +123,7 @@ Approve होने पर:
 - **Movements (V0.5.0):** `idle`, `walk`, `talk`, `gesture`, `nod`। Speech line के दौरान lip-sync अपने आप चलता है।
 - **Action library (V0.5.1):** `namaste`, `point`, `give`, `serve`, `cook` (side और front), `eat`, `pick` (सिर्फ़ side), `run` (सिर्फ़ `legs` वाले characters, side और front)।
 - **हाथ में सामान (V0.5.2, side और front, खड़े या बैठे):** `"held_props": [{"asset": "prop_steel_glass", "hand": "lead"}]`। `hand`: `lead` (side में पास वाला हाथ, front में दायाँ), `other`, या `both` (नीचे से पकड़ी थाली)। सामान का आकार, पकड़ का बिंदु, परत और उँगलियाँ grip data (`assets/props/grips.json`) से आती हैं। `drink` (गिलास होंठ तक) और `phone` (फ़ोन कान पर) सिर्फ़ side view में हैं।
+- **उठाना, रखना, देना (V0.5.2b, सिर्फ़ side view):** scene के `prop_tracks` में सामान की जगह समय के साथ: `{"at":0,"ground":{"x","y"}}` (ज़मीन या मेज़ पर, नीचे का बीच) या `{"at":0.5,"actor":"<id>","hand":"lead"}`। उठाने/रखने के लिए `pick` beat, देने के लिए दोनों का `give` beat। हाथ अपने-आप पकड़ के बिंदु तक जाता है; `legs` वाले characters नीचे की चीज़ के लिए उकड़ूँ बैठते हैं, साड़ी सिर्फ़ झुकती है। Preflight बताता है कहाँ खड़ा करें या सामान कहाँ रखें। नियम `STORY_JSON_GUIDE.md` में; उदाहरण `scripts/prop-handoff-showcase.json`।
 - **Posture (V0.5.1, सिर्फ़ side view):** `"posture": "sit"` या `"sleep"` और `"seat": "<prop id>"`। Seat के लिए scene के `props` में `prop_chair` या `prop_charpai` होना चाहिए, `"layer": "behind"` के साथ। Character seat के बिंदु पर खड़ा हो; सही `x`, `y` preflight बताता है। Beat में posture बदलने पर लगभग एक सेकंड में बैठना/लेटना/उठना होता है। साड़ी (`long_garment`) भी मोड़कर बैठती है।
 - **Expression:** `neutral`, और अगर `eyes_scared` व `mouth_scared` बने हों तो `scared`।
 - **`character_view`:** `side` (default), `front`, या `back` (सिर्फ़ तब, जब back art बना हो)।

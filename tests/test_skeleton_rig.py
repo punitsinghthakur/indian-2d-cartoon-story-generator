@@ -519,5 +519,132 @@ class PropInteraction(unittest.TestCase):
             self.assertNotEqual(frames[0].tobytes(), frames[1].tobytes())
 
 
+class PropHandoff(unittest.TestCase):
+    """V0.5.2b: props picked up, put down and handed over (prop_tracks)."""
+
+    @classmethod
+    def setUpClass(cls):
+        from cartoon.catalog.asset_registry import registry
+        cls.reg = registry()
+        cls.raw = json.loads((ROOT / 'scripts' / 'prop-handoff-showcase.json').read_text(encoding='utf-8'))
+
+    def edit(self, k, fn):
+        import copy
+        s = copy.deepcopy(self.raw['scenes'][k])
+        fn(s)
+        return s
+
+    @staticmethod
+    def actor(s, ident):
+        return next(a for a in s['actors'] if a.get('id') == ident)
+
+    def errors(self, scene, code):
+        story = {'title': 't', 'scenes': [scene]}
+        return [e['message'] for e in self.reg.preflight(story)['errors'] if e['code'] == code]
+
+    def test_showcase_passes_preflight_and_every_contact_meets(self):
+        from cartoon.story.prop_tracks import validate_contacts
+        rep = self.reg.preflight(self.raw)
+        self.assertTrue(rep['ready_to_render'], rep['errors'])
+        kinds = set()
+        for s in self.raw['scenes']:
+            for row in validate_contacts(s, 960, 540, self.reg):
+                self.assertLess(row['gap_px'], row['tolerance_px'], row)
+                kinds.add((row['source'] == 'ground', row['destination'] == 'ground'))
+        self.assertEqual(kinds, {(True, False), (False, False), (False, True)})   # pick up, hand over, put down
+
+    def test_preflight_explains_track_mistakes(self):
+        states = lambda s: s['prop_tracks'][0]['states']
+        schema = {
+            'cannot move by itself': self.edit(3, lambda s: states(s).__setitem__(1, {'at': .52, 'ground': {'x': .6, 'y': .935}})),
+            'other hand of the same character': self.edit(1, lambda s: states(s).__setitem__(1, {'at': .67, 'actor': 'dadi', 'hand': 'other'})),
+            'needs a give beat': self.edit(1, lambda s: states(s)[1].update(at=.3)),
+            'is not fully done; put this change between': self.edit(1, lambda s: states(s)[1].update(at=.53)),
+            'remove height': self.edit(1, lambda s: s['prop_tracks'][0].update(height=.1)),
+            'no approved grip': self.edit(3, lambda s: s['prop_tracks'][0].update(asset='prop_matka')),
+            'in the side view': self.edit(1, lambda s: self.actor(s, 'mohan').update(character_view='front')),
+            'only a prop held from below': self.edit(3, lambda s: states(s)[1].update(hand='both')),
+        }
+        for want, scene in schema.items():
+            got = self.errors(scene, 'invalid_prop_track')
+            self.assertTrue(any(want in m for m in got), (want, got))
+        from unittest import mock
+        from cartoon.skeleton import prop_grip
+        real = prop_grip.approved
+        with mock.patch.object(prop_grip, 'approved', side_effect=lambda p: real(p) and dict(real(p), upright=False)):
+            got = self.errors(self.raw['scenes'][3], 'invalid_prop_track')
+        self.assertTrue(any('stay upright' in m for m in got), got)
+
+    def test_preflight_measures_reach_and_says_where_to_stand(self):
+        states = lambda s: s['prop_tracks'][0]['states']
+        contact = {
+            'too far apart to hand over; put mohan near x': self.edit(1, lambda s: self.actor(s, 'mohan')['beats'][0].update(end_x=.33)),
+            'dadi must face mohan': self.edit(1, lambda s: self.actor(s, 'dadi').update(facing='right')),
+            'mohan cannot reach the prop': self.edit(3, lambda s: self.actor(s, 'mohan')['beats'][0].update(end_x=.40)),
+            'a long garment does not crouch': self.edit(0, lambda s: states(s)[0]['ground'].update(y=.80)),
+        }
+        found = {}
+        for want, scene in contact.items():
+            got = self.errors(scene, 'prop_contact_mismatch')
+            self.assertTrue(any(want in m for m in got), (want, got))
+            found[want] = got[0]
+        # The advice moves the walk's end_x, back to where the showcase stands.
+        m = re.search(r'stand mohan near x ([0-9.]+) \(end_x of its walk', found['mohan cannot reach the prop'])
+        self.assertIsNotNone(m, found)
+        self.assertAlmostEqual(float(m.group(1)), .456, delta=.012)
+
+    def test_one_prop_keeps_its_size_from_hand_to_hand(self):
+        from cartoon.skeleton import prop_handoff as ph
+        s = self.raw['scenes'][1]
+        tr, actors = s['prop_tracks'][0], ph.scene_actors(s)
+        self.assertEqual(ph.hold_entry(tr, tr['states'][0], actors, self.reg), ('prop_food_thali', 'both'))
+        pid, hand, k = ph.hold_entry(tr, tr['states'][1], actors, self.reg)
+        self.assertEqual((pid, hand), ('prop_food_thali', 'other'))
+        self.assertAlmostEqual(k * actors['mohan']['height'], actors['dadi']['height'], places=3)
+
+    def test_resting_prop_stands_on_its_spot(self):
+        from cartoon.skeleton import prop_handoff as ph
+        s = self.raw['scenes'][3]
+        tr = s['prop_tracks'][0]
+        g = tr['states'][0]['ground']
+        im, (left, top), grip = ph.ground_prop(tr, tr['states'][0], s, 960, 540, self.reg)
+        self.assertLessEqual(abs(left + im.width / 2 - g['x'] * 960), 1)
+        self.assertEqual(top + im.height, round(g['y'] * 540))
+        self.assertTrue(left <= grip[0] <= left + im.width and top <= grip[1] < top + .2 * im.height)   # handle on top
+
+    def test_reaching_low_bends_only_new_poses(self):
+        from cartoon.skeleton import prop_handoff as ph
+        plain = sk.solve_pose('char_std_kid_boy', 'side', 'pick', 0, sk.AMOUNTS)
+        self.assertTrue(all(len(leg) == 3 for leg in plain['legs'].values()))       # V0.5.1 pick unchanged
+        s = self.raw['scenes'][3]
+        x, p, bob = ph.parameters(ph.scene_actors(s)['mohan'], .52 * s['duration'], s, 960, 540, self.reg)
+        self.assertEqual((p[4], p[6]), ('pick', sk.AMOUNTS))
+        self.assertGreater(p[13][4], 0)                                              # crouches for a bag on the floor
+        pose = sk.solve_pose(p[0], p[1], p[4], p[5], p[6], p[7], p[10], p[11], p[12], p[13])
+        self.assertTrue(all(len(leg) == 4 for leg in pose['legs'].values()))         # thigh bends out of the pelvis
+        hip, knee = pose['legs']['near'][2][:2]
+        self.assertLess(hip[1], knee[1] + 1)                                         # hips stay above the knees
+        s = self.raw['scenes'][0]
+        x, p, bob = ph.parameters(ph.scene_actors(s)['dadi'], .41 * s['duration'], s, 960, 540, self.reg)
+        self.assertEqual(p[13][4:] or (0,), (0,))                                    # a sari bends, never crouches
+        # A scene without tracks keeps the V0.5.2a parameters (no reach).
+        s = self.raw['scenes'][3]
+        bare = {k: v for k, v in s.items() if k != 'prop_tracks'}
+        x, p, bob = ph.parameters(ph.scene_actors(bare)['mohan'], .52 * s['duration'], bare, 960, 540, self.reg)
+        self.assertEqual(len(p), 13)
+
+    def test_showcase_frames_show_the_bag_on_the_ground_then_gone(self):
+        from cartoon.scene import render
+        story = render.read_story(ROOT / 'scripts' / 'prop-handoff-showcase.json')
+        scene = dict(story['scenes'][3])
+        scene['_speech_activity'] = []
+        bare = {k: v for k, v in scene.items() if k != 'prop_tracks'}
+        box = (235, 215, 265, 255)                    # around the bag's ground spot (.52, .935) at 480x270
+        before, after = (render.draw_frame(scene, t, 480, 270).crop(box) for t in (1., 7.5))
+        empty_before, empty_after = (render.draw_frame(bare, t, 480, 270).crop(box) for t in (1., 7.5))
+        self.assertNotEqual(before.tobytes(), empty_before.tobytes())               # resting where the story put it
+        self.assertEqual(after.tobytes(), empty_after.tobytes())                    # carried away
+
+
 if __name__ == '__main__':
     unittest.main()

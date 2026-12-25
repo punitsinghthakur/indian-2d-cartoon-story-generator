@@ -188,12 +188,14 @@ def posture_at(actor,t,scene):
         e-=dur;t0+=dur
     return final+(False,t0)
 
-def skeleton_parameters(actor,t,scene,height,width,frame_h=None):
+def skeleton_parameters(actor,t,scene,height,width,frame_h=None,with_reach=True):
     """V0.5.0: story beats, speech and walk paths for any auto-rigged
     standardized character. Nothing here depends on the character's name.
     V0.5.1: action library, and posture (sit on a seat prop, sleep on a bed)
     with eased transitions. Returns x, movement, sprite parameters and the
-    y offset (frame share) that puts a seated character on its seat."""
+    y offset (frame share) that puts a seated character on its seat.
+    V0.5.2b: props of prop_tracks join the held props while this character
+    owns them; a pick or give beat that passes one reaches for it."""
     from cartoon.skeleton import skeleton_rig as sk
     from cartoon.skeleton import seating
     from cartoon.skeleton.skeleton_motion import walk_phase,run_phase,posture_allows
@@ -247,8 +249,17 @@ def skeleton_parameters(actor,t,scene,height,width,frame_h=None):
     if scared and act not in ('walk','run') and kind=='stand':x+=.0011*math.sin(t*math.tau*8.5)
     posture=('stand',0) if kind=='stand' else (kind,round(max(0.,min(1.,settle))*sk.SETTLE_STEPS))
     hold=held_props(actor)
+    tracked=bool(scene.get('prop_tracks'))
+    if tracked:
+        from cartoon.skeleton import prop_handoff
+        extra=prop_handoff.held_now(actor,scene,t)
+        if extra:hold=tuple(sorted(hold+tuple(extra)))
     if hold and view not in rig['capabilities'].get('hold',[]):raise ValueError(f'{name}: props are not held in the {view} view')
-    return x,act,(name,view,height,facing,act,round(phase*sk.PHASES)%sk.PHASES,round(max(0.,min(1.,amount))*sk.AMOUNTS),head,mouth_sprite,eyes,posture,seat,hold),bob
+    params=(name,view,height,facing,act,round(phase*sk.PHASES)%sk.PHASES,round(max(0.,min(1.,amount))*sk.AMOUNTS),head,mouth_sprite,eyes,posture,seat,hold)
+    if tracked and with_reach and act in ('pick','give'):
+        reach=prop_handoff.reach_for(actor,scene,t,params,x,bob,width,frame_h or round(height/actor['height']))
+        if reach:params+=(reach,)
+    return x,act,params,bob
 
 def held_props(actor):
     """V0.5.2: a standardized character's held props as (registry id, hand)

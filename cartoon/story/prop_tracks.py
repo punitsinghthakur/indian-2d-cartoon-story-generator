@@ -3,6 +3,10 @@
 Tracks use scene fractions (independent of Indic-TTS duration). Each state is
 either grounded or owned by one explicitly named actor and source-art hand.
 No crossfade or interpolation of a floating object is used at contact.
+
+V0.5.2b: tracks owned by standardized characters (skeleton_rig) are checked,
+held and measured by cartoon.skeleton.prop_handoff; everything here keeps
+serving the village rigs unchanged.
 """
 from cartoon.catalog.asset_registry import HAND_PROPS, finite_number, registry
 from cartoon.story.choreography import village_parameters
@@ -11,10 +15,22 @@ from cartoon.rigs.rigging import PAD
 from PIL import Image
 import math
 
+def _skeleton_indexes(scene,reg):
+    from cartoon.skeleton.prop_handoff import tracks as skeleton_tracks
+    return {i for i,_ in skeleton_tracks(scene,reg)}
+
 def schema_errors(scene,reg):
     tracks=scene.get('prop_tracks',[])
     if not isinstance(tracks,list):return [('prop_tracks','Must be a list')]
     if not tracks:return []
+    from cartoon.skeleton.prop_handoff import schema_issues
+    skeleton=_skeleton_indexes(scene,reg)
+    errors=schema_issues(scene,reg) if skeleton else []
+    if len(skeleton)==len(tracks):return errors
+    return errors+_village_errors(scene,reg,skeleton)
+
+def _village_errors(scene,reg,skip=frozenset()):
+    tracks=scene['prop_tracks']
     actors={}
     errors=[];occupied=set()
     for a in scene.get('actors',[]):
@@ -27,6 +43,7 @@ def schema_errors(scene,reg):
         for item in held if isinstance(held,list) else []:
             if isinstance(item,dict) and item.get('hand') in ('left','right'):occupied.add((ident,item['hand']))
     for i,tr in enumerate(tracks):
+        if i in skip:continue
         key=f'prop_tracks[{i}]'
         if not isinstance(tr,dict):errors.append((key,'Track must be an object'));continue
         ent=reg.resolve(tr.get('asset'))
@@ -67,7 +84,10 @@ def active_state(track,t,duration):
 
 def actor_with_tracks(actor,scene,t):
     ident=actor.get('id',actor['asset']);held=list(actor.get('held_props',[]))
-    for tr in scene.get('prop_tracks',[]):
+    tracks=scene.get('prop_tracks',[])
+    skip=_skeleton_indexes(scene,registry()) if tracks else ()
+    for i,tr in enumerate(tracks):
+        if i in skip:continue   # standardized characters hold track props themselves
         st=active_state(tr,t,scene['duration'])
         if st.get('actor')==ident:held.append({'asset':tr['asset'],'hand':st['hand'],'height':tr['height'],'_track':True})
     return {**actor,'held_props':held}
@@ -106,7 +126,13 @@ def state_contact(track,state,t,scene,width,height,reg=None):
 def validate_contacts(scene,width,height,reg=None):
     """Fail before encoding if a handoff/pickup would teleport the prop."""
     rows=[]
-    for i,tr in enumerate(scene.get('prop_tracks',[])):
+    tracks=scene.get('prop_tracks',[])
+    skip=_skeleton_indexes(scene,reg or registry()) if tracks else ()
+    if skip:
+        from cartoon.skeleton.prop_handoff import contact_rows
+        rows+=contact_rows(scene,width,height,reg)
+    for i,tr in enumerate(tracks):
+        if i in skip:continue
         for old,new in zip(tr['states'],tr['states'][1:]):
             t=new['at']*scene['duration']
             a=state_contact(tr,old,t,scene,width,height,reg);b=state_contact(tr,new,t,scene,width,height,reg)

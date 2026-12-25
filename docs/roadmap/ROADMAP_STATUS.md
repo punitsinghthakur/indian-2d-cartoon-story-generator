@@ -22,7 +22,7 @@ Roadmap के नियम और हर version का तरीका वै�
 |---|---|---|
 | V0.5.0 | Universal Auto Rig Generator | काम और testing पूरी। Branch `feature/v0.5.0-auto-rig` पर commits `fc32e9c` और `456718e` (line ending fix) हैं। दोनों GitHub पर push हो चुके हैं। GitHub Actions run `51288760112` पूरी तरह pass हुआ (2026-12-23)। अंतिम report दी जा चुकी है। आपका फ़ैसला: `main` में merge **नहीं** होगा। Branch जैसी है वैसी रहेगी। |
 | V0.5.1 | Reusable Action Library | पूरा। Branch `feature/v0.5.1-action-library` पर आपका commit `e8aaf95`, push हो चुका, GitHub Actions run `51577992622` pass (2026-12-24)। विवरण नीचे "V0.5.1: प्रगति" में है। |
-| V0.5.2 | Prop Interaction | दो हिस्सों में। **V0.5.2a** (पकड़ना, depth, सामान वाली actions): पूरा। Branch `feature/v0.5.2-prop-interaction` पर आपके commits `7820714` और `e31ac3a`, push हो चुके (2026-12-24)। विवरण नीचे "V0.5.2a: प्रगति" में। **Code layout सुधार** (V0.5.2a और V0.5.2b के बीच): branch `refactor/code-layout` (`e31ac3a` से) पर काम पूरा, कुछ भी commit नहीं; विवरण नीचे "Code layout सुधार" में। **V0.5.2b** (उठाना, रखना, देना): शुरू नहीं हुआ। |
+| V0.5.2 | Prop Interaction | दो हिस्सों में। **V0.5.2a** (पकड़ना, depth, सामान वाली actions): पूरा, आपके commits `7820714`, `e31ac3a` (push हो चुके)। **Code layout सुधार:** पूरा, आपके commits `4ccb37f`, `0105d85` (branch `refactor/code-layout`, push हो चुके, CI pass)। **V0.5.2b** (उठाना, रखना, देना): काम पूरा, branch `feature/v0.5.2b-prop-handoff` (`0105d85` से), कुछ भी commit नहीं; आपकी मंजूरी का इंतज़ार। विवरण नीचे "V0.5.2b: प्रगति" में। |
 | V0.5.3 | Facial Animation Engine | शुरू नहीं हुआ |
 | V0.5.4 | Background & Environment Engine | शुरू नहीं हुआ |
 | V0.5.5 | Multi-character Interaction | शुरू नहीं हुआ |
@@ -34,12 +34,23 @@ Roadmap के नियम और हर version का तरीका वै�
 ## अगला कदम
 
 1. V0.5.0 `main` में merge नहीं होगा। यह आपका फ़ैसला है (2026-12-23)। `main` को न छुएँ।
-2. V0.5.2a पूरा और push हो चुका (`7820714`, `e31ac3a`)।
-3. Code layout सुधार branch `refactor/code-layout` पर पूरा है, कुछ भी commit नहीं। आप report देखकर मंजूरी देंगे और commit/push खुद करेंगे। उसके बाद V0.5.2b (उठाना, रखना, देना) इसी branch से शुरू होगा, नीचे "V0.5.2 plan" के अनुसार। नए layout में files कहाँ हैं, यह README के "Code layout" में है।
-   - इस version के लिए `.claude/settings.local.json` में `"Bash"`, `"PowerShell"`, `"Edit(./**)"` की मंजूरी जोड़ी गई है (आपके कहने पर, 2026-12-24)। V0.5.2 पूरा होने पर इन्हें हटाना है।
+2. V0.5.2a और code layout सुधार पूरे और push हो चुके।
+3. V0.5.2b branch `feature/v0.5.2b-prop-handoff` पर पूरा है, कुछ भी commit नहीं। आप report और video (`output/prop-handoff-showcase-local.mp4`) देखकर मंजूरी देंगे और commit/push खुद करेंगे। उसके बाद V0.5.2 पूरा माना जाएगा और अगला version V0.5.3 (Facial) है: पहले उसका plan।
+   - V0.5.2 के लिए `.claude/settings.local.json` में `"Bash"`, `"PowerShell"`, `"Edit(./**)"` की मंजूरी जोड़ी गई थी (आपके कहने पर, 2026-12-24)। V0.5.2b की मंजूरी मिलते ही इन्हें हटाना है।
 4. वैकल्पिक: GitHub Actions पर showcase `standard-rig-showcase.json` को असली Indic-TTS आवाज़ के साथ render करना।
    - यह "Run workflow" से होगा।
    - Branch `feature/v0.5.0-auto-rig` और story `standard-rig-showcase.json` चुननी होगी।
+
+## V0.5.2b: प्रगति (2026-12-25)
+
+- **Story format:** standardized characters के लिए `prop_tracks` (side view)। State या तो `{"at","ground":{"x","y"}}` (ज़मीन या मेज़ पर सामान का नीचे का बीच) या `{"at","actor","hand"}`। `height` नहीं: सामान पहले मालिक के हाथ वाला आकार रखता है, छोटे character के हाथ में भी (size factor)।
+- **उठाना/रखना:** `pick` beat पूरा झुका हो तब बदलाव। हाथ IK से सामान के grip बिंदु तक जाता है (नया `'point'` anchor)। झुकाव grip की ऊँचाई से; `legs` वाले characters ज़रूरत भर उकड़ूँ बैठते हैं (कूल्हे घुटनों से नीचे नहीं), साड़ी सिर्फ़ झुकती है।
+- **देना:** दोनों का `give` beat; सामान दोनों के कंधों की दूरी और बाँह की लंबाई से तय बिंदु पर हाथ बदलता है। बाँह पकड़ी जगह से grip तक धीरे-धीरे जाती है, कहीं झटका नहीं।
+- **Preflight:** हर बदलाव पर असली pose से हाथ और सामान का फ़ासला नापता है (सीमा max(3, .009 × frame height) px) और बताता है क्या बदलें: कहाँ खड़ा करें (`x`, या walk का `end_x`), सामान कहाँ रखें, साड़ी के लिए ज़मीन की जगह मेज़, किधर मुँह करें, beat की कौन सी window में बदलाव रखें; और format की गलतियाँ।
+- **उकड़ूँ बैठने पर निकर का छेद:** गहरे झुकाव में चौड़ी निकर और पिंडली के बीच से background दिखता था (V0.5.1 के `pick` और बैठने में भी हल्का notch है)। सिर्फ़ नए reach poses में: जाँघ pelvis से मुड़कर निकलती है और नीचे rigid जाँघ/पिंडली के टुकड़े घुटने का खाली हिस्सा भरते हैं। पुराने poses नहीं बदले।
+- **नए/बदले files:** `cartoon/skeleton/prop_handoff.py` (नया), `skeleton_motion.py`, `skeleton_rig.py`, `cartoon/story/choreography.py`, `cartoon/story/prop_tracks.py`, `cartoon/scene/render.py`, `cartoon/catalog/asset_registry.py`, showcase `scripts/prop-handoff-showcase.json` (`timing: fixed`, ताकि actions को पूरा समय मिले), tests `PropHandoff` (7), `STORY_JSON_GUIDE.md`, `docs/STANDARD_CHARACTER_FORMAT.md`, CHANGELOG।
+- **जाँच:** V0.5.1 के 210 poses, V0.5.2a के 146 prop poses, 148 golden frames, 37 scripts का preflight: सब पहले जैसे (IDENTICAL)। Village `qa.prop_track_qa` pass (60 contacts)। Showcase preflight pass, पाँचों बदलाव 0.09 से 1.8 px (सीमा 4.86)। Video local SAPI आवाज़ से render (45 s), render के समय contact QA pass, frames देखे। पूरा test suite (215 tests): 214 pass; सिर्फ़ पुराना local fail `test_small_resampled_eye_refinement` (0.1378 < 0.14, Pillow/numpy versions, CI पर pass)। बाकी gates (जैसे `qa.skeleton_rig_qa`) GitHub Actions पर push के बाद।
+- **सीमाएँ:** एक character के एक हाथ से दूसरे हाथ में देना, ज़मीन से ज़मीन, हाथ में घूमने वाला सामान, front view में देना: नहीं। साड़ी ज़मीन से नहीं उठा सकती (मेज़ चाहिए)। मेज़ पर रखी थाली की तस्वीर सीधी खड़ी दिखती है (asset ऐसा है)।
 
 ## Code layout सुधार (2026-12-24)
 

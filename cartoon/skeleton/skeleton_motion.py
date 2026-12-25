@@ -98,7 +98,7 @@ def lead_side(view):
     return 'near' if view == 'side' else 'right'
 
 
-def pose(view, body_type, action, phase, amount, dims, head=(0., 0.), posture=('stand', 0.), hold=()):
+def pose(view, body_type, action, phase, amount, dims, head=(0., 0.), posture=('stand', 0.), hold=(), reach=None):
     """Pose deltas for one frame.
 
     dims: body_height, stride, lift (this view's pixels).
@@ -107,6 +107,9 @@ def pose(view, body_type, action, phase, amount, dims, head=(0., 0.), posture=('
     down from sitting on the bed edge).
     hold: V0.5.2 held props as ((hand, grip), ...): hand lead/other/both,
     grip wrap/support/handle (prop_grip). Empty keeps the V0.5.1 pose.
+    reach: V0.5.2b (hand, (x, y)[, crouch]) for pick and give: the hand(s)
+    take or hand over a prop at this point (source pixels; the 'point'
+    anchor); crouch: extra hip drop of a pick, in body heights.
     Returns root offset, torso/head angles, per-arm (shoulder, elbow) angle
     deltas, per-foot ankle offsets with stance flags, leg mode and skirt sway,
     hand IK targets and the posture blend.
@@ -188,14 +191,51 @@ def pose(view, body_type, action, phase, amount, dims, head=(0., 0.), posture=('
     elif action == 'run':
         _run(view, phase, a, dims, out, k, sign)
     elif action in HAND_ACTIONS or action in ('pick',) + PROP_ACTIONS:
-        _hands(view, body_type, action, phase, a, out, sides, sign, lead, H)
+        _hands(view, body_type, action, phase, a, out, sides, sign, lead, H, reach, dims)
     if out['sit'] > 0 and action == 'idle' and view == 'side':
         # Seated hands rest on the lap; lying arms rest along the body.
         rest = out['sit'] * (1 - out['lie'])
         out['arms'] = {s: (du + sign[s] * .22 * rest, dl + sign[s] * .55 * rest) for s, (du, dl) in out['arms'].items()}
+    taking = reach_sides(view, reach[0]) if reach and action in REACH_ACTIONS else ()
     if hold:
-        _hold(view, action, hold, a, out, sides, sign, lead)
+        _hold(view, action, hold, a, out, sides, sign, lead, taking)
+    if taking:
+        _take(out, taking, reach[1], a)
     return out
+
+
+# V0.5.2b taking, putting down and handing over props --------------------------
+REACH_ACTIONS = ('pick', 'give')
+PICK_FULL, PICK_NONE = .25, .60   # a grip this high (body heights) needs a full bend .. none
+PICK_CROUCH = .10                 # most extra hip drop (knees bend) to reach a low grip, body heights
+
+
+def reach_sides(view, hand):
+    lead = lead_side(view)
+    other = [s for s in (('near', 'far') if view == 'side' else ('left', 'right')) if s != lead][0]
+    return {'lead': (lead,), 'other': (other,), 'both': (lead, other)}[hand]
+
+
+def pick_bend(dims, point):
+    """Share of the full pick bend for a grip point: a prop on the floor needs
+    the whole bend, one on a table hardly any."""
+    if point is None:
+        return 1.
+    h = (dims['ground'] - point[1]) / dims['body_height']
+    return max(0., min(1., (PICK_NONE - h) / (PICK_NONE - PICK_FULL)))
+
+
+def _take(out, sides, point, a):
+    """The hand(s) go to the contact point. A hand that holds a pose target
+    (a held prop) blends from it, so the arm never jumps at the start or end
+    of the movement, or when the prop changes hands."""
+    T = out['targets']
+    for s in sides:
+        old = T.get(s)
+        if old and old[1] >= 1.:
+            T[s] = ([(anchor, off, share * (1 - a)) for anchor, off, share in old[0]] + [('point', point, a)], 1.)
+        else:
+            T[s] = ([('point', point, 1.)], a)
 
 
 # V0.5.2 holding poses, measured from the shoulder in arm lengths ('reach').
@@ -208,12 +248,14 @@ HOLD_MOVED = {'namaste': ('lead', 'other'), 'point': ('lead',), 'give': ('lead',
               'drink': ('lead',), 'phone': ('lead',)}
 
 
-def _hold(view, action, hold, a, out, sides, sign, lead):
+def _hold(view, action, hold, a, out, sides, sign, lead, taking=()):
     """Arms that hold a prop keep a holding pose unless the movement itself
-    moves that hand (cook stirs with the ladle, serve offers the thali)."""
+    moves that hand (cook stirs with the ladle, serve offers the thali).
+    taking: V0.5.2b hands that take or hand over a prop at a point; they keep
+    the holding pose here and _take blends it toward the point."""
     other = [s for s in sides if s != lead][0]
     side_of = {'lead': lead, 'other': other}
-    moved = HOLD_MOVED.get(action, ())
+    moved = tuple(h for h in HOLD_MOVED.get(action, ()) if side_of[h] not in taking)
     T = out['targets']
     aim = out.setdefault('aim', {})
     x = {'left': -1., 'right': 1.}
@@ -279,11 +321,13 @@ def _run(view, phase, a, dims, out, k, sign):
         out['arms'][s] = (sign[s] * (.16 + .08 * pump) * a, -sign[s] * (.55 + .35 * pump) * a)
 
 
-def _hands(view, body_type, action, phase, a, out, sides, sign, lead, H):
+def _hands(view, body_type, action, phase, a, out, sides, sign, lead, H, reach=None, dims=None):
     """Hand actions. FK arms (angle deltas) or IK targets: a list of
     (anchor, (dx, dy) in body heights, share) summed into one hand point,
     with an IK weight. Anchors: chest, waist, mouth, shoulder (trunk frame)
-    and ground (fixed). solve_pose resolves them on the posed body."""
+    and ground (fixed). solve_pose resolves them on the posed body.
+    reach (V0.5.2b): pick bends only as far as the prop needs; give moves
+    only the hands that pass the prop (_take sets their targets)."""
     side = view == 'side'
     other = [s for s in sides if s != lead][0]
     T = out['targets']
@@ -307,7 +351,8 @@ def _hands(view, body_type, action, phase, a, out, sides, sign, lead, H):
             out['tuck'] = {lead: FRONT_TUCK * a}
     elif action == 'give':
         # Open hand held out at chest height, elbow slightly bent.
-        out['arms'][lead] = (sign[lead] * (1.10 if side else FRONT_GIVE_RAISE) * a, sign[lead] * (.30 if side else .25) * a)
+        if reach is None or lead in reach_sides(view, reach[0]):
+            out['arms'][lead] = (sign[lead] * (1.10 if side else FRONT_GIVE_RAISE) * a, sign[lead] * (.30 if side else .25) * a)
         out['torso'] = .04 * a
         if not side:
             out['tuck'] = {lead: FRONT_TUCK * a}
@@ -359,13 +404,17 @@ def _hands(view, body_type, action, phase, a, out, sides, sign, lead, H):
         out['head'] += .03 * a
     elif action == 'pick':
         # Side view only: bend at the waist (and knees with legs), hand to the ground.
-        T[lead] = ([('ground', (.13, -.035), 1.)], a)
+        # Taking a prop, the bend follows the height of its grip (_take aims the hand).
+        b = pick_bend(dims, reach[1]) * a if reach else a
+        crouch = (reach[2] if reach and len(reach) > 2 else 0.) * a
+        if reach is None:
+            T[lead] = ([('ground', (.13, -.035), 1.)], a)
         if body_type == 'legs':
-            out['torso'] = .95 * a
-            out['root'] = (-.04 * H * a, .09 * H * a)
+            out['torso'] = .95 * b
+            out['root'] = (-.04 * H * b, .09 * H * b + crouch * H)
         else:
-            out['torso'] = .62 * a
-        out['head'] -= .25 * a
+            out['torso'] = .62 * b
+        out['head'] -= .25 * b
         out['arms'][other] = (sign[other] * .25 * a, sign[other] * .20 * a)
 
 

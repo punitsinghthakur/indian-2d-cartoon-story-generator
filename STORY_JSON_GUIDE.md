@@ -33,7 +33,7 @@ You are writing a story file for a Hindi 2D cartoon renderer. Output one valid J
 - `char_bhoot_ghost_male`: पारदर्शी उड़ता हुआ पुरुष भूत (धुएं जैसा शरीर) (float, talk)
 - `char_mysterious_old_woman`: गाँव की रहस्यमयी बूढ़ी औरत (जो चेतावनी देती है) (talk, walk)
 
-## Auto-rigged standard characters (V0.5.0, V0.5.1 action library, V0.5.2 hand props)
+## Auto-rigged standard characters (V0.5.0, V0.5.1 action library, V0.5.2 props)
 
 `char_std_kid_boy`, `char_std_grandmother` and any character approved with `tools/rig_character.py`:
 
@@ -58,7 +58,16 @@ You are writing a story file for a Hindi 2D cartoon renderer. Output one valid J
   - `drink` puts the glass rim at the lips; `phone` puts the phone at the ear
   - preflight explains: a prop without a grip, `drink`/`phone` without the right prop, a movement that needs a free hand (`eat`, `namaste`, `point`, `pick`), two props in one hand, a prop while sleeping
   - a new prop needs no code: `python tools/grip_prop.py estimate <prop> --grip wrap|support|handle --uses ...`, look at the picture, then `approve <prop> --reviewed`
-- not supported yet: sitting in the front view, sitting on the floor, picking up, putting down and handing over props (V0.5.2b), `prop_tracks`
+- picking up, putting down and handing over (V0.5.2b, `side` view): a `prop_tracks` entry says where the prop is over time; see `scripts/prop-handoff-showcase.json`
+  - states: `{"at":0,"ground":{"x":0.52,"y":0.935}}` (the bottom centre of the resting prop: on the floor, or on a table top) or `{"at":0.5,"actor":"mohan","hand":"lead"}`; times are scene fractions
+  - no `height`: the prop keeps the size it has in its first owner's hand, also in a smaller character's hand
+  - pick up / put down: the actor plays a `pick` beat and the change sits where the bend is fully down (preflight prints the window); the hand goes to the prop's grip, characters with legs crouch for low props, a sari bends but never crouches
+  - hand over: both actors play `give` at the change, stand facing each other, about an arm's length apart; the prop changes hands at a point between them
+  - the owner needs `beats` (not `walk_path`); it may walk before and after, carrying the prop
+  - scenes full of actions need their time: `"settings":{"pacing":{"timing":"fixed"}}` keeps each scene's `duration` (every speech line must then fit its `start`..`end`); with the default `auto` a scene lasts only as long as its speech
+  - preflight measures every change and says what to move: "stand mohan near x 0.456", "put mohan near x 0.41", "put the prop higher, on a table", "dadi must face mohan"
+  - a prop can be held by one character at a time; changing hands within one character, ground-to-ground moves and props that turn in the hand are not supported yet
+- not supported yet: sitting in the front view, sitting on the floor
 
 ## Three-quarter characters
 

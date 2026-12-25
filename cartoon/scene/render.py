@@ -139,9 +139,18 @@ def draw_frame(scene, t, width, height):
     night=bg.get("lighting")=="night"
     for item in scene.get("props",[]):
         if item.get("layer","behind")=="behind":static_place(canvas,item,width,height,reg,t,d,night)
-    for track in scene.get("prop_tracks",[]):
+    tracks=scene.get("prop_tracks",[])
+    if tracks:
+        from cartoon.skeleton.prop_handoff import tracks as skeleton_tracks,ground_prop
+        skeleton={i for i,_ in skeleton_tracks(scene,reg)}
+    for i,track in enumerate(tracks):
         st=active_state(track,t,d)
-        if "ground" in st:
+        if "ground" in st and i in skeleton:
+            # V0.5.2b: a standardized character's prop rests at the size it has in the hand.
+            im,(left,top),_=ground_prop(track,st,scene,width,height,reg)
+            if night and reg.entry(track["asset"])["id"]!="prop_old_lantern":im=at_night(im)
+            canvas.alpha_composite(im,(left,top))
+        elif "ground" in st:
             static_place(canvas,{"asset":track["asset"],"height":track["height"],**st["ground"]},width,height,reg,t)
     canvas=world_effects(canvas,scene,t,reg)
     from cartoon.story.walk_path import state as perspective_walk_state

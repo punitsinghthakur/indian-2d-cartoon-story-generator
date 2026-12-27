@@ -10,10 +10,11 @@ from cartoon.rigs.rigging import PAD
 from PIL import Image,ImageOps
 from cartoon.story.natural_performance import natural_pose
 from cartoon.story.walk_path import phase as stride_phase
+from cartoon.skeleton import facial
 
 ACTIONS={"idle","float","walk","fly","gesture","talk","nod","bend","pet","hold","pick","give","sit","jump",
          "run","namaste","point","eat","cook","serve","drink","phone"}   # V0.5.1/V0.5.2 library; preflight checks each asset
-EXPRESSIONS={"neutral","happy","concerned","scared"}
+EXPRESSIONS=set(facial.POSES) | {"concerned"}
 
 def cue_time(cue,scene):
     if isinstance(cue,(int,float)):return cue*scene["duration"]
@@ -237,14 +238,17 @@ def skeleton_parameters(actor,t,scene,height,width,frame_h=None,with_reach=True)
     asleep=kind=='sleep' and settle>.4
     mouth_sprite=eyes=None;head=(0,0)
     if face:
-        shape=mouth_state(scene,ident,t)
-        mouth_sprite=sk.viseme(shape,face['mouths']) if shape is not None else ('mouth_scared' if scared else 'mouth_rest')
+        enhanced=actor.get('facial_animation',False) and not asleep
+        shape=mouth_state(scene,ident,t,articulate=enhanced)
+        mouth_sprite=sk.viseme(shape,face['mouths']) if shape is not None else ('mouth_scared' if scared and not enhanced else 'mouth_rest')
         if act=='eat' and shape is None:
             # A bite when the hand reaches the mouth, then chewing.
             w=smooth(.5-.5*math.cos(math.tau*phase))
             if w>.85:mouth_sprite=sk.viseme((.5,0.),face['mouths'])
             elif w<.55:mouth_sprite=sk.viseme((.2 if int(t*7)%2 else .05,0.),face['mouths'])
-        eyes=sk.eyes_for(rig,view,3 if asleep else actor.get('_lid',blink(ident,t)),scared and not asleep)
+        eyes=sk.eyes_for(rig,view,3 if asleep else actor.get('_lid',blink(ident,t)),scared and not asleep and not enhanced)
+        if enhanced:
+            eyes=facial.state(actor,scene,t,ident,expression,eyes,cue_time)
         head=sk.quant_head(head_motion(scene,ident,t))
     if scared and act not in ('walk','run') and kind=='stand':x+=.0011*math.sin(t*math.tau*8.5)
     posture=('stand',0) if kind=='stand' else (kind,round(max(0.,min(1.,settle))*sk.SETTLE_STEPS))

@@ -155,6 +155,28 @@ python tools/grip_prop.py check
 - नया character जुड़ने के बाद `check` सब approved grips को फिर जाँचता है।
 - ज़रूरत हो तो: `--held-height` (शरीर की ऊँचाई का हिस्सा), `--at` (wrap: ऊपर से पकड़ की ऊँचाई), `--upright` / `--turns`, `--axis`।
 
+## चेहरे की हरकत (V0.5.3)
+
+Story के actor पर `"facial_animation": true` से यह सुविधा चालू होती है।
+पुराने rig की मंज़ूरी और `rig.json` बदलने की ज़रूरत नहीं है। नए किरदार के लिए
+सामान्य mouth layers के साथ `mouth_round`, `mouth_scared`, `eyes_half`,
+`eyes_closed` और `eyes_scared` रखें। बंद पलक की layer में front पर दो
+अलग हिस्से और side पर एक हिस्सा चाहिए। हर हिस्से की चौड़ाई और ऊँचाई
+कम से कम 5 px हो। दोनों आँखों के बीच खाली कॉलम छोड़ें।
+
+डर, दुख और गुस्से में बोलते समय होंठों के कोने नीचे रखने के लिए हर view में
+वैकल्पिक `mouth_closed_frown.png`, `mouth_small_frown.png`, `mouth_open_frown.png`,
+`mouth_wide_frown.png`, `mouth_spread_frown.png` और `mouth_round_frown.png`
+दे सकते हैं। हर चित्र का canvas और स्थान उसी ध्वनि के सामान्य चित्र जैसा रखें।
+इन्हें जोड़ने के बाद फिर से rig और review करें। किसी आकार की layer न मिलने पर
+इंजन पहले मूल turnaround से मेल जाँचता है। दादी और मोहन की तरह माप उपलब्ध
+हों तो उन्हीं से होंठ बनते हैं। अन्यथा उस ध्वनि का सामान्य चित्र लगता है।
+
+Preflight इन layers और हिस्सों की गिनती जाँचता है। भौंहों और पुतलियों की
+जगह का अनुमान बंद पलकों से लगता है। नई art की समीक्षा में बाल, चश्मा,
+बिंदी और पलक के किनारे दोनों views में ज़रूर देखें। सिर के पीछे चेहरे
+की कोई परत नहीं दिखती। [उदाहरण](../scripts/facial-showcase.json)।
+
 ## सीमाएँ (V0.5.0, V0.5.1, V0.5.2a)
 
 - एक सपाट तस्वीर या अनजान drawing का पूरी तरह automatic rig नहीं बनता। Parts अलग बनाने ही होंगे।

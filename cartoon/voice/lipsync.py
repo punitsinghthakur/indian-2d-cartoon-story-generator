@@ -111,7 +111,7 @@ def energy(envelope,hz,t):
     q=t*hz-.5;i=math.floor(q);f=q-i;n=len(envelope)
     return envelope[min(n-1,max(0,i))]*(1-f)+envelope[min(n-1,max(0,i+1))]*f
 
-def line_shape(line,t):
+def line_shape(line,t,*,articulate=False):
     """Mouth (opening,width) for scene time t inside one spoken line."""
     env=tuple(line.get('envelope') or ());hz=line.get('hz',25);local=t-line['start']
     if not env:return CLOSED
@@ -119,6 +119,15 @@ def line_shape(line,t):
     if not marks:return (min(1.,loud*.8),0.)          # old activity without text
     k=max(0,min(len(marks)-1,bisect_right([m[0] for m in marks],local)-1))
     a,b,o,w=marks[k];q=(local-a)/(b-a)
+    if articulate:
+        # A short प/ब/म can fall between two video frames. Keep a closed
+        # contact for 70 ms where possible, without moving the rest of the line.
+        for start,end,opening,_ in marks[max(0,k-1):k+2]:
+            pad=max(0.,(.070-(end-start))/2)
+            if opening == 0 and start-pad <= local <= end+pad:
+                return CLOSED
+        if loud < .07:
+            return CLOSED
     # Hold the centre of each sound and blend across its edges.
     edge=.22 if o==0 else .36
     if q<edge and k:p=marks[k-1];f=.5+.5*_smooth(q/edge)
@@ -128,7 +137,7 @@ def line_shape(line,t):
     gate=_smooth(loud/.16)                            # silence closes the lips
     return o*gate*(.62+.38*min(1.,loud*1.25)),w*gate
 
-def mouth_state(scene,actor_id,t,rest=None,roll=.12):
+def mouth_state(scene,actor_id,t,rest=None,roll=.12,*,articulate=False):
     """None means show the untouched painted mouth. Otherwise (opening,width).
     A short pre/post-roll morphs from the painted resting shape."""
     rest=rest or CLOSED
@@ -136,7 +145,7 @@ def mouth_state(scene,actor_id,t,rest=None,roll=.12):
         if line['character']!=actor_id:continue
         s,e=line['start'],line['end']
         if s<=t<e:
-            shape=line_shape(line,t);f=min(_smooth((t-s)/.06+.5),_smooth((e-t)/.06+.5))
+            shape=line_shape(line,t,articulate=articulate);f=min(_smooth((t-s)/.06+.5),_smooth((e-t)/.06+.5))
         elif s-roll<t<s:shape=CLOSED;f=.5*_smooth((t-s+roll)/roll)
         elif e<=t<e+roll:shape=CLOSED;f=.5*_smooth((e+roll-t)/roll)
         else:continue

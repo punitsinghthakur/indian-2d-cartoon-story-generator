@@ -116,6 +116,30 @@ You are writing a story file for a Hindi 2D cartoon renderer. Output one valid J
 
 `vfx_rain`, `vfx_snow`, `vfx_fire`, `vfx_smoke_dust`, `vfx_magic_sparkles`, `vfx_sunrays`, `vfx_confetti_celebration`, `vfx_water_splash`, `vfx_falling_leaves`, `vfx_heavy_fog_scroll`, `vfx_lightning_flash`, `vfx_flickering_light`, `vfx_vignette_dark`, `vfx_glitch_distortion`, `vfx_floating_embers`, `vfx_ghost_aura_mist`, `vfx_spider_webs_corner`, `vfx_screen_shake`
 
+## Standard character faces (V0.5.3)
+
+Set `"facial_animation": true` on a compatible standard actor. Choose
+`neutral`, `happy`, `angry`, `sad`, `scared` or `surprised` on the actor or a beat.
+Omit the flag to keep the original rendering and expression checks.
+
+```json
+{
+  "asset": "char_std_kid_boy", "id": "mohan",
+  "x": 0.5, "y": 0.95, "height": 0.8, "character_view": "front",
+  "facial_animation": true, "expression": "happy",
+  "beats": [
+    {"at": 0.35, "expression": "surprised"},
+    {"at": 0.70, "expression": "sad"}
+  ]
+}
+```
+
+Each beat without an expression uses the actor's default. Allow 0.24 s for a
+change. For dialogue, match the line's `speaker` to the actor's `id` and use
+Devanagari text. Speech and chewing take priority over the resting mouth.
+Gaze and blinks run automatically. Sleeping keeps the eyes closed.
+See [the two-view dialogue example](scripts/facial-showcase.json).
+
 ## Working example
 
 ```json

@@ -19,8 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from cartoon.skeleton import standard_character as sc
 
-FACE_SHAPES = {'mouth_closed': (0, 0), 'mouth_small': (2, 1), 'mouth_open': (5, 0), 'mouth_wide': (9, 0),
-               'mouth_spread': (3, 3), 'mouth_round': (3, -4)}
+FACE_SHAPES = sc.SPEECH_SHAPES
 
 
 def sources(name, view):

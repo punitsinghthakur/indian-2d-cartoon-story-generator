@@ -391,9 +391,26 @@ class AssetRegistry:
             for j,a in enumerate(actors):
                 where=f"{loc}.actors[{j}]"
                 if not isinstance(a,dict):issue("invalid_schema",where,"Actor must be an object");continue
-                ent=need(a.get("asset"),ACTOR_TYPES,where,a.get("action","idle"),a.get("expression","neutral"))
+                facial_mode=a.get("facial_animation",False)
+                if not isinstance(facial_mode,bool):
+                    issue("invalid_schema",where,"facial_animation must be true or false")
+                    facial_mode=False
+                ent=need(a.get("asset"),ACTOR_TYPES,where,a.get("action","idle"),None if facial_mode else a.get("expression","neutral"))
                 skeleton=bool(ent) and ent["renderer"]=="skeleton_rig"
                 view=a.get("character_view","side" if skeleton else "three_quarter")
+                if facial_mode:
+                    from cartoon.skeleton import facial, skeleton_rig as sk
+                    if not skeleton or ent["id"] not in sk.RIGS:
+                        issue("unsupported_expression",where,"facial_animation needs a standard skeleton rig")
+                    else:
+                        name=ent["id"]
+                        views=sk.rig_of(name)["views"]
+                        for side in (views if view=="auto" else [view]):
+                            if side!="back" and side in views and not facial.compatible(sk.parts(name,side),side):
+                                issue("unsupported_expression",where,f"{name}: incomplete facial layers in {side}",name)
+                        ent={**ent,"expressions":list(facial.POSES)}
+                        if a.get("expression","neutral") not in ent["expressions"] or view=="back":
+                            issue("unsupported_expression",where,"Use a supported facial expression and a visible face",name)
                 if ent and ent["renderer"]=="variant_rig":
                     if a.get("held_props") or s.get("prop_tracks"):issue("unsupported_action",where,"A horror look cannot hold props yet",ent["id"])
                     if a.get("action")=="float" and view=="auto":issue("unsupported_character_view",where,"Drifting spirits need an explicit view")

@@ -1,6 +1,6 @@
 # Roadmap की प्रगति: V0.4.23 से V0.6.0
 
-अंतिम update: 2026-12-23
+अंतिम update: 2026-12-27
 
 पूरा roadmap, नियम और हर version का तरीका [CARTOON_ROADMAP_PROMPT.md](CARTOON_ROADMAP_PROMPT.md) में है। वह file असली roadmap की हू-ब-हू copy है। उसका "अभी का काम" वाला हिस्सा V0.5.0 की शुरुआत के समय का है। अब आगे क्या करना है, यह इसी file से तय होगा।
 
@@ -22,8 +22,8 @@ Roadmap के नियम और हर version का तरीका वै�
 |---|---|---|
 | V0.5.0 | Universal Auto Rig Generator | काम और testing पूरी। Branch `feature/v0.5.0-auto-rig` पर commits `fc32e9c` और `456718e` (line ending fix) हैं। दोनों GitHub पर push हो चुके हैं। GitHub Actions run `51288760112` पूरी तरह pass हुआ (2026-12-23)। अंतिम report दी जा चुकी है। आपका फ़ैसला: `main` में merge **नहीं** होगा। Branch जैसी है वैसी रहेगी। |
 | V0.5.1 | Reusable Action Library | पूरा। Branch `feature/v0.5.1-action-library` पर आपका commit `e8aaf95`, push हो चुका, GitHub Actions run `51577992622` pass (2026-12-24)। विवरण नीचे "V0.5.1: प्रगति" में है। |
-| V0.5.2 | Prop Interaction | दो हिस्सों में। **V0.5.2a** (पकड़ना, depth, सामान वाली actions): पूरा, आपके commits `7820714`, `e31ac3a` (push हो चुके)। **Code layout सुधार:** पूरा, आपके commits `4ccb37f`, `0105d85` (branch `refactor/code-layout`, push हो चुके, CI pass)। **V0.5.2b** (उठाना, रखना, देना): काम पूरा, branch `feature/v0.5.2b-prop-handoff` (`0105d85` से), कुछ भी commit नहीं; आपकी मंजूरी का इंतज़ार। विवरण नीचे "V0.5.2b: प्रगति" में। |
-| V0.5.3 | Facial Animation Engine | शुरू नहीं हुआ |
+| V0.5.2 | Prop Interaction | दो हिस्सों में। **V0.5.2a** (पकड़ना, depth, सामान वाली actions): पूरा, आपके commits `7820714`, `e31ac3a` (push हो चुके)। **Code layout सुधार:** पूरा, आपके commits `4ccb37f`, `0105d85` (branch `refactor/code-layout`, push हो चुके, CI pass)। **V0.5.2b** (उठाना, रखना, देना): पूरा। Branch `feature/v0.5.2b-prop-handoff` (`0105d85` से) पर आपका commit `0252b21`, push हो चुका, GitHub Actions run `51731849785` pass। **V0.5.2 पूरा।** विवरण नीचे "V0.5.2b: प्रगति" में। |
+| V0.5.3 | Facial Animation Engine | Branch `feature/v0.5.3-facial` पर implementation और local जाँच पूरी। उपयोगकर्ता का commit, push और CI बाकी। |
 | V0.5.4 | Background & Environment Engine | शुरू नहीं हुआ |
 | V0.5.5 | Multi-character Interaction | शुरू नहीं हुआ |
 | V0.5.6 | Camera & Scene Direction | शुरू नहीं हुआ |
@@ -35,11 +35,22 @@ Roadmap के नियम और हर version का तरीका वै�
 
 1. V0.5.0 `main` में merge नहीं होगा। यह आपका फ़ैसला है (2026-12-23)। `main` को न छुएँ।
 2. V0.5.2a और code layout सुधार पूरे और push हो चुके।
-3. V0.5.2b branch `feature/v0.5.2b-prop-handoff` पर पूरा है, कुछ भी commit नहीं। आप report और video (`output/prop-handoff-showcase-local.mp4`) देखकर मंजूरी देंगे और commit/push खुद करेंगे। उसके बाद V0.5.2 पूरा माना जाएगा और अगला version V0.5.3 (Facial) है: पहले उसका plan।
-   - V0.5.2 के लिए `.claude/settings.local.json` में `"Bash"`, `"PowerShell"`, `"Edit(./**)"` की मंजूरी जोड़ी गई थी (आपके कहने पर, 2026-12-24)। V0.5.2b की मंजूरी मिलते ही इन्हें हटाना है।
-4. वैकल्पिक: GitHub Actions पर showcase `standard-rig-showcase.json` को असली Indic-TTS आवाज़ के साथ render करना।
+3. V0.5.3 का plan मंज़ूर है। Branch `feature/v0.5.3-facial` को `feature/v0.5.2b-prop-handoff` के `0252b21` से बनाया गया। एक बार version मंज़ूर होने पर local जाँच और report तक काम चलेगा। Commit और push उपयोगकर्ता करेंगे।
+   - V0.5.2 के लिए दी गई `.claude/settings.local.json` की खुली मंजूरी (`"Bash"`, `"PowerShell"`, `"Edit(./**)"`) हटा दी गई (2026-12-27)।
+   - काम किसी दूसरे AI tool (जैसे Codex) में भी जारी हो सकता है: नियम `AGENTS.md` में हैं (वही जो `CLAUDE.md` में), स्थिति यही file। Codex cloud को सिर्फ़ push हुआ code दिखता है, इसलिए नई docs पहले commit/push करें।
+4. V0.5.3 की local report के बाद उपयोगकर्ता का commit और push बाकी है। GitHub Actions पर CI और असली Indic-TTS के साथ `facial-showcase.json` जाँचें। अगला version V0.5.4 (Background & Environment Engine) है। पहले छोटा plan और मंज़ूरी, फिर `feature/v0.5.3-facial` से नई branch।
+5. वैकल्पिक: GitHub Actions पर showcase `standard-rig-showcase.json` को असली Indic-TTS आवाज़ के साथ render करना।
    - यह "Run workflow" से होगा।
    - Branch `feature/v0.5.0-auto-rig` और story `standard-rig-showcase.json` चुननी होगी।
+
+## V0.5.3: प्रगति (2026-12-27)
+
+- [facial-showcase.json](../../scripts/facial-showcase.json) में दादी और मोहन का front और side संवाद है। Standard actor पर `"facial_animation": true` से `happy`, `angry`, `scared`, `sad`, `surprised` और `neutral` मिलते हैं। पुराने scenes का व्यवहार सुरक्षित रखने के लिए यह विकल्प default में बंद है।
+- `cartoon/skeleton/facial.py` बंद पलक के चित्र से आँख की जगह पहचानता है। उसी से भौंहों का झुकाव और नज़र बदलती है। Beat पर 0.24 सेकंड का बदलाव होता है। सोते समय पलकें बंद रहती हैं। नए किरदार के लिए ज़रूरी layers [standard format](../STANDARD_CHARACTER_FORMAT.md) में हैं।
+- `cartoon/voice/lipsync.py` में छोटी प/ब/म ध्वनियों पर होंठ बंद रहने का समय बढ़ाया है और धीमी आवाज़ के विराम में मुँह बंद रखा है। समय का अनुमान हिंदी पाठ और आवाज़ की तीव्रता से है। हर ध्वनि की सटीक पहचान नहीं होती। बोलने और चबाने के समय मुँह का चित्र उस क्रिया से तय होता है।
+- Local जाँच में 38 targeted tests पास। नए showcase सहित 39 scripts का preflight साफ़। पुराने 38 scripts का preflight, 152 golden frames और 210 movement/posture poses पहले जैसे। `0252b21` से catalog की सभी 185 entries के status और 64 ready किरदारों/जानवरों के एक-एक idle frame की तुलना समान रही। 121 planned entries की art उपलब्ध नहीं है। सामान वाले 146 poses की QA पास और सभी hashes पहले जैसे।
+- पहले sample में पलक के किनारे और डर या दुख में बोलते समय मुस्कान की समस्या मिली। पलक और होंठ सुधारे। डर, दुख और गुस्से में अब हर ध्वनि की अलग आकृति रहती है। दोनों किरदारों के front और side के 24 आकार देखे। अपनी art वाले नए किरदार में वैकल्पिक `mouth_*_frown.png` layers दे सकते हैं। इनके और मेल खाते मूल turnaround के बिना सामान्य मुँह का चित्र लगेगा।
+- सुधरा हुआ sample `output/facial-showcase-v053-fix.mp4` (18 सेकंड, 720p, 24 fps, Windows Speech)। छह क्लोज़-अप पहले और बाद के एक ही समय पर मिलाए (`output/qa/v053/before-after.png` में बाएँ पहले, दाएँ बाद में)। छह और frames में दोनों views देखे। ऑडियो का SHA-256 समान। असली Indic-TTS, पूरा suite और सभी CI gates local पर नहीं चलाए।
 
 ## V0.5.2b: प्रगति (2026-12-25)
 

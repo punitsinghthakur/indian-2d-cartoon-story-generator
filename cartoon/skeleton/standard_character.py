@@ -24,7 +24,10 @@ SIDES = {'side': ('near', 'far'), 'front': ('left', 'right'), 'back': ('left', '
 ARM = ('upper_arm', 'forearm', 'hand')
 LEG = ('thigh', 'shin')
 MOUTH_REQUIRED = ('mouth_rest', 'mouth_closed', 'mouth_open')
+SPEECH_SHAPES = {'mouth_closed': (0, 0), 'mouth_small': (2, 1), 'mouth_open': (5, 0),
+                 'mouth_wide': (9, 0), 'mouth_spread': (3, 3), 'mouth_round': (3, -4)}
 MOUTH_OPTIONAL = ('mouth_small', 'mouth_wide', 'mouth_spread', 'mouth_round', 'mouth_scared')
+FROWN_OPTIONAL = tuple(name + '_frown' for name in SPEECH_SHAPES)
 EYES_OPTIONAL = ('eyes_half', 'eyes_closed', 'eyes_scared')
 CUTS = ('mouth_cut',)
 MIN_BODY_HEIGHT = 240
@@ -61,7 +64,7 @@ def face_parts(view):
     """(required, optional) face sprites; the back view has no face."""
     if view == 'back':
         return (), ()
-    return MOUTH_REQUIRED, MOUTH_OPTIONAL + EYES_OPTIONAL + CUTS
+    return MOUTH_REQUIRED, MOUTH_OPTIONAL + FROWN_OPTIONAL + EYES_OPTIONAL + CUTS
 
 
 def read_manifest(folder):

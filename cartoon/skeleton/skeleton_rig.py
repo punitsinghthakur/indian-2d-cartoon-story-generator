@@ -1035,6 +1035,20 @@ def fingers(arm_layer, pose, side, prop_image, name, view):
     return Image.fromarray(arr, 'RGBA')
 
 
+@lru_cache(maxsize=48)
+def frown_layer(name, view, mouth):
+    """Prefer supplied layers, otherwise reuse the source turnaround's lip painter."""
+    from cartoon.skeleton import facial
+    p = parts(name, view)
+    if mouth + '_frown' in p:
+        return p[mouth + '_frown']
+    manifest = json.loads((RIGS[name][1] / 'character.json').read_text(encoding='utf-8'))
+    source = manifest.get('source')
+    if isinstance(source, dict):
+        return facial.painted_frown(p, source.get('derived_from'), view, mouth)
+    return p[mouth]
+
+
 @lru_cache(maxsize=64)
 def head_image(name, view, mouth='mouth_rest', eyes=None):
     """Head part with the active mouth and eye sprites, before posing."""
@@ -1046,6 +1060,9 @@ def head_image(name, view, mouth='mouth_rest', eyes=None):
             a = np.array(im)
             a[np.asarray(p['mouth_cut'].getchannel('A')) > 0] = 0
             im = Image.fromarray(a, 'RGBA')
+        if isinstance(eyes, tuple):
+            from cartoon.skeleton.facial import compose
+            return compose(im, p, mouth, eyes, lambda: frown_layer(name, view, mouth))
         im.alpha_composite(p[mouth])
     if v['face'] and eyes:
         im.alpha_composite(p[eyes])
@@ -1267,7 +1284,7 @@ def qa_sweep(name, walk_step=6, other_step=12):
 
 
 def clear_caches():
-    for f in (parts, chain_image, body_layers, head_image, pose_image, sprite):
+    for f in (parts, chain_image, body_layers, frown_layer, head_image, pose_image, sprite):
         f.cache_clear()
 
 

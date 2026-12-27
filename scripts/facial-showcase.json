@@ -1,0 +1,58 @@
+{
+  "title": "आम की टोकरी",
+  "version": "0.5.3",
+  "settings": {"pacing": {"timing": "fixed"}},
+  "scenes": [
+    {
+      "background": "bg_village_day",
+      "duration": 12,
+      "actors": [
+        {
+          "asset": "char_std_kid_boy", "id": "mohan", "x": 0.35, "y": 0.97, "height": 0.88,
+          "character_view": "front", "facial_animation": true,
+          "beats": [
+            {"at": 0, "expression": "happy"},
+            {"at": 0.25, "expression": "surprised"},
+            {"at": 0.5, "expression": "scared"},
+            {"at": 0.75, "expression": "sad"}
+          ]
+        },
+        {
+          "asset": "char_std_grandmother", "id": "dadi", "x": 0.65, "y": 0.97, "height": 0.94,
+          "character_view": "front", "facial_animation": true,
+          "beats": [
+            {"at": 0, "expression": "happy"},
+            {"at": 0.25, "expression": "angry"},
+            {"at": 0.5, "expression": "surprised"},
+            {"at": 0.75, "expression": "sad"}
+          ]
+        }
+      ],
+      "speech": [
+        {"start": 0.45, "end": 2.7, "speaker": "mohan", "text": "दादी, मीठे आम!"},
+        {"start": 3.45, "end": 5.7, "speaker": "dadi", "text": "टोकरी किसने गिराई?"},
+        {"start": 6.45, "end": 8.7, "speaker": "mohan", "text": "वो देखो, बंदर!"},
+        {"start": 9.45, "end": 11.7, "speaker": "mohan", "text": "सब आम ले गया।"}
+      ]
+    },
+    {
+      "background": "bg_village_day",
+      "duration": 6,
+      "actors": [
+        {
+          "asset": "char_std_kid_boy", "id": "mohan", "x": 0.37, "y": 0.97, "height": 0.88,
+          "character_view": "side", "facing": "right", "facial_animation": true,
+          "beats": [{"at": 0, "expression": "sad"}, {"at": 0.5, "expression": "happy"}]
+        },
+        {
+          "asset": "char_std_grandmother", "id": "dadi", "x": 0.63, "y": 0.97, "height": 0.94,
+          "character_view": "side", "facing": "left", "facial_animation": true, "expression": "happy"
+        }
+      ],
+      "speech": [
+        {"start": 0.45, "end": 2.7, "speaker": "dadi", "text": "एक आम बचा है।"},
+        {"start": 3.45, "end": 5.7, "speaker": "mohan", "text": "हम बाँट लेंगे!"}
+      ]
+    }
+  ]
+}

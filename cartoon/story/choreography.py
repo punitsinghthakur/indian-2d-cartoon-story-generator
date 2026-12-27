@@ -250,6 +250,13 @@ def skeleton_parameters(actor,t,scene,height,width,frame_h=None,with_reach=True)
         if enhanced:
             eyes=facial.state(actor,scene,t,ident,expression,eyes,cue_time)
         head=sk.quant_head(head_motion(scene,ident,t))
+        if enhanced and "_attention" in actor:
+            gaze, nod, _ = actor["_attention"]
+            if view == "side" and facing == "left":
+                gaze = -gaze
+            eyes = (*eyes[:-1], round(gaze))
+            if act == "idle" and not changing and not actor.get("held_props") and not scene.get("prop_tracks"):
+                head = sk.quant_head((.22 * gaze, nod))
     if scared and act not in ('walk','run') and kind=='stand':x+=.0011*math.sin(t*math.tau*8.5)
     posture=('stand',0) if kind=='stand' else (kind,round(max(0.,min(1.,settle))*sk.SETTLE_STEPS))
     hold=held_props(actor)

@@ -1,0 +1,42 @@
+{
+  "title": "पतंग किसकी है?",
+  "version": "0.5.5",
+  "settings": {
+    "pacing": {"timing":"auto","sceneLead":0.4,"dialogueGap":0.24,"sceneTail":0.5},
+    "characterVoices": {"dadi":"boodhi","mohan":"bachcha","meera":"bachchi"}
+  },
+  "scenes": [
+    {
+      "background":"bg_village_day", "duration":9,
+      "conversation":["mohan","dadi"],
+      "actors":[
+        {"asset":"char_std_kid_boy","id":"mohan","x":0.34,"y":0.96,"height":0.76,
+         "character_view":"side","facing":"right","facial_animation":true},
+        {"asset":"char_std_grandmother","id":"dadi","x":0.66,"y":0.96,"height":0.9,
+         "character_view":"side","facing":"left","facial_animation":true}
+      ],
+      "speech":[
+        {"start":0.4,"end":4.2,"speaker":"mohan","text":"दादी, ये लाल पतंग आपकी है?","emotion":"surprised"},
+        {"start":4.5,"end":8.6,"speaker":"dadi","text":"मेरी? अरे, मीरा से पूछ के देखो!","emotion":"happy"}
+      ]
+    },
+    {
+      "background":"bg_village_day", "duration":16,
+      "conversation":["meera","dadi","mohan"],
+      "actors":[
+        {"asset":"char_school_girl","id":"meera","x":0.21,"y":0.96,"height":0.75,
+         "facing":"right","performance":"natural"},
+        {"asset":"char_std_grandmother","id":"dadi","x":0.5,"y":0.96,"height":0.9,
+         "character_view":"front","facial_animation":true},
+        {"asset":"char_std_kid_boy","id":"mohan","x":0.79,"y":0.96,"height":0.76,
+         "character_view":"front","facial_animation":true}
+      ],
+      "speech":[
+        {"start":0.4,"end":3.8,"speaker":"mohan","addressed_to":"meera","text":"मीरा, ये तुम्हारी पतंग है?"},
+        {"start":4,"end":7.8,"speaker":"meera","addressed_to":"mohan","text":"हाँ! कहाँ मिली तुम्हें?"},
+        {"start":8,"end":11.6,"speaker":"dadi","addressed_to":"meera","text":"हमारे आम के पेड़ पर!","emotion":"happy"},
+        {"start":12,"end":15.6,"speaker":"dadi","addressed_to":"mohan","text":"मोहन, अब ज़रा डोर भी ले आओ।","emotion":"happy"}
+      ]
+    }
+  ]
+}

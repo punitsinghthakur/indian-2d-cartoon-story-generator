@@ -202,6 +202,35 @@ assume a flat floor and do not detect walls or furniture.
 
 `vfx_rain`, `vfx_snow`, `vfx_fire`, `vfx_smoke_dust`, `vfx_magic_sparkles`, `vfx_sunrays`, `vfx_confetti_celebration`, `vfx_water_splash`, `vfx_falling_leaves`, `vfx_heavy_fog_scroll`, `vfx_lightning_flash`, `vfx_flickering_light`, `vfx_vignette_dark`, `vfx_glitch_distortion`, `vfx_floating_embers`, `vfx_ghost_aura_mist`, `vfx_spider_webs_corner`, `vfx_screen_shake`
 
+## Conversations (V0.5.5)
+
+List the participating actor IDs in the scene. Optionally set `addressed_to`
+on a speech line to direct the speaker to one listener.
+
+```json
+{
+  "conversation": ["meera", "dadi", "mohan"],
+  "speech": [
+    {"start":0.4, "end":3.8, "speaker":"mohan", "addressed_to":"meera", "text":"मीरा, ये तुम्हारी पतंग है?"},
+    {"start":4, "end":7.8, "speaker":"meera", "text":"हाँ! कहाँ मिली तुम्हें?"}
+  ]
+}
+```
+
+Use at least two distinct IDs from the scene. The default addressee is the
+previous different speaker, then the next different speaker, then the first
+other participant in list order. Other listeners follow the current speaker.
+Only the addressee can nod near the end of a line lasting at least 1.15 seconds.
+Timing follows the paced audio. Narration and silent renders trigger no turns.
+
+- For horizontal eye contact use a standard rig with `"facial_animation":true`.
+  Use front views for a group. Stage side views facing each other. Eyes can
+  shift inside the painted face but the character cannot turn around automatically.
+- Continuous village humans with `"performance":"natural"` in the default
+  three-quarter view use their existing talk and nod poses without pupil motion.
+- Leave `conversation` and `addressed_to` out to keep the original performance.
+  See [the full example](scripts/interaction-showcase.json).
+
 ## Standard character faces (V0.5.3)
 
 Set `"facial_animation": true` on a compatible standard actor. Choose

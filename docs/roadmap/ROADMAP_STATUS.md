@@ -25,8 +25,8 @@ Roadmap के नियम और हर version का तरीका वै�
 | V0.5.2 | Prop Interaction | दो हिस्सों में। **V0.5.2a** (पकड़ना, depth, सामान वाली actions): पूरा, आपके commits `7820714`, `e31ac3a` (push हो चुके)। **Code layout सुधार:** पूरा, आपके commits `4ccb37f`, `0105d85` (branch `refactor/code-layout`, push हो चुके, CI pass)। **V0.5.2b** (उठाना, रखना, देना): पूरा। Branch `feature/v0.5.2b-prop-handoff` (`0105d85` से) पर आपका commit `0252b21`, push हो चुका, GitHub Actions run `51731849785` pass। **V0.5.2 पूरा।** विवरण नीचे "V0.5.2b: प्रगति" में। |
 | V0.5.3 | Facial Animation Engine | उपयोगकर्ता ने `feature/v0.5.3-facial` पर `2a334d0` push किया। [CI run 52071569450](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52071569450) पास। |
 | V0.5.4 | Background & Environment Engine | उपयोगकर्ता ने `feature/v0.5.4-environment` पर `0bbc1fb` push किया। [CI run 52073724102](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52073724102) पास। |
-| V0.5.4b | Advanced Voice Engine | `feature/v0.5.4b-advanced-voice` को `0bbc1fb` से बनाया। उपयोगकर्ता ने वॉइस सैंपल मंज़ूर किए। commit `cd70834` पुश हुआ। CI सुधार का commit, push और CI बाकी। |
-| V0.5.5 | Multi-character Interaction | शुरू नहीं हुआ |
+| V0.5.4b | Advanced Voice Engine | `feature/v0.5.4b-advanced-voice` को `0bbc1fb` से बनाया। उपयोगकर्ता ने वॉइस सैंपल मंज़ूर किए। सुधार `1dec761` के साथ [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52106042385)। V0.5.4b पूरा। |
+| V0.5.5 | Multi-character Interaction | `feature/v0.5.5-interaction` को `1dec761` से बनाया। स्थानीय जाँच और नमूना तैयार। उपयोगकर्ता का commit, push और CI बाकी। |
 | V0.5.6 | Camera & Scene Direction | शुरू नहीं हुआ |
 | V0.5.7 | Automatic Script-to-Animation | शुरू नहीं हुआ |
 | V0.5.8 | Testing & Performance | शुरू नहीं हुआ |
@@ -40,14 +40,21 @@ Roadmap के नियम और हर version का तरीका वै�
    - V0.5.2 के लिए दी गई `.claude/settings.local.json` की खुली मंजूरी (`"Bash"`, `"PowerShell"`, `"Edit(./**)"`) हटा दी गई (2026-12-27)।
    - काम किसी दूसरे AI tool (जैसे Codex) में भी जारी हो सकता है: नियम `AGENTS.md` में हैं (वही जो `CLAUDE.md` में), स्थिति यही file। Codex cloud को सिर्फ़ push हुआ code दिखता है, इसलिए नई docs पहले commit/push करें।
 4. V0.5.3 और V0.5.4 के CI runs पास। Push पर default story `purani-haveli-ka-raaz.json` चलती है। असली Indic-TTS के साथ `facial-showcase.json` और `environment-showcase.json` के अलग renders बाकी हैं।
-5. V0.5.4b के CI सुधार का commit और push होने के बाद CI का नतीजा जाँचें। उपयोगकर्ता की प्राथमिकता सहज बोलचाल वाली हिंदी है। किसी खास क्षेत्रीय उच्चारण की शर्त नहीं है। अगला version **V0.5.5 Multi-character Interaction** है। पहले छोटा plan और मंज़ूरी, फिर `feature/v0.5.4b-advanced-voice` से नई branch।
+5. उपयोगकर्ता की प्राथमिकता सहज बोलचाल वाली हिंदी है। किसी खास क्षेत्रीय उच्चारण की शर्त नहीं है। V0.5.5 के स्थानीय नमूने की समीक्षा, उपयोगकर्ता का commit और push, फिर CI की जाँच। अगला version **V0.5.6 Camera & Scene Direction** है। पहले छोटा plan और मंज़ूरी, फिर `feature/v0.5.5-interaction` से नई branch।
 6. वैकल्पिक: GitHub Actions पर showcase `standard-rig-showcase.json` को असली Indic-TTS आवाज़ के साथ render करना।
    - यह "Run workflow" से होगा।
    - Branch `feature/v0.5.0-auto-rig` और story `standard-rig-showcase.json` चुननी होगी।
 
+## V0.5.5: प्रगति (2026-12-27)
+
+- [पतंग किसकी है?](../../scripts/interaction-showcase.json) में पहले मोहन और दादी की आमने-सामने बातचीत है। दूसरे दृश्य में दादी बीच में हैं, बाईं ओर मीरा और दाईं ओर मोहन। [Story guide](../../STORY_JSON_GUIDE.md) में scene की `conversation` और संवाद के वैकल्पिक `addressed_to` का उदाहरण है।
+- नज़र और प्रतिक्रिया का समय अंतिम ऑडियो से मिलता है। सुनने वाले वक्ता की ओर देखते हैं। संबोधित पात्र ही पर्याप्त लंबी लाइन के अंत में हल्का सिर हिलाता है। Standard चेहरे की नज़र दाएँ-बाएँ चलती है। अपने आप पूरा शरीर नहीं मुड़ता। मीरा जैसे `natural` village पात्र बात और सिर हिलाने के पुराने पोज़ लेते हैं, उनकी पुतलियाँ अलग नहीं चलतीं।
+- स्थानीय Kokoro हिंदी नमूना `output/interaction-showcase-local.mp4` (1280×720, 24 fps, 379 फ्रेम, 15.79 सेकंड)। छह फ्रेम और दादी की आँखों के चार क्लोज़-अप देखे। चित्र `output/qa/v055/review.png` और `eyes.png` में हैं। इस कहानी का Indic-TTS render, पूरा test suite और GitHub CI बाकी हैं।
+- 52 लक्षित टेस्ट पास। नई कहानी सहित 42 कहानियों का preflight साफ़। `1dec761` से पुरानी 41 कहानियों के preflight परिणाम, 164 golden frames, सभी 64 उपलब्ध पात्रों और जानवरों के idle frames और 121 planned entries के status समान। दोनों standard rigs के 330 movement और posture पोज़ और 146 सामान वाले पोज़ की QA पास हुई। सभी पोज़ के फ्रेम हैश समान रहे।
+
 ## V0.5.4b: प्रगति (2026-12-27)
 
-- [CI run 52105374641](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52105374641) में dependencies इंस्टॉल होने से पहले इंजन चुनते समय NumPy का import विफल हुआ। अब delivery का import voice_plan के अंदर होता है। स्थानीय रूप से python -S से इंजन चयन जाँचा और regression test जोड़ा। सभी 23 voice और delivery टेस्ट पास हुए। इस सुधार के बाद पूरा suite और वीडियो render दोबारा नहीं चलाए।
+- [CI run 52105374641](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52105374641) में dependencies इंस्टॉल होने से पहले इंजन चुनते समय NumPy का import विफल हुआ। अब delivery का import voice_plan के अंदर होता है। स्थानीय रूप से python -S से इंजन चयन जाँचा और regression test जोड़ा। सभी 23 voice और delivery टेस्ट पास हुए। स्थानीय रूप से पूरा suite और वीडियो render दोबारा नहीं चलाए। सुधार `1dec761` के बाद GitHub Actions में regression tests, सभी QA gates, Indic-TTS render और artifact upload पास हुए। वैकल्पिक Kokoro चरण नहीं चला।
 
 - [कहानी](../../scripts/voice-showcase.json) में दादी और मोहन की दो दृश्यों में सात लाइनें हैं। `emotion` से पाँच भावों में गति, स्वर, ज़ोर और विराम बदलते हैं। `facial_animation` वाले किरदार के भाव और होंठ अंतिम आवाज़ के समय से चलते हैं। `pause_after`, `spoken_text`, `music` और `sfx_duck` के उदाहरण [Story guide](../../STORY_JSON_GUIDE.md) में हैं।
 - पुरानी कहानियों का default Indic-TTS ही है। वैकल्पिक Kokoro के लिए अलग environment में `requirements-kokoro.txt` और `python -m cartoon.voice.kokoro` से एक बार setup करें। स्थानीय जाँच में `output/qa/v054b/k/Scripts/python.exe` का इस्तेमाल हुआ। दोनों मॉडल Git से बाहर `models/` में हैं। Windows पर TTS का सामान्य build C++ compiler के बिना नहीं हुआ। तुलना के लिए अलग Python 3.11 में मूल TTS 0.22.0 source और CPU dependencies इस्तेमाल हुए।

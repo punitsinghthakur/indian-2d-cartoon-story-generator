@@ -170,6 +170,11 @@ def draw_frame(scene, t, width, height):
             ws=perspective_walk_state(item,t,d,width,height)
             item={**item,"x":ws["x"],"y":ws["y"],"height":ws["height"],"_walk_state":ws}
         actors.append(item)
+    if scene.get("conversation"):
+        from cartoon.story.conversation import direct
+        cues = direct(scene, actors, t)
+        actors = [{**a, "_attention": cues.get(a.get("id", a["asset"]), (0., 0., 0.))}
+                  if a.get("id", a["asset"]) in scene["conversation"] else a for a in actors]
     actors.sort(key=lambda a:a["y"])
     for a in actors:
         a=actor_with_tracks(a,scene,t)

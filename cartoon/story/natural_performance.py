@@ -24,6 +24,9 @@ def natural_pose(actor,scene,t,action,elapsed,amount,mouth):
             ease=smooth((t-start)/.22)*smooth((end-t)/.24)
             return "talk",t-start,min(.82,max(0.,(.30+.49*energy)*ease))
     if action!="idle":return action,elapsed,amount
+    if "_attention" in actor:
+        _, nod, since = actor["_attention"]
+        return ("nod", since, nod) if nod else (action, elapsed, amount)
     # A brief, independently staggered listening nod near another actor's
     # sentence end. Narration does not cause everyone in the room to nod.
     offset=(sum((i+1)*ord(c) for i,c in enumerate(ident))%7)*.035

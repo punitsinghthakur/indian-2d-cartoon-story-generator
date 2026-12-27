@@ -403,6 +403,11 @@ class AssetRegistry:
                 if atmosphere.get("theme")=="horror":need("vfx_vignette_dark",{"effect"},loc+".atmosphere.theme")
             actors=s.get("actors",[])
             if not isinstance(actors,list):issue("invalid_schema",loc+".actors","actors must be a list");actors=[]
+            from cartoon.story import conversation
+            try:
+                conversation.validate(s, actors)
+            except ValueError as exc:
+                issue("invalid_conversation", loc, str(exc))
             for j,a in enumerate(actors):
                 where=f"{loc}.actors[{j}]"
                 if not isinstance(a,dict):issue("invalid_schema",where,"Actor must be an object");continue

@@ -3,7 +3,6 @@
 No Sanatan runtime dependency: this module owns the 2D JSON adapter.
 """
 from cartoon.paths import PROJECT_ROOT
-from cartoon.voice.delivery import controls
 import json
 import os
 from pathlib import Path
@@ -49,6 +48,8 @@ def _merge(p, extra):
     p.update(extra)
 
 def voice_plan(story, channel=None):
+    # CI resolves the engine before installing NumPy and the audio dependencies.
+    from cartoon.voice.delivery import controls
     from cartoon.catalog.asset_registry import registry
     if channel is None:
         channel=json.loads((ROOT/"channel.config.json").read_text(encoding="utf-8"))

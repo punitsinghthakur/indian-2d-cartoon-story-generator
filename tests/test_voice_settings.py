@@ -1,4 +1,6 @@
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -15,6 +17,15 @@ def story(speech, settings=None, scene_voice=None):
     return {"settings":settings or {},"scenes":[scene]}
 
 class AutoVoiceTests(unittest.TestCase):
+    def test_engine_selection_before_dependency_install(self):
+        result = subprocess.run(
+            [sys.executable, "-S", "-c",
+             "from cartoon.voice.voice_settings import resolve_engine; "
+             "print(resolve_engine('auto', {}), resolve_engine('kokoro'))"],
+            cwd=Path(__file__).resolve().parents[1], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.strip(), "indictts kokoro")
+
     def test_default_narrator_and_character_auto(self):
         s=story([{},{"speaker":"woman"},{"speaker":"auto","character":"mohan"},{"speaker":"elder"},{"speaker":"female"}])
         p=voice_plan(s)[0]

@@ -25,7 +25,7 @@ Roadmap के नियम और हर version का तरीका वै�
 | V0.5.2 | Prop Interaction | दो हिस्सों में। **V0.5.2a** (पकड़ना, depth, सामान वाली actions): पूरा, आपके commits `7820714`, `e31ac3a` (push हो चुके)। **Code layout सुधार:** पूरा, आपके commits `4ccb37f`, `0105d85` (branch `refactor/code-layout`, push हो चुके, CI pass)। **V0.5.2b** (उठाना, रखना, देना): पूरा। Branch `feature/v0.5.2b-prop-handoff` (`0105d85` से) पर आपका commit `0252b21`, push हो चुका, GitHub Actions run `51731849785` pass। **V0.5.2 पूरा।** विवरण नीचे "V0.5.2b: प्रगति" में। |
 | V0.5.3 | Facial Animation Engine | उपयोगकर्ता ने `feature/v0.5.3-facial` पर `2a334d0` push किया। [CI run 52071569450](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52071569450) पास। |
 | V0.5.4 | Background & Environment Engine | उपयोगकर्ता ने `feature/v0.5.4-environment` पर `0bbc1fb` push किया। [CI run 52073724102](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52073724102) पास। |
-| V0.5.4b | Advanced Voice Engine | `feature/v0.5.4b-advanced-voice` को `0bbc1fb` से बनाया। उपयोगकर्ता ने वॉइस सैंपल मंज़ूर किए। Local जाँच की रिपोर्ट नीचे है। उपयोगकर्ता का commit, push और CI बाकी। |
+| V0.5.4b | Advanced Voice Engine | `feature/v0.5.4b-advanced-voice` को `0bbc1fb` से बनाया। उपयोगकर्ता ने वॉइस सैंपल मंज़ूर किए। commit `cd70834` पुश हुआ। CI सुधार का commit, push और CI बाकी। |
 | V0.5.5 | Multi-character Interaction | शुरू नहीं हुआ |
 | V0.5.6 | Camera & Scene Direction | शुरू नहीं हुआ |
 | V0.5.7 | Automatic Script-to-Animation | शुरू नहीं हुआ |
@@ -40,12 +40,14 @@ Roadmap के नियम और हर version का तरीका वै�
    - V0.5.2 के लिए दी गई `.claude/settings.local.json` की खुली मंजूरी (`"Bash"`, `"PowerShell"`, `"Edit(./**)"`) हटा दी गई (2026-12-27)।
    - काम किसी दूसरे AI tool (जैसे Codex) में भी जारी हो सकता है: नियम `AGENTS.md` में हैं (वही जो `CLAUDE.md` में), स्थिति यही file। Codex cloud को सिर्फ़ push हुआ code दिखता है, इसलिए नई docs पहले commit/push करें।
 4. V0.5.3 और V0.5.4 के CI runs पास। Push पर default story `purani-haveli-ka-raaz.json` चलती है। असली Indic-TTS के साथ `facial-showcase.json` और `environment-showcase.json` के अलग renders बाकी हैं।
-5. V0.5.4b के commit और push के बाद CI का नतीजा जाँचें। उपयोगकर्ता की प्राथमिकता सहज बोलचाल वाली हिंदी है। किसी खास क्षेत्रीय उच्चारण की शर्त नहीं है। अगला version **V0.5.5 Multi-character Interaction** है। पहले छोटा plan और मंज़ूरी, फिर `feature/v0.5.4b-advanced-voice` से नई branch।
+5. V0.5.4b के CI सुधार का commit और push होने के बाद CI का नतीजा जाँचें। उपयोगकर्ता की प्राथमिकता सहज बोलचाल वाली हिंदी है। किसी खास क्षेत्रीय उच्चारण की शर्त नहीं है। अगला version **V0.5.5 Multi-character Interaction** है। पहले छोटा plan और मंज़ूरी, फिर `feature/v0.5.4b-advanced-voice` से नई branch।
 6. वैकल्पिक: GitHub Actions पर showcase `standard-rig-showcase.json` को असली Indic-TTS आवाज़ के साथ render करना।
    - यह "Run workflow" से होगा।
    - Branch `feature/v0.5.0-auto-rig` और story `standard-rig-showcase.json` चुननी होगी।
 
 ## V0.5.4b: प्रगति (2026-12-27)
+
+- [CI run 52105374641](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52105374641) में dependencies इंस्टॉल होने से पहले इंजन चुनते समय NumPy का import विफल हुआ। अब delivery का import voice_plan के अंदर होता है। स्थानीय रूप से python -S से इंजन चयन जाँचा और regression test जोड़ा। सभी 23 voice और delivery टेस्ट पास हुए। इस सुधार के बाद पूरा suite और वीडियो render दोबारा नहीं चलाए।
 
 - [कहानी](../../scripts/voice-showcase.json) में दादी और मोहन की दो दृश्यों में सात लाइनें हैं। `emotion` से पाँच भावों में गति, स्वर, ज़ोर और विराम बदलते हैं। `facial_animation` वाले किरदार के भाव और होंठ अंतिम आवाज़ के समय से चलते हैं। `pause_after`, `spoken_text`, `music` और `sfx_duck` के उदाहरण [Story guide](../../STORY_JSON_GUIDE.md) में हैं।
 - पुरानी कहानियों का default Indic-TTS ही है। वैकल्पिक Kokoro के लिए अलग environment में `requirements-kokoro.txt` और `python -m cartoon.voice.kokoro` से एक बार setup करें। स्थानीय जाँच में `output/qa/v054b/k/Scripts/python.exe` का इस्तेमाल हुआ। दोनों मॉडल Git से बाहर `models/` में हैं। Windows पर TTS का सामान्य build C++ compiler के बिना नहीं हुआ। तुलना के लिए अलग Python 3.11 में मूल TTS 0.22.0 source और CPU dependencies इस्तेमाल हुए।

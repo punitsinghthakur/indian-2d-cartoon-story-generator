@@ -23,9 +23,9 @@ Roadmap के नियम और हर version का तरीका वै�
 | V0.5.0 | Universal Auto Rig Generator | काम और testing पूरी। Branch `feature/v0.5.0-auto-rig` पर commits `fc32e9c` और `456718e` (line ending fix) हैं। दोनों GitHub पर push हो चुके हैं। GitHub Actions run `51288760112` पूरी तरह pass हुआ (2026-12-23)। अंतिम report दी जा चुकी है। आपका फ़ैसला: `main` में merge **नहीं** होगा। Branch जैसी है वैसी रहेगी। |
 | V0.5.1 | Reusable Action Library | पूरा। Branch `feature/v0.5.1-action-library` पर आपका commit `e8aaf95`, push हो चुका, GitHub Actions run `51577992622` pass (2026-12-24)। विवरण नीचे "V0.5.1: प्रगति" में है। |
 | V0.5.2 | Prop Interaction | दो हिस्सों में। **V0.5.2a** (पकड़ना, depth, सामान वाली actions): पूरा, आपके commits `7820714`, `e31ac3a` (push हो चुके)। **Code layout सुधार:** पूरा, आपके commits `4ccb37f`, `0105d85` (branch `refactor/code-layout`, push हो चुके, CI pass)। **V0.5.2b** (उठाना, रखना, देना): पूरा। Branch `feature/v0.5.2b-prop-handoff` (`0105d85` से) पर आपका commit `0252b21`, push हो चुका, GitHub Actions run `51731849785` pass। **V0.5.2 पूरा।** विवरण नीचे "V0.5.2b: प्रगति" में। |
-| V0.5.3 | Facial Animation Engine | Local जाँच पूरी। उपयोगकर्ता ने `feature/v0.5.3-facial` पर `2a334d0` push किया। [CI run 52071569450](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52071569450) का अंतिम परिणाम जाँचना बाकी है। |
-| V0.5.4 | Background & Environment Engine | `feature/v0.5.4-environment` पर implementation और local जाँच पूरी। उपयोगकर्ता का commit, push और CI बाकी। |
-| V0.5.4b | Advanced Voice Engine | Roadmap में जोड़ना मंज़ूर (2026-12-27)। V0.5.4 के बाद और V0.5.5 से पहले। काम शुरू नहीं हुआ। |
+| V0.5.3 | Facial Animation Engine | उपयोगकर्ता ने `feature/v0.5.3-facial` पर `2a334d0` push किया। [CI run 52071569450](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52071569450) पास। |
+| V0.5.4 | Background & Environment Engine | उपयोगकर्ता ने `feature/v0.5.4-environment` पर `0bbc1fb` push किया। [CI run 52073724102](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52073724102) पास। |
+| V0.5.4b | Advanced Voice Engine | `feature/v0.5.4b-advanced-voice` को `0bbc1fb` से बनाया। उपयोगकर्ता ने वॉइस सैंपल मंज़ूर किए। Local जाँच की रिपोर्ट नीचे है। उपयोगकर्ता का commit, push और CI बाकी। |
 | V0.5.5 | Multi-character Interaction | शुरू नहीं हुआ |
 | V0.5.6 | Camera & Scene Direction | शुरू नहीं हुआ |
 | V0.5.7 | Automatic Script-to-Animation | शुरू नहीं हुआ |
@@ -39,11 +39,22 @@ Roadmap के नियम और हर version का तरीका वै�
 3. V0.5.3 का plan मंज़ूर है। Branch `feature/v0.5.3-facial` को `feature/v0.5.2b-prop-handoff` के `0252b21` से बनाया गया। एक बार version मंज़ूर होने पर local जाँच और report तक काम चलेगा। Commit और push उपयोगकर्ता करेंगे।
    - V0.5.2 के लिए दी गई `.claude/settings.local.json` की खुली मंजूरी (`"Bash"`, `"PowerShell"`, `"Edit(./**)"`) हटा दी गई (2026-12-27)।
    - काम किसी दूसरे AI tool (जैसे Codex) में भी जारी हो सकता है: नियम `AGENTS.md` में हैं (वही जो `CLAUDE.md` में), स्थिति यही file। Codex cloud को सिर्फ़ push हुआ code दिखता है, इसलिए नई docs पहले commit/push करें।
-4. V0.5.3 का CI run `52071569450` आखिरी जाँच में QA gates पर चल रहा था। अंतिम नतीजा जाँचें। V0.5.4 की local जाँच पूरी है। उपयोगकर्ता के commit और push के बाद उसका CI जाँचें। Push पर default story `purani-haveli-ka-raaz.json` चलती है। असली Indic-TTS के साथ `facial-showcase.json` और `environment-showcase.json` के अलग renders बाकी हैं।
-5. V0.5.4 के बाद **V0.5.4b Advanced Voice Engine** का छोटा plan दें। उसकी मंज़ूरी के बाद मौजूदा हिंदी आवाज़ और मुफ़्त विकल्पों का prototype बनाकर तुलना करें। उपयोगकर्ता की प्राथमिकता सहज बोलचाल वाली हिंदी है। अलग-अलग भावों में एक ही संवाद सुनकर जाँचें कि बातचीत स्वाभाविक लगे। किसी खास क्षेत्रीय उच्चारण की शर्त नहीं है। बाकी जाँच का विवरण roadmap में है।
+4. V0.5.3 और V0.5.4 के CI runs पास। Push पर default story `purani-haveli-ka-raaz.json` चलती है। असली Indic-TTS के साथ `facial-showcase.json` और `environment-showcase.json` के अलग renders बाकी हैं।
+5. V0.5.4b के commit और push के बाद CI का नतीजा जाँचें। उपयोगकर्ता की प्राथमिकता सहज बोलचाल वाली हिंदी है। किसी खास क्षेत्रीय उच्चारण की शर्त नहीं है। अगला version **V0.5.5 Multi-character Interaction** है। पहले छोटा plan और मंज़ूरी, फिर `feature/v0.5.4b-advanced-voice` से नई branch।
 6. वैकल्पिक: GitHub Actions पर showcase `standard-rig-showcase.json` को असली Indic-TTS आवाज़ के साथ render करना।
    - यह "Run workflow" से होगा।
    - Branch `feature/v0.5.0-auto-rig` और story `standard-rig-showcase.json` चुननी होगी।
+
+## V0.5.4b: प्रगति (2026-12-27)
+
+- [कहानी](../../scripts/voice-showcase.json) में दादी और मोहन की दो दृश्यों में सात लाइनें हैं। `emotion` से पाँच भावों में गति, स्वर, ज़ोर और विराम बदलते हैं। `facial_animation` वाले किरदार के भाव और होंठ अंतिम आवाज़ के समय से चलते हैं। `pause_after`, `spoken_text`, `music` और `sfx_duck` के उदाहरण [Story guide](../../STORY_JSON_GUIDE.md) में हैं।
+- पुरानी कहानियों का default Indic-TTS ही है। वैकल्पिक Kokoro के लिए अलग environment में `requirements-kokoro.txt` और `python -m cartoon.voice.kokoro` से एक बार setup करें। स्थानीय जाँच में `output/qa/v054b/k/Scripts/python.exe` का इस्तेमाल हुआ। दोनों मॉडल Git से बाहर `models/` में हैं। Windows पर TTS का सामान्य build C++ compiler के बिना नहीं हुआ। तुलना के लिए अलग Python 3.11 में मूल TTS 0.22.0 source और CPU dependencies इस्तेमाल हुए।
+- एक ही लाइन “अरे, तुम यहाँ कैसे?” के लिए `output/hindi-comparison.wav` में पहले महिला फिर पुरुष की आवाज़ है। हर जोड़ी में पहले Indic-TTS और फिर Kokoro। एक स्थानीय CPU run में Indic-TTS का peak working set लगभग 1526 MiB, दो लाइनें 9.83 और 4.41 सेकंड में बनीं। Kokoro का peak लगभग 451 MiB, चार आवाज़ें 4.62–6.23 सेकंड प्रति लाइन। ये मॉडल लोड होने के बाद के आँकड़े हैं। दूसरे काम भी साथ चल रहे थे।
+- `output/five-emotions.wav` में क्रम खुशी, डर, हैरानी, गुस्सा और दुख है। आवाज़ें सुनकर पाया कि विराम और स्वर बदलते हैं लेकिन डर और हैरानी का अंतर कभी-कभी हल्का है। ये ध्वनि पर लगाए गए बदलाव हैं। रिकॉर्ड की हुई आवाज़ की pitch या गति नहीं बदली जाती।
+
+- Final samples में `output/voice-showcase-local.mp4` (Kokoro, 720p, 24 fps, 445 frames, 18.54 सेकंड, SFX) के 12 frames देखे। आवाज़ सुनी। उसी संवाद के `output/voice-dialogue.wav` और `output/voice-dialogue-indic.wav` सुने। Indic-TTS की अंतिम लाइन के शुरू में लगभग 60 ms का DC pulse मिला। उसे हटाकर दोबारा सुना और पहले 5 ms का peak 0.769 से 0.002 हुआ। Kokoro की दोबारा बनाई गई narration वीडियो की मूल narration से byte-दर-byte समान रही।
+- 67 targeted tests पास। 41 scripts का preflight साफ़। 40 पुरानी scripts के preflight, 160 पुराने golden frames, 210 movement/posture poses, 146 prop poses और 64 तैयार किरदारों के idle frames समान। 121 planned entries की स्थिति अपरिवर्तित।
+- Music का gain, speech ducking और mix 16-bit stereo test signal से जाँचे। Sound का ट्रैक और उसकी continuation file local save नहीं हो सके। असली background music के साथ सुनकर जाँच बाकी है। पूरा suite और इस branch का GitHub Actions run local पर नहीं चलाया।
 
 ## V0.5.4: प्रगति (2026-12-27)
 

@@ -112,6 +112,54 @@ You are writing a story file for a Hindi 2D cartoon renderer. Output one valid J
 
 `sfx_wind_howl`, `sfx_cricket_night`, `sfx_owl_hoot`, `sfx_creaking_door`, `sfx_thunder_crack`, `sfx_heartbeat_fast`, `sfx_ghost_whisper`, `sfx_ghungroo_anklet`, `sfx_glass_break`, `sfx_sudden_violin_screech`
 
+## Conversational Hindi (V0.5.4b)
+
+Write lines that the character would say out loud. Prefer “माँ, मैं स्कूल जा रहा हूँ।”
+for everyday conversation. Put a comma where the actor would actually pause.
+For a borrowed word, use the pronunciation you want in Devanagari.
+
+```json
+{
+  "start": 0.4, "end": 3.5, "speaker": "dadi",
+  "text": "अरे, तुम यहाँ कैसे?",
+  "emotion": "surprised", "pause_after": 0.32
+}
+```
+
+- Optional `emotion` values are `neutral`, `happy`, `scared`, `surprised`, `angry` and `sad`. Pitch, speed, emphasis and existing quiet breaks change on synthesized speech. This is an approximation of delivery. Recorded lines keep their original performance.
+- Enable `"facial_animation": true` on a compatible standard actor. The speaking actor eases into the line's emotion during the measured audio interval and returns to the underlying expression afterwards. Omit `emotion` to keep the actor's normal beat expression.
+- `pause_after` (0–2 seconds) overrides the gap before the next line within an auto-paced scene. Fixed scenes use the written slots. Optional `spoken_text` overrides the pronunciation for synthesis and lip-sync while preserving the original `text`. It also guides lip-sync with recorded audio.
+- Keep the same actor ID and `settings.characterVoices` mapping across scenes. See [the two-scene conversation](scripts/voice-showcase.json). Indic-TTS stays the default. When running Kokoro, an explicit voice profile can select `hf_alpha` or `hf_beta` (female), `hm_omega` or `hm_psi` (male). Use a matching `gender` in the profile.
+
+For example, add the following optional fields to a scene with an audio file you own.
+
+```json
+{
+  "music": {"audio": "audio/bed.wav", "volume": 0.18, "duck": 0.24},
+  "sfx_duck": 0.60
+}
+```
+
+Use a 16-bit PCM WAV (mono or stereo, 8–96 kHz) inside the story directory.
+The file plays once from the start of this scene with short fades. A long file
+stops at the scene boundary. All three levels are fractions from 0 to 1.
+During speech, music falls to the specified fraction of its volume and
+effects fall to the `sfx_duck` fraction of their normal level. The narration
+export stays free of music and effects.
+
+### Optional local Kokoro setup
+
+Use a separate Python 3.11–3.13 virtual environment with FFmpeg available.
+Kokoro uses NumPy 2 and the pinned Indic environment uses NumPy 1.26.
+The setup command downloads and verifies the model and voices once. Rendering
+then works offline. GitHub Actions also offers `kokoro` in the voice menu.
+
+```sh
+python -m pip install -r requirements-kokoro.txt
+python -m cartoon.voice.kokoro
+python render.py scripts/voice-showcase.json --voice kokoro --output output/voice.mp4 --voice-plan-out output/voice-plan.json
+```
+
 ## Scene environment (V0.5.4)
 
 Add an optional `environment` object to an individual scene. Coordinates

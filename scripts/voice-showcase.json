@@ -1,0 +1,42 @@
+{
+  "title": "इस बार मेरी बारी",
+  "version": "0.5.4b",
+  "settings": {
+    "pacing": {"timing":"auto","sceneLead":0.42,"sceneTail":0.52,"dialogueGap":0.28},
+    "characterVoices": {"dadi":"boodhi","mohan":"bachcha"}
+  },
+  "scenes": [
+    {
+      "background": "bg_village_day", "duration": 12,
+      "environment": {"light":"morning","foliage":"right","wind":0.28},
+      "actors": [
+        {"asset":"char_std_grandmother","id":"dadi","x":0.36,"y":0.97,"height":0.89,
+         "character_view":"front","facial_animation":true},
+        {"asset":"char_std_kid_boy","id":"mohan","x":0.64,"y":0.97,"height":0.76,
+         "character_view":"front","facial_animation":true}
+      ],
+      "speech": [
+        {"speaker":"dadi","text":"अरे, तुम यहाँ कैसे?","emotion":"surprised","start":0.4,"end":3.5,"pause_after":0.32},
+        {"speaker":"mohan","text":"दादी, आज मेरी छुट्टी है!","emotion":"happy","start":3.8,"end":7.1,"pause_after":0.18},
+        {"speaker":"dadi","text":"अच्छा! आज चाय कौन बनाएगा?","emotion":"happy","start":7.4,"end":11.4}
+      ]
+    },
+    {
+      "background": "bg_village_kitchen", "duration": 14,
+      "environment": {"light":"noon","smoke":[0.142,0.414,0.35],"wind":0.25},
+      "actors": [
+        {"asset":"char_std_grandmother","id":"dadi","x":0.4,"y":0.96,"height":0.81,
+         "character_view":"side","facing":"right","facial_animation":true},
+        {"asset":"char_std_kid_boy","id":"mohan","x":0.65,"y":0.96,"height":0.67,
+         "character_view":"side","facing":"left","facial_animation":true}
+      ],
+      "speech": [
+        {"speaker":"mohan","text":"इस बार मेरी बारी है!","emotion":"happy","start":0.4,"end":2.6},
+        {"speaker":"dadi","text":"अरे, ज़रा संभल के!","emotion":"scared","start":3.0,"end":5.8,"pause_after":0.42},
+        {"speaker":"mohan","text":"ओह, सारी चीनी गिर गई।","emotion":"sad","start":6.4,"end":9.4},
+        {"speaker":"dadi","text":"कोई बात नहीं। चलो, साथ में बनाते हैं।","emotion":"happy","start":9.7,"end":13.8}
+      ],
+      "sfx": [{"asset":"sfx_creaking_door","at":0,"volume":0.23}]
+    }
+  ]
+}

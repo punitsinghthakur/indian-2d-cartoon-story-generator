@@ -48,6 +48,14 @@ def gaze(ident, t):
 
 def state(actor, scene, t, ident, expression, lid, cue_time):
     """Quantized transition key for the shared head and pose caches."""
+    for line in scene.get('_speech_activity', ()):
+        if (line['character'] == ident and 'emotion' in line
+                and line['start'] <= t < line['end']):
+            # Use actual audio times after pacing. Ease into the spoken
+            # expression and back to the underlying beat before the next line.
+            edge = min(.14, (line['end']-line['start'])/3)
+            u = min(1., (t-line['start'])/edge, (line['end']-t)/edge)
+            return lid, expression, line['emotion'], round(6*u*u*(3-2*u)), gaze(ident, t)
     default = actor.get('expression', 'neutral')
     previous = source = default
     start = None

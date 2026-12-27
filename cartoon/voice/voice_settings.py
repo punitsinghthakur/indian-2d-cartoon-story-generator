@@ -3,6 +3,7 @@
 No Sanatan runtime dependency: this module owns the 2D JSON adapter.
 """
 from cartoon.paths import PROJECT_ROOT
+from cartoon.voice.delivery import controls
 import json
 import os
 from pathlib import Path
@@ -10,7 +11,7 @@ from pathlib import Path
 ROOT = PROJECT_ROOT
 GENDERS = {"male", "female"}
 ENGINE_ALIASES = {"indic": "indictts", "auto": "indictts", "indictts": "indictts",
-                  "espeak": "espeak", "none": "none"}
+                  "espeak": "espeak", "kokoro": "kokoro", "none": "none"}
 PROFILE_FIELDS = {"gender", "speaker"}
 
 def resolve_engine(request=None, env=None):
@@ -116,6 +117,7 @@ def voice_plan(story, channel=None):
             if line.get("voiceProfile") is not None:
                 _merge(p,_profile(line["voiceProfile"],profiles,where))
             row={"id":where,"character":character or "narrator","gender":p["gender"],"speaker":p.get("speaker")}
+            row.update(controls(line))
             if style:row["style"]=style
             # "gender" describes the character; "model" is the native voice used.
             if model and model!=p["gender"]:row["model"]=model;row["speaker"]=None

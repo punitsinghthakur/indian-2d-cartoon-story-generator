@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageOps
 import numpy as np
 from cartoon.voice.voice import DEFAULT_MODEL_DIR, IndicVoice
 from cartoon.voice.voice_settings import resolve_engine, voice_plan
-from cartoon.voice import voice_styles
+from cartoon.voice import voice_styles, delivery
 from cartoon.story.pacing import compact_silences, pace_scene
 from cartoon.rigs.animation import frame_actor
 from cartoon.story.choreography import directed_actor, directed_village_actor, directed_domestic_actor, directed_stride_actor, directed_skeleton_actor, village_sockets, ACTIONS, EXPRESSIONS, cue_time
@@ -57,7 +57,11 @@ def read_story(path):
         for line in s.get("speech", []):
             if not 0 <= line["start"] < line["end"] <= s["duration"] or not line.get("text", "").strip():
                 raise ValueError("Invalid speech interval or empty text")
-    for s in scenes:validate_contacts(s,960,540)
+    for s in scenes:
+        validate_contacts(s,960,540)
+        if "music" in s:
+            from cartoon.voice.soundtrack import path_for
+            path_for(s["music"],Path(path).parent)
     voice_plan(story)
     return story
 
@@ -248,7 +252,7 @@ def audio_for(story, out, silent, story_dir, voice="auto", model_dir=DEFAULT_MOD
     generator=None;runtime=[];scene_clips=[];report=[];cache=None
     if voice=="indictts" and not silent:
         from cartoon.voice import voice_batch
-        jobs=[(line["text"],plan[i][j].get("model",plan[i][j]["gender"]),plan[i][j]["speaker"]) for i,s in enumerate(story["scenes"]) for j,line in enumerate(s.get("speech",[])) if not line.get("audio")]
+        jobs=[(delivery.utterance(line),plan[i][j].get("model",plan[i][j]["gender"]),plan[i][j]["speaker"]) for i,s in enumerate(story["scenes"]) for j,line in enumerate(s.get("speech",[])) if not line.get("audio")]
         if len(jobs)>voice_batch.BATCH:
             cache=ROOT/"output"/"voice-cache";voice_batch.prepare(jobs,cache,model_dir)
     for i,scene in enumerate(story["scenes"]):
@@ -256,6 +260,7 @@ def audio_for(story, out, silent, story_dir, voice="auto", model_dir=DEFAULT_MOD
         if not silent:
             for j,line in enumerate(scene.get("speech",[])):
                 opts=plan[i][j]
+                text=delivery.utterance(line)
                 with tempfile.TemporaryDirectory() as td:
                     src=Path(td)/"voice.wav"
                     if line.get("audio"):
@@ -263,23 +268,38 @@ def audio_for(story, out, silent, story_dir, voice="auto", model_dir=DEFAULT_MOD
                         if not src.is_relative_to(story_dir.resolve()) or not src.is_file():
                             raise ValueError("Invalid speech audio path")
                     elif cache is not None:
-                        src=voice_batch.cache_path(cache,line["text"],opts.get("model",opts["gender"]),opts["speaker"],model_dir)
+                        src=voice_batch.cache_path(cache,text,opts.get("model",opts["gender"]),opts["speaker"],model_dir)
+                    elif voice=="kokoro":
+                        from cartoon.voice.kokoro import KokoroVoice, speaker
+                        gender=opts.get("model",opts["gender"])
+                        opts["speaker"]=speaker(gender,opts["speaker"])
+                        if generator is None:
+                            generator=KokoroVoice() if model_dir==DEFAULT_MODEL_DIR else KokoroVoice(Path(model_dir))
+                        generator.synthesize(text,src,gender,opts["speaker"])
                     elif voice=="indictts":
                         if generator is None:generator=IndicVoice(model_dir)
                         print(f'{opts["id"]}: {opts["character"]} → {opts["gender"]}',flush=True)
-                        if opts["speaker"] is not None:generator.synthesize(line["text"],src,opts.get("model",opts["gender"]),opts["speaker"])
-                        else:generator.synthesize(line["text"],src,opts.get("model",opts["gender"]))
+                        if opts["speaker"] is not None:generator.synthesize(text,src,opts.get("model",opts["gender"]),opts["speaker"])
+                        else:generator.synthesize(text,src,opts.get("model",opts["gender"]))
                     else:
                         if not shutil.which("espeak-ng"):raise RuntimeError("Install espeak-ng or choose Indic-TTS")
-                        subprocess.run(["espeak-ng","-v","hi+f3" if opts.get("model",opts["gender"])=="female" else "hi","-s",str(line.get("speed",145)),"-w",str(src),"--",line["text"]],check=True)
+                        subprocess.run(["espeak-ng","-v","hi+f3" if opts.get("model",opts["gender"])=="female" else "hi","-s",str(line.get("speed",145)),"-w",str(src),"--",text],check=True)
                     raw=subprocess.check_output(["ffmpeg","-v","error","-i",str(src),"-ar",str(RATE),"-ac","1","-f","s16le","-"])
                     data=np.frombuffer(raw,dtype="<i2").astype(np.float32)/32768
                     chain=voice_styles.filters(opts["style"]) if opts.get("style") and not line.get("audio") else None
+                    emotion=opts.get("emotion","neutral") if not line.get("audio") else "neutral"
+                    if emotion!="neutral":
+                        chain=",".join(filter(None,(chain,delivery.tempo_filter(emotion))))
                     if chain and len(data):
                         styled=subprocess.check_output(["ffmpeg","-v","error","-i",str(src),"-af",chain,"-ar",str(RATE),"-ac","1","-f","s16le","-"])
-                        data=voice_styles.match_level(np.frombuffer(styled,dtype="<i2").astype(np.float32)/32768,data)
+                        data=voice_styles.match_level(delivery.inflect(np.frombuffer(styled,dtype="<i2").astype(np.float32)/32768,emotion,text),data)
                     if not len(data) or np.max(np.abs(data))<1e-5:raise RuntimeError("Generated/recorded speech is silent or empty")
-                    data,stats=compact_silences(data,RATE,max_pause=float(cfg.get("maxSentencePause",.23)))
+                    if emotion!="neutral":
+                        data=delivery.remove_dc_burst(data,RATE)
+                    data,stats=compact_silences(data,RATE,max_pause=delivery.pause_limit(line,float(cfg.get("maxSentencePause",.23))))
+                    if emotion!="neutral":
+                        data=delivery.phrase_pauses(data,emotion,text,RATE)
+                        stats["delivery_seconds"]=round(len(data)/RATE,4)
                     clips.append((data,stats))
         if silent:
             runtime.append(dict(scene));scene_clips.append([]);report.append(plan[i])
@@ -303,11 +323,20 @@ def audio_for(story, out, silent, story_dir, voice="auto", model_dir=DEFAULT_MOD
                                  "scene_durations":[s["duration"] for s in runtime],"scenes":report},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     return {**story,"scenes":runtime}
 
-def add_effects(path,scenes):
+def add_effects(path,scenes,story_dir=None):
     """Mix registered procedural effects under the finished narration."""
     from cartoon.scene.sfx import mix
     with wave.open(str(path),"rb") as w:voice=np.frombuffer(w.readframes(w.getnframes()),dtype="<i2").astype(np.float32)/32768
     fx=mix(scenes,lambda n:registry().entry(n)["id"]);n=max(len(voice),len(fx));out=np.zeros(n,dtype=np.float32);out[:len(voice)]+=voice;out[:len(fx)]+=fx
+    offset=0
+    for scene in scenes:
+        if "music" in scene:
+            from cartoon.voice.soundtrack import bed
+            data=bed(scene,story_dir)
+            start=round(offset*RATE)
+            length=min(len(data),n-start)
+            out[start:start+length]+=data[:length]
+        offset+=scene["duration"]
     # Soft ceiling only where the sum would clip.
     loud=np.abs(out)>.9;out[loud]=np.sign(out[loud])*(.9+.1*np.tanh((np.abs(out[loud])-.9)/.1))
     with wave.open(str(path),"wb") as w:
@@ -348,7 +377,8 @@ def render(story_path,output,width=1920,height=1080,fps=30,silent=False,work_wid
         if narration_out is not None:
             # Narration stays voice-only; effects are added to the video track below.
             narration_out=Path(narration_out); narration_out.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(wav,narration_out)
-        if not (silent or resolve_engine(voice)=="none") and any(s.get("sfx") for s in story["scenes"]):add_effects(wav,story["scenes"])
+        if not (silent or resolve_engine(voice)=="none") and any(s.get("sfx") or s.get("music") for s in story["scenes"]):
+            add_effects(wav,story["scenes"],Path(story_path).resolve().parent)
         cmd=["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{ww}x{wh}","-r",str(fps),"-i","-","-i",str(wav),"-vf",f"scale={width}:{height}:flags=lanczos","-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p","-c:a","aac","-b:a","128k","-movflags","+faststart",str(output)]
         proc=subprocess.Popen(cmd,stdin=subprocess.PIPE)
         try:
@@ -367,7 +397,7 @@ def render(story_path,output,width=1920,height=1080,fps=30,silent=False,work_wid
 def main(argv=None):
     """Command line (python render.py at the project root)."""
     p=argparse.ArgumentParser(); p.add_argument("story",type=Path); p.add_argument("--output",type=Path,default=Path("output/preview.mp4")); p.add_argument("--width",type=int,default=1920); p.add_argument("--height",type=int,default=1080); p.add_argument("--fps",type=int,default=30); p.add_argument("--silent",action="store_true")
-    p.add_argument("--voice",choices=["auto","indic","indictts","espeak","none"],default="auto"); p.add_argument("--model-dir",type=Path,default=DEFAULT_MODEL_DIR); p.add_argument("--narration-out",type=Path); p.add_argument("--voice-plan-out",type=Path);p.add_argument("--workers",type=int,help="CPU processes for drawing (default: all cores)")
+    p.add_argument("--voice",choices=["auto","indic","indictts","kokoro","espeak","none"],default="auto"); p.add_argument("--model-dir",type=Path,default=DEFAULT_MODEL_DIR); p.add_argument("--narration-out",type=Path); p.add_argument("--voice-plan-out",type=Path);p.add_argument("--workers",type=int,help="CPU processes for drawing (default: all cores)")
     a=p.parse_args(argv); render(a.story,a.output,a.width,a.height,a.fps,a.silent,voice=a.voice,model_dir=a.model_dir,narration_out=a.narration_out,voice_plan_out=a.voice_plan_out,workers=a.workers)
 
 if __name__=="__main__":

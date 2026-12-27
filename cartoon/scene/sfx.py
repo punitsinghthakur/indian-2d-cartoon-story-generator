@@ -129,7 +129,8 @@ def mix(scenes,resolve=lambda name:name):
                 x[-k:]*=np.linspace(1,0,k)
             track[start:start+len(x)]+=x*item.get('volume',1.)
         duck=np.ones(n,dtype=np.float32)
-        for line in s.get('_speech_activity',[]):duck[max(0,round(line['start']*RATE)):round(line['end']*RATE)]=.60
+        for line in s.get('_speech_activity',[]):
+            duck[max(0,round(line['start']*RATE)):round(line['end']*RATE)]=s.get('sfx_duck', .60)
         k=round(.16*RATE);smooth=np.convolve(np.pad(duck,(k,k),'edge'),np.ones(k)/k,'same')[k:-k][:n]
         i=round(base*RATE);m=min(n,total-i);out[i:i+m]+=(track*smooth)[:m];base+=s['duration']
     return out

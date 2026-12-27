@@ -374,6 +374,17 @@ class AssetRegistry:
             loc=f"scene[{si+1}]"
             if not isinstance(s,dict):issue("invalid_schema",loc,"Scene must be an object");continue
             need(s.get("background"),{"background"},loc+".background")
+            from cartoon.voice.delivery import controls
+            for line_no,line in enumerate(s.get("speech",[]) if isinstance(s.get("speech"),list) else []):
+                if isinstance(line,dict):
+                    try:controls(line)
+                    except ValueError as exc:issue("invalid_voice",f"{loc}.speech[{line_no}]",str(exc))
+            if "music" in s:
+                from cartoon.voice.soundtrack import validate
+                try:validate(s["music"])
+                except ValueError as exc:issue("invalid_music",loc+".music",str(exc))
+            if "sfx_duck" in s and not finite_number(s["sfx_duck"],0,1):
+                issue("invalid_sfx",loc+".sfx_duck","sfx_duck must be 0..1")
             prereqs(s.get("required_assets",[]),loc+".required_assets")
             atmosphere=s.get("atmosphere",{})
             if "environment" in s:

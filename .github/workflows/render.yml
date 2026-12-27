@@ -12,6 +12,7 @@ on:
         options:
           - auto
           - indictts
+          - kokoro
           - espeak
           - none
         default: auto
@@ -128,6 +129,11 @@ jobs:
       - name: Prepare official Indic-TTS model
         if: env.PREFLIGHT_ONLY != 'true' && env.VOICE == 'indictts' && env.SILENT != 'true'
         run: python -m cartoon.voice.prepare_indic
+      - name: Prepare optional offline Hindi Kokoro engine
+        if: env.PREFLIGHT_ONLY != 'true' && env.VOICE == 'kokoro' && env.SILENT != 'true'
+        run: |
+          pip install -r requirements-kokoro.txt
+          python -m cartoon.voice.kokoro
       - name: Render
         if: env.PREFLIGHT_ONLY != 'true'
         env:

@@ -69,8 +69,9 @@ def pace_scene(scene, clips, plan, cfg, fps):
         reports.append({**opts,**stats,"start":round(start/RATE,4),"end":round(end/RATE,4),
                         "gap_from_previous":None if j==0 else round((start-chunks[-2][0]-len(chunks[-2][1]))/RATE,4)})
         activity.append({"character":opts["character"],"start":start/RATE,"end":end/RATE,
-                         "envelope":envelope(data),"hz":25,"text":line.get("text","")})
-        cursor=end+round(gap*RATE)
+                         "envelope":envelope(data),"hz":25,"text":opts.get("spoken_text",line.get("text",""))})
+        if "emotion" in opts:activity[-1]["emotion"]=opts["emotion"]
+        cursor=end+round(opts.get("pause_after",gap)*RATE)
     actual=old
     if timing=="auto" and chunks:
         actual=math.ceil(max(1.2,(chunks[-1][0]+len(chunks[-1][1]))/RATE+tail)*fps)/fps

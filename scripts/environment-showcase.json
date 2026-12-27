@@ -1,0 +1,68 @@
+{
+  "title": "पहली बारिश",
+  "version": "0.5.4",
+  "settings": {"pacing": {"timing": "fixed"}},
+  "scenes": [
+    {
+      "background": "bg_river_bank", "duration": 4,
+      "camera": {"zoom": 1.09, "pan": -0.025},
+      "environment": {
+        "light": "morning", "light_from": "left", "wind": 0.36, "fog": 0.29,
+        "foliage": "right",
+        "water": [[0.003,0.495],[0.39,0.468],[0.685,0.46],[0.625,0.531],
+                  [0.52,0.575],[0.46,0.615],[0.215,0.661],[0.164,0.601],[0.003,0.55]]
+      },
+      "actors": [
+        {"asset":"char_std_kid_boy","id":"mohan","character_view":"side","facing":"left",
+         "height":0.46,"x":0.69,"y":0.87,"facial_animation":true,"expression":"happy"}
+      ],
+      "speech": [{"start":0.45,"end":3.7,"speaker":"mohan","text":"वाह! कितनी ठंडी हवा है!"}]
+    },
+    {
+      "background":"bg_village_kitchen","duration":4,
+      "environment":{"light":"noon","light_from":"right","smoke":[0.142,0.414,0.35],"wind":0.49},
+      "effects":[{"asset":"vfx_fire","region":[0.119,0.566,0.092,0.106],"intensity":0.72,"layer":"behind"}],
+      "actors":[
+        {"asset":"char_std_grandmother","id":"dadi","character_view":"front","x":0.46,"y":0.94,
+         "height":0.69,"expression":"happy","facial_animation":true,"action":"gesture"}
+      ],
+      "speech":[{"start":0.45,"end":3.7,"speaker":"dadi","text":"मोहन, बारिश आने वाली है!"}]
+    },
+    {
+      "background":"bg_village_path","duration":4,
+      "environment":{"light":"noon","shadows":0.12,"rain":0.87,"fog":0.65,"wind":-0.8,"foliage":"left"},
+      "actors":[
+        {"asset":"char_std_kid_boy","id":"mohan","character_view":"side","facing":"right","x":0.29,
+         "end_x":0.74,"y":0.92,"height":0.48,"action":"run","facial_animation":true,"expression":"surprised"}
+      ],
+      "sfx":[{"asset":"sfx_thunder_crack","at":0.03,"volume":0.53},{"asset":"sfx_wind_howl","volume":0.38}],
+      "speech":[{"start":1.05,"end":3.75,"speaker":"mohan","text":"अरे, मैं तो भीग गया!"}]
+    },
+    {
+      "background":"bg_village_pond_ghat","duration":4,
+      "environment":{
+        "light":"evening","light_from":"right","shadows":0.63,"wind":-0.28,"foliage":"left",
+        "water":[[0.742,0.46],[1,0.46],[1,0.614],[0.8,0.618],[0.77,0.667],[0.635,0.659],[0.763,0.607]]
+      },
+      "actors":[
+        {"asset":"char_std_grandmother","id":"dadi","character_view":"side","facing":"right","x":0.46,
+         "y":0.87,"height":0.56,"facial_animation":true,"expression":"happy"},
+        {"asset":"char_std_kid_boy","id":"mohan","character_view":"side","facing":"left","x":0.65,
+         "y":0.91,"height":0.43,"facial_animation":true,"expression":"happy"}
+      ],
+      "speech":[{"start":0.45,"end":3.7,"speaker":"dadi","text":"देख, तालाब भर गया!"}]
+    },
+    {
+      "background":"bg_village_night","duration":4,
+      "environment":{"light":"night","light_from":"right","fog":0.14,"wind":0.18,"foliage":"both",
+                     "lamp":[0.67,0.79,0.41]},
+      "props":[{"asset":"prop_old_lantern","x":0.67,"y":0.87,"height":0.19}],
+      "actors":[
+        {"asset":"char_std_kid_boy","id":"mohan","character_view":"front","x":0.49,"y":0.91,
+         "height":0.54,"expression":"happy","facial_animation":true}
+      ],
+      "sfx":[{"asset":"sfx_cricket_night","volume":0.6}],
+      "speech":[{"start":0.45,"end":3.7,"speaker":"mohan","text":"कल फिर बारिश होगी ना?"}]
+    }
+  ]
+}

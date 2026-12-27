@@ -13,6 +13,7 @@ from cartoon.rigs.animation import frame_actor
 from cartoon.story.choreography import directed_actor, directed_village_actor, directed_domestic_actor, directed_stride_actor, directed_skeleton_actor, village_sockets, ACTIONS, EXPRESSIONS, cue_time
 from cartoon.catalog.asset_registry import registry, write_json, HAND_PROPS
 from cartoon.scene.atmosphere import scene_atmosphere,world_effects
+from cartoon.scene import environment
 from cartoon.rigs.horror_cast import at_night,dim_variant
 from cartoon.story.prop_tracks import active_state,actor_with_tracks,track_dimensions,validate_contacts
 
@@ -103,7 +104,7 @@ def idle_cutout_height(height,t,identity,kind):
     amplitude=.009 if kind=="character" else .012
     return max(1,round(height*(1+amplitude*math.sin(t*math.tau/3.4+phase))))
 
-def static_place(canvas,item,width,height,reg,t=0.,duration=None,night=False):
+def static_place(canvas,item,width,height,reg,t=0.,duration=None,night=False,env=None):
     entry=reg.entry(item["asset"]);hh=max(1,round(height*item["height"]))
     x=item["x"]
     if "motion" in item:
@@ -116,6 +117,8 @@ def static_place(canvas,item,width,height,reg,t=0.,duration=None,night=False):
     else:sprite=resized_cutout(str(reg.safe_path(entry["file"])),hh,item.get("facing","right"))
     if night and entry["id"]!="prop_old_lantern" and entry.get("prop_motion")!="flame_flicker":sprite=at_night(sprite)
     px=round(width*x);py=round(height*item["y"])
+    if env:
+        environment.shadow(canvas,sprite,px,py,sprite.width//2,sprite.height,env)
     canvas.alpha_composite(sprite,(px-sprite.width//2,py-sprite.height))
 
 def variant_sprite(actor,entry,t,scene,hh,width):
@@ -137,8 +140,10 @@ def draw_frame(scene, t, width, height):
     reg=registry();bg=reg.entry(scene["background"])
     canvas=registered_picture(str(reg.safe_path(bg["file"]))).resize((width,height),Image.Resampling.LANCZOS).copy()
     night=bg.get("lighting")=="night"
+    env=scene.get("environment")
+    if env:environment.behind(canvas,env,t)
     for item in scene.get("props",[]):
-        if item.get("layer","behind")=="behind":static_place(canvas,item,width,height,reg,t,d,night)
+        if item.get("layer","behind")=="behind":static_place(canvas,item,width,height,reg,t,d,night,env)
     tracks=scene.get("prop_tracks",[])
     if tracks:
         from cartoon.skeleton.prop_handoff import tracks as skeleton_tracks,ground_prop
@@ -149,9 +154,10 @@ def draw_frame(scene, t, width, height):
             # V0.5.2b: a standardized character's prop rests at the size it has in the hand.
             im,(left,top),_=ground_prop(track,st,scene,width,height,reg)
             if night and reg.entry(track["asset"])["id"]!="prop_old_lantern":im=at_night(im)
+            if env:environment.shadow(canvas,im,left+im.width//2,top+im.height,im.width//2,im.height,env)
             canvas.alpha_composite(im,(left,top))
         elif "ground" in st:
-            static_place(canvas,{"asset":track["asset"],"height":track["height"],**st["ground"]},width,height,reg,t)
+            static_place(canvas,{"asset":track["asset"],"height":track["height"],**st["ground"]},width,height,reg,t,env=env)
     canvas=world_effects(canvas,scene,t,reg)
     from cartoon.story.walk_path import state as perspective_walk_state
     actors=[]
@@ -201,6 +207,7 @@ def draw_frame(scene, t, width, height):
             sh=max(3,hh*.024)
             # Hopping actor keeps its shadow on the ground, rather than in the air.
             shadow_y=round(height*a["y"]) if action=="jump" else py
+            if env:environment.shadow(canvas,sprite,px,shadow_y,anchor,foot,env)
             draw.ellipse((px-sw,shadow_y-sh,px+sw,shadow_y+sh),fill=(42,33,18,65))
             canvas=Image.alpha_composite(canvas,shadow)
         if a.get("held_props") and entry["renderer"]!="skeleton_rig":
@@ -214,11 +221,12 @@ def draw_frame(scene, t, width, height):
                 canvas.alpha_composite(cutout,(px-anchor+gx-round(cutout.width*grip[0]),py-foot+gy-round(cutout.height*grip[1])))
         canvas.alpha_composite(sprite,(px-anchor,py-foot))
     for item in scene.get("props",[]):
-        if item.get("layer","behind")=="front":static_place(canvas,item,width,height,reg,t,d,night)
+        if item.get("layer","behind")=="front":static_place(canvas,item,width,height,reg,t,d,night,env)
     cam=scene.get("camera",{})
     progress=max(0,min(1,t/d)); smooth_progress=progress*progress*(3-2*progress)
     zoom=1+(cam.get("zoom",1)-1)*smooth_progress
     zoom=max(1, min(1.35, zoom))
+    if env:canvas=environment.foreground(canvas,env,t,zoom,cam.get("pan",0),night)
     cw,ch=width/zoom,height/zoom
     cx=width*(.5+cam.get("pan",0)*smooth_progress)
     left=max(0,min(width-cw,cx-cw/2)); top=(height-ch)*.55

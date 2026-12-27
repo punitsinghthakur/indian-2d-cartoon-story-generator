@@ -112,6 +112,44 @@ You are writing a story file for a Hindi 2D cartoon renderer. Output one valid J
 
 `sfx_wind_howl`, `sfx_cricket_night`, `sfx_owl_hoot`, `sfx_creaking_door`, `sfx_thunder_crack`, `sfx_heartbeat_fast`, `sfx_ghost_whisper`, `sfx_ghungroo_anklet`, `sfx_glass_break`, `sfx_sudden_violin_screech`
 
+## Scene environment (V0.5.4)
+
+Add an optional `environment` object to an individual scene. Coordinates
+refer to the background before the camera crop. The origin is the top left.
+See [the five-scene example](scripts/environment-showcase.json).
+
+```json
+{
+  "background": "bg_river_bank",
+  "duration": 4,
+  "camera": {"zoom": 1.09, "pan": -0.025},
+  "environment": {
+    "light": "morning", "light_from": "left", "shadows": 0.55,
+    "wind": 0.36, "fog": 0.29, "foliage": "right",
+    "water": [[0.003,0.495],[0.39,0.468],[0.685,0.46],[0.625,0.531],
+              [0.52,0.575],[0.46,0.615],[0.215,0.661],[0.164,0.601],[0.003,0.55]]
+  }
+}
+```
+
+| Field | How to use it |
+|---|---|
+| `light` | `morning`, `noon`, `evening`, or `night`. Choose a matching background. Painted night art already contains night colours. |
+| `light_from` | `left` (default) or `right`. The projected shadow falls in the opposite direction. |
+| `shadows` | Projected silhouette strength from 0 to 1. Defaults to 0.55 with a light preset and 0 otherwise. The existing ground contact shadow remains. |
+| `lamp` | Warm flickering pool of light, e.g. `[0.67,0.79,0.41]` for centre x, centre y, radius as a fraction of frame height. Place the lantern prop separately. |
+| `foliage` | `left`, `right` or `both` adds swaying foreground branches with extra camera travel. Leave room above faces. |
+| `wind` | -1 (left) through 1 (right), default 0.25. Affects the direction or speed of the environmental motion. |
+| `rain`, `fog` | Independent strengths from 0 to 1. Both use near and distant layers. Rain also reduces sunlight. |
+| `water` | Trace a simple polygon of 3–64 normalized [x,y] points around painted water. Keep banks, boats and flowers outside. Only this part of the background ripples. |
+| `smoke` | `[x,y,rise]` for a plume behind the cast, e.g. `[0.142,0.414,0.35]` above the kitchen pot. Rise is a fraction of frame height. |
+
+Positions are in 0–1. Radius and rise must be positive and at most 1.
+Use a single time preset per scene. Leave `atmosphere.timeOfDay` unset or
+at `day` when using `environment.light`. Avoid duplicate rain or fog in
+`atmosphere.weather` or in explicit effects. The simple projected shadows
+assume a flat floor and do not detect walls or furniture.
+
 ## Effects (`effects`, `intensity` 0-1)
 
 `vfx_rain`, `vfx_snow`, `vfx_fire`, `vfx_smoke_dust`, `vfx_magic_sparkles`, `vfx_sunrays`, `vfx_confetti_celebration`, `vfx_water_splash`, `vfx_falling_leaves`, `vfx_heavy_fog_scroll`, `vfx_lightning_flash`, `vfx_flickering_light`, `vfx_vignette_dark`, `vfx_glitch_distortion`, `vfx_floating_embers`, `vfx_ghost_aura_mist`, `vfx_spider_webs_corner`, `vfx_screen_shake`

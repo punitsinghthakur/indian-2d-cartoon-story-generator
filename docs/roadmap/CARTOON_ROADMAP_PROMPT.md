@@ -44,6 +44,7 @@ Animation engine एक बार तैयार हो जाए, तो न�
 | V0.5.2 | Advanced Prop Interaction | सबसे जरूरी |
 | V0.5.3 | Facial Expressions & Lip-sync | High |
 | V0.5.4 | Background & Environment Engine | High |
+| V0.5.4b | Advanced Voice Engine | High |
 | V0.5.5 | Multi-character Interaction | High |
 | V0.5.6 | Advanced Camera & Scene Direction | High |
 | V0.5.7 | Automatic Script-to-Animation | High |
@@ -79,6 +80,15 @@ Testing के आधार पर version या feature का क्रम �
 ### Phase 2: Visual Quality
 
 - **V0.5.4:** Detailed backgrounds, shadows, lighting, बारिश, धुआँ, पानी
+- **V0.5.4b Advanced Voice Engine** (2026-12-27 को roadmap में जोड़ने की मंज़ूरी)
+  - पहली प्राथमिकता रोज़मर्रा की सहज बोलचाल वाली हिंदी है। कोई खास क्षेत्रीय उच्चारण या “native Hindi” का लेबल ज़रूरी नहीं है। संवाद सुनकर लगे कि किरदार आपस में बात कर रहे हैं। किताबी भाषा और पाठ पढ़ने जैसे एकसार लहजे से बचें।
+  - एक ही लाइन “अरे, तुम यहाँ कैसे?” को खुशी, डर और हैरानी में सुनकर तुलना करें। शब्दों पर ज़ोर, आवाज़ का उतार-चढ़ाव और ठहराव भाव के हिसाब से स्वाभाविक लगने चाहिए।
+  - मौजूदा Indic-TTS की तुलना मुफ़्त, open-source विकल्पों से करें। एक ही हिंदी संवाद सुनकर उच्चारण, स्वाभाविकता और भाव जाँचें। CPU पर समय और मेमोरी भी मापें। Prototype के बाद ही इंजन चुनें। Runtime पर कोई paid API नहीं।
+  - मौजूदा voice profiles और styles को आगे बढ़ाएँ। बच्चे, बुज़ुर्ग, महिला और पुरुष पात्रों की अपनी अलग आवाज़ हो और हर दृश्य में उसकी पहचान बनी रहे।
+  - खुशी, गुस्सा, डर, दुख और आश्चर्य के अनुसार बोलने का लहजा, गति और विराम बदलें। आवाज़, चेहरे के भाव और होंठों का तालमेल बनाए रखें।
+  - संवाद के दौरान SFX की आवाज़ पहले से अपने आप कम होती है। इस सुविधा को बेहतर करें और background music तक बढ़ाएँ। संवाद खत्म होने पर स्तर धीरे से वापस आए।
+  - Story JSON से आवाज़ और भाव चुन सकें। नए किरदार या कहानी के लिए नया code न लिखना पड़े।
+  - **स्वीकृति जाँच** में एक ही संवाद के पुराने और नए audio samples सुनें। कई दृश्यों वाले वीडियो में किरदार की आवाज़, भाव, विराम, lip-sync और संगीत व SFX के बीच संवाद की स्पष्टता जाँचें।
 - **V0.5.5:** Character-to-character interaction, group conversation, eye contact
 - **V0.5.6:** Camera zoom, pan, close-up, wide shots और cinematic transitions
 

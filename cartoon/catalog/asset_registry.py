@@ -376,6 +376,10 @@ class AssetRegistry:
             need(s.get("background"),{"background"},loc+".background")
             prereqs(s.get("required_assets",[]),loc+".required_assets")
             atmosphere=s.get("atmosphere",{})
+            if "environment" in s:
+                from cartoon.scene.environment import validate as validate_environment
+                try:validate_environment(s["environment"],atmosphere)
+                except ValueError as exc:issue("invalid_environment",loc+".environment",str(exc))
             if not isinstance(atmosphere,dict):
                 issue("invalid_atmosphere",loc+".atmosphere","Atmosphere must be an object")
             else:

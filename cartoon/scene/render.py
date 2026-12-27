@@ -26,6 +26,9 @@ RATE = 22050
 def read_story(path):
     story = json.loads(Path(path).read_text(encoding="utf-8"))
     registry().assert_ready(story)
+    if "cast" in story:
+        from cartoon.story.cast import expand
+        story = expand(story, registry())
     scenes = story.get("scenes")
     if not isinstance(scenes, list) or not scenes:
         raise ValueError("scenes must be a nonempty array")
@@ -178,6 +181,11 @@ def draw_frame(scene, t, width, height):
     actors.sort(key=lambda a:a["y"])
     for a in actors:
         a=actor_with_tracks(a,scene,t)
+        if "_cast_faces" in a:
+            for line in scene.get("_speech_activity", ()):
+                if line["character"] == a["id"] and line["start"] <= t < line["end"]:
+                    a["expression"] = a["_cast_faces"].get(line.get("emotion"), "neutral")
+                    break
         hh=round(height*a["height"])
         entry=reg.entry(a["asset"])
         if entry["renderer"]=="legacy_actor":

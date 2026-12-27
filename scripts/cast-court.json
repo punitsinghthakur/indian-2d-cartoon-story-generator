@@ -1,0 +1,20 @@
+{
+  "title": "किसान की पुकार",
+  "version": "0.5.5a",
+  "cast": {
+    "raja": {"asset":"char_king","voice_style":"bhaari"},
+    "kisan": {"asset":"char_farmer_male","voice_style":"samanya"},
+    "mantri": {"asset":"char_minister","voice_style":"buzurg"}
+  },
+  "scenes": [
+    {
+      "background":"bg_royal_court", "duration":12, "mood":"sad",
+      "actors":[{"role":"kisan"},{"role":"raja","height":0.86},{"role":"mantri"}],
+      "speech":[
+        {"speaker":"kisan","addressed_to":"raja","start":0.3,"end":3.9,"text":"महाराज, गाँव का कुआँ सूख गया है।"},
+        {"speaker":"raja","addressed_to":"mantri","start":4.1,"end":7.8,"text":"मंत्री जी, ये कैसे हुआ?"},
+        {"speaker":"mantri","addressed_to":"raja","start":8,"end":11.8,"emotion":"neutral","text":"मैं अभी जाकर देखता हूँ, महाराज।"}
+      ]
+    }
+  ]
+}

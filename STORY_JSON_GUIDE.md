@@ -202,6 +202,54 @@ assume a flat floor and do not detect walls or furniture.
 
 `vfx_rain`, `vfx_snow`, `vfx_fire`, `vfx_smoke_dust`, `vfx_magic_sparkles`, `vfx_sunrays`, `vfx_confetti_celebration`, `vfx_water_splash`, `vfx_falling_leaves`, `vfx_heavy_fog_scroll`, `vfx_lightning_flash`, `vfx_flickering_light`, `vfx_vignette_dark`, `vfx_glitch_distortion`, `vfx_floating_embers`, `vfx_ghost_aura_mist`, `vfx_spider_webs_corner`, `vfx_screen_shake`
 
+## Story cast and automatic acting (V0.5.5a)
+
+Define any number of roles once per story. A role can be a registered
+character asset ID or an object with `asset` and optional `voice_style`,
+`gender` and `height`. Give the role its own ID, including for supporting
+characters. Reserve `auto`, `male`, `female` and `narrator` for voice selection.
+
+```json
+{
+  "title": "कहाँ गई चाबी?",
+  "cast": {
+    "bahu": "char_mother_village",
+    "dada": {"asset":"char_grandfather", "voice_style":"buzurg"},
+    "neha": {"asset":"char_school_girl", "voice_style":"bachchi"}
+  },
+  "scenes": [{
+    "background":"bg_village_day", "duration":8, "mood":"neutral",
+    "actors":[{"role":"dada"}, {"role":"bahu"}, {"role":"neha","height":0.62}],
+    "speech":[
+      {"speaker":"dada","addressed_to":"bahu","start":0.2,"end":3.4,"text":"मेरी चाबी खो गई।"},
+      {"speaker":"neha","addressed_to":"dada","start":3.6,"end":7.7,"text":"ये रही!","emotion":"happy"}
+    ]
+  }]
+}
+```
+
+- Omit the scene's `actors` to place speakers in first-speaking order followed
+  by silent addressees. An explicit list controls left-to-right order, silent
+  extras and scene membership. Mix role placements with existing asset-based
+  actors. Override position, facing, height, actions or beats on each placement.
+  Check spacing manually in crowds. Change the cast entry once to recast every scene.
+- Cast dialogue uses explicit `emotion` first, then Hindi cues such as
+  “शाबाश”, “बचाओ” or “खो गई”, then scene `mood` (default `neutral`). Both fields
+  support the six delivery values. These local rules can miss sarcasm and context.
+  Narration and manually placed non-cast actors keep their usual dialogue settings.
+- Supported characters join a conversation automatically. Standard rigs use
+  facial acting. Compatible village and legacy humans use speech emphasis
+  and listening nods. An explicit actor or beat expression takes control of
+  that actor's face for the scene. Recorded speech retains its performance.
+- Inspect `asset-preflight.json` under `cast` for the selected emotion, actual
+  facial mapping and `limited` flag per line. A rig can use a concerned or
+  neutral face when it lacks an expression. Missing art blocks rendering.
+  Assign available artwork to roles in JSON. The renderer does not generate
+  new drawings or infer a cast directly from prose.
+
+Examples include [a family](scripts/cast-family.json) and
+[a royal court](scripts/cast-court.json).
+
 ## Conversations (V0.5.5)
 
 List the participating actor IDs in the scene. Optionally set `addressed_to`

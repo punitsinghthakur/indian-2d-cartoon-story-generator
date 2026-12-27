@@ -26,7 +26,8 @@ Roadmap के नियम और हर version का तरीका वै�
 | V0.5.3 | Facial Animation Engine | उपयोगकर्ता ने `feature/v0.5.3-facial` पर `2a334d0` push किया। [CI run 52071569450](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52071569450) पास। |
 | V0.5.4 | Background & Environment Engine | उपयोगकर्ता ने `feature/v0.5.4-environment` पर `0bbc1fb` push किया। [CI run 52073724102](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52073724102) पास। |
 | V0.5.4b | Advanced Voice Engine | `feature/v0.5.4b-advanced-voice` को `0bbc1fb` से बनाया। उपयोगकर्ता ने वॉइस सैंपल मंज़ूर किए। सुधार `1dec761` के साथ [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52106042385)। V0.5.4b पूरा। |
-| V0.5.5 | Multi-character Interaction | `feature/v0.5.5-interaction` को `1dec761` से बनाया। स्थानीय जाँच और नमूना तैयार। उपयोगकर्ता का commit, push और CI बाकी। |
+| V0.5.5 | Multi-character Interaction | `feature/v0.5.5-interaction` पर `ce88922` पुश हुआ। [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52114056561)। |
+| V0.5.5a | Story cast and automatic acting | `ce88922` से `feature/v0.5.5a-story-cast` बनाई। स्थानीय जाँच और दोनों वीडियो तैयार। उपयोगकर्ता का commit, push और CI बाकी। |
 | V0.5.6 | Camera & Scene Direction | शुरू नहीं हुआ |
 | V0.5.7 | Automatic Script-to-Animation | शुरू नहीं हुआ |
 | V0.5.8 | Testing & Performance | शुरू नहीं हुआ |
@@ -40,10 +41,17 @@ Roadmap के नियम और हर version का तरीका वै�
    - V0.5.2 के लिए दी गई `.claude/settings.local.json` की खुली मंजूरी (`"Bash"`, `"PowerShell"`, `"Edit(./**)"`) हटा दी गई (2026-12-27)।
    - काम किसी दूसरे AI tool (जैसे Codex) में भी जारी हो सकता है: नियम `AGENTS.md` में हैं (वही जो `CLAUDE.md` में), स्थिति यही file। Codex cloud को सिर्फ़ push हुआ code दिखता है, इसलिए नई docs पहले commit/push करें।
 4. V0.5.3 और V0.5.4 के CI runs पास। Push पर default story `purani-haveli-ka-raaz.json` चलती है। असली Indic-TTS के साथ `facial-showcase.json` और `environment-showcase.json` के अलग renders बाकी हैं।
-5. उपयोगकर्ता की प्राथमिकता सहज बोलचाल वाली हिंदी है। किसी खास क्षेत्रीय उच्चारण की शर्त नहीं है। V0.5.5 के स्थानीय नमूने की समीक्षा, उपयोगकर्ता का commit और push, फिर CI की जाँच। अगला version **V0.5.6 Camera & Scene Direction** है। पहले छोटा plan और मंज़ूरी, फिर `feature/v0.5.5-interaction` से नई branch।
+5. उपयोगकर्ता की प्राथमिकता सहज बोलचाल वाली हिंदी है। किसी खास क्षेत्रीय उच्चारण की शर्त नहीं है। V0.5.5a के दोनों नमूनों की समीक्षा, उपयोगकर्ता का commit और push, फिर CI की जाँच। अगला version **V0.5.6 Camera & Scene Direction** है। पहले छोटा plan और मंज़ूरी, फिर `feature/v0.5.5a-story-cast` से नई branch।
 6. वैकल्पिक: GitHub Actions पर showcase `standard-rig-showcase.json` को असली Indic-TTS आवाज़ के साथ render करना।
    - यह "Run workflow" से होगा।
    - Branch `feature/v0.5.0-auto-rig` और story `standard-rig-showcase.json` चुननी होगी।
+
+## V0.5.5a: प्रगति (2026-12-27)
+
+- उपयोगकर्ता का निर्णय है कि कहानियों में मुख्य और सहायक पात्रों की संख्या या पहचान तय नहीं होगी। [Story guide](../../STORY_JSON_GUIDE.md) के अनुसार हर कहानी की `cast` में भूमिका और उसके लिए उपलब्ध चित्र एक बार चुनें। सीन में `actors` छोड़ने पर वक्ता और संबोधित श्रोता अपने आप आते हैं। अपनी सूची देकर मूक पात्र भी जोड़ सकते हैं।
+- संवाद में स्पष्ट `emotion` को प्राथमिकता मिलती है, फिर हिंदी के कुछ संकेत और फिर सीन का `mood`। बोलने की शैली, सुनते समय सिर हिलाना और चेहरे की प्रतिक्रिया रिग की क्षमता पर निर्भर हैं। `asset-preflight.json` के `cast` में हर संवाद का चुना भाव, चेहरे का भाव और `limited` मिलता है। व्यंग्य या जटिल संदर्भ में भाव खुद लिखना पड़ सकता है। नई कला अपने आप नहीं बनती। हिंदी गद्य से सीन और कास्ट चुनने का काम V0.5.7 में है।
+- [परिवार](../../scripts/cast-family.json) में दादा, बहू (गाँव की महिला की उपलब्ध ड्रॉइंग) और नेहा हैं। [दरबार](../../scripts/cast-court.json) में किसान, राजा और मंत्री हैं। दोनों नमूनों के चार-चार फ्रेम देखे। राजा का चेहरा neutral ही रहता है, आवाज़ में surprised का संकेत लगा। स्थानीय Kokoro हिंदी वीडियो `output/cast-family-local.mp4` (13.58 सेकंड) और `output/cast-court-local.mp4` (9.50 सेकंड) 1280×720, 24 fps पर बने। फ्रेम और रिपोर्ट `output/qa/v055a/` में हैं।
+- 81 लक्षित टेस्ट पास। नई कहानियों सहित 44 कहानियों का preflight साफ़। `ce88922` की पुरानी 42 कहानियों के preflight, 168 golden frames, 64 उपलब्ध पात्रों और जानवरों के idle frames और 121 planned entries के status समान मिले। दोनों standard rigs के 330 movement और posture पोज़ तथा 146 सामान वाले पोज़ की QA पास हुई और सभी फ्रेम हैश समान रहे। नई कहानियों का Indic-TTS render, पूरा test suite और V0.5.5a का CI बाकी हैं।
 
 ## V0.5.5: प्रगति (2026-12-27)
 

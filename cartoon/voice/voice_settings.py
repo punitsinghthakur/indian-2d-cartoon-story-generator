@@ -51,6 +51,9 @@ def voice_plan(story, channel=None):
     # CI resolves the engine before installing NumPy and the audio dependencies.
     from cartoon.voice.delivery import controls
     from cartoon.catalog.asset_registry import registry
+    if "cast" in story:
+        from cartoon.story.cast import expand
+        story = expand(story, registry())
     if channel is None:
         channel=json.loads((ROOT/"channel.config.json").read_text(encoding="utf-8"))
     defaults=_settings(channel.get("settings", {}), "Channel")

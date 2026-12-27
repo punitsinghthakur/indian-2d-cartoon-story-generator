@@ -369,6 +369,13 @@ class AssetRegistry:
         def prereqs(items,where):
             if not isinstance(items,list):issue("invalid_schema",where,"required_assets must be a list");return
             for j,name in enumerate(items):need(name,KINDS,f"{where}[{j}]")
+        if "cast" in story:
+            from cartoon.story.cast import expand
+            try:
+                story = expand(story, self)
+            except ValueError as exc:
+                issue("invalid_cast", "cast", str(exc))
+                story = {"scenes": []}
         prereqs(story.get("required_assets",[]),"required_assets")
         for si,s in enumerate(story["scenes"]):
             loc=f"scene[{si+1}]"
@@ -496,8 +503,11 @@ class AssetRegistry:
                     except (ValueError,TypeError,KeyError) as exc:issue("invalid_walk_path",where,str(exc))
                 if "performance" in a:
                     from cartoon.rigs.village_rig import CONTINUOUS_HUMANS
-                    if a["performance"]!="natural" or not ent or ent["id"] not in CONTINUOUS_HUMANS or ent["renderer"]!="village_rig" or a.get("held_props"):
-                        issue("invalid_performance",where,"natural performance is limited to registered continuous-mesh people without held props")
+                    supported = ent and (
+                        (ent["renderer"] == "legacy_actor" and {"talk", "nod"} <= set(ent["actions"]))
+                        or (ent["renderer"] == "village_rig" and ent["id"] in CONTINUOUS_HUMANS))
+                    if a["performance"]!="natural" or not supported or a.get("held_props"):
+                        issue("invalid_performance",where,"natural performance needs a supported person without held props")
                 if ent and ent["id"] in DEVOTIONAL_ORIENTATION_LOCKED and a.get("facing","right")!="right":
                     issue("invalid_placement",where,"Devotional art has a locked original orientation; use the registered view",ent["id"])
                 if ent and ent["renderer"] in {"static","stride_rig","domestic_rig","wild_rig"}:
@@ -599,7 +609,8 @@ class AssetRegistry:
                                 issue("invalid_effect",where,"window must be increasing scene fractions in 0..1")
                         if ent and ent["id"] in DISTORTIONS and ("region" in item or layer!="front"):
                             issue("invalid_effect",where,"camera distortions only support full-frame front placement")
-        return {"ready_to_render":not errors,"requirements":list(required.values()),"errors":errors,
+        return {**({"cast": story["_cast_report"]} if "_cast_report" in story else {}),
+                "ready_to_render":not errors,"requirements":list(required.values()),"errors":errors,
                 "engineering_tasks":engineering,"summary":{"unique_assets":len(required),"errors":len(errors),
                 "ready_assets":sum(x["status"]=="ready" for x in required.values())}}
 

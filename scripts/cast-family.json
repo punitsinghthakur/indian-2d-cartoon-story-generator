@@ -1,0 +1,27 @@
+{
+  "title": "चाबी कहाँ गई?",
+  "version": "0.5.5a",
+  "cast": {
+    "bahu": {"asset":"char_mother_village", "voice_style":"samanya", "height":0.74},
+    "dada": {"asset":"char_grandfather", "voice_style":"buzurg", "height":0.8},
+    "neha": {"asset":"char_school_girl", "voice_style":"bachchi", "height":0.62}
+  },
+  "scenes": [
+    {
+      "background":"bg_village_kitchen", "duration":8,
+      "speech":[
+        {"speaker":"dada","start":0.3,"end":3.8,"text":"बहू, मेरी चाबी खो गई।"},
+        {"speaker":"bahu","start":4,"end":7.8,"text":"अरे, आपने जेब देखी?"}
+      ]
+    },
+    {
+      "background":"bg_village_day", "duration":10,
+      "actors":[{"role":"dada"},{"role":"bahu"},{"role":"neha"}],
+      "speech":[
+        {"speaker":"neha","addressed_to":"dada","start":0.3,"end":3.1,"text":"दादाजी, ये रही! आपकी कुर्सी पर थी।"},
+        {"speaker":"dada","addressed_to":"neha","start":3.3,"end":6.4,"text":"शाबाश बेटा! तुमने तो ढूँढ ली।"},
+        {"speaker":"bahu","addressed_to":"dada","start":6.6,"end":9.8,"text":"अब इसे यहीं टाँग देते हैं।"}
+      ]
+    }
+  ]
+}

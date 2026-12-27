@@ -20,7 +20,7 @@ def validate(scene, actors):
         if len(matches) != 1 or ident == "narrator":
             raise ValueError(f"Unknown or ambiguous conversation actor: {ident}")
         a = matches[0]
-        if not (a.get("facial_animation") or
+        if not (a.get("_cast_speaker") or a.get("facial_animation") or
                 (a.get("performance") == "natural" and a.get("character_view", "three_quarter") == "three_quarter")):
             raise ValueError(f"{ident}: enable facial_animation or three_quarter natural performance")
     for i, line in enumerate(lines):

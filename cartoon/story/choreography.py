@@ -57,6 +57,7 @@ def beat_pose(actor,t,scene):
 
 def directed_actor(actor,t,scene,height,width):
     x,act,elapsed,amount,mouth,distance,expression=beat_pose(actor,t,scene)
+    act,elapsed,amount=natural_pose(actor,scene,t,act,elapsed,amount,mouth)
     name=actor["asset"];ident=actor.get("id",name);facing=actor.get("facing","right")
     # Distinct breathing/idle cycles avoid everyone nodding in unison.
     offset=(sum(ord(c) for c in ident)%19)/19

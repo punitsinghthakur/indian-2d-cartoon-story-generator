@@ -20,7 +20,7 @@ def validate(env, atmosphere):
     if not isinstance(env, dict):
         raise ValueError('environment must be an object')
     unknown = set(env) - {'light', 'light_from', 'shadows', 'wind', 'rain', 'fog',
-                          'smoke', 'water', 'foliage', 'lamp'}
+                          'smoke', 'water', 'foliage', 'lamp', 'overcast'}
     if unknown:
         raise ValueError(f'Unknown environment fields: {sorted(unknown)}')
     if 'light' in env and env['light'] not in tuple(LIGHT):
@@ -33,7 +33,7 @@ def validate(env, atmosphere):
     def number(v, low=0):
         return type(v) in (int, float) and low <= v <= 1
 
-    for field in ('shadows', 'rain', 'fog', 'wind'):
+    for field in ('shadows', 'rain', 'fog', 'wind', 'overcast'):
         low = -1 if field == 'wind' else 0
         if not number(env.get(field, 0), low):
             raise ValueError(f'{field} must be {low}..1')
@@ -57,6 +57,42 @@ def validate(env, atmosphere):
         area = sum(a*d-b*c for (a, b), (c, d) in zip(points, points[1:]+points[:1]))
         if abs(area) < 1e-8:
             raise ValueError('water polygon has no area')
+
+
+# V0.6.2: an overcast sky. Sky pixels (blue, or white cloud) in the upper part
+# of the painted background turn to rain-cloud grey; trees, roofs and people
+# keep their colours.
+OVERCAST_TOP = (.30, .62)        # full effect above the first height, none below the second
+OVERCAST_CLOUD = (52, 58, 68)    # added to the darkened brightness
+
+
+def sky_mask(rgb):
+    """0..1 weight of the painted sky: blue or white, nearer the top."""
+    r, g, b = (rgb[:, :, i] for i in range(3))
+    hi, lo = rgb.max(2), rgb.min(2)
+    blue = np.clip((b - r - 12) / 40, 0, 1) * np.clip((b - 105) / 60, 0, 1) * np.clip((b - g + 25) / 30, 0, 1)
+    white = np.clip((lo - 165) / 50, 0, 1) * np.clip(1 - (hi - lo) / 55, 0, 1)
+    h = rgb.shape[0]
+    top, bottom = OVERCAST_TOP
+    y = np.linspace(0, 1, h)[:, None]
+    fall = np.clip((bottom - y) / (bottom - top), 0, 1)
+    return np.maximum(blue, white) * fall
+
+
+def overcast(canvas, strength):
+    """Darken the painted sky to rain clouds (strength 0..1)."""
+    if strength <= 0:
+        return canvas
+    a = np.asarray(canvas, dtype=np.float32)
+    rgb = a[:, :, :3]
+    mask = Image.fromarray(np.uint8(sky_mask(rgb) * 255))
+    mask = np.asarray(mask.filter(ImageFilter.GaussianBlur(max(1, canvas.height / 360))), dtype=np.float32) / 255
+    lum = rgb @ np.array([.299, .587, .114], dtype=np.float32)
+    cloud = lum[:, :, None] * .36 + np.array(OVERCAST_CLOUD, dtype=np.float32)
+    k = (mask * .92 * strength)[:, :, None]
+    out = a.copy()
+    out[:, :, :3] = rgb * (1 - k) + cloud * k
+    return Image.fromarray(np.uint8(np.clip(out + .5, 0, 255)), 'RGBA')
 
 
 def direction(env):

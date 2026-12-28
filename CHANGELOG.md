@@ -1,4 +1,14 @@
 # Changelog
+## V0.6.2 — Story coverage: every painted place, missing places, rain clouds
+- Hindi words for the 17 painted backgrounds the planner could not reach: barn (`खलिहान`), hut (`झोपड़ी`), modern house, living room and kitchen (`बंगला`, `सोफ़े`, `किचन`), children's room, school playground, royal garden, temple sanctum (`मंदिर के अंदर`), Jagannath temple, Ganga ghat, heaven (`स्वर्गलोक`), haunted haveli hall, foggy forest, cursed banyan, haunted well, village path (`रास्ते में`). Every approved background now has words.
+- Place rules can be phrases as well as single words; the first matching rule wins and both nukta spellings match.
+- `missing_locations` in `hindi_roles.json`: places that have only a planned background (station, police station, court, office, bus stop, cow shed, garden, dhaba, library, bridge, waterfall, mountains, cave, desert, lake, sea, cremation ground, graveyard, basement, ruins, terrace, bedroom, bathroom, battlefield, prison, underworld, space, moon, highway). The planner names them in a warning instead of silently keeping the old place.
+- Rain from the planner is now `environment` rain (`rain` 0.6, `wind` 0.3, `overcast` 0.8): rain in two depths, dimmer light and a grey sky. `बारिश शुरू`, `बरसात होने लगी` and `पानी बरसने लगा` also start rain; `बादल छा`/`बादल घिर` give clouds without rain.
+- New `environment.overcast` (0–1): blue sky and white clouds in the upper part of the painted background turn rain-cloud grey; trees, roofs, people and props keep their colours. The darkened plate is made once per scene. Scenes without it render exactly as before.
+- New outdoor places for weather and the chair rooms `bg_modern_house_living` and `bg_bedroom_kids`.
+- Story `scripts/badal-wala-din.txt` (barn, clouds on the path, rain on the farm, a hut); tests `tests/test_story_coverage.py`. Two older rain tests expect the new rain.
+- Limits: places are found only from listed words; a painted bed in a background (the hut) is not used as a seat, so the planner's charpai stands beside it; the sky is found by colour, so a pale blue wall high in a picture also turns grey.
+
 ## V0.6.1b — Three new bases from existing art, nine new characters
 - New standard bases, cut from existing project art with `tools/convert_to_standard.py` (no new painting), rigged, checked and approved like the first two:
   - `char_std_man` (kurta-dhoti, from `char_father_village`): legs, so it also runs;

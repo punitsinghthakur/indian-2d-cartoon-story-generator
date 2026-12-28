@@ -35,9 +35,11 @@ class ReleaseStoryTests(unittest.TestCase):
 
     def test_rain_in_every_outdoor_place(self):
         story, _ = self.planned("[मंदिर]\nमंदिर पहुँचते ही बारिश होने लगी।\nमाँ: जल्दी चलो!")
-        self.assertEqual(story["scenes"][0]["atmosphere"], {"weather": "rain"})
+        # Since V0.6.2 the rain is environment rain under a grey sky.
+        self.assertEqual(story["scenes"][0]["environment"], {"rain": .6, "wind": .3, "overcast": .8})
         story, _ = self.planned("[रसोई]\nबाहर बारिश होने लगी।\nमाँ: खिड़की बंद करो।")
         self.assertNotIn("atmosphere", story["scenes"][0])   # indoors: no rain on the kitchen
+        self.assertNotIn("environment", story["scenes"][0])
         self.assertIn("bg_temple_exterior", RULES["outdoor"])
 
     def test_greeting_after_a_name(self):

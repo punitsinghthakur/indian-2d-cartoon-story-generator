@@ -50,6 +50,24 @@ also accepts a TXT filename inside `scripts`.
   location, it keeps the previous one or starts in the village. Mentioned
   characters can appear as silent listeners. Clear rain, fog and snow cues
   can add outdoor weather.
+  - V0.6.2: every painted background has Hindi words. A place can be one
+    word (`खलिहान`, `झोपड़ी`, `किचन`, `बंगला`) or a phrase (`मंदिर के अंदर`,
+    `हवेली के अंदर`, `भूतिया कुआँ`, `महल के बगीचे`, `बच्चों के कमरे`,
+    `खेल का मैदान`, `गंगा के किनारे`, `रास्ते में`). The first matching rule in
+    `locations` wins, so phrases come before the plain word (`मंदिर के अंदर`
+    before `मंदिर`). Both nukta spellings match.
+  - A place whose background is not painted yet (`missing_locations`: station,
+    police station, court, office, mountain, cave, sea, library and others)
+    gives a warning such as `No background yet for 'पहाड़' (bg_mountain_peak is
+    planned), keeping the scene's place`. In a `[...]` heading it says
+    `using village day`. Write a painted place instead, or add the art and
+    move the words to `locations`.
+  - Rain (`बारिश होने लगी`, `बारिश हो रही`, `बारिश शुरू`, `बरसात होने लगी`,
+    `पानी बरसने लगा`) gives the outdoor scene
+    `"environment": {"rain": 0.6, "wind": 0.3, "overcast": 0.8}`: rain in two
+    depths, dimmer light and a grey sky. `बादल छा` or `बादल घिर` without rain
+    gives `"environment": {"overcast": 0.7}`. Fog and snow stay
+    `atmosphere.weather`. Indoors no weather is added.
 - Dialogue uses measured speech timing for nods, gestures, speaker close-ups
   and lip sync. Simple cues such as `बेटा दौड़कर आया`, `किसान ने सिर हिलाया`
   or `दादी ने नमस्ते की` can trigger supported actions during narration.
@@ -332,6 +350,7 @@ See [the five-scene example](scripts/environment-showcase.json).
 | `foliage` | `left`, `right` or `both` adds swaying foreground branches with extra camera travel. Leave room above faces. |
 | `wind` | -1 (left) through 1 (right), default 0.25. Affects the direction or speed of the environmental motion. |
 | `rain`, `fog` | Independent strengths from 0 to 1. Both use near and distant layers. Rain also reduces sunlight. |
+| `overcast` | V0.6.2: 0 to 1. Rain clouds turn the painted sky grey: blue sky and white clouds in the upper part of the background darken, while trees, roofs, people and props keep their colours. Use it with `rain` (0.8 with rain 0.6 looks like a monsoon shower) or alone for a cloudy day. Without it a scene renders as before. |
 | `water` | Trace a simple polygon of 3–64 normalized [x,y] points around painted water. Keep banks, boats and flowers outside. Only this part of the background ripples. |
 | `smoke` | `[x,y,rise]` for a plume behind the cast, e.g. `[0.142,0.414,0.35]` above the kitchen pot. Rise is a fraction of frame height. |
 

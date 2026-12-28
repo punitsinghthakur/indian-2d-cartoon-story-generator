@@ -26,11 +26,26 @@ def words(text):
     return re.findall(r"[^\s।,!?“”\".():;]+", text)
 
 
+def _place(text, rules):
+    """(word, background) of the first rule whose word or phrase the text has."""
+    tokens = [_nfc(w) for w in words(text)]
+    found, line = set(tokens), " " + " ".join(tokens) + " "
+    for names, asset in rules:
+        for name in _nfc(names).split("|"):
+            if name in found or (" " in name and f" {name} " in line):
+                return name, asset
+    return None
+
+
 def location(text):
-    tokens = set(words(text))
-    for names, asset in RULES["locations"]:
-        if tokens.intersection(names.split("|")):
-            return asset
+    hit = _place(text, RULES["locations"])
+    return hit[1] if hit else None
+
+
+def missing_place(text):
+    """V0.6.2: a place the story names whose background has no art yet:
+    (word, planned background id), or None."""
+    return _place(text, RULES["missing_locations"])
 
 
 def sentences(text):
@@ -84,13 +99,19 @@ def _sections(text, warnings):
             if raw:
                 hint = raw[1:-1].strip()
                 background = hint if hint.startswith("bg_") else location(hint)
-                if not background:
+                gap = None if background else missing_place(hint)
+                if gap:
+                    warnings.append(f"No background yet for {hint!r} ({gap[1]} is planned), using village day")
+                elif not background:
                     warnings.append(f"Unknown location {hint!r}, using village day")
             continue
         for who, speech in lines(raw, warnings):
             if not speech:
                 raise ValueError("Empty dialogue")
             place = location(speech) if who == "narrator" else None
+            gap = missing_place(speech) if who == "narrator" and not place else None
+            if gap:
+                warnings.append(f"No background yet for {gap[0]!r} ({gap[1]} is planned), keeping the scene's place")
             seconds = max(2, len(speech.split())*.55+.8)
             if seconds > 110:
                 raise ValueError("Split long dialogue into shorter lines")
@@ -555,7 +576,14 @@ def _stage(names, speech, cast, registry, warnings, resolve=None, background=Non
     return actors
 
 
-CHAIR_ROOMS = {"bg_school_classroom", "bg_hospital_room", "bg_shop_grocery", "bg_city_street"}
+CHAIR_ROOMS = {"bg_school_classroom", "bg_hospital_room", "bg_shop_grocery", "bg_city_street",
+               "bg_modern_house_living", "bg_bedroom_kids"}
+WEATHER_CUES = (("बारिश होने लगी", "rain"), ("बारिश हो रही", "rain"), ("बारिश शुरू", "rain"),
+                ("बरसात होने लगी", "rain"), ("पानी बरसने लगा", "rain"),
+                ("कोहरा छा", "fog"), ("बर्फ गिर", "snow"), ("बर्फ़ गिर", "snow"))
+CLOUD_CUES = ("बादल छा", "बादल घिर")
+RAIN = {"rain": .6, "wind": .3, "overcast": .8}   # environment: falling rain, storm light, grey sky
+CLOUDY = .7                                       # environment.overcast without rain
 
 
 def _seat_scene(scene, cast, warnings, registry=None):
@@ -639,13 +667,18 @@ def plan(text, registry, overrides=None):
                  "actors":actors, "speech":speech,
                  "camera":{"mode":"auto"} if dialogue else {"zoom":1.08, "pan":.02}}
         _seat_scene(scene, cast, warnings, registry)
-        narration = " ".join(phrase for who, phrase, _ in group if who == "narrator")
+        narration = _nfc(" ".join(phrase for who, phrase, _ in group if who == "narrator"))
         if scene["background"] in RULES["outdoor"]:   # V0.6.0: every outdoor place in hindi_roles.json
-            for cue, weather in (("बारिश होने लगी", "rain"), ("बारिश हो रही", "rain"),
-                                 ("कोहरा छा", "fog"), ("बर्फ गिर", "snow")):
-                if cue in narration:
-                    scene["atmosphere"] = {"weather": weather}
+            for cue, weather in WEATHER_CUES:
+                if _nfc(cue) in narration:
+                    if weather == "rain":
+                        scene["environment"] = dict(RAIN)   # V0.6.2: rain clouds darken the sky
+                    else:
+                        scene["atmosphere"] = {"weather": weather}
                     break
+            else:
+                if any(_nfc(cue) in narration for cue in CLOUD_CUES):
+                    scene["environment"] = {"overcast": CLOUDY}
         if scenes:
             scene["transition"] = {"type":"dissolve", "seconds":.35}
         scenes.append(scene)

@@ -104,6 +104,11 @@ def _background(path, width, height):
     with Image.open(path) as im:
         return im.convert("RGBA").resize((width, height), Image.Resampling.LANCZOS)
 
+@lru_cache(maxsize=4)
+def _overcast_background(path, width, height, strength):
+    """V0.6.2: the plate under rain clouds (environment.overcast), made once."""
+    return environment.overcast(_background(path, width, height), strength)
+
 @lru_cache(maxsize=128)
 def resized_cutout(path,height,facing="right"):
     im=registered_picture(path)
@@ -165,9 +170,10 @@ def draw_frame(scene, t, width, height):
     directed="mode" in cam or "shots" in cam
     subjects={};extents={}
     reg=registry();bg=reg.entry(scene["background"])
-    canvas=_background(str(reg.safe_path(bg["file"])),width,height).copy()
-    night=bg.get("lighting")=="night"
     env=scene.get("environment")
+    if env and env.get("overcast"):canvas=_overcast_background(str(reg.safe_path(bg["file"])),width,height,env["overcast"]).copy()
+    else:canvas=_background(str(reg.safe_path(bg["file"])),width,height).copy()
+    night=bg.get("lighting")=="night"
     if env:environment.behind(canvas,env,t)
     for item in scene.get("props",[]):
         if item.get("layer","behind")=="behind":static_place(canvas,item,width,height,reg,t,d,night,env)

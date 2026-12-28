@@ -34,12 +34,12 @@ Roadmap के नियम और हर version का तरीका वै�
 | V0.5.9 | Pre-release gap fixes | आपका अनुरोध (2026-12-28): "वर्जन 0.6 के पहले उन सारी कमियों को तुम कंप्लीट करके ठीक कर दो... फिक्स ब्रांच, जहाँ पर तुम सारे कमियां जो है उनको सब एक बार में फिक्स करके डाल दो"। Branch `fix/v0.5.9-pre-release-gaps` (`c490b39` से)। आपका commit `e3f5e12` push हुआ। [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52251560707)। V0.5.9 पूरा। विवरण नीचे "V0.5.9: प्रगति" में। |
 | V0.6.0 | Production-ready Release | Plan मंज़ूर (2026-12-28): कहानी Claude लिखेगा, आपके push के बाद GitHub Actions render भी Claude चलाएगा। Branch `release/v0.6.0` (`e3f5e12` से)। नई कहानी `scripts/mele-ka-din.txt`। आपका commit `d08adfd` push हुआ। [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52266387584) (default कहानी का Indic-TTS render सहित)। आपके चलाए [workflow run 52272764858](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52272764858) में `mele-ka-din.txt` का Indic-TTS render पास हुआ: 1920×1080, 30 fps, 65 सेकंड, आवाज़ सहित। Frames जाँचे। आपकी सुनकर मंज़ूरी बाकी। विवरण नीचे "V0.6.0: प्रगति" में। |
 | V0.6.1a | पोशाक बदलकर नए पात्र: look system (Roadmap के बाद का काम) | Plan मंज़ूर (2026-12-28), आपके शब्द: "V0.6.1a शुरू करो"। Branch `feature/v0.6.1-character-looks` (`1304624` से)। काम और local जाँच पूरी (2026-12-28)। आपका commit `e22c39d` push हुआ, [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52294332796)। विवरण नीचे "V0.6.1a: प्रगति" में। |
-| V0.6.1b | मौजूदा art से 3 नए base और 9 नए पात्र | आपके शब्द: "V0.6.1b शुरू करो"। Branch `feature/v0.6.1b-new-bases` (`e22c39d` से)। Local काम, जाँच और report पूरे; आपकी मंज़ूरी और commit/push बाकी। विवरण नीचे "V0.6.1b: प्रगति" में। |
+| V0.6.1b | मौजूदा art से 3 नए base और 9 नए पात्र | आपके शब्द: "V0.6.1b शुरू करो"। Branch `feature/v0.6.1b-new-bases` (`e22c39d` से)। Commit `6c9fbf7` push, CI run `52315575954` पास। विवरण नीचे "V0.6.1b: प्रगति" में। |
+| V0.6.2 | कहानी कवरेज: हर बनी जगह के Hindi शब्द, बिना art वाली जगह पर चेतावनी, बारिश में गहरा आसमान | आपके शब्द: "V0.6.2 शुरू करो"। Branch `feature/v0.6.2-story-coverage` (`6c9fbf7` से)। Local काम, जाँच और report पूरे; आपकी मंज़ूरी और commit/push बाकी। विवरण नीचे "V0.6.2: प्रगति" में। |
 
 ## अगला कदम
 
-0. **V0.6.1b** (3 नए base, 9 नए पात्र) local पर पूरा: regression, sample video और report हो गए। अब आपकी मंज़ूरी, फिर आपका commit/push और CI।
-   - उसके बाद प्रस्तावित V0.6.2 "कहानी कवरेज": 17 backgrounds के Hindi नाम, अनजान जगह पर warning, बारिश में आसमान गहरा।
+0. **V0.6.2** ("कहानी कवरेज") local पर पूरा: regression, sample video और report हो गए। अब आपकी मंज़ूरी, फिर आपका commit/push और CI। V0.6.1b (`6c9fbf7`) push हो चुका और उसका CI पास है।
 1. V0.5.0 `main` में merge नहीं होगा। यह आपका फ़ैसला है (2026-12-23)। `main` को न छुएँ।
 2. V0.5.2a और code layout सुधार पूरे और push हो चुके।
 3. V0.5.3 का plan मंज़ूर है। Branch `feature/v0.5.3-facial` को `feature/v0.5.2b-prop-handoff` के `0252b21` से बनाया गया। एक बार version मंज़ूर होने पर local जाँच और report तक काम चलेगा। Commit और push उपयोगकर्ता करेंगे।
@@ -50,6 +50,34 @@ Roadmap के नियम और हर version का तरीका वै�
 6. वैकल्पिक: GitHub Actions पर showcase `standard-rig-showcase.json` को असली Indic-TTS आवाज़ के साथ render करना।
    - यह "Run workflow" से होगा।
    - Branch `feature/v0.5.0-auto-rig` और story `standard-rig-showcase.json` चुननी होगी।
+
+## V0.6.2: प्रगति (2026-12-28)
+
+- **Plan** (V0.6.1 plan में प्रस्तावित, आपके शब्द "V0.6.2 शुरू करो"):
+  - हर बनी जगह के Hindi शब्द;
+  - जिन जगहों की तस्वीर नहीं बनी, उनके नाम पर चेतावनी;
+  - बारिश में आसमान गहरा।
+- **जगहें:**
+  - 38 approved backgrounds में से 17 तक planner नहीं पहुँचता था। अब हर एक के शब्द हैं। उदाहरण: खलिहान, झोपड़ी, किचन, बंगला, सोफ़े (living room), बच्चों के कमरे, खेल का मैदान, महल के बगीचे, मंदिर के अंदर, जगन्नाथ पुरी, गंगा के किनारे, स्वर्गलोक, हवेली के अंदर, डरावने जंगल, शापित बरगद, भूतिया कुआँ, रास्ते में।
+  - जगह अब शब्द-समूह (phrase) से भी पहचानी जाती है। पहला मिलता नियम जीतता है, इसलिए "मंदिर के अंदर" "मंदिर" से पहले आता है। नुक़्ता वाले दोनों रूप चलते हैं।
+  - अकेले "रास्ता" या "मैदान" जैसे आम शब्द जानबूझकर नहीं जोड़े, ताकि "रास्ता दिखाया" जैसी बात पर scene न बदले।
+- **बिना art वाली जगहें:** `hindi_roles.json` में नई सूची `missing_locations` (स्टेशन, थाना, अदालत, दफ़्तर, बस अड्डा, गौशाला, बगीचा, ढाबा, पुस्तकालय, पुल, झरना, पहाड़, गुफा, रेगिस्तान, झील, समुद्र, श्मशान, कब्रिस्तान, तहखाना, खंडहर, छत, शयनकक्ष, बाथरूम, युद्ध का मैदान, जेल, पाताल, अंतरिक्ष, चाँद, हाईवे)। ऐसी जगह आने पर planner चेतावनी देता है, जैसे: "No background yet for 'पहाड़' (bg_mountain_peak is planned), keeping the scene's place"। पहले वह चुपचाप पुरानी जगह रखता था।
+- **बारिश और बादल:**
+  - V0.5.4 वाली `environment.rain` पहले से रोशनी घटाती थी, पर आसमान नीला ही रहता था। नया `environment.overcast` (0–1) तस्वीर के ऊपरी हिस्से का नीला आसमान और सफ़ेद बादल धूसर करता है। पेड़, छत, पात्र और सामान अपने रंग में रहते हैं।
+  - 8 बाहरी backgrounds पर तस्वीर देखकर जाँचा। Scene में `overcast` न हो तो render पहले जैसा ही है, और golden frames वही रहे।
+  - Planner की बारिश अब `{"rain": .6, "wind": .3, "overcast": .8}` है। तीन मात्राएँ आज़माकर यह चुनी: आसमान गहरा, बूँदें साफ़, पात्र के रंग बचे रहें।
+  - नए संकेत: "बारिश शुरू", "बरसात होने लगी", "पानी बरसने लगा"। "बादल छा"/"बादल घिर" पर बिना बारिश के बादल (`overcast` .7)। कोहरा और बर्फ़ पहले जैसे।
+- **बाकी:** मौसम के लिए नई बाहरी जगहें जुड़ीं। कुर्सी वाले कमरों में living room और बच्चों का कमरा जुड़े।
+- **Tests:**
+  - नए `tests/test_story_coverage.py` (8): हर approved background के शब्द, 20 वाक्यों पर जगह की पहचान (NFD नुक़्ता समेत), बिना art वाली जगह की चेतावनी, बारिश/बादल/कोहरा, आसमान का mask, overcast से सिर्फ़ आसमान गहरा, validation।
+  - बारिश वाले 2 पुराने tests नई बारिश के हिसाब से बदले।
+  - `scripts/` की छहों कहानियों की जगहें और चेतावनियाँ बदलाव से पहले और बाद में एक जैसी रहीं। बारिश वाले 3 scenes अब नई बारिश लेते हैं।
+- **Regression** (c490b39 से तुलना): V0.5.1 के 210 poses, 146 prop poses, 178 golden frames, 45 कहानियों का preflight: सब IDENTICAL। पूरा suite: 359 tests, 358 pass। सिर्फ़ पुराना local fail `test_small_resampled_eye_refinement` (Pillow/numpy versions, CI पर pass)।
+- **नमूना video:** नई कहानी `scripts/badal-wala-din.txt` (खलिहान, रास्ते में बादल, खेत में बारिश, झोपड़ी में दादी चारपाई पर)। बिना चेतावनी plan हुई। Local SAPI timing आवाज़ से `output/v062/badal-wala-din-local.mp4` (1280×720, 36.9 s)। 12 frames देखे: दोनों नई जगहें सही, बादलों में आसमान धूसर, बारिश में गहरा आसमान और साफ़ बूँदें, दादी के पैर ज़मीन पर।
+- **सीमाएँ:**
+  - जगह सिर्फ़ सूची के शब्दों से पहचानी जाती है।
+  - Background में बनी चारपाई (झोपड़ी) बैठने के लिए इस्तेमाल नहीं होती, इसलिए planner की चारपाई उसके पास अलग दिखती है।
+  - आसमान रंग से पहचाना जाता है, इसलिए तस्वीर में ऊपर की हल्की नीली दीवार भी धूसर हो सकती है।
 
 ## V0.6.1b: प्रगति (2026-12-28)
 

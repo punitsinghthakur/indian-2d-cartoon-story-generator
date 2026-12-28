@@ -40,6 +40,11 @@ girl), with thirteen looks such as `char_kisan`, `char_pujari`, `char_dada`, `ch
 `char_chachi`, which Hindi words like `किसान` or `चाची` choose. See
 [STORY_JSON_GUIDE.md](STORY_JSON_GUIDE.md#new-characters-by-changing-clothes-v061a-v061b).
 
+**Story places and rain (V0.6.2):** every painted background has Hindi place words, including
+phrases such as `मंदिर के अंदर` or `रास्ते में`. A place that has no painting yet, such as a station
+or a mountain, is named in a planner warning. Rain in a story darkens the sky to rain clouds
+(`environment.overcast`).
+
 ## Measuring render performance (V0.5.8)
 
 The optional benchmark uses `psutil` to sample memory every 50 ms. Install

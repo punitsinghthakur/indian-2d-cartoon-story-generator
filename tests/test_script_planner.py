@@ -26,7 +26,7 @@ class ScriptPlannerTests(unittest.TestCase):
         self.assertEqual(story["title"], "पहली बारिश")
         farm, village = story["scenes"]
         self.assertEqual(farm["background"], "bg_farm_field")
-        self.assertEqual(village["atmosphere"], {"weather":"rain"})
+        self.assertEqual(village["environment"], {"rain":.6, "wind":.3, "overcast":.8})   # V0.6.2: grey rain sky
         self.assertEqual(farm["actors"][0]["beats"][0], {"at":{"line":2}, "action":"gesture"})
         self.assertEqual(farm["speech"][1]["emotion"], "surprised")
         self.assertEqual(village["actors"][-1]["beats"][0]["action"], "nod")

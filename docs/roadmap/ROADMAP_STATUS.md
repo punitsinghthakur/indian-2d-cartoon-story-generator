@@ -29,8 +29,8 @@ Roadmap के नियम और हर version का तरीका वै�
 | V0.5.5 | Multi-character Interaction | `feature/v0.5.5-interaction` पर `ce88922` पुश हुआ। [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52114056561)। |
 | V0.5.5a | Story cast and automatic acting | `ce88922` से `feature/v0.5.5a-story-cast` बनाई। कमिट `6567cda` पुश हुआ। [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52122772837)। V0.5.5a पूरा। |
 | V0.5.6 | Camera & Scene Direction | `feature/v0.5.6-camera` पर `8791ec1` पुश हुआ। [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52224282501)। V0.5.6 पूरा। |
-| V0.5.7 | Automatic Script-to-Animation | `8791ec1` से `feature/v0.5.7-script-to-animation` बनाई। स्थानीय जाँच और दो वीडियो तैयार। उपयोगकर्ता का commit, push और CI बाकी। |
-| V0.5.8 | Testing & Performance | शुरू नहीं हुआ |
+| V0.5.7 | Automatic Script-to-Animation | `feature/v0.5.7-script-to-animation` पर `a11958b` पुश हुआ। [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52228996114)। V0.5.7 पूरा। |
+| V0.5.8 | Testing & Performance | `a11958b` से `feature/v0.5.8-performance` बनाई। स्थानीय जाँच, बेंचमार्क और नमूना तैयार। उपयोगकर्ता का commit, push और CI बाकी। |
 | V0.6.0 | Production-ready Release | शुरू नहीं हुआ |
 
 ## अगला कदम
@@ -41,17 +41,32 @@ Roadmap के नियम और हर version का तरीका वै�
    - V0.5.2 के लिए दी गई `.claude/settings.local.json` की खुली मंजूरी (`"Bash"`, `"PowerShell"`, `"Edit(./**)"`) हटा दी गई (2026-12-27)।
    - काम किसी दूसरे AI tool (जैसे Codex) में भी जारी हो सकता है: नियम `AGENTS.md` में हैं (वही जो `CLAUDE.md` में), स्थिति यही file। Codex cloud को सिर्फ़ push हुआ code दिखता है, इसलिए नई docs पहले commit/push करें।
 4. V0.5.3 और V0.5.4 के CI runs पास। Push पर default story `purani-haveli-ka-raaz.json` चलती है। असली Indic-TTS के साथ `facial-showcase.json` और `environment-showcase.json` के अलग renders बाकी हैं।
-5. उपयोगकर्ता की प्राथमिकता सहज बोलचाल वाली हिंदी है। किसी खास क्षेत्रीय उच्चारण की शर्त नहीं है। V0.5.7 के नमूनों की समीक्षा, उपयोगकर्ता का commit और push, फिर CI की जाँच। अगला version **V0.5.8 Testing & Performance Optimization** है। पहले छोटा plan और मंज़ूरी, फिर `feature/v0.5.7-script-to-animation` से नई branch।
+5. उपयोगकर्ता की प्राथमिकता सहज बोलचाल वाली हिंदी है। किसी खास क्षेत्रीय उच्चारण की शर्त नहीं है। V0.5.8 के नमूने की समीक्षा, उपयोगकर्ता का commit और push, फिर CI की जाँच। अगला version **V0.6.0 Production-ready Release** है। पहले छोटा plan और मंज़ूरी, फिर `feature/v0.5.8-performance` से नई branch।
 6. वैकल्पिक: GitHub Actions पर showcase `standard-rig-showcase.json` को असली Indic-TTS आवाज़ के साथ render करना।
    - यह "Run workflow" से होगा।
    - Branch `feature/v0.5.0-auto-rig` और story `standard-rig-showcase.json` चुननी होगी।
+
+## V0.5.8: प्रगति (2026-12-28)
+
+- बैकग्राउंड को काम के आकार में एक बार resize करके उसकी अलग कॉपी पर हर फ्रेम बनता है। कतार में फ़्रेम की संख्या worker संख्या के दोगुने तक सीमित है। गाँव के पात्रों के बड़े पोज़ कम समय तक कैश में रहते हैं। जोड़ की जाँच में जुड़े पिक्सेल की क्षैतिज पट्टियाँ गिनी जाती हैं। मूल सीमा और चार दिशाओं में जुड़ाव की शर्त वही है।
+- [मापने का तरीका](../../README.md#measuring-render-performance-v058) और `python -m qa.render_benchmark`। मशीन पर दो workers, 960×540, 24 fps। समय में worker startup, फ्रेम और RGB हैश शामिल हैं। TTS और एन्कोडिंग अलग हैं। हर 50 ms पर parent और workers का कुल RSS लिया जाता है। साझा मेमोरी दो बार गिनी जा सकती है।
+- तीन-तीन स्थानीय रन की माध्यिका। V0.5.7 और V0.5.8 में सभी RGB हैश समान मिले। रिपोर्ट `output/qa/v058/` में `before` और `optimized` नामों से हैं।
+
+| दृश्य | समय पहले → अब | समय की बचत | पीक RSS पहले → अब | मेमोरी की बचत |
+|---|---|---|---|---|
+| बाज़ार, 120 फ्रेम | 8.086 → 4.001 सेकंड | 50.52% | 193.21 → 156.50 MiB | 19.00% |
+| कक्षा, 203 फ्रेम, संवाद सहित | 81.239 → 36.970 सेकंड | 54.49% | 677.66 → 415.02 MiB | 38.76% |
+
+- Python 3.11.18, Pillow 13.0.0, NumPy 2.4.6 पर सभी 299 टेस्ट पास। पहले Python 3.13.14, Pillow 12.1.1, NumPy 2.4.3 वाले रन में 298 में से केवल पहले से दर्ज `test_small_resampled_eye_refinement` विफल हुआ (0.1378 < 0.14)। इसके बाद बेंचमार्क की तुलना का एक और टेस्ट जोड़ा। मूल सीमा नहीं बदली।
+- 3×3 के सभी 512 मास्क और हर शुरुआती पिक्सेल पर पुरानी flood fill से गिनती और मास्क मिले। 45 पुरानी कहानियों के preflight परिणाम, 178 golden frames, 64 उपलब्ध पात्रों और जानवरों के idle frames, 121 planned entries के status, 330 movement और posture पोज़ और 146 सामान वाले पोज़ V0.5.7 की स्थानीय रिपोर्ट से समान मिले।
+- `scripts/classroom.txt` से Kokoro हिंदी आवाज़ का नया वीडियो `output/performance-classroom-local.mp4` बना। 1280×720, 24 fps, 203 फ्रेम, 8.46 सेकंड। `output/qa/v058/classroom.png` के चार फ्रेम देखे। V0.5.7 की मूल MP4 से नई MP4 का SHA-256 समान मिला।
 
 ## V0.5.7: प्रगति (2026-12-28)
 
 - [हिंदी टेक्स्ट का तरीका](../../STORY_JSON_GUIDE.md#hindi-text-input-v057) और उदाहरण [पहली बारिश](../../scripts/first-rain.txt) तथा [एक और तरीका](../../scripts/classroom.txt)। `python render.py scripts/first-rain.txt --output output/rain.mp4 --plan-only` से आवाज़ बनाए बिना संपादन योग्य `rain.story.json` और `rain.plan.json` मिलते हैं। सीधे MP4 के लिए `--plan-only` हटाएँ। संपादन के बाद JSON से render करें। सफल TXT render पर FFprobe के नतीजे `rain.qa.json` में मिलते हैं।
 - स्थानीय नियम परिचय, वक्ता के नाम, सीधे उद्धृत संवाद, खाली पंक्ति और जगह के संकेतों से सीन बनाते हैं। रिग के अनुसार एक्शन, भाव, आवाज़, कैमरा और कुछ बाहरी मौसम चुने जाते हैं। नाम की भूमिका एक बार `सीमा (शिक्षिका)` की तरह बताई जा सकती है। अज्ञात वक्ता के लिए रिपोर्ट और draft बचते हैं। `--cast-file` से उपलब्ध चित्र चुनें। अप्रत्यक्ष संवाद, सर्वनाम, जटिल एक्शन और संदर्भ में लेखक की समीक्षा ज़रूरी है। नई ड्रॉइंग नहीं बनती।
 - स्थानीय Kokoro हिंदी वीडियो `output/first-rain-local.mp4` (19.17 सेकंड, 460 फ्रेम) और `output/classroom-local.mp4` (8.46 सेकंड, 203 फ्रेम) 1280×720, 24 fps पर बने। क्रमशः छह और चार फ्रेम निकाले और देखे। चित्र `output/qa/v057/first-rain.png` और `output/qa/v057/classroom.png` में हैं। दोनों वीडियो के अंतिम story JSON नए प्लान से समान मिले।
-- 109 लक्षित टेस्ट पास। `8791ec1` की 45 पुरानी कहानियों के preflight परिणाम, 178 golden frames, 64 उपलब्ध पात्रों और जानवरों के idle frames और 121 planned entries के status समान मिले। 330 movement और posture पोज़ तथा 146 सामान वाले पोज़ की QA पास हुई और हैश V0.5.6 की सहेजी हुई रिपोर्ट से मिले। GitHub workflow में TXT इनपुट जोड़ा। YAML और बदले हुए Bash चरणों की स्थानीय syntax जाँच पास हुई। इन नमूनों का Indic-TTS render, पूरा test suite और V0.5.7 CI बाकी हैं।
+- 109 लक्षित टेस्ट पास। `8791ec1` की 45 पुरानी कहानियों के preflight परिणाम, 178 golden frames, 64 उपलब्ध पात्रों और जानवरों के idle frames और 121 planned entries के status समान मिले। 330 movement और posture पोज़ तथा 146 सामान वाले पोज़ की QA पास हुई और हैश V0.5.6 की सहेजी हुई रिपोर्ट से मिले। GitHub workflow में TXT इनपुट जोड़ा। YAML और बदले हुए Bash चरणों की स्थानीय syntax जाँच पास हुई। GitHub Actions में regression tests, QA gates, डिफ़ॉल्ट JSON कहानी का Indic-TTS render और artifact upload पास हुए। वैकल्पिक Kokoro चरण नहीं चला। दोनों TXT नमूनों के अलग Indic-TTS और workflow_dispatch render बाकी हैं।
 
 ## V0.5.6: प्रगति (2026-12-28)
 

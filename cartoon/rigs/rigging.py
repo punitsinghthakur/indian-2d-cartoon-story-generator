@@ -215,16 +215,47 @@ def require_joint_attachment(parent,child,joint,label,radius=10,minimum=.28):
         raise ValueError(f"Rig attachment failed: {label} overlap {overlap:.3f} below {minimum:.3f}")
     return overlap
 
+def mark_connected(mask, seed):
+    """Mark the seed's four-connected white component as 128 in a binary L mask."""
+    x, y = seed
+    width, height = mask.size
+    if not (0 <= x < width and 0 <= y < height):
+        return 0
+    pixels = bytearray(mask.tobytes())
+    pending = [y*width + x]
+    count = 0
+    while pending:
+        seed = pending.pop()
+        if pixels[seed] != 255:
+            continue
+        row = seed - seed % width
+        left = pixels.rfind(0, row, seed)
+        left = row if left < 0 else left+1
+        right = pixels.find(0, seed, row+width)
+        if right < 0:
+            right = row+width
+        count += right-left
+        pixels[left:right] = b"\x80" * (right-left)
+        # Only overlapping runs above and below connect. Never wrap a row.
+        for offset in (-width, width):
+            start, stop = left+offset, right+offset
+            if start < 0 or stop > len(pixels):
+                continue
+            while (next_seed := pixels.find(255, start, stop)) >= 0:
+                pending.append(next_seed)
+                start = pixels.find(0, next_seed, stop)
+                if start < 0:
+                    break
+    mask.frombytes(bytes(pixels))
+    return count
+
+
 def alpha_connected_fraction(im,root,threshold=128):
-    """Return the fraction of opaque pixels connected to a joint seed.
-    Intended for regression tests and rig authoring, not the 30 FPS loop.
-    """
+    """Return the fraction of opaque pixels connected to a joint seed."""
     p=tuple(round(v) for v in add(root,(PAD,PAD)))
     mask=im.getchannel("A").point(lambda v:255 if v>=threshold else 0)
     total=mask.histogram()[255]
-    if total==0 or not (0<=p[0]<im.width and 0<=p[1]<im.height) or mask.getpixel(p)==0:return 0.
-    ImageDraw.floodfill(mask,p,128,thresh=0)
-    return mask.histogram()[128]/total
+    return mark_connected(mask, p)/total if total else 0.
 
 @lru_cache(maxsize=2)
 def farmer_forearm(key):

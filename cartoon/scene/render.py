@@ -1,6 +1,7 @@
 """CPU-only 2D pose/sprite compositor. Coordinates are normalized to canvas."""
 from cartoon.paths import PROJECT_ROOT
 import argparse, json, math, os, shutil, subprocess, tempfile, wave
+from collections import deque
 from functools import lru_cache
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageOps
@@ -97,6 +98,12 @@ def sample_actor(a, t, duration):
 def registered_picture(path):
     with Image.open(path) as im:return im.convert("RGBA")
 
+@lru_cache(maxsize=2)
+def _background(path, width, height):
+    """Keep only working-size plates. Each frame paints on a private copy."""
+    with Image.open(path) as im:
+        return im.convert("RGBA").resize((width, height), Image.Resampling.LANCZOS)
+
 @lru_cache(maxsize=128)
 def resized_cutout(path,height,facing="right"):
     im=registered_picture(path)
@@ -148,7 +155,7 @@ def draw_frame(scene, t, width, height):
     directed="mode" in cam or "shots" in cam
     subjects={}
     reg=registry();bg=reg.entry(scene["background"])
-    canvas=registered_picture(str(reg.safe_path(bg["file"]))).resize((width,height),Image.Resampling.LANCZOS).copy()
+    canvas=_background(str(reg.safe_path(bg["file"])),width,height).copy()
     night=bg.get("lighting")=="night"
     env=scene.get("environment")
     if env:environment.behind(canvas,env,t)
@@ -374,6 +381,16 @@ _JOB={}
 def _start_worker(scene,width,height,fps):_JOB.update(scene=scene,width=width,height=height,fps=fps)
 def _worker_frame(n):return draw_frame(_JOB["scene"],n/_JOB["fps"],_JOB["width"],_JOB["height"]).tobytes()
 
+def _ordered_frames(pool, count, workers):
+    """Limit pending results even when an early frame or the encoder is slow."""
+    pending = deque()
+    for n in range(count):
+        if len(pending) == 2 * workers:
+            yield pending.popleft().get()
+        pending.append(pool.apply_async(_worker_frame, (n,)))
+    while pending:
+        yield pending.popleft().get()
+
 def scene_frames(scene,fps,width,height,workers=None):
     """Frames in order. Frames are independent, so CPU cores share them."""
     count=round(scene["duration"]*fps);workers=min(workers or os.cpu_count() or 1,8)
@@ -382,9 +399,7 @@ def scene_frames(scene,fps,width,height,workers=None):
         return
     import multiprocessing
     with multiprocessing.Pool(workers,_start_worker,(scene,width,height,fps)) as pool:
-        # Wait for each short batch so finished frames never fill the memory.
-        size=workers*12
-        for a in range(0,count,size):yield from pool.map(_worker_frame,range(a,min(count,a+size)),chunksize=6)
+        yield from _ordered_frames(pool, count, workers)
 
 def render(story_path,output,width=1920,height=1080,fps=30,silent=False,work_width=960,voice="auto",model_dir=DEFAULT_MODEL_DIR,narration_out=None,voice_plan_out=None,workers=None):
     authored=json.loads(Path(story_path).read_text(encoding="utf-8"))

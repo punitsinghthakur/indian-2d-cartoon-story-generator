@@ -1,5 +1,36 @@
 # Indian 2D Cartoon Story Generator
 
+## Measuring render performance (V0.5.8)
+
+The optional benchmark uses `psutil` to sample memory every 50 ms. Install
+it in the environment used for measurement. Normal rendering and tests
+still use the existing dependencies.
+
+```sh
+python -m pip install psutil
+python -m qa.render_benchmark scripts/camera-showcase.json --scene 1 --report output/before.json
+python -m qa.render_benchmark scripts/camera-showcase.json --scene 1 --baseline output/before.json --report output/after.json
+```
+
+Use the same machine and settings for both runs. Defaults are 960×540,
+24 fps and two workers. The tool measures frame generation, worker startup
+and RGB hashing. It excludes story validation, voice synthesis, audio
+decoding and video encoding. Peak RSS sums the parent and its child
+processes and may count shared pages more than once. A comparison fails
+if the frame hash, frame count or rendering settings change. Negative
+percentages mean less elapsed time or memory. Repeat runs on an idle
+machine before drawing conclusions about small changes.
+
+Without a video the benchmark renders at authored timings in silent mode.
+For a dialogue workload, supply an existing video and its matching
+`--voice-plan-out` report. The preview path requires a story without
+mixed sound effects. For TXT input, use the generated story JSON.
+
+```sh
+python render.py scripts/classroom.txt --output output/class.mp4 --voice-plan-out output/class-voice.json --fps 24
+python -m qa.render_benchmark output/class.story.json --video output/class.mp4 --timing output/class-voice.json --report output/class-benchmark.json
+```
+
 ## Hindi text to animation (V0.5.7)
 
 Run `python render.py scripts/first-rain.txt --output output/rain.mp4` with

@@ -17,7 +17,7 @@ from cartoon.rigs.animation import smooth
 from cartoon.rigs.expansion_rig_profiles import HUMANS,ARM_SCALE,HUMAN_SHA256
 from cartoon.rigs.royal_rig_profiles import ROYAL_HUMANS,ROYAL_ARM_SCALE,ROYAL_SHA256
 from cartoon.rigs.posture import POSTURE_ACTIONS,SEATED,forward_point,warp
-from cartoon.rigs.rigging import PAD, chain, rigid, add, sub, rot, length, require_joint_attachment, alpha_connected_fraction, compose_arm_depth
+from cartoon.rigs.rigging import PAD, chain, rigid, add, sub, rot, length, require_joint_attachment, alpha_connected_fraction, compose_arm_depth, mark_connected
 
 ASSETS=PROJECT_ROOT/'assets'
 # Coordinates are original PNG pixels. A moving arm is only the exposed skin
@@ -347,7 +347,7 @@ def expansion_pose(name,action,phase,amount,mouth,blink,expression):
     # Clean only negligible, isolated antialias fringe after warp.
     if conn<1.:
         mask=body.getchannel('A').point(lambda v:255 if v>=128 else 0)
-        ImageDraw.floodfill(mask,tuple(round(v+PAD) for v in CONTINUOUS_HUMANS[name]['neck']),128,thresh=0)
+        mark_connected(mask, tuple(round(v+PAD) for v in CONTINUOUS_HUMANS[name]['neck']))
         keep=mask.point(lambda v:255 if v==128 else 0).filter(ImageFilter.MaxFilter(5))
         body.putalpha(ImageChops.multiply(body.getchannel('A'),keep))
     return body,coverage,min(area,arm_area),dst
@@ -376,7 +376,9 @@ def cutout_depth_layers(name,action,phase_idx,amount_idx,mouth_idx,blink_idx,exp
     far,near=ARM_DEPTH_SIDES[name]
     return body,moved_arms[far],moved_arms[near],overlap,area,dst
 
-@lru_cache(maxsize=128)
+# The final resized sprites have their own cache. Keep a short history of
+# the much larger padded originals for nearby height and facing changes.
+@lru_cache(maxsize=16)
 def pose_source(name,action,phase_idx,amount_idx,mouth_idx,blink_idx,expression='neutral',held=()):
     p=ALL_PROFILES[name];phase=phase_idx/36;amount=amount_idx/12;mouth=mouth_idx/6;blink=blink_idx/4
     if held and name in CONTINUOUS_HUMANS:raise ValueError(f'{name}: grip has not been registered')
@@ -390,8 +392,7 @@ def pose_source(name,action,phase_idx,amount_idx,mouth_idx,blink_idx,expression=
     mask=result.getchannel('A').point(lambda v:255 if v>=128 else 0)
     total=mask.histogram()[255];seed=tuple(round(v+PAD) for v in forward_point(name,p['size'][1],action,amount_idx,p['neck']))
     if mask.getpixel(seed)!=255 or total==0:raise ValueError(f'{name}: missing connected neck')
-    ImageDraw.floodfill(mask,seed,128,thresh=0)
-    connected=mask.histogram()[128]/total
+    connected=mark_connected(mask,seed)/total
     if connected<.9975:raise ValueError(f'{name}: disconnected alpha ({connected:.5f})')
     if connected<1:
         keep=mask.point(lambda v:255 if v==128 else 0).filter(ImageFilter.MaxFilter(5))

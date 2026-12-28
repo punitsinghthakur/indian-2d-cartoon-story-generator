@@ -1,0 +1,43 @@
+{
+  "title": "आज की पहली कमाई",
+  "version": "0.5.6",
+  "settings": {"pacing":{"timing":"auto","sceneLead":0.55,"sceneTail":0.48,"dialogueGap":0.36}},
+  "cast": {
+    "tara":{"asset":"char_school_girl","height":0.68,"voice_style":"bachchi"},
+    "amma":{"asset":"char_std_grandmother","height":0.84,"voice_style":"boodhi"},
+    "deepak":{"asset":"char_std_kid_boy","height":0.70,"voice_style":"bachcha"}
+  },
+  "scenes": [
+    {
+      "background":"bg_village_market","duration":5,
+      "camera":{"shots":[
+        {"at":0,"type":"pan","x":0.36,"y":0.48,"zoom":1.5},
+        {"at":0.7,"type":"pan","x":0.64,"y":0.48,"zoom":1.5},
+        {"at":1,"type":"wide"}
+      ]},
+      "speech":[{"speaker":"narrator","start":0.3,"end":4.8,"text":"आज मेले में तारा की सारी पतंगें बिक गईं।"}]
+    },
+    {
+      "background":"bg_village_day","duration":12,
+      "transition":{"type":"dissolve","seconds":0.5},
+      "camera":{"mode":"auto"},
+      "actors":[{"role":"tara"},{"role":"amma"},{"role":"deepak","x":0.815,"height":0.645}],
+      "speech":[
+        {"speaker":"tara","addressed_to":"amma","start":0.3,"end":3.9,"text":"अम्मा, ये मेरी पहली कमाई है!","emotion":"happy"},
+        {"speaker":"amma","addressed_to":"tara","start":4.1,"end":7.9,"text":"अरे वाह! अब इन पैसों का क्या करोगी?","emotion":"surprised"},
+        {"speaker":"deepak","addressed_to":"tara","start":8.1,"end":11.8,"text":"दीदी, मेरे लिए भी कुछ लाओगी?"}
+      ]
+    },
+    {
+      "background":"bg_village_kitchen","duration":6,
+      "transition":{"type":"wipe","seconds":0.45},
+      "actors":[{"role":"tara","x":0.33},{"role":"deepak","x":0.67,"expression":"happy"}],
+      "camera":{"shots":[
+        {"at":0,"type":"close","target":"tara","zoom":1.85},
+        {"at":0.32,"type":"close","target":"tara","zoom":1.85},
+        {"at":0.8,"type":"wide"}
+      ]},
+      "speech":[{"speaker":"tara","start":0.4,"end":5.7,"text":"हाँ रे! तेरे लिए जलेबी, और अम्मा के लिए चप्पलें।","emotion":"happy"}]
+    }
+  ]
+}

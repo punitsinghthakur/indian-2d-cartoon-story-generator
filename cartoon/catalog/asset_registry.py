@@ -381,6 +381,12 @@ class AssetRegistry:
             loc=f"scene[{si+1}]"
             if not isinstance(s,dict):issue("invalid_schema",loc,"Scene must be an object");continue
             need(s.get("background"),{"background"},loc+".background")
+            if "camera" in s or "transition" in s:
+                from cartoon.scene import camera
+                try:
+                    camera.validate(s, first=si == 0)
+                except ValueError as exc:
+                    issue("invalid_camera", loc, str(exc))
             from cartoon.voice.delivery import controls
             for line_no,line in enumerate(s.get("speech",[]) if isinstance(s.get("speech"),list) else []):
                 if isinstance(line,dict):

@@ -13,7 +13,7 @@ from cartoon.rigs.animation import frame_actor
 from cartoon.story.choreography import directed_actor, directed_village_actor, directed_domestic_actor, directed_stride_actor, directed_skeleton_actor, village_sockets, ACTIONS, EXPRESSIONS, cue_time
 from cartoon.catalog.asset_registry import registry, write_json, HAND_PROPS
 from cartoon.scene.atmosphere import scene_atmosphere,world_effects
-from cartoon.scene import environment
+from cartoon.scene import camera, environment
 from cartoon.rigs.horror_cast import at_night,dim_variant
 from cartoon.story.prop_tracks import active_state,actor_with_tracks,track_dimensions,validate_contacts
 
@@ -144,6 +144,9 @@ def variant_sprite(actor,entry,t,scene,hh,width):
 
 def draw_frame(scene, t, width, height):
     d=scene["duration"]
+    cam=scene.get("camera",{})
+    directed="mode" in cam or "shots" in cam
+    subjects={}
     reg=registry();bg=reg.entry(scene["background"])
     canvas=registered_picture(str(reg.safe_path(bg["file"]))).resize((width,height),Image.Resampling.LANCZOS).copy()
     night=bg.get("lighting")=="night"
@@ -215,6 +218,13 @@ def draw_frame(scene, t, width, height):
             anchor=sprite.width//2;foot=sprite.height;x=a["x"];bob=0;action="idle";sw=max(10,hh*.15)
         else:raise ValueError(f"Unsupported actor renderer: {entry['id']}")
         px=round(width*x); py=round(height*(a["y"]+bob))
+        if directed:
+            top = a["y"] + bob - a["height"]
+            if a.get("posture") or any("posture" in b for b in a.get("beats", ())):
+                bounds = sprite.getbbox()
+                if bounds:
+                    top = (py-foot+bounds[1])/height
+            subjects[a.get("id", a["asset"])] = (x, top, a["height"])
         # Night plates are painted dark: light ordinary people to match them.
         if night and entry["renderer"]!="variant_rig":sprite=at_night(sprite)
         elif night and "spirit" not in entry["look"]:sprite=dim_variant(sprite)
@@ -239,20 +249,25 @@ def draw_frame(scene, t, width, height):
         canvas.alpha_composite(sprite,(px-anchor,py-foot))
     for item in scene.get("props",[]):
         if item.get("layer","behind")=="front":static_place(canvas,item,width,height,reg,t,d,night,env)
-    cam=scene.get("camera",{})
-    progress=max(0,min(1,t/d)); smooth_progress=progress*progress*(3-2*progress)
-    zoom=1+(cam.get("zoom",1)-1)*smooth_progress
-    zoom=max(1, min(1.35, zoom))
-    if env:canvas=environment.foreground(canvas,env,t,zoom,cam.get("pan",0),night)
-    cw,ch=width/zoom,height/zoom
-    cx=width*(.5+cam.get("pan",0)*smooth_progress)
-    left=max(0,min(width-cw,cx-cw/2)); top=(height-ch)*.55
-    if zoom>1.0001:
-        canvas=canvas.crop((round(left),round(top),round(left+cw),round(top+ch))).resize((width,height),Image.Resampling.BICUBIC)
+    if directed:
+        box = camera.frame(scene, t, subjects)
+        if env:
+            canvas = environment.foreground(canvas, env, t, 1/box[2], box[0]+box[2]/2-.5, night)
+        canvas = camera.crop(canvas, box)
+    else:
+        progress=max(0,min(1,t/d)); smooth_progress=progress*progress*(3-2*progress)
+        zoom=1+(cam.get("zoom",1)-1)*smooth_progress
+        zoom=max(1, min(1.35, zoom))
+        if env:canvas=environment.foreground(canvas,env,t,zoom,cam.get("pan",0),night)
+        cw,ch=width/zoom,height/zoom
+        cx=width*(.5+cam.get("pan",0)*smooth_progress)
+        left=max(0,min(width-cw,cx-cw/2)); top=(height-ch)*.55
+        if zoom>1.0001:
+            canvas=canvas.crop((round(left),round(top),round(left+cw),round(top+ch))).resize((width,height),Image.Resampling.BICUBIC)
     canvas=scene_atmosphere(canvas,scene,t,reg)
     for item in scene.get("overlays",[]):static_place(canvas,item,width,height,reg,t)
     # Short dip-to-black at each cut.
-    fade=min(1,t/.22,(d-t)/.22)
+    fade=min(1,1 if "transition" in scene else t/.22,1 if scene.get("_no_fade_out") else (d-t)/.22)
     if fade<1: canvas=Image.blend(Image.new("RGBA",canvas.size,"black"),canvas,max(0,fade))
     return canvas.convert("RGB")
 
@@ -395,9 +410,11 @@ def render(story_path,output,width=1920,height=1080,fps=30,silent=False,work_wid
         cmd=["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{ww}x{wh}","-r",str(fps),"-i","-","-i",str(wav),"-vf",f"scale={width}:{height}:flags=lanczos","-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p","-c:a","aac","-b:a","128k","-movflags","+faststart",str(output)]
         proc=subprocess.Popen(cmd,stdin=subprocess.PIPE)
         try:
-            for i,s in enumerate(story["scenes"]):
+            def frames(i,s):
                 print(f"Rendering scene {i+1}: {s['background']}",flush=True)
-                for frame in scene_frames(s,fps,ww,wh,workers):proc.stdin.write(frame)
+                return scene_frames(s,fps,ww,wh,workers)
+            for frame in camera.sequence(story["scenes"],fps,ww,wh,frames):
+                proc.stdin.write(frame)
             proc.stdin.close()
             if proc.wait()!=0: raise RuntimeError("FFmpeg failed")
         except BaseException:

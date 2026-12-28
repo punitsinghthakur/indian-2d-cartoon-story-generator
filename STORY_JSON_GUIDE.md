@@ -202,6 +202,50 @@ assume a flat floor and do not detect walls or furniture.
 
 `vfx_rain`, `vfx_snow`, `vfx_fire`, `vfx_smoke_dust`, `vfx_magic_sparkles`, `vfx_sunrays`, `vfx_confetti_celebration`, `vfx_water_splash`, `vfx_falling_leaves`, `vfx_heavy_fog_scroll`, `vfx_lightning_flash`, `vfx_flickering_light`, `vfx_vignette_dark`, `vfx_glitch_distortion`, `vfx_floating_embers`, `vfx_ghost_aura_mist`, `vfx_spider_webs_corner`, `vfx_screen_shake`
 
+## Camera and scene transitions (V0.5.6)
+
+Choose one camera style per scene. Existing `zoom` and `pan` settings keep
+their previous behavior. For dialogue, add `"camera":{"mode":"auto"}` to
+the scene. The camera follows the speaking actor's current position using
+the final audio times. It holds the framing through pauses up to 0.45 seconds
+between consecutive lines with the same speaker and emotion. It eases back
+to a group view between other turns. Narration,
+silent renders, overlapping speakers and replies shorter than 1.35 seconds
+stay wide. Sad or scared lines gradually move closer. Surprised or angry
+lines start with a tighter framing and ease back.
+
+For a planned move, use a sequence of framing keyframes. This example starts
+wide, moves toward Tara, holds on her, then pans toward the right.
+
+```json
+{
+  "camera": {
+    "shots": [
+      {"at":0, "type":"wide"},
+      {"at":0.25, "type":"close", "target":"tara", "zoom":2.1},
+      {"at":0.55, "type":"close", "target":"tara", "zoom":2.1},
+      {"at":1, "type":"pan", "x":0.7, "y":0.45, "zoom":1.8}
+    ]
+  },
+  "transition":{"type":"dissolve", "seconds":0.45}
+}
+```
+
+- `at` is a fraction of the paced scene. Start at zero and increase up to 1.
+  The last framing holds until the end. Repeat a framing to hold before a move.
+- `wide` shows the full canvas. `close` tracks a scene actor ID or cast role.
+  Omit its zoom to frame the upper body from the actor's height. `pan` takes
+  a normalized center and zoom. Zoom ranges from 1 to 3. The crop stops at
+  image edges, so a subject near an edge can remain off center.
+- Set `transition` on the **incoming** scene after the first. Use
+  `{"type":"cut"}` for a direct cut. A `dissolve` blends from the previous
+  scene's final frame and a `wipe` reveals the next scene from left to right.
+  Both take 0.08–2 seconds, default 0.45, capped at half the incoming scene.
+  The audio timeline and frame count stay unchanged. Omit the field for the
+  original dip to black.
+
+See [the market, family dialogue and kitchen example](scripts/camera-showcase.json).
+
 ## Story cast and automatic acting (V0.5.5a)
 
 Define any number of roles once per story. A role can be a registered

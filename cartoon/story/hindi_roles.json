@@ -42,5 +42,9 @@
     ["आँगन|आंगन|बरामदे", "bg_pakka_house_veranda"],
     ["रात|रात में", "bg_village_night"],
     ["गाँव|गांव", "bg_village_day"]
-  ]
+  ],
+  "outdoor": ["bg_village_day", "bg_village_market", "bg_farm_field", "bg_village_path", "bg_river_bank",
+              "bg_forest_clearing", "bg_village_well", "bg_village_pond_ghat", "bg_temple_exterior",
+              "bg_village_school_ext", "bg_royal_palace_exterior", "bg_haunted_haveli_ext", "bg_city_street",
+              "bg_gurukul_ashram", "bg_panchayat", "bg_pakka_house_veranda", "bg_village_night"]
 }

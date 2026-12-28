@@ -31,8 +31,8 @@ Roadmap के नियम और हर version का तरीका वै�
 | V0.5.6 | Camera & Scene Direction | `feature/v0.5.6-camera` पर `8791ec1` पुश हुआ। [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52224282501)। V0.5.6 पूरा। |
 | V0.5.7 | Automatic Script-to-Animation | `feature/v0.5.7-script-to-animation` पर `a11958b` पुश हुआ। [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52228996114)। V0.5.7 पूरा। |
 | V0.5.8 | Testing & Performance | `feature/v0.5.8-performance` पर `c490b39` पुश हुआ। [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52234998025)। V0.5.8 पूरा। |
-| V0.5.9 | Pre-release gap fixes | आपका अनुरोध (2026-12-28): "वर्जन 0.6 के पहले उन सारी कमियों को तुम कंप्लीट करके ठीक कर दो... फिक्स ब्रांच, जहाँ पर तुम सारे कमियां जो है उनको सब एक बार में फिक्स करके डाल दो"। Branch `fix/v0.5.9-pre-release-gaps` (`c490b39` से)। स्थानीय जाँच, regression और नमूना तैयार। आपका commit, push और CI बाकी। विवरण नीचे "V0.5.9: प्रगति" में। |
-| V0.6.0 | Production-ready Release | शुरू नहीं हुआ |
+| V0.5.9 | Pre-release gap fixes | आपका अनुरोध (2026-12-28): "वर्जन 0.6 के पहले उन सारी कमियों को तुम कंप्लीट करके ठीक कर दो... फिक्स ब्रांच, जहाँ पर तुम सारे कमियां जो है उनको सब एक बार में फिक्स करके डाल दो"। Branch `fix/v0.5.9-pre-release-gaps` (`c490b39` से)। आपका commit `e3f5e12` push हुआ। [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52251560707)। V0.5.9 पूरा। विवरण नीचे "V0.5.9: प्रगति" में। |
+| V0.6.0 | Production-ready Release | Plan मंज़ूर (2026-12-28): कहानी Claude लिखेगा, आपके push के बाद GitHub Actions render भी Claude चलाएगा। Branch `release/v0.6.0` (`e3f5e12` से)। नई कहानी `scripts/mele-ka-din.txt`, स्थानीय जाँच और नमूना तैयार। आपका commit, push, फिर Indic-TTS render बाकी। विवरण नीचे "V0.6.0: प्रगति" में। |
 
 ## अगला कदम
 
@@ -42,10 +42,41 @@ Roadmap के नियम और हर version का तरीका वै�
    - V0.5.2 के लिए दी गई `.claude/settings.local.json` की खुली मंजूरी (`"Bash"`, `"PowerShell"`, `"Edit(./**)"`) हटा दी गई (2026-12-27)।
    - काम किसी दूसरे AI tool (जैसे Codex) में भी जारी हो सकता है: नियम `AGENTS.md` में हैं (वही जो `CLAUDE.md` में), स्थिति यही file। Codex cloud को सिर्फ़ push हुआ code दिखता है, इसलिए नई docs पहले commit/push करें।
 4. V0.5.3 और V0.5.4 के CI runs पास। Push पर default story `purani-haveli-ka-raaz.json` चलती है। असली Indic-TTS के साथ `facial-showcase.json` और `environment-showcase.json` के अलग renders बाकी हैं।
-5. उपयोगकर्ता की प्राथमिकता सहज बोलचाल वाली हिंदी है। किसी खास क्षेत्रीय उच्चारण की शर्त नहीं है। V0.5.9 (`fix/v0.5.9-pre-release-gaps`) की समीक्षा, उपयोगकर्ता का commit और push, फिर CI की जाँच। push के बाद, उपयोगकर्ता की अनुमति से, GitHub Actions पर `scripts/pre-release-showcase.txt` का असली Indic-TTS render और Kokoro वाला चरण। अगला version **V0.6.0 Production-ready Release** है। पहले छोटा plan और मंज़ूरी, फिर `fix/v0.5.9-pre-release-gaps` से नई branch।
+5. उपयोगकर्ता की प्राथमिकता सहज बोलचाल वाली हिंदी है। किसी खास क्षेत्रीय उच्चारण की शर्त नहीं है। V0.5.9 पूरा (`e3f5e12`, CI पास)। उपयोगकर्ता की अनुमति से वैकल्पिक: GitHub Actions पर `scripts/pre-release-showcase.txt` का असली Indic-TTS render और Kokoro वाला चरण। V0.6.0 (`release/v0.6.0`) की समीक्षा, आपका commit और push, फिर CI। उसके बाद Claude `gh workflow run` से उसी branch पर story `mele-ka-din.txt` का Indic-TTS render चलाएगा (मंज़ूरी 2026-12-28 को मिल चुकी), artifact के frames देखेगा और report देगा।
 6. वैकल्पिक: GitHub Actions पर showcase `standard-rig-showcase.json` को असली Indic-TTS आवाज़ के साथ render करना।
    - यह "Run workflow" से होगा।
    - Branch `feature/v0.5.0-auto-rig` और story `standard-rig-showcase.json` चुननी होगी।
+
+## V0.6.0: प्रगति (2026-12-28)
+
+- **लक्ष्य:** एक नई हिंदी कहानी, बिना नया code लिखे, script से MP4 तक।
+- **कहानी:** [`scripts/mele-ka-din.txt`](../../scripts/mele-ka-din.txt) "मेले का दिन", 6 scenes:
+  - आँगन: दादी कुर्सी पर बैठी हैं, बिट्टू दौड़कर आता है और प्रणाम करता है, दादी पैसे देती हैं;
+  - कुआँ: पापा, बिट्टू पानी पीता है और सिर हिलाता है;
+  - मेला: दुकानदार, बिट्टू जलेबी खाता है, Munia रोती है;
+  - मंदिर: बारिश, माँ मिलती है;
+  - रात: दादी चारपाई पर, बिट्टू सो जाता है।
+- **पहली बार बिना code:** कहानी plan हुई और MP4 बना (65.9 सेकंड)। Frames में 4 कमियाँ मिलीं:
+  - मंदिर में बारिश नहीं आई;
+  - "दादी, प्रणाम!" पर namaste नहीं हुआ;
+  - थाली जलेबी खरीदने से पहले हाथ में थी;
+  - "मुनिया रो रही थी" पर भी वह मुस्कुरा रही थी।
+- **फ़ैसला:** आपने कहा "सब ठीक करो"। Engine में आम नियम की तरह ठीक किया, इस कहानी के लिए कोई खास code नहीं:
+  - बाहर वाली जगहों की सूची `hindi_roles.json` (`outdoor`) में;
+  - पहले तीन शब्दों में अभिवादन हो तो namaste;
+  - खाना खाने की line से हाथ में;
+  - narration में लिखा भाव तब तक चेहरे पर रहता है जब तक narration दूसरा भाव न बताए।
+  - कहानी का एक भी शब्द बदले बिना दोबारा चलाई: चारों ठीक। Final plan render हुए plan से समान (सिर्फ़ version 0.6.0)।
+- **एक बदलाव वापस लिया:** Three-quarter village चेहरे पर authored "scared" की preflight रोक हटाने से पुराना test `test_horror_cast` fail हुआ। इसलिए वह रोक वैसी ही रखी। Planner village और legacy पात्रों पर narration वाला डर नहीं लिखता; उनकी अपनी डर वाली line पर डर अब भी दिखता है।
+- **जाँच:**
+  - नए tests `tests/test_release_v060.py`: 7 पास।
+  - Full suite: 329 में से 328 पास। सिर्फ़ इस computer पर पहले से दर्ज `test_small_resampled_eye_refinement` fail हुआ।
+  - `c490b39` से मिलान: 178 golden frames, 45 preflight results, 210 poses और 146 सामान वाले poses समान।
+  - नमूना: `output/qa/v060/mele-ka-din-timing.mp4` (960×540, 24 fps, 65.9 सेकंड), इस computer की English SAPI आवाज़ सिर्फ़ timing के लिए। 32 frames और zoom किए हुए frames देखे।
+- **सीमाएँ:**
+  - गाँव वाली माँ के rig में namaste नहीं है (plan में note आता है);
+  - बारिश में आसमान गहरा नहीं होता;
+  - दो पात्रों के बीच सामान का planned लेन-देन नहीं होता।
 
 ## V0.5.9: प्रगति (2026-12-28)
 

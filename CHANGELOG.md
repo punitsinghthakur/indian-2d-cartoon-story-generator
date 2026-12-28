@@ -1,4 +1,15 @@
 # Changelog
+## V0.6.0 — Production-ready release: a new Hindi story from text to MP4
+- New story [`scripts/mele-ka-din.txt`](scripts/mele-ka-din.txt), 6 scenes: courtyard, well, fair, temple in the rain, night. Written as plain Hindi text and planned and rendered with no code for the story. The first run found four general gaps, fixed in the engine (not for this story), and the story was then run again with its words unchanged:
+  - weather (`बारिश होने लगी`) works in every outdoor place, listed in `hindi_roles.json` (`outdoor`), not only six;
+  - a greeting after a name (`दादी, प्रणाम!`) is a namaste;
+  - food comes into the hand when eating starts or when it is served, not at the start of the scene;
+  - a feeling the narration names (`मुनिया रो रही थी`) stays on that character's face until the narration names another, with their own lines shown on top.
+- An authored `scared` face still needs the front or side view (preflight, unchanged). A narrated fear therefore does not stay on a painted three-quarter character; their own scared lines still show it.
+- README quick start: Hindi text → plan → MP4 (locally or with GitHub Actions).
+- Tests `tests/test_release_v060.py`.
+- Known limits: the village mother has no namaste; the rain does not darken the sky; a hand-over between two characters is not planned.
+
 ## V0.5.9 — Gaps closed before V0.6.0
 - Faces: every village human and the legacy `woman`, `elder` and `farmer_walk` show `happy`, `angry`, `sad`, `scared` and `surprised` and look at the speaker (`cartoon/rigs/face_emotions.py`). Only the eye and mouth area changes, and `neutral` is the untouched painting. Turnaround views move only the brows: the brow is separated from the eye by shape, not by colour.
 - Script planner: narration triggers 12 actions plus sit, sleep and stand. Each clause has its own subject, and pronouns continue the previous subject. Auxiliary verbs, nukta spellings and false gives (`जवाब दिया`) are handled. Standardized characters get hand props, and a chair or charpai under them when they sit or sleep.

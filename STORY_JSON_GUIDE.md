@@ -71,6 +71,18 @@ also accepts a TXT filename inside `scripts`.
     `दादी चारपाई पर बैठी थी` starts the scene seated.
   - Village and legacy characters do the actions they have, but stay standing.
     The plan report warns about every action it leaves out.
+- V0.6.0:
+  - A feeling the narration names stays on that character's face
+    (`मुनिया रो रही थी` → sad) until the narration names another
+    (`मुनिया मुस्कुराई`). Her own lines show their emotion, then return to it.
+    The planner writes these as beat expressions. A narrated fear stays only on
+    standardized characters: an authored `scared` face needs the front or side
+    view.
+  - A greeting among the first three words is a namaste (`दादी, प्रणाम!`).
+  - Food comes into the hand when it is served or when eating starts.
+  - `बारिश होने लगी`, `कोहरा छा` or `बर्फ गिर` add weather in every outdoor
+    place of `hindi_roles.json` (its `outdoor` list), never in a room.
+  - The rain does not darken the sky yet.
   - The planner does not invent new prop contact (a hand-over between two
     characters), new character art or actions a rig does not have. Use the
     editable story JSON for those.

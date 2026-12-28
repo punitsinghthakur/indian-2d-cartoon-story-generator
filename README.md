@@ -1,5 +1,38 @@
 # Indian 2D Cartoon Story Generator
 
+## Quick start (V0.6.0): Hindi story text to MP4
+
+A new story needs no new code. Example:
+[`scripts/mele-ka-din.txt`](scripts/mele-ka-din.txt) has 6 scenes and runs about a minute.
+
+1. **Write the story** as plain Hindi text in `scripts/`:
+   - one sentence per line;
+   - `नाम: संवाद` for dialogue;
+   - `[जगह]` (for example `[रसोई]`, `[मेला]`, `[रात]`) to start a new place;
+   - `बिट्टू नाम का एक लड़का` to name a character.
+
+   Narration such as `दादी चारपाई पर बैठी थी`, `बिट्टू ने पानी पिया`,
+   `मुनिया रो रही थी` or `बारिश होने लगी` becomes sitting, drinking with a
+   glass, a sad face or rain.
+2. **Check the plan**, without a voice model:
+
+   ```sh
+   python render.py scripts/mele-ka-din.txt --output output/mele.mp4 --plan-only
+   ```
+
+   This writes `output/mele.story.json` (editable) and `output/mele.plan.json`
+   (review notes and the asset check). A note such as "namaste unavailable"
+   means that character's art cannot do that action; the scene still renders.
+3. **Render** with the Hindi voice:
+   - locally with Indic-TTS installed: run the same command without `--plan-only`;
+   - or on GitHub: **Actions → Render 2D cartoon → Run workflow**, with story
+     `mele-ka-din.txt`. The MP4 comes in the `indian-cartoon-preview` artifact.
+4. **To change a choice**, reword the sentence, or edit the story JSON and
+   render the JSON instead.
+
+[STORY_JSON_GUIDE.md](STORY_JSON_GUIDE.md#hindi-text-input-v057) lists what the
+planner understands and what it leaves out.
+
 ## Measuring render performance (V0.5.8)
 
 The optional benchmark uses `psutil` to sample memory every 50 ms. Install
@@ -38,7 +71,7 @@ the usual voice setup, or add `--plan-only` to inspect the editable story JSON
 before synthesis. [Writing a Hindi script](STORY_JSON_GUIDE.md#hindi-text-input-v057)
 covers role names, location cues, limitations and casting overrides.
 
-**Development milestone 0.5.0 — universal auto rig for standardized layered characters (see docs/STANDARD_CHARACTER_FORMAT.md); automated data-only character onboarding; distinct character voices; long stories; horror cast, night locations, sound effects and data-only new characters; multi-view talking with Hindi text-guided lip sync; six village character turnarounds; measured stance/pelvis gait on six village characters. 152 ready asset IDs. Not production-ready V1.0.0.**
+**Release 0.6.0 — a new Hindi story goes from text to MP4 with no new code (see Quick start). Milestone 0.5.0 — universal auto rig for standardized layered characters (see docs/STANDARD_CHARACTER_FORMAT.md); automated data-only character onboarding; distinct character voices; long stories; horror cast, night locations, sound effects and data-only new characters; multi-view talking with Hindi text-guided lip sync; six village character turnarounds; measured stance/pelvis gait on six village characters. 152 ready asset IDs. Not production-ready V1.0.0.**
 
 Original painted environments and flat cartoon sprites. CPU/Pillow/FFmpeg, no paid API and no 3D models. Eight environments, nine human characters, nine animals/birds and six prop assets. Farmer has idle, gesture and stride poses. V0.3.0 adds original-art layered 2D pose rigs, independent limbs and two-bone IK, timed character interactions, and an exact-audio reuse mode. The V0.2.0 mesh remains as a fallback for bird and idle animals. This is a partial 2D skeletal/cutout rig; it is not multi-view or phoneme-level lip sync.
 

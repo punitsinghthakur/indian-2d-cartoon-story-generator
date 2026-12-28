@@ -256,9 +256,12 @@ def narrated(text, resolve, last=None):
         subject = _subject(clause, resolve) or subject
         if not subject:
             continue
+        feeling = infer(clause, "neutral")
         clause = _nfc(clause)
         acts, posts = _cues(ACTION_CUES, clause), _cues(POSTURE_CUES, clause)
         row = events.setdefault(subject, {})
+        if feeling != "neutral":
+            row["emotion"] = feeling   # V0.6.0: "मुनिया रो रही थी" makes her sad
         if acts:
             # The main verb ends a Hindi clause: "थाली उठाकर दी" gives.
             row["action"] = max(acts)[2]
@@ -271,12 +274,42 @@ def narrated(text, resolve, last=None):
 
 def _speaker_action(line, actions=("namaste",)):
     tokens = words(line["text"])
-    if tokens and tokens[0] in GREETING and "namaste" in actions:
+    # V0.6.0: a greeting among the first words, also after a name ("दादी, प्रणाम!").
+    if any(t in GREETING for t in tokens[:3]) and "namaste" in actions:
         return "namaste"
     if tokens and tokens[0] in ("हाँ", "हां", "ठीक", "जी"):
         return "nod"
     if "?" in line["text"] or line["emotion"] in ("angry", "surprised"):
         return "gesture"
+
+
+def _faces(beats, moods, own, allowed):
+    """V0.6.0: when narration names a character's feeling, the character keeps
+    that face until the narration names another; its own lines show their
+    emotion and return to it. Beats with an expression make the face authored
+    for the scene, so the timeline covers every line of the character."""
+    changes = sorted([((i, 0), 0, e) for i, e in moods] + [((j, 0), 1, e) for j, e in own]
+                     + [((j, 1), 2, None) for j, _ in own])
+    mood, speaking, faces = "neutral", None, []
+    for pos, kind, emotion in changes:
+        if kind == 0 and emotion in allowed:
+            mood = emotion
+        elif kind == 1:
+            speaking = emotion if emotion != "neutral" and emotion in allowed else None
+        elif kind == 2:
+            speaking = None
+        faces.append((pos, speaking or mood))
+    def pos(beat):
+        return (beat["at"]["line"], 0 if beat["at"].get("edge", "start") == "start" else 1)
+    marks = sorted({pos(b) for b in beats} | {p for p, _ in faces})
+    out = []
+    for mark in marks:
+        face = ([f for p, f in faces if p <= mark] or ["neutral"])[-1]
+        here = [b for b in beats if pos(b) == mark] or [{"at": {"line": mark[0]} if not mark[1] else {"line": mark[0], "edge": "end"}}]
+        for beat in here:
+            beat["expression"] = face
+            out.append(beat)
+    return out
 
 
 def _capabilities(entry):
@@ -315,8 +348,12 @@ def _props_for(events, start_posture, given=False, served=()):
                 if _clash([w[0], item], action, posture):
                     w[2] = i
             start = None
-            if action == "eat" and served:
+            if action == "eat":
+                # V0.6.0: food comes when it is served or when eating starts,
+                # not before ("दो जलेबी दे दो" ... "जलेबी खाने लगा").
                 start = max([s for s in served if s <= i], default=i)
+                if start == 1 and not before:
+                    start = None
             elif (_clash([item], None, start_posture) or any(_clash([item], a, p) for a, p in before)
                   or any(_clash([w[0], item], None, "stand") for w in opened)):
                 start = i
@@ -390,13 +427,16 @@ def _stage(names, speech, cast, registry, warnings, resolve=None, background=Non
         caps = _capabilities(entry)
         if caps:
             actor["_caps"] = True
-        posture, events = "stand", []
+        posture, events, moods, own = "stand", [], [], []
         for i, line in enumerate(speech, 1):
             if line["speaker"] == name:
                 action, change = _speaker_action(line, entry.get("actions", [])), None
+                own.append((i, line["emotion"]))
             elif name in narration[i-1]:
                 row = narration[i-1][name]
                 action, change = row.get("action"), row.get("posture")
+                if row.get("emotion"):
+                    moods.append((i, row["emotion"]))
                 if change and not caps:
                     if change != "stand":
                         warnings.append(f"{name}: {'sitting' if change == 'sit' else 'sleeping'} needs a standardized character, keeping default acting")
@@ -424,7 +464,7 @@ def _stage(names, speech, cast, registry, warnings, resolve=None, background=Non
                     action = None
             if action or change:
                 events.append((i, action, change, posture))
-        if not events and "posture" not in actor:
+        if not events and "posture" not in actor and not moods:
             continue
         sitting = [c for _, _, c, _ in events if c in ("sit", "sleep")] + ([actor["posture"]] if "posture" in actor else [])
         side_only = {a for _, a, _, _ in events if a and caps and "front" not in caps["action_views"].get(a, ["front"])}
@@ -457,6 +497,11 @@ def _stage(names, speech, cast, registry, warnings, resolve=None, background=Non
                 beats.append(beat)
                 if action:
                     beats.append({"at":{"line":i, "edge":"end"}, "action":"idle"})
+        if moods:
+            # An authored "scared" needs the front or side view (preflight): painted
+            # three-quarter characters keep fear for their own lines only.
+            from cartoon.skeleton.facial import POSES
+            beats = _faces(beats, moods, own, set(POSES) if caps else set(entry.get("expressions", [])) - {"scared"})
         if beats:
             actor["beats"] = beats
         if props_held:
@@ -570,8 +615,7 @@ def plan(text, registry, overrides=None):
                  "camera":{"mode":"auto"} if dialogue else {"zoom":1.08, "pan":.02}}
         _seat_scene(scene, cast, warnings)
         narration = " ".join(phrase for who, phrase, _ in group if who == "narrator")
-        if scene["background"] in ("bg_village_day", "bg_village_market", "bg_farm_field",
-                                    "bg_village_path", "bg_river_bank", "bg_forest_clearing"):
+        if scene["background"] in RULES["outdoor"]:   # V0.6.0: every outdoor place in hindi_roles.json
             for cue, weather in (("बारिश होने लगी", "rain"), ("बारिश हो रही", "rain"),
                                  ("कोहरा छा", "fog"), ("बर्फ गिर", "snow")):
                 if cue in narration:
@@ -582,7 +626,7 @@ def plan(text, registry, overrides=None):
         scenes.append(scene)
     if not scenes:
         raise ValueError("Script contains no narration or dialogue")
-    story = {"title":title, "version":"0.5.9", "scenes":scenes,
+    story = {"title":title, "version":"0.6.0", "scenes":scenes,
              "settings":{"pacing":{"timing":"auto", "sceneLead":.4, "sceneTail":.4}}}
     if cast:
         story["cast"] = cast

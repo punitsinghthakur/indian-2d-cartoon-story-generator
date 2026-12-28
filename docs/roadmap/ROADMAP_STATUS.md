@@ -32,7 +32,7 @@ Roadmap के नियम और हर version का तरीका वै�
 | V0.5.7 | Automatic Script-to-Animation | `feature/v0.5.7-script-to-animation` पर `a11958b` पुश हुआ। [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52228996114)। V0.5.7 पूरा। |
 | V0.5.8 | Testing & Performance | `feature/v0.5.8-performance` पर `c490b39` पुश हुआ। [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52234998025)। V0.5.8 पूरा। |
 | V0.5.9 | Pre-release gap fixes | आपका अनुरोध (2026-12-28): "वर्जन 0.6 के पहले उन सारी कमियों को तुम कंप्लीट करके ठीक कर दो... फिक्स ब्रांच, जहाँ पर तुम सारे कमियां जो है उनको सब एक बार में फिक्स करके डाल दो"। Branch `fix/v0.5.9-pre-release-gaps` (`c490b39` से)। आपका commit `e3f5e12` push हुआ। [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52251560707)। V0.5.9 पूरा। विवरण नीचे "V0.5.9: प्रगति" में। |
-| V0.6.0 | Production-ready Release | Plan मंज़ूर (2026-12-28): कहानी Claude लिखेगा, आपके push के बाद GitHub Actions render भी Claude चलाएगा। Branch `release/v0.6.0` (`e3f5e12` से)। नई कहानी `scripts/mele-ka-din.txt`, स्थानीय जाँच और नमूना तैयार। आपका commit, push, फिर Indic-TTS render बाकी। विवरण नीचे "V0.6.0: प्रगति" में। |
+| V0.6.0 | Production-ready Release | Plan मंज़ूर (2026-12-28): कहानी Claude लिखेगा, आपके push के बाद GitHub Actions render भी Claude चलाएगा। Branch `release/v0.6.0` (`e3f5e12` से)। नई कहानी `scripts/mele-ka-din.txt`। आपका commit `d08adfd` push हुआ। [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52266387584) (default कहानी का Indic-TTS render सहित)। आपके चलाए [workflow run 52272764858](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52272764858) में `mele-ka-din.txt` का Indic-TTS render पास हुआ: 1920×1080, 30 fps, 65 सेकंड, आवाज़ सहित। Frames जाँचे। आपकी सुनकर मंज़ूरी बाकी। विवरण नीचे "V0.6.0: प्रगति" में। |
 
 ## अगला कदम
 
@@ -42,7 +42,7 @@ Roadmap के नियम और हर version का तरीका वै�
    - V0.5.2 के लिए दी गई `.claude/settings.local.json` की खुली मंजूरी (`"Bash"`, `"PowerShell"`, `"Edit(./**)"`) हटा दी गई (2026-12-27)।
    - काम किसी दूसरे AI tool (जैसे Codex) में भी जारी हो सकता है: नियम `AGENTS.md` में हैं (वही जो `CLAUDE.md` में), स्थिति यही file। Codex cloud को सिर्फ़ push हुआ code दिखता है, इसलिए नई docs पहले commit/push करें।
 4. V0.5.3 और V0.5.4 के CI runs पास। Push पर default story `purani-haveli-ka-raaz.json` चलती है। असली Indic-TTS के साथ `facial-showcase.json` और `environment-showcase.json` के अलग renders बाकी हैं।
-5. उपयोगकर्ता की प्राथमिकता सहज बोलचाल वाली हिंदी है। किसी खास क्षेत्रीय उच्चारण की शर्त नहीं है। V0.5.9 पूरा (`e3f5e12`, CI पास)। उपयोगकर्ता की अनुमति से वैकल्पिक: GitHub Actions पर `scripts/pre-release-showcase.txt` का असली Indic-TTS render और Kokoro वाला चरण। V0.6.0 (`release/v0.6.0`) की समीक्षा, आपका commit और push, फिर CI। उसके बाद Claude `gh workflow run` से उसी branch पर story `mele-ka-din.txt` का Indic-TTS render चलाएगा (मंज़ूरी 2026-12-28 को मिल चुकी), artifact के frames देखेगा और report देगा।
+5. उपयोगकर्ता की प्राथमिकता सहज बोलचाल वाली हिंदी है। किसी खास क्षेत्रीय उच्चारण की शर्त नहीं है। V0.5.9 पूरा (`e3f5e12`, CI पास)। उपयोगकर्ता की अनुमति से वैकल्पिक: GitHub Actions पर `scripts/pre-release-showcase.txt` का असली Indic-TTS render और Kokoro वाला चरण। V0.6.0 का commit `d08adfd` push हुआ, CI पास। Claude का `gh workflow run` HTTP 403 ("Must have admin rights") से रुका, इसलिए render उपयोगकर्ता ने चलाया: run `52272764858` पास, "मेले का दिन" का Indic-TTS video artifact `indian-cartoon-preview` में। Roadmap (V0.4.23 → V0.6.0) पूरा। आपके फ़ैसले से `main` में merge नहीं होगा। आगे का काम आपकी नई मंज़ूरी से।
 6. वैकल्पिक: GitHub Actions पर showcase `standard-rig-showcase.json` को असली Indic-TTS आवाज़ के साथ render करना।
    - यह "Run workflow" से होगा।
    - Branch `feature/v0.5.0-auto-rig` और story `standard-rig-showcase.json` चुननी होगी।
@@ -73,6 +73,7 @@ Roadmap के नियम और हर version का तरीका वै�
   - Full suite: 329 में से 328 पास। सिर्फ़ इस computer पर पहले से दर्ज `test_small_resampled_eye_refinement` fail हुआ।
   - `c490b39` से मिलान: 178 golden frames, 45 preflight results, 210 poses और 146 सामान वाले poses समान।
   - नमूना: `output/qa/v060/mele-ka-din-timing.mp4` (960×540, 24 fps, 65.9 सेकंड), इस computer की English SAPI आवाज़ सिर्फ़ timing के लिए। 32 frames और zoom किए हुए frames देखे।
+- **असली हिंदी आवाज़ वाला render (GitHub Actions):** run `52272764858`, voice `indictts`। Artifact का plan local plan से बिल्कुल समान। Video 1920×1080, 30 fps, 1950 frames, 65 सेकंड, AAC आवाज़ (औसत −14.6 dB, max −0.3 dB, 1.5 सेकंड से लंबी चुप्पी नहीं)। 32 frames और आख़िरी frames देखे: सभी 6 scenes, बोलने वाले के close-up, आख़िर में बिट्टू चारपाई पर पूरा लेट जाता है। उच्चारण और आवाज़ की गुणवत्ता सुनकर ही जाँची जा सकती है।
 - **सीमाएँ:**
   - गाँव वाली माँ के rig में namaste नहीं है (plan में note आता है);
   - बारिश में आसमान गहरा नहीं होता;

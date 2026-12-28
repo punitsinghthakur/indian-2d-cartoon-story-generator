@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       story:
-        description: JSON filename inside scripts
+        description: Hindi TXT or story JSON filename inside scripts
         default: purani-haveli-ka-raaz.json
         required: true
       voice:
@@ -76,9 +76,14 @@ jobs:
         env:
           STORY: ${{ inputs.story || 'purani-haveli-ka-raaz.json' }}
         run: |
-          [[ "$STORY" == *.json && "$STORY" != */* && "$STORY" != *..* ]] || exit 1
+          [[ ( "$STORY" == *.json || "$STORY" == *.txt ) && "$STORY" != */* && "$STORY" != *..* ]] || exit 1
           python -m cartoon.catalog.asset_registry stats --report output/asset-catalog-status.json
-          python -m cartoon.catalog.asset_registry preflight "scripts/$STORY" --report output/asset-preflight.json --prompts output/missing_assets_prompts.json
+          source_file="scripts/$STORY"
+          if [[ "$STORY" == *.txt ]]; then
+            python render.py "$source_file" --plan-only --output output/cartoon.mp4
+            source_file=output/cartoon.story.json
+          fi
+          python -m cartoon.catalog.asset_registry preflight "$source_file" --report output/asset-preflight.json --prompts output/missing_assets_prompts.json
       - name: Run regression tests
         run: python -m unittest discover -s tests -v
       - name: Rig attachment quality gate
@@ -139,7 +144,7 @@ jobs:
         env:
           STORY: ${{ inputs.story || 'purani-haveli-ka-raaz.json' }}
         run: |
-          [[ "$STORY" == *.json && "$STORY" != */* && "$STORY" != *..* ]] || exit 1
+          [[ ( "$STORY" == *.json || "$STORY" == *.txt ) && "$STORY" != */* && "$STORY" != *..* ]] || exit 1
           args=()
           [[ "$SILENT" == true ]] && args+=(--silent)
           python render.py "scripts/$STORY" --output output/cartoon.mp4 --voice "$VOICE" --narration-out output/narration.wav --voice-plan-out output/voice-plan.json "${args[@]}"

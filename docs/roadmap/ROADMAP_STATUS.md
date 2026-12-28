@@ -28,8 +28,8 @@ Roadmap के नियम और हर version का तरीका वै�
 | V0.5.4b | Advanced Voice Engine | `feature/v0.5.4b-advanced-voice` को `0bbc1fb` से बनाया। उपयोगकर्ता ने वॉइस सैंपल मंज़ूर किए। सुधार `1dec761` के साथ [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52106042385)। V0.5.4b पूरा। |
 | V0.5.5 | Multi-character Interaction | `feature/v0.5.5-interaction` पर `ce88922` पुश हुआ। [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52114056561)। |
 | V0.5.5a | Story cast and automatic acting | `ce88922` से `feature/v0.5.5a-story-cast` बनाई। कमिट `6567cda` पुश हुआ। [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52122772837)। V0.5.5a पूरा। |
-| V0.5.6 | Camera & Scene Direction | `6567cda` से `feature/v0.5.6-camera` बनाई। स्थानीय जाँच और वीडियो तैयार। उपयोगकर्ता का commit, push और CI बाकी। |
-| V0.5.7 | Automatic Script-to-Animation | शुरू नहीं हुआ |
+| V0.5.6 | Camera & Scene Direction | `feature/v0.5.6-camera` पर `8791ec1` पुश हुआ। [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52224282501)। V0.5.6 पूरा। |
+| V0.5.7 | Automatic Script-to-Animation | `8791ec1` से `feature/v0.5.7-script-to-animation` बनाई। स्थानीय जाँच और दो वीडियो तैयार। उपयोगकर्ता का commit, push और CI बाकी। |
 | V0.5.8 | Testing & Performance | शुरू नहीं हुआ |
 | V0.6.0 | Production-ready Release | शुरू नहीं हुआ |
 
@@ -41,17 +41,24 @@ Roadmap के नियम और हर version का तरीका वै�
    - V0.5.2 के लिए दी गई `.claude/settings.local.json` की खुली मंजूरी (`"Bash"`, `"PowerShell"`, `"Edit(./**)"`) हटा दी गई (2026-12-27)।
    - काम किसी दूसरे AI tool (जैसे Codex) में भी जारी हो सकता है: नियम `AGENTS.md` में हैं (वही जो `CLAUDE.md` में), स्थिति यही file। Codex cloud को सिर्फ़ push हुआ code दिखता है, इसलिए नई docs पहले commit/push करें।
 4. V0.5.3 और V0.5.4 के CI runs पास। Push पर default story `purani-haveli-ka-raaz.json` चलती है। असली Indic-TTS के साथ `facial-showcase.json` और `environment-showcase.json` के अलग renders बाकी हैं।
-5. उपयोगकर्ता की प्राथमिकता सहज बोलचाल वाली हिंदी है। किसी खास क्षेत्रीय उच्चारण की शर्त नहीं है। V0.5.6 के नमूने की समीक्षा, उपयोगकर्ता का commit और push, फिर CI की जाँच। अगला version **V0.5.7 Automatic Script-to-Animation** है। पहले छोटा plan और मंज़ूरी, फिर `feature/v0.5.6-camera` से नई branch।
+5. उपयोगकर्ता की प्राथमिकता सहज बोलचाल वाली हिंदी है। किसी खास क्षेत्रीय उच्चारण की शर्त नहीं है। V0.5.7 के नमूनों की समीक्षा, उपयोगकर्ता का commit और push, फिर CI की जाँच। अगला version **V0.5.8 Testing & Performance Optimization** है। पहले छोटा plan और मंज़ूरी, फिर `feature/v0.5.7-script-to-animation` से नई branch।
 6. वैकल्पिक: GitHub Actions पर showcase `standard-rig-showcase.json` को असली Indic-TTS आवाज़ के साथ render करना।
    - यह "Run workflow" से होगा।
    - Branch `feature/v0.5.0-auto-rig` और story `standard-rig-showcase.json` चुननी होगी।
+
+## V0.5.7: प्रगति (2026-12-28)
+
+- [हिंदी टेक्स्ट का तरीका](../../STORY_JSON_GUIDE.md#hindi-text-input-v057) और उदाहरण [पहली बारिश](../../scripts/first-rain.txt) तथा [एक और तरीका](../../scripts/classroom.txt)। `python render.py scripts/first-rain.txt --output output/rain.mp4 --plan-only` से आवाज़ बनाए बिना संपादन योग्य `rain.story.json` और `rain.plan.json` मिलते हैं। सीधे MP4 के लिए `--plan-only` हटाएँ। संपादन के बाद JSON से render करें। सफल TXT render पर FFprobe के नतीजे `rain.qa.json` में मिलते हैं।
+- स्थानीय नियम परिचय, वक्ता के नाम, सीधे उद्धृत संवाद, खाली पंक्ति और जगह के संकेतों से सीन बनाते हैं। रिग के अनुसार एक्शन, भाव, आवाज़, कैमरा और कुछ बाहरी मौसम चुने जाते हैं। नाम की भूमिका एक बार `सीमा (शिक्षिका)` की तरह बताई जा सकती है। अज्ञात वक्ता के लिए रिपोर्ट और draft बचते हैं। `--cast-file` से उपलब्ध चित्र चुनें। अप्रत्यक्ष संवाद, सर्वनाम, जटिल एक्शन और संदर्भ में लेखक की समीक्षा ज़रूरी है। नई ड्रॉइंग नहीं बनती।
+- स्थानीय Kokoro हिंदी वीडियो `output/first-rain-local.mp4` (19.17 सेकंड, 460 फ्रेम) और `output/classroom-local.mp4` (8.46 सेकंड, 203 फ्रेम) 1280×720, 24 fps पर बने। क्रमशः छह और चार फ्रेम निकाले और देखे। चित्र `output/qa/v057/first-rain.png` और `output/qa/v057/classroom.png` में हैं। दोनों वीडियो के अंतिम story JSON नए प्लान से समान मिले।
+- 109 लक्षित टेस्ट पास। `8791ec1` की 45 पुरानी कहानियों के preflight परिणाम, 178 golden frames, 64 उपलब्ध पात्रों और जानवरों के idle frames और 121 planned entries के status समान मिले। 330 movement और posture पोज़ तथा 146 सामान वाले पोज़ की QA पास हुई और हैश V0.5.6 की सहेजी हुई रिपोर्ट से मिले। GitHub workflow में TXT इनपुट जोड़ा। YAML और बदले हुए Bash चरणों की स्थानीय syntax जाँच पास हुई। इन नमूनों का Indic-TTS render, पूरा test suite और V0.5.7 CI बाकी हैं।
 
 ## V0.5.6: प्रगति (2026-12-28)
 
 - [आज की पहली कमाई](../../scripts/camera-showcase.json) में बाज़ार का pan, तीन वक्ताओं के automatic close-up, group wide shot और रसोई में manual camera move हैं। [Story guide](../../STORY_JSON_GUIDE.md) में `camera.mode`, `camera.shots` और `transition` का तरीका दिया है। पुराना zoom और pan पहले जैसा है।
 - ऑटो कैमरा अंतिम आवाज़ के समय और पात्र की स्थिति से चलता है। 1.35 सेकंड से छोटे जवाब, एक साथ बोलते पात्र और narration में wide shot रहता है। एक वक्ता और एक भाव के बीच 0.45 सेकंड तक के विराम में कैमरा स्थिर रहता है। कट सीधे बदलता है। Dissolve और wipe पिछले सीन के अंतिम स्थिर फ्रेम से शुरू होते हैं। नई टाइमिंग नहीं जोड़ते।
 - स्थानीय Kokoro हिंदी नमूना `output/camera-showcase-local.mp4` 1280×720 पर 24 fps, 421 फ्रेम, 17.54 सेकंड। पहले 12 फ्रेम देखे, फिर दीपक के क्लोज़-अप के किनारे से अम्मा की बाँह हटाने के लिए उसकी जगह और ऊँचाई बदली। `reuse_preview` से दोबारा render करके 12 फ्रेम देखे। दोनों वीडियो के AAC हैश समान हैं। अंतिम चित्र `output/qa/v056/review.png` में हैं।
-- 88 लक्षित टेस्ट पास। नई कहानी सहित 45 कहानियों का preflight साफ़। `6567cda` के 44 preflight परिणाम, 174 golden frames, 64 उपलब्ध पात्रों और जानवरों के idle frames और 121 planned entries के status पहले जैसे मिले। 330 movement और posture पोज़ तथा 146 सामान वाले पोज़ की QA पास हुई। हैश V0.5.5a की सहेजी हुई रिपोर्ट से मिले। पूरा test suite, इस कहानी का Indic-TTS render और CI बाकी हैं।
+- 88 लक्षित टेस्ट पास। नई कहानी सहित 45 कहानियों का preflight साफ़। `6567cda` के 44 preflight परिणाम, 174 golden frames, 64 उपलब्ध पात्रों और जानवरों के idle frames और 121 planned entries के status पहले जैसे मिले। 330 movement और posture पोज़ तथा 146 सामान वाले पोज़ की QA पास हुई। हैश V0.5.5a की सहेजी हुई रिपोर्ट से मिले। GitHub Actions में regression tests, QA gates, डिफ़ॉल्ट कहानी का Indic-TTS render और artifact upload पास हुए। वैकल्पिक Kokoro चरण नहीं चला। कैमरा नमूने का अलग Indic-TTS render बाकी है।
 
 ## V0.5.5a: प्रगति (2026-12-27)
 

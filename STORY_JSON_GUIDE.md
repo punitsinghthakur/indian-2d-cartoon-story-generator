@@ -1,5 +1,68 @@
 # Story JSON guide
 
+## Hindi text input (V0.5.7)
+
+Save a UTF-8 `.txt` file. The optional first line beginning with `#` supplies
+the title. Use blank lines for scene breaks. A bracketed heading like
+`[कक्षा]` or `[bg_village_day]` sets the location without reading it aloud.
+
+```text
+# पहली बारिश
+खेत में किसान बादलों को देख रहा था।
+किसान ने कहा, “अरे, ये ठंडी हवा कहाँ से आई?”
+बेटी बोली, “बाबा, मेरे हाथ पर बूँद गिरी!”
+
+गाँव में हल्की बारिश होने लगी।
+माँ: क्या हुआ? दोनों भीग कैसे गए?
+बेटी: माँ, आज पहली बारिश हुई है!
+```
+
+Generate the plan without loading a voice model, or render straight to MP4.
+Use separate output names if keeping more than one version.
+
+```sh
+python render.py scripts/first-rain.txt --output output/rain.mp4 --plan-only
+python render.py scripts/first-rain.txt --output output/rain.mp4
+python render.py scripts/classroom.txt --output output/classroom.mp4 --voice kokoro
+```
+
+The first two commands write `output/rain.story.json` and
+`output/rain.plan.json`. The report contains review warnings, asset checks
+and the available expressions. A successful TXT render also writes
+`output/rain.qa.json` after checking frame count, dimensions and stream
+durations with FFprobe. To keep your hand edits, render the edited JSON
+directly with `python render.py output/rain.story.json --output output/edited.mp4`.
+Rerunning the TXT command regenerates the plan. The GitHub render workflow
+also accepts a TXT filename inside `scripts`.
+
+### How the local planner reads Hindi
+
+- Use one named dialogue per line, for example `सीमा (शिक्षिका): शाबाश!`.
+  A single role declaration works throughout the story. Later lines can say
+  `सीमा: ...`. [Classroom example](scripts/classroom.txt).
+- Simple speech tags immediately before quotes work with a single-word
+  speaker. Introductions such as `रीना नाम की एक लड़की` and
+  `किसान का नाम रामू था` can bind names to roles. Other prose becomes
+  narration. Check the plan for indirect speech,
+  pronouns, ambiguous locations, quoted text without a speaker and negation.
+- The planner matches [Hindi role and place cues](cartoon/story/hindi_roles.json)
+  in narration. A change of recognized location starts a scene. Without a
+  location, it keeps the previous one or starts in the village. Mentioned
+  characters can appear as silent listeners. Clear rain, fog and snow cues
+  can add outdoor weather.
+- Dialogue uses measured speech timing for nods, gestures, speaker close-ups
+  and lip sync. Simple cues such as `बेटा दौड़कर आया`, `किसान ने सिर हिलाया`
+  or `दादी ने नमस्ते की` can trigger supported actions during narration.
+  Narration scenes use gentle camera movement. The planner
+  does not infer arbitrary actions, complex prop contact or new character art.
+  Use the editable story JSON for those choices.
+- For other names, supply a JSON file such as
+  `{"रीना":"char_school_girl","काका":{"asset":"char_grandfather","voice_style":"buzurg"}}`
+  with `--cast-file roles.json`. Explicit bindings take priority. Unknown
+  speakers leave a draft and a report and block rendering until assigned.
+
+## Writing story JSON directly
+
 Give this whole file to any AI and add at the end: **"इन नियमों से 5 मिनट की Hindi horror कहानी का JSON बनाओ। सिर्फ़ JSON दो।"**
 
 You are writing a story file for a Hindi 2D cartoon renderer. Output one valid JSON object only. Use ONLY the IDs and actions listed here: anything else stops the render.

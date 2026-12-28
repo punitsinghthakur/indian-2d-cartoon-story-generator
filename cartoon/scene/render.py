@@ -428,7 +428,24 @@ def main(argv=None):
     """Command line (python render.py at the project root)."""
     p=argparse.ArgumentParser(); p.add_argument("story",type=Path); p.add_argument("--output",type=Path,default=Path("output/preview.mp4")); p.add_argument("--width",type=int,default=1920); p.add_argument("--height",type=int,default=1080); p.add_argument("--fps",type=int,default=30); p.add_argument("--silent",action="store_true")
     p.add_argument("--voice",choices=["auto","indic","indictts","kokoro","espeak","none"],default="auto"); p.add_argument("--model-dir",type=Path,default=DEFAULT_MODEL_DIR); p.add_argument("--narration-out",type=Path); p.add_argument("--voice-plan-out",type=Path);p.add_argument("--workers",type=int,help="CPU processes for drawing (default: all cores)")
-    a=p.parse_args(argv); render(a.story,a.output,a.width,a.height,a.fps,a.silent,voice=a.voice,model_dir=a.model_dir,narration_out=a.narration_out,voice_plan_out=a.voice_plan_out,workers=a.workers)
+    p.add_argument("--plan-only", action="store_true", help="Convert Hindi TXT to editable story JSON without rendering")
+    p.add_argument("--cast-file", type=Path, help="Optional role to character JSON for Hindi TXT")
+    a=p.parse_args(argv)
+    text_input = a.story.suffix.lower() == ".txt"
+    if text_input:
+        from cartoon.story import script_planner
+        if a.output.suffix.lower() != ".mp4":
+            p.error("Use an MP4 output path for Hindi scripts")
+        a.story = script_planner.prepare(a.story, a.output, registry(), a.cast_file)
+        if a.plan_only:
+            read_story(a.story)
+            return
+    elif a.plan_only or a.cast_file:
+        p.error("--plan-only and --cast-file require a TXT script")
+    render(a.story,a.output,a.width,a.height,a.fps,a.silent,voice=a.voice,model_dir=a.model_dir,narration_out=a.narration_out,voice_plan_out=a.voice_plan_out,workers=a.workers)
+    if text_input:
+        script_planner.check_video(a.output, a.width, a.height, a.fps,
+                                   not a.silent and resolve_engine(a.voice) != "none")
 
 if __name__=="__main__":
     main()

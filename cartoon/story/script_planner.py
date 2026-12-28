@@ -381,15 +381,32 @@ def _props_for(events, start_posture, given=False, served=()):
     return held
 
 
-def _seat(scene, actor, kind, sleeping, facing, index):
+GROUNDED_SEAT = .9   # V0.6.1b: a seat this much of the highest one that keeps the feet on the ground
+
+
+def _grounded_seat(entry):
+    """The highest seat, as a fraction of the character's height, on which
+    its seated feet still reach the ground; None when it cannot be measured."""
+    if not entry or entry["renderer"] != "skeleton_rig":
+        return None
+    from cartoon.skeleton import skeleton_rig as sk
+    return sk.max_grounded_seat(entry["id"]) if entry["id"] in sk.RIGS else None
+
+
+def _seat(scene, actor, kind, sleeping, facing, index, grounded=None):
     """Put a chair or charpai under a standardized character's lane and move
-    the character to its seat point (measured seats, see seating.py)."""
+    the character to its seat point (measured seats, see seating.py). A seat
+    to sit on is made low enough for the character's own legs (grounded), so
+    the feet rest on the ground; a bed to sleep on is sized for the sleeper."""
     from cartoon.skeleton import seating
     W, H = 960, 540
     h = actor["height"]
+    height = h/(.94*seating.MAX_SLEEPER)+.01 if sleeping else h*(.75 if kind == "prop_chair" else .73)
+    if grounded and not sleeping:
+        sit = seating.SEATS[kind]["sit"]
+        height = min(height, GROUNDED_SEAT*grounded*h/(sit[2]-sit[1]))
     item = {"asset": kind, "id": f"seat_{index+1}", "x": actor["_lane"], "y": .95,
-            "height": round(h/(.94*seating.MAX_SLEEPER)+.01 if sleeping else h*(.75 if kind == "prop_chair" else .73), 3),
-            "layer": "behind"}
+            "height": round(height, 3), "layer": "behind"}
     if kind == "prop_chair":
         item["facing"] = "left" if facing == "right" else "right"   # the chair opens toward the character's facing
     geo = seating.geometry(item, W, H)
@@ -541,7 +558,7 @@ def _stage(names, speech, cast, registry, warnings, resolve=None, background=Non
 CHAIR_ROOMS = {"bg_school_classroom", "bg_hospital_room", "bg_shop_grocery", "bg_city_street"}
 
 
-def _seat_scene(scene, cast, warnings):
+def _seat_scene(scene, cast, warnings, registry=None):
     """Seats for the characters that sit or sleep, and a common scale so
     that seated and standing characters of the scene stay comparable."""
     seated = [a for a in scene["actors"] if "_seat" in a]
@@ -559,7 +576,8 @@ def _seat_scene(scene, cast, warnings):
         facing = "right" if actor["_lane"] <= .5 else "left"
         if "height" in cast[actor["role"]]:
             actor["height"] = cast[actor["role"]]["height"]
-        ident, x, y = _seat(scene, actor, actor["_seat"], actor["_sleeps"], facing, index)
+        entry = registry.resolve(cast[actor["role"]]["asset"]) if registry else None
+        ident, x, y = _seat(scene, actor, actor["_seat"], actor["_sleeps"], facing, index, _grounded_seat(entry))
         actor["facing"] = facing
         actor["y"] = y
         walk = [b for b in actor.get("beats", []) if "end_x" in b]
@@ -620,7 +638,7 @@ def plan(text, registry, overrides=None):
         scene = {"background":background or "bg_village_day", "duration":round(cursor+.3, 3),
                  "actors":actors, "speech":speech,
                  "camera":{"mode":"auto"} if dialogue else {"zoom":1.08, "pan":.02}}
-        _seat_scene(scene, cast, warnings)
+        _seat_scene(scene, cast, warnings, registry)
         narration = " ".join(phrase for who, phrase, _ in group if who == "narrator")
         if scene["background"] in RULES["outdoor"]:   # V0.6.0: every outdoor place in hindi_roles.json
             for cue, weather in (("बारिश होने लगी", "rain"), ("बारिश हो रही", "rain"),

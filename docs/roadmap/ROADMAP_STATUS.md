@@ -33,11 +33,13 @@ Roadmap के नियम और हर version का तरीका वै�
 | V0.5.8 | Testing & Performance | `feature/v0.5.8-performance` पर `c490b39` पुश हुआ। [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52234998025)। V0.5.8 पूरा। |
 | V0.5.9 | Pre-release gap fixes | आपका अनुरोध (2026-12-28): "वर्जन 0.6 के पहले उन सारी कमियों को तुम कंप्लीट करके ठीक कर दो... फिक्स ब्रांच, जहाँ पर तुम सारे कमियां जो है उनको सब एक बार में फिक्स करके डाल दो"। Branch `fix/v0.5.9-pre-release-gaps` (`c490b39` से)। आपका commit `e3f5e12` push हुआ। [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52251560707)। V0.5.9 पूरा। विवरण नीचे "V0.5.9: प्रगति" में। |
 | V0.6.0 | Production-ready Release | Plan मंज़ूर (2026-12-28): कहानी Claude लिखेगा, आपके push के बाद GitHub Actions render भी Claude चलाएगा। Branch `release/v0.6.0` (`e3f5e12` से)। नई कहानी `scripts/mele-ka-din.txt`। आपका commit `d08adfd` push हुआ। [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52266387584) (default कहानी का Indic-TTS render सहित)। आपके चलाए [workflow run 52272764858](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52272764858) में `mele-ka-din.txt` का Indic-TTS render पास हुआ: 1920×1080, 30 fps, 65 सेकंड, आवाज़ सहित। Frames जाँचे। आपकी सुनकर मंज़ूरी बाकी। विवरण नीचे "V0.6.0: प्रगति" में। |
-| V0.6.1a | पोशाक बदलकर नए पात्र: look system (Roadmap के बाद का काम) | Plan मंज़ूर (2026-12-28), आपके शब्द: "V0.6.1a शुरू करो"। Branch `feature/v0.6.1-character-looks` (`1304624` से)। काम और local जाँच पूरी (2026-12-28)। Commit और push आप करेंगे, फिर CI। विवरण नीचे "V0.6.1a: प्रगति" में। |
+| V0.6.1a | पोशाक बदलकर नए पात्र: look system (Roadmap के बाद का काम) | Plan मंज़ूर (2026-12-28), आपके शब्द: "V0.6.1a शुरू करो"। Branch `feature/v0.6.1-character-looks` (`1304624` से)। काम और local जाँच पूरी (2026-12-28)। आपका commit `e22c39d` push हुआ, [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52294332796)। विवरण नीचे "V0.6.1a: प्रगति" में। |
+| V0.6.1b | मौजूदा art से 3 नए base और 9 नए पात्र | आपके शब्द: "V0.6.1b शुरू करो"। Branch `feature/v0.6.1b-new-bases` (`e22c39d` से)। Local काम, जाँच और report पूरे; आपकी मंज़ूरी और commit/push बाकी। विवरण नीचे "V0.6.1b: प्रगति" में। |
 
 ## अगला कदम
 
-0. **V0.6.1a** (पोशाक बदलकर नए पात्र) local पर पूरा। आपका commit/push और CI बाकी। उसके बाद आपकी मंज़ूरी से V0.6.1b: मौजूदा art से 3 नए base (आदमी, जवान औरत, लड़की) और उनसे लगभग 10 पात्र।
+0. **V0.6.1b** (3 नए base, 9 नए पात्र) local पर पूरा: regression, sample video और report हो गए। अब आपकी मंज़ूरी, फिर आपका commit/push और CI।
+   - उसके बाद प्रस्तावित V0.6.2 "कहानी कवरेज": 17 backgrounds के Hindi नाम, अनजान जगह पर warning, बारिश में आसमान गहरा।
 1. V0.5.0 `main` में merge नहीं होगा। यह आपका फ़ैसला है (2026-12-23)। `main` को न छुएँ।
 2. V0.5.2a और code layout सुधार पूरे और push हो चुके।
 3. V0.5.3 का plan मंज़ूर है। Branch `feature/v0.5.3-facial` को `feature/v0.5.2b-prop-handoff` के `0252b21` से बनाया गया। एक बार version मंज़ूर होने पर local जाँच और report तक काम चलेगा। Commit और push उपयोगकर्ता करेंगे।
@@ -48,6 +50,31 @@ Roadmap के नियम और हर version का तरीका वै�
 6. वैकल्पिक: GitHub Actions पर showcase `standard-rig-showcase.json` को असली Indic-TTS आवाज़ के साथ render करना।
    - यह "Run workflow" से होगा।
    - Branch `feature/v0.5.0-auto-rig` और story `standard-rig-showcase.json` चुननी होगी।
+
+## V0.6.1b: प्रगति (2026-12-28)
+
+- **नए base** (मौजूदा art से `tools/convert_to_standard.py`, नई painting नहीं; rig, QA, review तस्वीरें देखकर approve):
+  - `char_std_man` (कुर्ता-धोती, `char_father_village` से): पैर वाला, दौड़ भी सकता है। QA 173 poses, समस्या 0।
+  - `char_std_woman` (साड़ी, `char_teacher_female` से): QA 157 poses।
+  - `char_std_girl` (घाघरा-चोली, दो चोटियाँ, `char_kid_girl` से): QA 157 poses।
+  - तीनों बैठते-सोते हैं (side view) और सामान पकड़ते हैं। हर base की `wardrobe.json` बनी।
+  - Cutting guides: `tools/standard_conversions/char_std_{man,woman,girl}.json`। Tool में नए विकल्प: view-level `repair` और part-level `drop`।
+- **9 looks:** `char_kisan`, `char_dukandar`, `char_pujari`, `char_dada` (आदमी); `char_maa`, `char_sabziwali`, `char_chachi` (औरत); `char_girl_b`, `char_girl_c` (लड़की)।
+- **दाढ़ी (`beard`):** कनपटी से जबड़े तक, ठुड्डी के थोड़ा नीचे तक, होंठ के पास खुली, outline और बालों की लकीरों के साथ। आदमी के base के लिए बनी है।
+- **कमियाँ जो इस दौरान मिलीं और ठीक हुईं:**
+  - बोलते समय mouth sprites में कॉलर का पुराना रंग दिखता था और मूँछ नहीं बदलती थी। अब कपड़े और बालों के rules में `mouth_*` है, और होंठ/दाँत बचाने के लिए `rows` लगी है। V0.6.1a के 4 looks भी refresh हुए।
+  - सफ़ेद बालों में outline के साथ बिंदु बनते थे। अब hair rule में `min_width: 1` है।
+  - Wardrobe में नया `rows` विकल्प: गमछा कमर के ऊपर और धोती कुर्ते की चीर में।
+- **Planner:** किसान, दुकानदार/सेठ, पुजारी/पंडित, दादा/नाना और माँ/बहू अब नए looks पर जाते हैं। नए शब्द: चाची/बुआ/मौसी, सब्ज़ीवाली। पिता/पापा/बाबा/चाचा → आदमी base, शिक्षिका/मैडम → औरत base, लड़की/बेटी/बच्ची → लड़की base। छात्रा पहले की तरह school वाली लड़की। `scripts/` की छहों `.txt` कहानियाँ (नई सीटों के साथ भी) preflight में render के लिए तैयार; `pre-release-showcase` की पुरानी चेतावनी "no location cue" बनी है।
+- **कुर्सी पर बैठना (planner):** नमूना video में दादा कुर्सी पर बैठे तो पैर हवा में लटके थे। कारण V0.5.9 से चला आ रहा है: planner कुर्सी/चारपाई को पात्र की ऊँचाई का 3/4 बनाता था, और cartoon के पैर छोटे हैं। आदमी के पैर सिर्फ़ .172 ऊँचाई तक की सीट पर ज़मीन छूते हैं, बच्चे के .209 और दादी (साड़ी) के .221 तक। अब बैठने वाली सीट इस सीमा की 0.9 बनती है (`skeleton_rig.max_grounded_seat`, वही जाँच जो बैठने का pose करता है)। सोने वाली चारपाई और story JSON की सीटें नहीं बदलीं। कुर्सी अब पहले से छोटी दिखती है, पर पैर ज़मीन पर टिके रहते हैं।
+- **Tests:**
+  - `tests/test_new_bases.py`: 12 पास, जिनमें सीट के 2 नए tests।
+  - `tests/test_script_planner.py` के 3 tests नए पात्रों के हिसाब से बदले।
+  - माँ और लड़की अब नए bases पर जाती हैं, इसलिए 3 पुराने tests में पुराना पात्र साफ़ लिखा गया, ताकि वे वही जाँचें जो पहले जाँचते थे: village माँ (बैठ नहीं सकती), painted लड़की (तीन-चौथाई चेहरे पर डर नहीं)। "मेले का दिन" की namaste वाली चेतावनी अब नहीं आती, क्योंकि `char_maa` namaste कर सकती है।
+- **Regression** (c490b39 से तुलना): V0.5.1 के 210 poses, 146 prop poses, 178 golden frames, 45 कहानियों का preflight: सब IDENTICAL। पूरा suite: 349 tests। पहले चलाने पर 4 fail हुए: पुराना local fail `test_small_resampled_eye_refinement`, और ऊपर वाले 3 tests। उन्हें ठीक करके planner, सीट, looks, skeleton rig और render performance की test files फिर चलाईं; सब पास।
+- **नमूना video:** `output/v061b/nayi-fasal-local.mp4` (local SAPI आवाज़ से timing, 1280×720, 62.8 s)। Frames देखे: हर पात्र के सही कपड़े, close-ups, परोसना, पीना, चारपाई पर सोना। सीट सुधार के बाद खेत (चारपाई पर थाली के साथ) और मंदिर (कुर्सी) के scenes दोबारा render किए (`output/v061b/seats.mp4`): दोनों में पैर ज़मीन पर हैं।
+- **नई कहानी:** `scripts/nayi-fasal.txt` (5 scenes, 9 नए पात्र: बैठकर खाना, देना, प्रणाम, कुर्सी पर बैठना, परोसना, पीना, चारपाई पर सोना)।
+- **सीमाएँ:** साड़ी और घाघरे वाले base दौड़ते नहीं; दाढ़ी सिर्फ़ आदमी के base पर ठीक दिखती है; औरत के base पर सफ़ेद बाल करने पर एक भौंह गहरी रहती है; आदमी की धोती का पिछला किनारा side view में सीधा है; पैरों के हिसाब से बनी कुर्सी पात्र के मुकाबले छोटी दिखती है।
 
 ## V0.6.1a: प्रगति (2026-12-28)
 

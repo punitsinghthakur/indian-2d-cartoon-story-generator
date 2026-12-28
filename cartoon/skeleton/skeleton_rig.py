@@ -688,6 +688,28 @@ def seat_clearance(name, view):
     return float(max(0., hip[0] - xs.min()) * .85 * lap)
 
 
+def max_grounded_seat(name, view='side'):
+    """The highest seat, as a fraction of the character's height, on which
+    the seated feet (or a long garment's hem) still reach the ground. It uses
+    the same test as _seated; a higher seat leaves the feet hanging."""
+    rig = rig_of(name)
+    if view not in rig['views']:
+        return None
+    v = view_of(name, view)
+    J = {k: tuple(p) for k, p in v['joints'].items()}
+    clear = seat_clearance(name, view)
+    out = []
+    for side in sc.SIDES[view]:
+        h0, k0, a0 = leg_joints(v, J, rig['body_type'], side)
+        l1, l2 = length(sub(k0, h0)), length(sub(a0, k0))
+        reach = l2 * .995 + l1 * math.sin(SEATED_THIGH_SLOPE)
+        if rig['body_type'] != 'legs':
+            reach = max(reach, l2 * GARMENT_DRAPE)
+        # knee_s = hip_seat + l1 * sin(.05) below it; the drop to the ankle must stay under reach.
+        out.append(reach + v['ground'] - a0[1] - clear + l1 * math.sin(.05))
+    return max(0., min(out)) / v['body_height']
+
+
 def part_transform(pose, part):
     """(pivot, dst, angle) rigid equivalent for attaching an accessory."""
     if part == 'head':

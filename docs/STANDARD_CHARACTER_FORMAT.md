@@ -112,6 +112,26 @@ Approve होने पर:
 
 हर part और `rig.json` का hash दर्ज होता है। Approval के बाद कोई part बदला गया तो वह character render नहीं होगा। ऐसे में फिर से `rig` चलाकर review करें।
 
+## पुरानी art से standard character (V0.6.1b)
+
+पहले से मौजूद turnaround art को नई painting के बिना parts में काटा जा सकता है:
+
+```bash
+python tools/convert_to_standard.py tools/standard_conversions/char_std_man.json
+python tools/rig_character.py rig char_std_man
+python tools/rig_character.py approve char_std_man --reviewed
+```
+
+Cutting guide (`tools/standard_conversions/<id>.json`) हर view के लिए बताता है कि कौन-सा part कहाँ से कटेगा:
+- हर part के लिए `rows`/`cols` की पट्टी, `poly` (अंदर रखना) और `minus` (बाहर करना) polygons। बार-बार आने वाले polygons view की `polys` table में नाम से रखे जाते हैं।
+- `from`: किस layer से काटना है: `repaired` (हाथ हटाकर भरा हुआ शरीर), `source` (मूल तस्वीर), `arm`, `leg` या `foot`।
+- हाथ-पैर के parts `"limb": {"joints": [...], "piece": 0, "overlap": 7}` से जोड़ों के बीच काटे जाते हैं (`piece` 0 = ऊपर वाला टुकड़ा); `overlap` जोड़ पर दोनों टुकड़ों को थोड़ा ढकने देता है। एक जैसे joints view की `limbs` table में नाम से रखे जा सकते हैं।
+- `fade: [y0, y1]` उन rows में part को धीरे-धीरे पारदर्शी करता है; `"copy": "<part>", "shade": 0.84` किसी part की थोड़ी गहरी copy बनाता है (दूर वाला हाथ या पैर)।
+- V0.6.1b: view-level `repair`: काटने से पहले किसी layer पर बचे टुकड़े (जैसे कपड़े पर उँगलियों के सिरे) उसी art के pixels से भरे जाते हैं: `{"layers":["repaired"],"poly":[...],"mode":"v"}`। `mode`: `v` (ऊपर और नीचे के pixel के बीच blend), `left`/`right`/`above`/`below` (उस तरफ़ का pixel दोहराना), या `"from":"source"` (दूसरी layer से वही जगह copy)।
+- V0.6.1b: part-level `drop`: `[{"hue":[70,160],"sat":[0.3,1]}]` उस रंग के pixels हटाता है, जैसे हाथ के polygon में आ गया घाघरे का हरा किनारा।
+
+हर बदलाव के बाद `review-*.png` खुद देखें: कपड़े पर बचे टुकड़े, जोड़ पर दरार, और `qa-report.json` की `problems` सूची खाली होनी चाहिए।
+
 ## Story JSON में
 
 ```json
@@ -186,4 +206,5 @@ Preflight इन layers और हिस्सों की गिनती ज�
 - Front view में `eat` नहीं है: मुँह तक हाथ ले जाने के लिए बाँह को छोटा (foreshortened) दिखाना पड़ता है, जो सपाट parts से अच्छा नहीं बनता।
 - सोते समय `talk` नहीं चलता (idle रहता है)।
 - Image generators सपाट तस्वीर देते हैं, इसलिए parts में काटना और छिपे हिस्से बनाना manual काम है।
-- `char_std_kid_boy` और `char_std_grandmother` पुरानी art को काटकर बनाए गए हैं (`tools/convert_to_standard.py`)। उनमें बगल और कंधे के नीचे का छिपा हिस्सा नहीं बना है, इसलिए front view में gesture के समय छोटी दरार दिख सकती है। उनका back view नहीं है।
+- `char_std_kid_boy`, `char_std_grandmother`, और V0.6.1b में `char_std_man`, `char_std_woman`, `char_std_girl` पुरानी art को काटकर बनाए गए हैं (`tools/convert_to_standard.py`)। उनमें बगल और कंधे के नीचे का छिपा हिस्सा नहीं बना है, इसलिए front view में gesture के समय छोटी दरार दिख सकती है। उनका back view नहीं है।
+- V0.6.1b bases: आदमी की धोती का पिछला किनारा side view में सीधा कटा दिखता है (पुरानी walk art जैसा)। औरत की पीठ और लड़की की कमर के पीछे की मरम्मत में हल्का धब्बा है, जो सिर्फ़ हाथ हिलने पर दिखता है। साड़ी और घाघरे वाले bases दौड़ते नहीं।

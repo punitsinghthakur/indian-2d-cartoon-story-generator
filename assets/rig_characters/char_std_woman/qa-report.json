@@ -1,0 +1,12 @@
+{
+  "rig_sha256": "254f95cda671a7032c1ea723ab0141803312d7951eed3fef4d88afcb01e2bc46",
+  "poses": 157,
+  "min_overlap": 0.4078,
+  "worst_joint": "front/cook/12/shoulder_right",
+  "max_foot_slip_px": 0.0,
+  "min_connected": 1.0,
+  "max_reach": 0.0,
+  "max_hands_apart": 0.044,
+  "max_seat_gap": 0.0057,
+  "problems": []
+}

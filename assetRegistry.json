@@ -6629,7 +6629,7 @@
         }
       },
       "rig_sha256": "536e31f61c4d8900ee50e416f7c82077f67f4986d1e9cf62643a165e4fbd3400",
-      "wardrobe_sha256": "1513de204326e9e04480b0f568ca0c8ada37e50e528d449d3bc07cc062844da1",
+      "wardrobe_sha256": "4c4fecc75a0bbbf39b9f7d51a80246ef3e60fddbdac05108eaba8e9bc6188ee9",
       "actions": [
         "idle",
         "walk",
@@ -6689,7 +6689,7 @@
         ]
       },
       "rig_sha256": "536e31f61c4d8900ee50e416f7c82077f67f4986d1e9cf62643a165e4fbd3400",
-      "wardrobe_sha256": "1513de204326e9e04480b0f568ca0c8ada37e50e528d449d3bc07cc062844da1",
+      "wardrobe_sha256": "4c4fecc75a0bbbf39b9f7d51a80246ef3e60fddbdac05108eaba8e9bc6188ee9",
       "actions": [
         "idle",
         "walk",
@@ -6788,7 +6788,7 @@
         }
       },
       "rig_sha256": "bf7508e1bedf42866a73a79a8bb2a3f116143d329931c7d12ddf32992ce1aada",
-      "wardrobe_sha256": "a01d5a3677e00f1024f3344af0641cd0e797e4dadee756eb37a1f69d33b2b255",
+      "wardrobe_sha256": "0f7cbb06cedb8117571a7e353b51b3fb814043c25c40c7a6c438a46dd96cc17f",
       "actions": [
         "idle",
         "walk",
@@ -6857,7 +6857,7 @@
         }
       },
       "rig_sha256": "bf7508e1bedf42866a73a79a8bb2a3f116143d329931c7d12ddf32992ce1aada",
-      "wardrobe_sha256": "a01d5a3677e00f1024f3344af0641cd0e797e4dadee756eb37a1f69d33b2b255",
+      "wardrobe_sha256": "0f7cbb06cedb8117571a7e353b51b3fb814043c25c40c7a6c438a46dd96cc17f",
       "actions": [
         "idle",
         "walk",
@@ -6885,6 +6885,728 @@
       ],
       "voice_style": "boodhi",
       "art_origin": "look of char_std_grandmother: recoloured parts and drawn extras (tools/character_look.py); no new painting"
+    },
+    {
+      "id": "char_std_man",
+      "type": "character",
+      "group": "standard",
+      "description": "आदमी (कुर्ता-धोती) — standard layered parts (char_father_village की art से काटा गया)",
+      "source": "project",
+      "status": "approved",
+      "renderer": "skeleton_rig",
+      "file": "rig_characters/char_std_man/preview.png",
+      "rig_profile": "auto_rig/3",
+      "rig_sha256": "833022dfad8d14a762a0ade110e18e1e562bbae9fc2504a86c2dc6720e3f0b1c",
+      "actions": [
+        "idle",
+        "walk",
+        "talk",
+        "gesture",
+        "nod",
+        "run",
+        "pick",
+        "namaste",
+        "point",
+        "eat",
+        "cook",
+        "serve",
+        "give",
+        "drink",
+        "phone"
+      ],
+      "expressions": [
+        "neutral",
+        "scared"
+      ],
+      "gender": "male",
+      "character_views": [
+        "side",
+        "front"
+      ],
+      "voice_style": "samanya",
+      "art_origin": "cut from existing project turnaround art with tools/convert_to_standard.py; no new painting"
+    },
+    {
+      "id": "char_kisan",
+      "type": "character",
+      "group": "standard",
+      "description": "किसान (सफ़ेद कुर्ता-धोती, लाल गमछा, पगड़ी)",
+      "source": "project",
+      "status": "approved",
+      "renderer": "skeleton_rig",
+      "file": "character_looks/char_kisan.png",
+      "base": "char_std_man",
+      "look": {
+        "colors": {
+          "kurta": [
+            238,
+            234,
+            222
+          ],
+          "dhoti": [
+            242,
+            238,
+            228
+          ],
+          "gamcha": [
+            196,
+            58,
+            44
+          ]
+        },
+        "extras": [
+          {
+            "kind": "pagdi",
+            "color": [
+              246,
+              244,
+              236
+            ]
+          }
+        ]
+      },
+      "rig_sha256": "833022dfad8d14a762a0ade110e18e1e562bbae9fc2504a86c2dc6720e3f0b1c",
+      "wardrobe_sha256": "ce3f1d1414f5234baa6a62a78fcd6912a4b068c6dcdb667e0bc1fddd9d8e0f8f",
+      "actions": [
+        "idle",
+        "walk",
+        "talk",
+        "gesture",
+        "nod",
+        "run",
+        "pick",
+        "namaste",
+        "point",
+        "eat",
+        "cook",
+        "serve",
+        "give",
+        "drink",
+        "phone"
+      ],
+      "expressions": [
+        "neutral",
+        "scared"
+      ],
+      "gender": "male",
+      "character_views": [
+        "side",
+        "front"
+      ],
+      "voice_style": "samanya",
+      "art_origin": "look of char_std_man: recoloured parts and drawn extras (tools/character_look.py); no new painting"
+    },
+    {
+      "id": "char_dukandar",
+      "type": "character",
+      "group": "standard",
+      "description": "दुकानदार (पीला कुर्ता, काली टोपी, चश्मा)",
+      "source": "project",
+      "status": "approved",
+      "renderer": "skeleton_rig",
+      "file": "character_looks/char_dukandar.png",
+      "base": "char_std_man",
+      "look": {
+        "colors": {
+          "kurta": [
+            222,
+            178,
+            70
+          ],
+          "dhoti": [
+            244,
+            240,
+            230
+          ],
+          "gamcha": [
+            150,
+            40,
+            46
+          ]
+        },
+        "extras": [
+          {
+            "kind": "topi",
+            "color": [
+              44,
+              40,
+              46
+            ]
+          },
+          {
+            "kind": "glasses"
+          }
+        ]
+      },
+      "rig_sha256": "833022dfad8d14a762a0ade110e18e1e562bbae9fc2504a86c2dc6720e3f0b1c",
+      "wardrobe_sha256": "ce3f1d1414f5234baa6a62a78fcd6912a4b068c6dcdb667e0bc1fddd9d8e0f8f",
+      "actions": [
+        "idle",
+        "walk",
+        "talk",
+        "gesture",
+        "nod",
+        "run",
+        "pick",
+        "namaste",
+        "point",
+        "eat",
+        "cook",
+        "serve",
+        "give",
+        "drink",
+        "phone"
+      ],
+      "expressions": [
+        "neutral",
+        "scared"
+      ],
+      "gender": "male",
+      "character_views": [
+        "side",
+        "front"
+      ],
+      "voice_style": "bhaari",
+      "art_origin": "look of char_std_man: recoloured parts and drawn extras (tools/character_look.py); no new painting"
+    },
+    {
+      "id": "char_pujari",
+      "type": "character",
+      "group": "standard",
+      "description": "पुजारी (भगवा कुर्ता, तिलक, दाढ़ी)",
+      "source": "project",
+      "status": "approved",
+      "renderer": "skeleton_rig",
+      "file": "character_looks/char_pujari.png",
+      "base": "char_std_man",
+      "look": {
+        "colors": {
+          "kurta": [
+            236,
+            124,
+            34
+          ],
+          "dhoti": [
+            246,
+            214,
+            120
+          ],
+          "gamcha": [
+            214,
+            70,
+            30
+          ]
+        },
+        "extras": [
+          {
+            "kind": "tilak",
+            "color": [
+              214,
+              40,
+              30
+            ]
+          },
+          {
+            "kind": "beard"
+          }
+        ]
+      },
+      "rig_sha256": "833022dfad8d14a762a0ade110e18e1e562bbae9fc2504a86c2dc6720e3f0b1c",
+      "wardrobe_sha256": "ce3f1d1414f5234baa6a62a78fcd6912a4b068c6dcdb667e0bc1fddd9d8e0f8f",
+      "actions": [
+        "idle",
+        "walk",
+        "talk",
+        "gesture",
+        "nod",
+        "run",
+        "pick",
+        "namaste",
+        "point",
+        "eat",
+        "cook",
+        "serve",
+        "give",
+        "drink",
+        "phone"
+      ],
+      "expressions": [
+        "neutral",
+        "scared"
+      ],
+      "gender": "male",
+      "character_views": [
+        "side",
+        "front"
+      ],
+      "voice_style": "buzurg",
+      "art_origin": "look of char_std_man: recoloured parts and drawn extras (tools/character_look.py); no new painting"
+    },
+    {
+      "id": "char_dada",
+      "type": "character",
+      "group": "standard",
+      "description": "दादाजी (सफ़ेद बाल-दाढ़ी, चश्मा, सफ़ेद कुर्ता-धोती)",
+      "source": "project",
+      "status": "approved",
+      "renderer": "skeleton_rig",
+      "file": "character_looks/char_dada.png",
+      "base": "char_std_man",
+      "look": {
+        "colors": {
+          "kurta": [
+            242,
+            240,
+            232
+          ],
+          "dhoti": [
+            240,
+            238,
+            230
+          ],
+          "gamcha": [
+            120,
+            150,
+            190
+          ],
+          "hair": [
+            236,
+            236,
+            232
+          ]
+        },
+        "extras": [
+          {
+            "kind": "glasses"
+          },
+          {
+            "kind": "beard"
+          }
+        ]
+      },
+      "rig_sha256": "833022dfad8d14a762a0ade110e18e1e562bbae9fc2504a86c2dc6720e3f0b1c",
+      "wardrobe_sha256": "ce3f1d1414f5234baa6a62a78fcd6912a4b068c6dcdb667e0bc1fddd9d8e0f8f",
+      "actions": [
+        "idle",
+        "walk",
+        "talk",
+        "gesture",
+        "nod",
+        "run",
+        "pick",
+        "namaste",
+        "point",
+        "eat",
+        "cook",
+        "serve",
+        "give",
+        "drink",
+        "phone"
+      ],
+      "expressions": [
+        "neutral",
+        "scared"
+      ],
+      "gender": "male",
+      "character_views": [
+        "side",
+        "front"
+      ],
+      "voice_style": "buzurg",
+      "art_origin": "look of char_std_man: recoloured parts and drawn extras (tools/character_look.py); no new painting"
+    },
+    {
+      "id": "char_std_woman",
+      "type": "character",
+      "group": "standard",
+      "description": "जवान औरत (साड़ी) — standard layered parts (char_teacher_female की art से काटा गया)",
+      "source": "project",
+      "status": "approved",
+      "renderer": "skeleton_rig",
+      "file": "rig_characters/char_std_woman/preview.png",
+      "rig_profile": "auto_rig/3",
+      "rig_sha256": "ac490e22fae3676b76d0949a452e4783489cfb1c2d382aa039b5d048b6e6a064",
+      "actions": [
+        "idle",
+        "walk",
+        "talk",
+        "gesture",
+        "nod",
+        "pick",
+        "namaste",
+        "point",
+        "eat",
+        "cook",
+        "serve",
+        "give",
+        "drink",
+        "phone"
+      ],
+      "expressions": [
+        "neutral",
+        "scared"
+      ],
+      "gender": "female",
+      "character_views": [
+        "side",
+        "front"
+      ],
+      "voice_style": "samanya",
+      "art_origin": "cut from existing project turnaround art with tools/convert_to_standard.py; no new painting"
+    },
+    {
+      "id": "char_maa",
+      "type": "character",
+      "group": "standard",
+      "description": "माँ (लाल बूटीदार साड़ी, सुनहरी किनारी)",
+      "source": "project",
+      "status": "approved",
+      "renderer": "skeleton_rig",
+      "file": "character_looks/char_maa.png",
+      "base": "char_std_woman",
+      "look": {
+        "colors": {
+          "saree": [
+            176,
+            34,
+            58
+          ],
+          "border": [
+            236,
+            186,
+            52
+          ]
+        },
+        "print": {
+          "on": "saree",
+          "pattern": "buti",
+          "color": [
+            236,
+            186,
+            52
+          ],
+          "size": 1.0
+        }
+      },
+      "rig_sha256": "ac490e22fae3676b76d0949a452e4783489cfb1c2d382aa039b5d048b6e6a064",
+      "wardrobe_sha256": "9d79e71cc46c841a9a18976e2a1d1dc2dfdadfe39aff5f2c4f85961e2dbde496",
+      "actions": [
+        "idle",
+        "walk",
+        "talk",
+        "gesture",
+        "nod",
+        "pick",
+        "namaste",
+        "point",
+        "eat",
+        "cook",
+        "serve",
+        "give",
+        "drink",
+        "phone"
+      ],
+      "expressions": [
+        "neutral",
+        "scared"
+      ],
+      "gender": "female",
+      "character_views": [
+        "side",
+        "front"
+      ],
+      "voice_style": "samanya",
+      "art_origin": "look of char_std_woman: recoloured parts and drawn extras (tools/character_look.py); no new painting"
+    },
+    {
+      "id": "char_sabziwali",
+      "type": "character",
+      "group": "standard",
+      "description": "सब्ज़ीवाली (हरी चेक साड़ी, नारंगी किनारी)",
+      "source": "project",
+      "status": "approved",
+      "renderer": "skeleton_rig",
+      "file": "character_looks/char_sabziwali.png",
+      "base": "char_std_woman",
+      "look": {
+        "colors": {
+          "saree": [
+            70,
+            120,
+            60
+          ],
+          "border": [
+            226,
+            90,
+            40
+          ]
+        },
+        "print": {
+          "on": "saree",
+          "pattern": "checks",
+          "color": [
+            40,
+            80,
+            36
+          ],
+          "size": 1.2
+        }
+      },
+      "rig_sha256": "ac490e22fae3676b76d0949a452e4783489cfb1c2d382aa039b5d048b6e6a064",
+      "wardrobe_sha256": "9d79e71cc46c841a9a18976e2a1d1dc2dfdadfe39aff5f2c4f85961e2dbde496",
+      "actions": [
+        "idle",
+        "walk",
+        "talk",
+        "gesture",
+        "nod",
+        "pick",
+        "namaste",
+        "point",
+        "eat",
+        "cook",
+        "serve",
+        "give",
+        "drink",
+        "phone"
+      ],
+      "expressions": [
+        "neutral",
+        "scared"
+      ],
+      "gender": "female",
+      "character_views": [
+        "side",
+        "front"
+      ],
+      "voice_style": "samanya",
+      "art_origin": "look of char_std_woman: recoloured parts and drawn extras (tools/character_look.py); no new painting"
+    },
+    {
+      "id": "char_chachi",
+      "type": "character",
+      "group": "standard",
+      "description": "चाची (बैंगनी साड़ी, पीली किनारी)",
+      "source": "project",
+      "status": "approved",
+      "renderer": "skeleton_rig",
+      "file": "character_looks/char_chachi.png",
+      "base": "char_std_woman",
+      "look": {
+        "colors": {
+          "saree": [
+            120,
+            60,
+            150
+          ],
+          "border": [
+            240,
+            200,
+            90
+          ],
+          "hair": [
+            40,
+            28,
+            24
+          ]
+        }
+      },
+      "rig_sha256": "ac490e22fae3676b76d0949a452e4783489cfb1c2d382aa039b5d048b6e6a064",
+      "wardrobe_sha256": "9d79e71cc46c841a9a18976e2a1d1dc2dfdadfe39aff5f2c4f85961e2dbde496",
+      "actions": [
+        "idle",
+        "walk",
+        "talk",
+        "gesture",
+        "nod",
+        "pick",
+        "namaste",
+        "point",
+        "eat",
+        "cook",
+        "serve",
+        "give",
+        "drink",
+        "phone"
+      ],
+      "expressions": [
+        "neutral",
+        "scared"
+      ],
+      "gender": "female",
+      "character_views": [
+        "side",
+        "front"
+      ],
+      "voice_style": "samanya",
+      "art_origin": "look of char_std_woman: recoloured parts and drawn extras (tools/character_look.py); no new painting"
+    },
+    {
+      "id": "char_std_girl",
+      "type": "character",
+      "group": "standard",
+      "description": "छोटी लड़की (घाघरा-चोली, दो चोटियाँ) — standard layered parts (char_kid_girl की art से काटा गया)",
+      "source": "project",
+      "status": "approved",
+      "renderer": "skeleton_rig",
+      "file": "rig_characters/char_std_girl/preview.png",
+      "rig_profile": "auto_rig/3",
+      "rig_sha256": "5fcf4af7f4623c306446bbfc8803d64e4fa7e3bb3ec51653afd64cef0ca95f1b",
+      "actions": [
+        "idle",
+        "walk",
+        "talk",
+        "gesture",
+        "nod",
+        "pick",
+        "namaste",
+        "point",
+        "eat",
+        "cook",
+        "serve",
+        "give",
+        "drink",
+        "phone"
+      ],
+      "expressions": [
+        "neutral",
+        "scared"
+      ],
+      "gender": "female",
+      "character_views": [
+        "side",
+        "front"
+      ],
+      "voice_style": "bachchi",
+      "art_origin": "cut from existing project turnaround art with tools/convert_to_standard.py; no new painting"
+    },
+    {
+      "id": "char_girl_b",
+      "type": "character",
+      "group": "standard",
+      "description": "लड़की (पीली चोली, नीला बिंदीदार घाघरा)",
+      "source": "project",
+      "status": "approved",
+      "renderer": "skeleton_rig",
+      "file": "character_looks/char_girl_b.png",
+      "base": "char_std_girl",
+      "look": {
+        "colors": {
+          "choli": [
+            240,
+            196,
+            50
+          ],
+          "skirt": [
+            40,
+            90,
+            170
+          ],
+          "border": [
+            220,
+            60,
+            60
+          ]
+        },
+        "print": {
+          "on": "skirt",
+          "pattern": "dots",
+          "color": [
+            250,
+            240,
+            230
+          ],
+          "size": 1.0
+        }
+      },
+      "rig_sha256": "5fcf4af7f4623c306446bbfc8803d64e4fa7e3bb3ec51653afd64cef0ca95f1b",
+      "wardrobe_sha256": "d622c5ecd9d2824029e1ef9df6f3051db59648a280e16da7b4f25416f28ee2ce",
+      "actions": [
+        "idle",
+        "walk",
+        "talk",
+        "gesture",
+        "nod",
+        "pick",
+        "namaste",
+        "point",
+        "eat",
+        "cook",
+        "serve",
+        "give",
+        "drink",
+        "phone"
+      ],
+      "expressions": [
+        "neutral",
+        "scared"
+      ],
+      "gender": "female",
+      "character_views": [
+        "side",
+        "front"
+      ],
+      "voice_style": "bachchi",
+      "art_origin": "look of char_std_girl: recoloured parts and drawn extras (tools/character_look.py); no new painting"
+    },
+    {
+      "id": "char_girl_c",
+      "type": "character",
+      "group": "standard",
+      "description": "लड़की (आसमानी चोली, गुलाबी घाघरा)",
+      "source": "project",
+      "status": "approved",
+      "renderer": "skeleton_rig",
+      "file": "character_looks/char_girl_c.png",
+      "base": "char_std_girl",
+      "look": {
+        "colors": {
+          "choli": [
+            90,
+            170,
+            220
+          ],
+          "skirt": [
+            210,
+            70,
+            120
+          ],
+          "border": [
+            250,
+            220,
+            120
+          ]
+        }
+      },
+      "rig_sha256": "5fcf4af7f4623c306446bbfc8803d64e4fa7e3bb3ec51653afd64cef0ca95f1b",
+      "wardrobe_sha256": "d622c5ecd9d2824029e1ef9df6f3051db59648a280e16da7b4f25416f28ee2ce",
+      "actions": [
+        "idle",
+        "walk",
+        "talk",
+        "gesture",
+        "nod",
+        "pick",
+        "namaste",
+        "point",
+        "eat",
+        "cook",
+        "serve",
+        "give",
+        "drink",
+        "phone"
+      ],
+      "expressions": [
+        "neutral",
+        "scared"
+      ],
+      "gender": "female",
+      "character_views": [
+        "side",
+        "front"
+      ],
+      "voice_style": "bachchi",
+      "art_origin": "look of char_std_girl: recoloured parts and drawn extras (tools/character_look.py); no new painting"
     }
   ]
 }

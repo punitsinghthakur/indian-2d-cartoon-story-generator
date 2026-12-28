@@ -1,0 +1,16 @@
+{
+  "schema": "wardrobe/1",
+  "base": "char_std_girl",
+  "materials": {
+    "choli": {"label": "चोली", "hue": [335, 360], "sat": [0.6, 0.9], "val": [0.3, 1.0],
+              "parts": ["torso", "upper_arm_*", "mouth_*"], "rows": [140, 10000]},
+    "skirt": {"label": "घाघरा", "hue": [75, 120], "sat": [0.55, 0.95], "val": [0.15, 1.0],
+              "parts": ["skirt", "torso"]},
+    "border": {"label": "किनारी", "hue": [28, 52], "sat": [0.8, 1.0], "val": [0.25, 1.0],
+               "parts": ["torso", "skirt", "upper_arm_*", "mouth_*"], "rows": [135, 10000]},
+    "hair": {"label": "बाल", "hue": [15, 32], "sat": [0.5, 0.92], "val": [0.12, 0.42],
+             "parts": ["head", "eyes_*", "mouth_*"], "spare_eyes": true, "min_width": 1},
+    "skin": {"label": "त्वचा", "hue": [14, 29], "sat": [0.45, 0.76], "val": [0.5, 1.0],
+             "parts": ["*"]}
+  }
+}

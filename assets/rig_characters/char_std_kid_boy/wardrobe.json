@@ -3,11 +3,11 @@
   "base": "char_std_kid_boy",
   "materials": {
     "shirt": {"label": "कमीज़", "hue": [10, 28], "sat": [0.85, 1.0], "val": [0.22, 1.0],
-              "parts": ["torso", "upper_arm_*", "forearm_*", "hand_*", "pelvis", "thigh_*"]},
+              "parts": ["torso", "upper_arm_*", "forearm_*", "hand_*", "pelvis", "thigh_*", "mouth_*"], "rows": [145, 10000]},
     "shorts": {"label": "निक्कर", "hue": [185, 245], "sat": [0.25, 1.0], "val": [0.12, 1.0],
                "parts": ["*"]},
-    "hair": {"label": "बाल", "hue": [5, 35], "sat": [0.45, 0.85], "val": [0.14, 0.44],
-             "parts": ["head", "eyes_*"], "spare_eyes": true},
+    "hair": {"label": "बाल", "hue": [15, 35], "sat": [0.45, 0.85], "val": [0.14, 0.44],
+             "parts": ["head", "eyes_*", "mouth_*"], "spare_eyes": true, "min_width": 1},
     "skin": {"label": "त्वचा", "hue": [17, 34], "sat": [0.45, 0.8], "val": [0.48, 1.0],
              "parts": ["*"]}
   }

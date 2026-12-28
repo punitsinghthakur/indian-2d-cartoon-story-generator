@@ -1,0 +1,16 @@
+{
+  "schema": "standard_character/1",
+  "id": "char_std_man",
+  "gender": "male",
+  "body_type": "legs",
+  "description": "आदमी (कुर्ता-धोती) — standard layered parts (char_father_village की art से काटा गया)",
+  "views": [
+    "side",
+    "front"
+  ],
+  "source": {
+    "derived_from": "char_father_village",
+    "method": "cut from existing project turnaround art with tools/convert_to_standard.py; no new painting"
+  },
+  "voice_style": "samanya"
+}

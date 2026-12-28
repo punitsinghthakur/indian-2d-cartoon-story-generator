@@ -1,0 +1,12 @@
+{
+  "rig_sha256": "a2cf36624e97ddc27074cfbaf36f7fe239f4e8310916e9b4a60edd0846ef34d0",
+  "poses": 157,
+  "min_overlap": 0.3483,
+  "worst_joint": "front/point/0/neck",
+  "max_foot_slip_px": 0.0,
+  "min_connected": 1.0,
+  "max_reach": 0.0,
+  "max_hands_apart": 0.044,
+  "max_seat_gap": 0.0017,
+  "problems": []
+}

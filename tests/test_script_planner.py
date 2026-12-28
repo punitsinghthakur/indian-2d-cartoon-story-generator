@@ -47,7 +47,7 @@ class ScriptPlannerTests(unittest.TestCase):
         text = "[कक्षा]\nरीना (शिक्षिका): वाह, शाबाश!\nरवि (छात्र): जी मैडम।\n\nरीना: ठीक है।"
         story, warnings = plan(text, self.reg)
         self.assertEqual(warnings, [])
-        self.assertEqual(story["cast"]["रीना"]["asset"], "char_teacher_female")
+        self.assertEqual(story["cast"]["रीना"]["asset"], "char_std_woman")
         self.assertEqual(story["scenes"][1]["actors"][0]["role"], "रीना")
         self.assertEqual(story["scenes"][1]["background"], "bg_school_classroom")
         custom, _ = plan(text, self.reg, {"रवि":"char_kid_boy"})
@@ -65,7 +65,7 @@ class ScriptPlannerTests(unittest.TestCase):
                                "रीना बोली, “नमस्ते!” किसान ने कहा, “खुश रहो।”", self.reg)
         self.assertEqual(warnings, [])
         self.assertEqual(list(story["cast"]), ["रीना", "रामू"])
-        self.assertEqual(story["cast"]["रीना"]["asset"], "char_school_girl")
+        self.assertEqual(story["cast"]["रीना"]["asset"], "char_std_girl")
         self.assertEqual(story["scenes"][0]["speech"][-1]["speaker"], "रामू")
 
     def test_two_pupils_no_extra_role(self):
@@ -89,7 +89,8 @@ class ScriptPlannerTests(unittest.TestCase):
             self.assertEqual(read_story(path)["scenes"][0]["actors"][0]["id"], "रीना")
 
     def test_silent_listener_and_fallback_action(self):
-        story, warnings = plan("गाँव में दादी ने सिर हिलाया।\nदादा: क्या हुआ?", self.reg)
+        # An artwork without a gesture (the V0.6.1b दादा look has one).
+        story, warnings = plan("गाँव में दादी ने सिर हिलाया।\nदादा: क्या हुआ?", self.reg, {"दादा": "char_grandfather"})
         actors = story["scenes"][0]["actors"]
         self.assertEqual(actors[0]["beats"][0]["action"], "nod")
         self.assertNotIn("beats", actors[1])

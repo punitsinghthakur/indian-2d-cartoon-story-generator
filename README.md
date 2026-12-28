@@ -33,10 +33,12 @@ A new story needs no new code. Example:
 [STORY_JSON_GUIDE.md](STORY_JSON_GUIDE.md#hindi-text-input-v057) lists what the
 planner understands and what it leaves out.
 
-**New characters by changing clothes (V0.6.1a):** a fully animated standard character can be
-re-dressed into a new one (new sari or shirt colours, a print, glasses, a topi or a pagdi)
-with one command and no rigging. See
-[STORY_JSON_GUIDE.md](STORY_JSON_GUIDE.md#new-characters-by-changing-clothes-v061a).
+**New characters by changing clothes (V0.6.1a, V0.6.1b):** a fully animated standard character can be
+re-dressed into a new one (new sari or shirt colours, a print, glasses, a beard, a topi or a pagdi)
+with one command and no rigging. Five bases are ready (grandmother, boy, man, young woman,
+girl), with thirteen looks such as `char_kisan`, `char_pujari`, `char_dada`, `char_maa` and
+`char_chachi`, which Hindi words like `किसान` or `चाची` choose. See
+[STORY_JSON_GUIDE.md](STORY_JSON_GUIDE.md#new-characters-by-changing-clothes-v061a-v061b).
 
 ## Measuring render performance (V0.5.8)
 

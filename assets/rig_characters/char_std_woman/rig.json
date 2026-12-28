@@ -1,0 +1,516 @@
+{
+  "schema": "skeleton_rig/1",
+  "generator": "auto_rig/3",
+  "id": "char_std_woman",
+  "status": "approved",
+  "gender": "female",
+  "body_type": "long_garment",
+  "description": "जवान औरत (साड़ी) — standard layered parts (char_teacher_female की art से काटा गया)",
+  "manifest_sha256": "c496d1e2fba34aa298b4434db08aa4a35a06563e11085c06a72daeea873d888d",
+  "views": {
+    "side": {
+      "size": [
+        137,
+        505
+      ],
+      "joints": {
+        "neck": [
+          72.09,
+          126.93
+        ],
+        "waist": [
+          76.79,
+          309.49
+        ],
+        "shoulder_near": [
+          65.79,
+          153.22
+        ],
+        "elbow_near": [
+          63.4,
+          225.39
+        ],
+        "wrist_near": [
+          68.62,
+          279.08
+        ],
+        "ankle_near": [
+          74.87,
+          475.9
+        ],
+        "shoulder_far": [
+          65.79,
+          153.22
+        ],
+        "elbow_far": [
+          63.4,
+          225.39
+        ],
+        "wrist_far": [
+          68.62,
+          279.08
+        ],
+        "ankle_far": [
+          74.87,
+          475.9
+        ]
+      },
+      "ground": 505,
+      "top": 0,
+      "body_height": 505,
+      "anchor_x": 74.87,
+      "lengths": {
+        "upper_arm_near": 72.2,
+        "forearm_near": 53.94,
+        "upper_arm_far": 72.2,
+        "forearm_far": 53.94
+      },
+      "proportions": {
+        "head": 0.251,
+        "legs": 0.387
+      },
+      "stride": 25.25,
+      "lift": 6.06,
+      "z_order": [
+        "arm_far",
+        "foot_far",
+        "foot_near",
+        "skirt",
+        "torso",
+        "head",
+        "arm_near"
+      ],
+      "face": {
+        "mouths": [
+          "mouth_rest",
+          "mouth_closed",
+          "mouth_open",
+          "mouth_small",
+          "mouth_wide",
+          "mouth_spread",
+          "mouth_round",
+          "mouth_scared"
+        ],
+        "eyes": [
+          "eyes_half",
+          "eyes_closed",
+          "eyes_scared"
+        ],
+        "mouth_cut": true,
+        "mouth_region": [
+          82,
+          84,
+          130,
+          130
+        ]
+      },
+      "accessories": {},
+      "parts": {
+        "eyes_closed": {
+          "file": "side/eyes_closed.png",
+          "sha256": "116c0e8ad3391a854fd124cb0e5ab493dcfb10c3a555c3a834eb28653d144375"
+        },
+        "eyes_half": {
+          "file": "side/eyes_half.png",
+          "sha256": "79300c17c24675f9eef266c7c9bcaeb2a841bfee06ec38aeb75b4e309e97ab26"
+        },
+        "eyes_scared": {
+          "file": "side/eyes_scared.png",
+          "sha256": "76f7cc0b3aaa85398950e9a158fcdca44fb93f77160fba54c50075f189c37b6d"
+        },
+        "foot_far": {
+          "file": "side/foot_far.png",
+          "sha256": "4ff0da7017da7d53898b8da723eb449bc14de4af9a0c89a93917a8d42fca359c"
+        },
+        "foot_near": {
+          "file": "side/foot_near.png",
+          "sha256": "19586fa539a62a8005bf24db755310a559e7b9cd7e0a1a1241208dcb74b84d6c"
+        },
+        "forearm_far": {
+          "file": "side/forearm_far.png",
+          "sha256": "0a32dab019688833740fc85cf8960a81580223b21084ac9db92afb2039efa96f"
+        },
+        "forearm_near": {
+          "file": "side/forearm_near.png",
+          "sha256": "598653c7280d078c3a359fe769efd3d0431b8df702f573b8dcd9a96986035c1b"
+        },
+        "hand_far": {
+          "file": "side/hand_far.png",
+          "sha256": "cc47ed4f7619256f8a849bb72b393c6d1e25c014ed32564da9e0ea80f6aaa14d"
+        },
+        "hand_near": {
+          "file": "side/hand_near.png",
+          "sha256": "29ada2fbe3f4094fea60a95eff0ab5a8c99a85e55f0e9e5e1f1db7d7f4efdbc4"
+        },
+        "head": {
+          "file": "side/head.png",
+          "sha256": "43e1a453734638a1f7caac2418ad4effe7d1bc5f78f2138418adea186770a26c"
+        },
+        "mouth_closed": {
+          "file": "side/mouth_closed.png",
+          "sha256": "c1af93e4957da22d9f507983e3c6ccb3363c80bfa8e61a3ab2b837bb78697007"
+        },
+        "mouth_cut": {
+          "file": "side/mouth_cut.png",
+          "sha256": "eb2c8d03c963a9c38254176adf322965a2d1a8c10e88ee7714d47e7f5b343133"
+        },
+        "mouth_open": {
+          "file": "side/mouth_open.png",
+          "sha256": "4fa239fdb4e327c566a33d9e2c3c90c4d5b6c416d7101013e0bdc8e9ccfe3c63"
+        },
+        "mouth_rest": {
+          "file": "side/mouth_rest.png",
+          "sha256": "171c797b131906fbe8eee5aabdf749adb3175481fb282f391cf486f4a0b9bd41"
+        },
+        "mouth_round": {
+          "file": "side/mouth_round.png",
+          "sha256": "f845f3f5e7878c5b2146420ce0b1cb895b9d3e7a2873876b1d5bf917ef1c9d56"
+        },
+        "mouth_scared": {
+          "file": "side/mouth_scared.png",
+          "sha256": "0b6a32dd8b40958ca8ddc39600a27c29563af8fe756f391aa647b0b5266ec184"
+        },
+        "mouth_small": {
+          "file": "side/mouth_small.png",
+          "sha256": "3e2966f2d9edd06be2a59d574b7a82ddf9f8f0930a79071c9c8535edf244c12e"
+        },
+        "mouth_spread": {
+          "file": "side/mouth_spread.png",
+          "sha256": "b5776916d0614bcc1530bd4a4bba69ad925c129aaf6ea06998c5da8a96319cde"
+        },
+        "mouth_wide": {
+          "file": "side/mouth_wide.png",
+          "sha256": "0a1f6c9c70a85e3c89432db09fee08a0ef4516feaf00dbcfa1f1991b14210792"
+        },
+        "skirt": {
+          "file": "side/skirt.png",
+          "sha256": "775b70717cede1fe6817682017d0318692965bfa77ab6f7d0ade20c35ae404db"
+        },
+        "torso": {
+          "file": "side/torso.png",
+          "sha256": "e82e6f0272720bda0ed1769b05739d7815d6d1999db9973d213466321ebaefd4"
+        },
+        "upper_arm_far": {
+          "file": "side/upper_arm_far.png",
+          "sha256": "d5ecffeb2cbde0621c71301f5de4f42fdd289cad09fe877d9234119349414bf2"
+        },
+        "upper_arm_near": {
+          "file": "side/upper_arm_near.png",
+          "sha256": "ce019c447e16498ef0ca3135fe8f579031f58c31f2646d92a37f1c956de9f94c"
+        }
+      }
+    },
+    "front": {
+      "size": [
+        182,
+        505
+      ],
+      "joints": {
+        "neck": [
+          87.14,
+          129.45
+        ],
+        "waist": [
+          89.59,
+          308.52
+        ],
+        "shoulder_left": [
+          41.07,
+          157.09
+        ],
+        "elbow_left": [
+          28.26,
+          232.3
+        ],
+        "wrist_left": [
+          16.48,
+          286.35
+        ],
+        "ankle_left": [
+          62.27,
+          475.56
+        ],
+        "shoulder_right": [
+          151.95,
+          154.51
+        ],
+        "elbow_right": [
+          153.43,
+          231.97
+        ],
+        "wrist_right": [
+          166.27,
+          285.82
+        ],
+        "ankle_right": [
+          122.28,
+          475.56
+        ]
+      },
+      "ground": 505,
+      "top": 0,
+      "body_height": 505,
+      "anchor_x": 92.27,
+      "lengths": {
+        "upper_arm_left": 76.29,
+        "forearm_left": 55.31,
+        "upper_arm_right": 77.47,
+        "forearm_right": 55.36
+      },
+      "proportions": {
+        "head": 0.256,
+        "legs": 0.389
+      },
+      "stride": 25.25,
+      "lift": 6.06,
+      "z_order": [
+        "foot_left",
+        "foot_right",
+        "skirt",
+        "torso",
+        "arm_left",
+        "arm_right",
+        "head"
+      ],
+      "face": {
+        "mouths": [
+          "mouth_rest",
+          "mouth_closed",
+          "mouth_open",
+          "mouth_small",
+          "mouth_wide",
+          "mouth_spread",
+          "mouth_round",
+          "mouth_scared"
+        ],
+        "eyes": [
+          "eyes_half",
+          "eyes_closed",
+          "eyes_scared"
+        ],
+        "mouth_cut": true,
+        "mouth_region": [
+          60,
+          84,
+          124,
+          138
+        ]
+      },
+      "accessories": {},
+      "parts": {
+        "eyes_closed": {
+          "file": "front/eyes_closed.png",
+          "sha256": "f3c163d94627051fac1de35eba2a45209c961576dbd8748363f734bb93e591f9"
+        },
+        "eyes_half": {
+          "file": "front/eyes_half.png",
+          "sha256": "cb50c1ca2c30be308b277c209995f70787d86996970b8fb3d942f36827c597dd"
+        },
+        "eyes_scared": {
+          "file": "front/eyes_scared.png",
+          "sha256": "f7bf89f97dc11b6e5aec24aa39966f72bea768280414e36ed8bec389a72b1785"
+        },
+        "foot_left": {
+          "file": "front/foot_left.png",
+          "sha256": "b34dbc994c1f49f3de6c197a91927a0b36d42b2a3fbac091c9ecfc0431e9d73a"
+        },
+        "foot_right": {
+          "file": "front/foot_right.png",
+          "sha256": "aa55cbb690e6dc45f88b41255d4b9ed9f4c1535c8abf45968e9674e1ac101606"
+        },
+        "forearm_left": {
+          "file": "front/forearm_left.png",
+          "sha256": "a4f817a48e5419e15dc0f3f98e5b7baee7f79358f3f2d7e55c664717327c67ff"
+        },
+        "forearm_right": {
+          "file": "front/forearm_right.png",
+          "sha256": "91509ee211e4f56e2ea888280610c8ab3d2d793c4f965ceca514ea279bc37b34"
+        },
+        "hand_left": {
+          "file": "front/hand_left.png",
+          "sha256": "b5ff776b5d6718277fa8fa96d181df8190e989879d35d8427743b4523e62d298"
+        },
+        "hand_right": {
+          "file": "front/hand_right.png",
+          "sha256": "c7b0d06da246e7cb0c6d0eecaf4a5361613da4ae9cf0b9c54756bbd4dbaf89a4"
+        },
+        "head": {
+          "file": "front/head.png",
+          "sha256": "1361e03bd603eab808c98ce0bad51319f1c916baf76f19cce7c5b41004ca211e"
+        },
+        "mouth_closed": {
+          "file": "front/mouth_closed.png",
+          "sha256": "44da3b32a4ddbae7c862a2289611160c4dbb1e3bbbb6033fa5fdc7b79b8a10c3"
+        },
+        "mouth_cut": {
+          "file": "front/mouth_cut.png",
+          "sha256": "576267f33da29d9fdb2733a12a559379ebe955d34cdabdc9ff5e7b7339d1b52f"
+        },
+        "mouth_open": {
+          "file": "front/mouth_open.png",
+          "sha256": "2a9b03a58fcc0f6f78ab97ec3ee990521e01081835cb946bc4ffff4387576b01"
+        },
+        "mouth_rest": {
+          "file": "front/mouth_rest.png",
+          "sha256": "45fb5ab3b4353eb8e89243853a44a1b546c06b55e2d4bdd75a261fe90bd93d4e"
+        },
+        "mouth_round": {
+          "file": "front/mouth_round.png",
+          "sha256": "61deeee5aacb56ffa87a3c9442645ae89f5e535b3468cc661132e2e53a3f04fd"
+        },
+        "mouth_scared": {
+          "file": "front/mouth_scared.png",
+          "sha256": "d691625586b6e6dd0c7887eed3043b72d0d3425e97f6c9613bd51c5bc72d980f"
+        },
+        "mouth_small": {
+          "file": "front/mouth_small.png",
+          "sha256": "4238ab0c2045c85b61e65ece8a18c4404e5d911ef113a3fbc6c53995a47efbb6"
+        },
+        "mouth_spread": {
+          "file": "front/mouth_spread.png",
+          "sha256": "d872190d5afcd6a83dc4b17764b8d99fd19a22b32c9778d98d94d878dd0e25e6"
+        },
+        "mouth_wide": {
+          "file": "front/mouth_wide.png",
+          "sha256": "3a25f091d33febb9b1e84ca8e85d9a831b1e287e09ae8b31e981b533cd5a9b67"
+        },
+        "skirt": {
+          "file": "front/skirt.png",
+          "sha256": "57d23e8df1a4d0df28c33ea6b2148e22ad85207c60915cf3267cd00c1878ad9f"
+        },
+        "torso": {
+          "file": "front/torso.png",
+          "sha256": "4be4d1f44c5e158c1cc4233f2bf889b03dba05b2d144e37ad42885bde1ccf47e"
+        },
+        "upper_arm_left": {
+          "file": "front/upper_arm_left.png",
+          "sha256": "954e7000eacb4fc25d0da8b0a11c010324759f563f481f2d2035775ed454c40c"
+        },
+        "upper_arm_right": {
+          "file": "front/upper_arm_right.png",
+          "sha256": "2def997a3be6e6f2ab14633fb7186da28bce87c0fbceeb478ccf644a74a39e18"
+        }
+      }
+    }
+  },
+  "capabilities": {
+    "actions": [
+      "idle",
+      "walk",
+      "talk",
+      "gesture",
+      "nod",
+      "pick",
+      "namaste",
+      "point",
+      "eat",
+      "cook",
+      "serve",
+      "give",
+      "drink",
+      "phone"
+    ],
+    "action_views": {
+      "idle": [
+        "side",
+        "front"
+      ],
+      "walk": [
+        "side",
+        "front"
+      ],
+      "talk": [
+        "side",
+        "front"
+      ],
+      "gesture": [
+        "side",
+        "front"
+      ],
+      "nod": [
+        "side",
+        "front"
+      ],
+      "pick": [
+        "side"
+      ],
+      "namaste": [
+        "side",
+        "front"
+      ],
+      "point": [
+        "side",
+        "front"
+      ],
+      "eat": [
+        "side"
+      ],
+      "cook": [
+        "side",
+        "front"
+      ],
+      "serve": [
+        "side",
+        "front"
+      ],
+      "give": [
+        "side",
+        "front"
+      ],
+      "drink": [
+        "side"
+      ],
+      "phone": [
+        "side"
+      ]
+    },
+    "postures": {
+      "stand": [
+        "side",
+        "front"
+      ],
+      "sit": [
+        "side"
+      ],
+      "sleep": [
+        "side"
+      ]
+    },
+    "hold": [
+      "side",
+      "front"
+    ],
+    "expressions": [
+      "neutral",
+      "scared"
+    ],
+    "views": [
+      "side",
+      "front"
+    ],
+    "blink": true,
+    "visemes": [
+      "mouth_closed",
+      "mouth_open",
+      "mouth_rest",
+      "mouth_round",
+      "mouth_scared",
+      "mouth_small",
+      "mouth_spread",
+      "mouth_wide"
+    ]
+  },
+  "warnings": [],
+  "voice_style": "samanya",
+  "qa": {
+    "poses": 157,
+    "min_overlap": 0.4078,
+    "worst_joint": "front/cook/12/shoulder_right",
+    "max_foot_slip_px": 0.0,
+    "min_connected": 1.0,
+    "max_reach": 0.0,
+    "max_hands_apart": 0.044,
+    "max_seat_gap": 0.0057,
+    "problems": []
+  }
+}

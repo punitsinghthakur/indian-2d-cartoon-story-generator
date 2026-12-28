@@ -1,0 +1,16 @@
+{
+  "schema": "wardrobe/1",
+  "base": "char_std_man",
+  "materials": {
+    "kurta": {"label": "कुर्ता", "hue": [185, 220], "sat": [0.25, 0.6], "val": [0.15, 1.0],
+              "parts": ["head", "torso", "upper_arm_*", "forearm_*", "pelvis", "mouth_*"]},
+    "dhoti": {"label": "धोती", "hue": [24, 42], "sat": [0.08, 0.34], "val": [0.5, 1.0],
+              "parts": ["torso", "pelvis", "thigh_*", "shin_*"], "rows": [270, 10000]},
+    "gamcha": {"label": "गमछा", "hue": [24, 44], "sat": [0.06, 0.34], "val": [0.5, 1.0],
+               "parts": ["torso", "mouth_*"], "rows": [100, 270]},
+    "hair": {"label": "बाल और मूँछ", "hue": [15, 35], "sat": [0.45, 0.95], "val": [0.12, 0.44],
+             "parts": ["head", "eyes_*", "mouth_*"], "spare_eyes": true, "min_width": 1},
+    "skin": {"label": "त्वचा", "hue": [14, 31], "sat": [0.45, 0.76], "val": [0.5, 1.0],
+             "parts": ["*"]}
+  }
+}

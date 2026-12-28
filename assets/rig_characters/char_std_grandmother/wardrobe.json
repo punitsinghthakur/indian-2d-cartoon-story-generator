@@ -3,9 +3,9 @@
   "base": "char_std_grandmother",
   "materials": {
     "saree": {"label": "साड़ी", "hue": [312, 356], "sat": [0.42, 0.8], "val": [0.16, 0.54],
-              "parts": ["head", "torso", "skirt", "upper_arm_*", "forearm_*", "hand_*"]},
+              "parts": ["head", "torso", "skirt", "upper_arm_*", "forearm_*", "hand_*", "mouth_*"], "rows": [132, 10000]},
     "border": {"label": "साड़ी का बॉर्डर", "hue": [31, 46], "sat": [0.68, 0.95], "val": [0.42, 0.97],
-               "parts": ["torso", "skirt", "upper_arm_*"], "min_width": 2},
+               "parts": ["torso", "skirt", "upper_arm_*", "mouth_*"], "rows": [130, 10000], "min_width": 2},
     "jewelry": {"label": "गहने", "hue": [31, 58], "sat": [0.66, 1.0], "val": [0.42, 1.0],
                 "parts": ["head", "torso", "forearm_*", "hand_*"], "exclude": ["border"]},
     "hair": {"label": "बाल", "hue": [0, 360], "sat": [0.0, 0.2], "val": [0.3, 0.9],

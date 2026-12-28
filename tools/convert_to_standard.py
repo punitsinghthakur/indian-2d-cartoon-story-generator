@@ -33,6 +33,7 @@ def sources(name, view):
             repaired = body.copy()
             if leg is not None:
                 repaired.alpha_composite(leg)
+                out['leg'] = leg
         else:
             body, arm, leg, foot, _ = cv.side_layers(name)
             repaired = body.copy()
@@ -41,6 +42,43 @@ def sources(name, view):
             out['leg'] = leg
         out.update(repaired=repaired, arm=arm, foot=foot)
     return out
+
+
+def repair(im, pts, mode='v', other=None):
+    """Paint over leftovers inside polygon `pts` (such as fingertips the arm
+    removal left on the cloth) with the art's own pixels, so no new art is
+    drawn. mode 'v': each column blends linearly between the pixels just
+    above and below the polygon; 'left'/'right': each row repeats the pixel
+    just outside the polygon on that side; 'above'/'below': each column
+    repeats the pixel just outside it on that side; 'copy': the pixels of
+    `other` (another layer of the same view, such as the untouched source)."""
+    m = Image.new('L', im.size)
+    ImageDraw.Draw(m).polygon([tuple(p) for p in pts], fill=255)
+    m = np.asarray(m) > 0
+    a = np.asarray(im).astype(float).copy()
+    if mode == 'copy':
+        a[m] = np.asarray(other).astype(float)[m]
+    elif mode in ('left', 'right'):
+        for y in np.where(m.any(1))[0]:
+            xs = np.where(m[y])[0]
+            x = xs.min() - 1 if mode == 'left' else xs.max() + 1
+            if 0 <= x < a.shape[1]:
+                a[y, xs] = a[y, x]
+    elif mode in ('above', 'below'):
+        for x in np.where(m.any(0))[0]:
+            ys = np.where(m[:, x])[0]
+            y = ys.min() - 1 if mode == 'above' else ys.max() + 1
+            if 0 <= y < a.shape[0]:
+                a[ys, x] = a[y, x]
+    else:
+        for x in np.where(m.any(0))[0]:
+            ys = np.where(m[:, x])[0]
+            top, bot = ys.min() - 1, ys.max() + 1
+            if top < 0 or bot >= a.shape[0]:
+                continue
+            t = ((np.arange(top + 1, bot) - top) / (bot - top))[:, None]
+            a[top + 1:bot, x] = a[top, x] * (1 - t) + a[bot, x] * t
+    return Image.fromarray(np.uint8(np.round(a)), 'RGBA')
 
 
 def poly_mask(size, pts, scale=3):
@@ -112,6 +150,18 @@ def fade(im, y0, y1):
     return Image.fromarray(a, 'RGBA')
 
 
+def drop_color(im, rule):
+    """Clear pixels of one cloth colour (hue in degrees, saturation 0..1)
+    that a cut polygon took from the garment behind a limb, such as skirt
+    green around a hand."""
+    hsv = np.asarray(im.convert('RGB').convert('HSV')).astype(float)
+    hue, sat = hsv[..., 0] * 360 / 255, hsv[..., 1] / 255
+    (h0, h1), (s0, s1) = rule['hue'], rule.get('sat', (0, 1))
+    a = np.array(im)
+    a[(hue >= h0) & (hue <= h1) & (sat >= s0) & (sat <= s1), 3] = 0
+    return Image.fromarray(a, 'RGBA')
+
+
 def shade(im, k):
     a = np.array(im)
     a[..., :3] = np.uint8(a[..., :3].astype(float) * k)
@@ -127,6 +177,8 @@ def make_part(src, spec, named=None, limbs=None):
             L = dict(L, joints=(limbs or {})[L['joints']])
         m = ImageChops.multiply(m, limb_piece(im.size, L['joints'], L['piece'], L.get('overlap', 7)))
     out = cut(im, m)
+    for rule in spec.get('drop', []):
+        out = drop_color(out, rule)
     if 'fade' in spec:
         out = fade(out, *spec['fade'])
     if 'shade' in spec:
@@ -204,6 +256,10 @@ def convert(spec_path, assets=ROOT / 'assets'):
     folder.mkdir(parents=True, exist_ok=True)
     for view, vs in spec['views'].items():
         src = sources(spec['from'], view)
+        for r in vs.get('repair', []):
+            for layer in r['layers']:
+                mode = 'copy' if 'from' in r else r.get('mode', 'v')
+                src[layer] = repair(src[layer], r['poly'], mode, src.get(r.get('from')))
         vdir = folder / view
         vdir.mkdir(exist_ok=True)
         for p in vdir.glob('*.png'):

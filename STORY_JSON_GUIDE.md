@@ -68,7 +68,9 @@ also accepts a TXT filename inside `scripts`.
   - Sitting and sleeping put a chair or charpai under the character (a charpai
     to sleep on, a chair in a classroom, hospital room, shop or city street, or
     where `कुर्सी` or `स्टूल` is named).
-    `दादी चारपाई पर बैठी थी` starts the scene seated.
+    `दादी चारपाई पर बैठी थी` starts the scene seated. A seat to sit on is made
+    low enough for the sitter's own legs, so the feet (or a sari's hem) rest
+    on the ground; a bed to sleep on is sized for the sleeper.
   - Village and legacy characters do the actions they have, but stay standing.
     The plan report warns about every action it leaves out.
 - V0.6.0:
@@ -128,12 +130,12 @@ You are writing a story file for a Hindi 2D cartoon renderer. Output one valid J
 
 ## Auto-rigged standard characters (V0.5.0, V0.5.1 action library, V0.5.2 props)
 
-`char_std_kid_boy`, `char_std_grandmother` and any character approved with `tools/rig_character.py`:
+`char_std_kid_boy`, `char_std_grandmother`, `char_std_man` (kurta-dhoti), `char_std_woman` (sari), `char_std_girl` (ghagra-choli, two braids) and any character approved with `tools/rig_character.py`:
 
 - actions in every view: `idle`, `walk`, `talk`, `gesture`, `nod`
 - actions in `side` and `front`: `namaste`, `point`, `give`, `serve` (both hands forward as if holding a plate), `cook` (stirring)
 - actions in `side` only: `eat` (hand to the mouth, the mouth chews), `pick` (bend down to the ground), `drink` (needs a glass, see below), `phone` (needs a phone)
-- `run` with `end_x`: only characters with visible legs (not `char_std_grandmother`)
+- `run` with `end_x`: only characters with visible legs (`char_std_kid_boy`, `char_std_man`; not the sari or ghagra bases)
 - expressions: `neutral`, `scared`
 - `character_view`: `side` (default), `front`, or `auto` with `walk_path`
 - use `beats` for timed actions: `{"at":0.5,"action":"namaste"}`
@@ -141,6 +143,7 @@ You are writing a story file for a Hindi 2D cartoon renderer. Output one valid J
   - put the seat in the scene's `props` with an `id` and `"layer":"behind"`: `prop_chair` (sit) or `prop_charpai` (sit or sleep)
   - the actor gets `"posture":"sit"` or `"posture":"sleep"` and `"seat":"<prop id>"`, and stands at the seat point; preflight prints the exact `x`, `y` to use
   - a chair is sat on from its open front: preflight says which `facing` to use
+  - the feet rest on the ground only on a low seat; on a higher one they hang, as a child's do on a big chair. For a standardized character the highest such seat is `skeleton_rig.max_grounded_seat(id)` (a fraction of its height: about 0.17 for the man, 0.21 for the boy, 0.22 for the grandmother); the seat height is the ground below the seat point minus the seat point
   - a beat changes posture over about one second: `{"at":0.4,"posture":"sit","seat":"bed"}`, then `{"at":0.6,"posture":"sleep"}`, and `{"posture":"stand"}` before walking again
   - seated: `idle`, `talk`, `nod`, `gesture`, `namaste`, `point`, `give`, `serve`, `cook`, `eat`; asleep: `idle` only (eyes closed)
 - objects in the hands (V0.5.2, `side` and `front` views, standing or seated):
@@ -163,19 +166,24 @@ You are writing a story file for a Hindi 2D cartoon renderer. Output one valid J
   - a prop can be held by one character at a time; changing hands within one character, ground-to-ground moves and props that turn in the hand are not supported yet
 - not supported yet: sitting in the front view, sitting on the floor
 
-## New characters by changing clothes (V0.6.1a)
+## New characters by changing clothes (V0.6.1a, V0.6.1b)
 
 A *look* is a new character made from a standard base. It changes the colours of the base's clothes, hair or skin and can add a print or head extras. Everything else stays the base's own: the joints, every action above, sitting and sleeping, held props, faces and lip sync. A look needs no new rigging and no code.
 
+- Bases with a wardrobe: `char_std_grandmother`, `char_std_kid_boy`, and (V0.6.1b) `char_std_man`, `char_std_woman`, `char_std_girl`. The V0.6.1b bases were cut from the art of `char_father_village`, `char_teacher_female` and `char_kid_girl`, with no new painting.
 - Ready looks:
   - `char_nani`: grandmother base, light sari, red border, white hair. The Hindi word `नानी` chooses her.
   - `char_padosan_amma`: grandmother base, green sari with buti, red border. The Hindi word `पड़ोसन` chooses her.
   - `char_kid_boy_b`: boy base, striped shirt, black shorts, black hair.
   - `char_kid_boy_c`: boy base, green shirt, khaki shorts, glasses.
+  - V0.6.1b, man base: `char_kisan` (white kurta, red gamcha, white pagdi; `किसान`), `char_dukandar` (yellow kurta, black topi, glasses; `दुकानदार`, `सेठ`), `char_pujari` (saffron kurta, tilak, beard; `पुजारी`, `पंडित`), `char_dada` (white kurta, white hair, white beard, glasses; `दादा`, `नाना`).
+  - V0.6.1b, woman base: `char_maa` (red sari with buti; `माँ`, `बहू`), `char_sabziwali` (green checked sari; `सब्ज़ीवाली`), `char_chachi` (purple sari, black hair; `चाची`, `बुआ`, `मौसी`).
+  - V0.6.1b, girl base: `char_girl_b` (yellow choli, blue skirt with dots), `char_girl_c` (blue choli, pink skirt).
+  - The bases themselves are chosen by `पिता`, `पापा`, `बाबा`, `चाचा` (man), `शिक्षिका`, `मैडम` (woman) and `लड़की`, `बेटी`, `बच्ची` (girl). `छात्रा` still chooses the school-uniform girl.
 - Use a look in story JSON like any standard character: `{"asset": "char_nani", "id": "nani", ...}`.
 - In Hindi text, a second or third named person of the same role gets the next look. For example, the second `लड़का` gets `char_kid_boy_b` and the third gets `char_kid_boy_c`. The list is `alternates` in `cartoon/story/hindi_roles.json`.
 - To make a new look:
-  1. See which materials the base has: `python tools/character_look.py masks char_std_grandmother`. The grandmother has `saree`, `border`, `jewelry`, `hair` and `skin`; the boy has `shirt`, `shorts`, `hair` and `skin`.
+  1. See which materials the base has: `python tools/character_look.py masks char_std_grandmother`. The grandmother has `saree`, `border`, `jewelry`, `hair` and `skin`; the boy has `shirt`, `shorts`, `hair` and `skin`; the man has `kurta`, `dhoti`, `gamcha`, `hair` (with the moustache) and `skin`; the woman has `saree`, `border`, `jewelry`, `hair` and `skin`; the girl has `choli`, `skirt`, `border`, `hair` and `skin`.
   2. Add the look:
 
      ```sh
@@ -187,12 +195,21 @@ A *look* is a new character made from a standard base. It changes the colours of
 - Look fields:
   - `colors`: material → `[r, g, b]`. The base's shading stays: folds, shadows and outlines keep their light and dark.
   - `print`: `{"on": material, "pattern": "dots" | "buti" | "stripes" | "checks", "color": [r, g, b], "size": 0.4..2.5}`.
-  - `extras`: any of `glasses`, `bindi`, `tilak`, `moustache`, `topi` (Gandhi cap) and `pagdi` (turban), each with an optional `color`. A topi and a pagdi cannot be worn together. The extras sit on the head and move with it.
-- A base's materials are in its `wardrobe.json`, next to `character.json`, written once per base as colour ranges. The registry pins the base's rig and wardrobe. If either changes, preflight says to run `python tools/character_look.py refresh <id>` and look again.
+  - `extras`: any of `glasses`, `bindi`, `tilak`, `moustache`, `beard` (V0.6.1b), `topi` (Gandhi cap) and `pagdi` (turban), each with an optional `color`. A topi and a pagdi cannot be worn together. The extras sit on the head and move with it.
+  - `beard` takes the hair colour unless it has its own `color`. It runs from the sideburns round the jaw, hangs a little below the chin and stays open over the lips, so the speaking mouth shows. It is made for the man base: on the boy, the woman or the grandmother it spreads over the hair beside the face.
+- A base's materials are in its `wardrobe.json`, next to `character.json`, written once per base as colour ranges. Each material has `hue`, `sat`, `val` and `parts` (part names or patterns such as `upper_arm_*`), and optionally:
+  - `min_width`: keep only bands at least 2×`min_width`+1 pixels wide (a sari border, not a necklace; hair, not the fringe along an outline);
+  - `rows`: `[first, last]` canvas rows where the material can be (V0.6.1b: a gamcha above the waist, the dhoti seen through the kurta slits below it);
+  - `exclude`: other materials taken out of this one; `spare_eyes`: keep the irises.
+  - List `mouth_*` in `parts` for every material that reaches the lower face or the collar: the talking mouth sprites carry the jaw and collar, and leaving them out shows the old colour there while the character speaks. Use `rows` when the colour could also catch the lips or teeth.
+
+  The registry pins the base's rig and wardrobe. If either changes, preflight says to run `python tools/character_look.py refresh <id>` and look again.
 - Limits:
   - The body shape and the face stay the base's. A young woman cannot be made from the grandmother.
   - The kind of garment cannot change: no salwar from a sari, no kurta from a T-shirt.
-  - Two looks of one base standing together have similar faces. Hair colour, glasses or a moustache tell them apart.
+  - Two looks of one base standing together have similar faces. Hair colour, glasses, a moustache or a beard tell them apart.
+  - The sari and ghagra bases (`char_std_woman`, `char_std_girl`, `char_std_grandmother`) do not run; the planner keeps their default acting and says so.
+  - White hair on the woman base leaves one darker eyebrow in the front view (that brow is drawn darker than the hair).
   - A base has to be approved first: `tools/rig_character.py` for new art, or `tools/convert_to_standard.py` for existing turnaround art.
 
 ## Three-quarter characters

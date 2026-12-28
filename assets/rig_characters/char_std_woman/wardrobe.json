@@ -1,0 +1,16 @@
+{
+  "schema": "wardrobe/1",
+  "base": "char_std_woman",
+  "materials": {
+    "saree": {"label": "साड़ी और ब्लाउज़", "hue": [155, 195], "sat": [0.6, 1.0], "val": [0.1, 1.0],
+              "parts": ["torso", "skirt", "upper_arm_*", "foot_*", "mouth_*"]},
+    "border": {"label": "किनारी", "hue": [31, 52], "sat": [0.66, 0.97], "val": [0.4, 1.0],
+               "parts": ["torso", "skirt", "upper_arm_*", "foot_*", "mouth_*"], "rows": [120, 10000], "min_width": 3},
+    "jewelry": {"label": "गहने", "hue": [28, 58], "sat": [0.5, 1.0], "val": [0.4, 1.0],
+                "parts": ["head", "torso"], "exclude": ["border"]},
+    "hair": {"label": "बाल", "hue": [15, 32], "sat": [0.5, 0.92], "val": [0.12, 0.42],
+             "parts": ["head", "eyes_*", "mouth_*"], "spare_eyes": true, "min_width": 1},
+    "skin": {"label": "त्वचा", "hue": [14, 29], "sat": [0.45, 0.76], "val": [0.5, 1.0],
+             "parts": ["*"]}
+  }
+}

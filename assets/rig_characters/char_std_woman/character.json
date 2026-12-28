@@ -1,0 +1,16 @@
+{
+  "schema": "standard_character/1",
+  "id": "char_std_woman",
+  "gender": "female",
+  "body_type": "long_garment",
+  "description": "जवान औरत (साड़ी) — standard layered parts (char_teacher_female की art से काटा गया)",
+  "views": [
+    "side",
+    "front"
+  ],
+  "source": {
+    "derived_from": "char_teacher_female",
+    "method": "cut from existing project turnaround art with tools/convert_to_standard.py; no new painting"
+  },
+  "voice_style": "samanya"
+}

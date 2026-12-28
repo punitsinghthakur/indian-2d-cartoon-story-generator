@@ -34,7 +34,7 @@ from PIL import Image, ImageDraw, ImageFilter
 SCHEMA = 'wardrobe/1'
 WARDROBE = 'wardrobe.json'
 LOOK_KEYS = {'colors', 'print', 'extras'}
-RULE_KEYS = {'label', 'hue', 'sat', 'val', 'parts', 'min_width', 'exclude', 'spare_eyes'}
+RULE_KEYS = {'label', 'hue', 'sat', 'val', 'parts', 'rows', 'min_width', 'exclude', 'spare_eyes'}
 PATTERNS = ('dots', 'buti', 'stripes', 'checks')
 EXTRAS = {
     # kind: (default colour, needs a face)
@@ -42,6 +42,7 @@ EXTRAS = {
     'bindi': ((196, 24, 40), True),
     'tilak': ((222, 92, 26), True),
     'moustache': (None, True),           # None: the look's hair colour
+    'beard': (None, True),
     'topi': ((246, 244, 236), False),
     'pagdi': ((226, 132, 34), False),
 }
@@ -81,6 +82,10 @@ def validate_wardrobe(w, base):
         parts = rule.get('parts', ['*'])
         if not isinstance(parts, list) or not parts or not all(isinstance(p, str) and p for p in parts):
             raise ValueError(f'{where}: parts is a list of part names or patterns such as "upper_arm_*"')
+        rows = rule.get('rows', [0, 10000])
+        if not isinstance(rows, list) or len(rows) != 2 or not all(
+                isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 10000 for v in rows) or rows[0] >= rows[1]:
+            raise ValueError(f'{where}: rows is [first, last] canvas row, whole numbers from top to bottom')
         mw = rule.get('min_width', 0)
         if not isinstance(mw, int) or isinstance(mw, bool) or not 0 <= mw <= 12:
             raise ValueError(f'{where}: min_width is a whole number of pixels 0..12')
@@ -191,6 +196,12 @@ def raw_weight(rgba, rule):
     w = (_hue_band(h, *rule['hue'], MARGIN['hue']) * _band(s, *rule['sat'], MARGIN['sat'])
          * _band(v, *rule['val'], MARGIN['val']))
     w = np.where(a[..., 3] > 0, w, 0.).astype(np.float32)
+    if 'rows' in rule:
+        # A material that shares its colour with another one lower or higher
+        # on the body (a gamcha and the dhoti seen through the kurta slits).
+        y0, y1 = rule['rows']
+        w[:y0] = 0
+        w[y1 + 1:] = 0
     return _opened(w, rule.get('min_width', 0))
 
 
@@ -396,7 +407,7 @@ def extras_layer(size, view, look, marks, hair_rgb):
     eyes = marks['eyes']
     mask = marks['mask']
     eye_y = min(e[1] for e in eyes) if eyes else y0 + .55 * hh
-    order = {'topi': 0, 'pagdi': 0, 'bindi': 1, 'tilak': 1, 'moustache': 2, 'glasses': 3}
+    order = {'topi': 0, 'pagdi': 0, 'bindi': 1, 'tilak': 1, 'beard': 2, 'moustache': 2, 'glasses': 3}
     for e in sorted(extras, key=lambda e: order[e['kind']]):
         kind = e['kind']
         default, needs_face = EXTRAS[kind]
@@ -449,11 +460,117 @@ def extras_layer(size, view, look, marks, hair_rgb):
                 pts = [(fx, top + mh * .02), (fx - mw * .46, top - mh * .02), (fx - mw * .62, top + mh * .18),
                        (fx - mw * .40, top + mh * .19), (fx - mw * .05, top + mh * .14)]
                 d.polygon(P(pts), fill=col + (255,), outline=_darker(col) + (255,))
+        elif kind == 'beard':
+            if marks['mouth']:
+                im.alpha_composite(_beard(view, col, marks, eye_y, lw))
         elif kind in ('topi', 'pagdi'):
             layer = _headwear(kind, view, col, marks, eye_y, lw)
             if layer is not None:
                 im.alpha_composite(layer)
     return im.resize(size, Image.Resampling.LANCZOS)
+
+
+def _chin(view, mask, my0, y1):
+    """Row of the bottom of the chin: in front, where the face has narrowed to
+    the neck; from the side, where the front edge of the face steps back."""
+    rows = [y for y in range(int(my0), y1 + 1) if mask[y].any()]
+    if len(rows) < 8:
+        return float(y1)
+    if view == 'front':
+        width = {y: int(np.ptp(np.nonzero(mask[y])[0])) + 1 for y in rows}
+        tail = rows[-max(4, len(rows) // 5):]
+        neck = float(np.median([width[y] for y in tail]))
+        for y in rows:
+            if width[y] <= neck * 1.15 + 2:
+                return float(y)
+        return float(y1)
+    front = {y: int(np.nonzero(mask[y])[0].max()) for y in rows}
+    start = int(my0 + .25 * (y1 - my0))
+    steps = [(front[y + 3] - front[y], y) for y in rows if y >= start and y + 3 in front]
+    return float(min(steps)[1] + 1) if steps else float(y1)
+
+
+def _beard(view, col, marks, eye_y, lw):
+    """A full beard at 3x size: from the sideburns down the cheeks and round
+    the jaw, tapering below the chin, open over the lips so the speaking
+    mouth stays visible, with an outline and a few hair strokes."""
+    S = 3
+    mask = marks['mask']
+    x0, y0, x1, y1 = marks['box']
+    hh = y1 - y0
+    mx0, my0, mx1, my1 = marks['mouth']
+    chin = _chin(view, mask, my0, y1)
+    lip = my0 + .5 * (chin - my0)
+    gap = chin - my0
+    span = lambda y: _row_span(mask, min(max(y, y0), y1)) or (x0, x1)
+    if view == 'front':
+        cx = (mx0 + mx1) / 2
+        if marks['eyes']:
+            cx = sum(e[0] for e in marks['eyes']) / len(marks['eyes'])
+        ysb = eye_y + .10 * hh
+        (la, ra), (ll, rl) = span(ysb), span(lip)
+        wl = rl - ll
+        jaw = span(chin - .05 * hh)
+        wc = jaw[1] - jaw[0]
+        # Keep off the ears: start inside the head outline at the sideburn and
+        # reach the outline of the jaw by the lips.
+        inset = lambda y: .10 * hh * float(np.clip((lip - y) / max(lip - ysb, 1e-6), 0, 1)) ** .5
+        la, ra = la + inset(ysb), ra - inset(ysb)
+        left = [(la, ysb), (la + .09 * (ra - la), ysb), (cx - .40 * wl, lip - .05 * hh),
+                (cx - .22 * wl, lip - .06 * hh)]
+        right = [(2 * cx - x, y) for x, y in left]
+        top = left + [(cx, lip - .065 * hh)] + right[::-1]
+        side_y = np.linspace(ysb, chin - 1, 7)
+        down = [(ra, ysb)] + [(span(y)[1] + 3 - inset(y), y) for y in side_y[1:]] + \
+               [(cx + .36 * wc, chin), (cx + .16 * wc, chin + .08 * hh), (cx, chin + .11 * hh),
+                (cx - .16 * wc, chin + .08 * hh), (cx - .36 * wc, chin)] + \
+               [(span(y)[0] - 3 + inset(y), y) for y in side_y[::-1][:-1]]
+        pts = top + down
+        hw, hh2 = .27 * wl, .16 * gap
+        hole = (cx - hw, lip - hh2, cx + hw, lip + hh2)
+        tip = (cx, chin + .11 * hh)
+    else:
+        ear = (x0 + x1) / 2 + .03 * hh
+        ysb = eye_y + .06 * hh
+        fl = span(lip)[1]
+        fc = span(chin - 1)[1]
+        depth = fl - ear
+        pts = [(ear, ysb), (ear + .07 * hh, ysb), (fl - .32 * depth, lip - .05 * hh),
+               (fl - .10 * depth, lip - .065 * hh), (fl + 4, lip - .065 * hh)] + \
+              [(span(y)[1] + 3, y) for y in np.linspace(lip, chin - 1, 4)[1:]] + \
+              [(fc - .02 * hh, chin + .05 * hh), (fc - .09 * hh, chin + .10 * hh), (fc - .20 * hh, chin + .04 * hh),
+               (ear + .08 * hh, chin - .03 * hh), (ear - .01 * hh, chin - .10 * hh)]
+        hole = (fl - .30 * depth, lip - .16 * gap, fl + 3, lip + .16 * gap)
+        tip = (fc - .09 * hh, chin + .10 * hh)
+    layer = Image.new('L', (mask.shape[1] * S, mask.shape[0] * S))
+    ImageDraw.Draw(layer).polygon([(x * S, y * S) for x, y in pts], fill=255)
+    ImageDraw.Draw(layer).ellipse([hole[0] * S, hole[1] * S, hole[2] * S, hole[3] * S], fill=0)
+    a = np.asarray(layer, np.uint8).copy()
+    # On the face only above the chin; below it the beard hangs free.
+    face = np.asarray(Image.fromarray(np.uint8(mask) * 255, 'L').resize(layer.size, Image.Resampling.NEAREST)).copy()
+    face[int(chin * S):] = 255
+    a = np.minimum(a, face)
+    inner = np.asarray(Image.fromarray(a, 'L').filter(ImageFilter.MinFilter(2 * (lw // 2) + 1)))
+    out = np.zeros(a.shape + (4,), np.uint8)
+    out[..., :3] = _darker(col)
+    out[inner > 0, :3] = col
+    out[..., 3] = a
+    im = Image.fromarray(out, 'RGBA')
+    # Hair strokes, pointing down to the beard's tip.
+    d = ImageDraw.Draw(im)
+    step = max(3., .045 * hh)
+    stroke = _darker(col, .8) + (255,)
+    for y in np.arange(lip - .02 * hh, chin + .08 * hh, step):
+        for x in np.arange(x0 + (y // step % 2) * step / 2, x1, step):
+            if not (0 <= int(y * S) < inner.shape[0] and 0 <= int(x * S) < inner.shape[1]) or not inner[int(y * S), int(x * S)]:
+                continue
+            dx, dy = tip[0] - x, tip[1] - y
+            n = max(1e-6, (dx * dx + dy * dy) ** .5)
+            L = .03 * hh
+            qx, qy = x + dx / n * L, y + dy / n * L
+            if 0 <= int(qy * S) < inner.shape[0] and 0 <= int(qx * S) < inner.shape[1] and inner[int(qy * S), int(qx * S)]:
+                d.line([(x * S, y * S), (qx * S, qy * S)], fill=stroke, width=max(1, lw // 2))
+    return im
 
 
 def _headwear(kind, view, col, marks, eye_y, lw):

@@ -1,22 +1,28 @@
 {
   "alternates": {
     "char_std_kid_boy": ["char_kid_boy_b", "char_kid_boy_c"],
-    "char_std_grandmother": ["char_padosan_amma", "char_nani"]
+    "char_std_grandmother": ["char_padosan_amma", "char_nani"],
+    "char_std_man": ["char_kisan", "char_dukandar"],
+    "char_maa": ["char_chachi", "char_sabziwali"],
+    "char_std_girl": ["char_girl_b", "char_girl_c"]
   },
   "characters": [
-    ["दादा|दादाजी|नाना|नानाजी", "char_grandfather", "buzurg"],
+    ["दादा|दादाजी|नाना|नानाजी", "char_dada", "buzurg"],
     ["दादी|दादीजी", "char_std_grandmother", "boodhi"],
     ["नानी|नानीजी", "char_nani", "boodhi"],
     ["पड़ोसन|पड़ोसिन", "char_padosan_amma", "boodhi"],
-    ["बहू|माँ|मां|अम्मा|महिला", "char_mother_village", "samanya"],
-    ["पिता|बाबा|पापा|चाचा", "char_father_village", "samanya"],
+    ["बहू|माँ|मां|अम्मा|महिला", "char_maa", "samanya"],
+    ["चाची|चाचीजी|बुआ|मौसी", "char_chachi", "samanya"],
+    ["सब्ज़ीवाली|सब्जीवाली", "char_sabziwali", "samanya"],
+    ["पिता|बाबा|पापा|चाचा", "char_std_man", "samanya"],
     ["लड़का|लड़का|बेटा|बच्चा", "char_std_kid_boy", "bachcha"],
-    ["लड़की|लड़की|बेटी|बच्ची|छात्रा", "char_school_girl", "bachchi"],
+    ["लड़की|लड़की|बेटी|बच्ची", "char_std_girl", "bachchi"],
+    ["छात्रा", "char_school_girl", "bachchi"],
     ["छात्र|विद्यार्थी", "char_school_boy", "bachcha"],
-    ["किसान", "char_farmer_male", "samanya"],
-    ["दुकानदार|सेठ", "char_shopkeeper", "bhaari"],
+    ["किसान", "char_kisan", "samanya"],
+    ["दुकानदार|सेठ", "char_dukandar", "bhaari"],
     ["दूधवाला|ग्वाला", "char_milkman", "yuvak"],
-    ["शिक्षिका|मैडम", "char_teacher_female", "samanya"],
+    ["शिक्षिका|मैडम", "char_std_woman", "samanya"],
     ["शिक्षक|मास्टरजी|मास्टर", "char_teacher_male", "samanya"],
     ["राजा|महाराज", "char_king", "bhaari"],
     ["रानी|महारानी", "char_queen", "samanya"],
@@ -24,7 +30,7 @@
     ["राजकुमारी", "char_princess", "samanya"],
     ["मंत्री|मंत्रीजी", "char_minister", "buzurg"],
     ["ऋषि|साधु|गुरुजी", "char_sage_rishi", "buzurg"],
-    ["पुजारी|पंडित", "char_pandit_pujari", "buzurg"]
+    ["पुजारी|पंडित", "char_pujari", "buzurg"]
   ],
   "locations": [
     ["रसोई|रसोईघर", "bg_village_kitchen"],

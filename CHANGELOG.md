@@ -1,4 +1,30 @@
 # Changelog
+## V0.6.1b — Three new bases from existing art, nine new characters
+- New standard bases, cut from existing project art with `tools/convert_to_standard.py` (no new painting), rigged, checked and approved like the first two:
+  - `char_std_man` (kurta-dhoti, from `char_father_village`): legs, so it also runs;
+  - `char_std_woman` (sari, from `char_teacher_female`);
+  - `char_std_girl` (ghagra-choli with two braids, from `char_kid_girl`).
+  Each walks, talks, sits and sleeps (side view), and holds, picks up and hands over props. Each has a `wardrobe.json`.
+- Nine looks:
+  - man base: `char_kisan`, `char_dukandar`, `char_pujari`, `char_dada`;
+  - woman base: `char_maa`, `char_sabziwali`, `char_chachi`;
+  - girl base: `char_girl_b`, `char_girl_c`.
+- Hindi planner: `किसान`, `दुकानदार`/`सेठ`, `पुजारी`/`पंडित`, `दादा`/`नाना`, `माँ`/`बहू` and the new words `चाची`/`बुआ`/`मौसी` and `सब्ज़ीवाली` choose these looks. `पिता`/`पापा`/`बाबा`/`चाचा` choose the man base, `शिक्षिका`/`मैडम` the woman base, `लड़की`/`बेटी`/`बच्ची` the girl base. `छात्रा` keeps the school-uniform girl. A second named man, mother or girl gets the next look (`alternates`).
+- New head extra `beard`: from the sideburns round the jaw, a little below the chin, open over the lips, with an outline and hair strokes. Made for the man base.
+- Wardrobe rules:
+  - `rows` limits a material to canvas rows (a gamcha above the waist, the dhoti in the kurta slits below it);
+  - clothes and hair now also recolour the talking mouth sprites (`mouth_*` in `parts`). Before, a look showed the base's collar colour, and the moustache stayed dark, whenever the character spoke. This also fixes the V0.6.1a looks, which were refreshed;
+  - `min_width: 1` on hair removes the speckled fringe along outlines when hair turns white.
+- `tools/convert_to_standard.py`: a view-level `repair` (fill leftovers from the art's own pixels: `v`, `left`, `right`, `above`, `below`, or copy from another layer) and a part-level `drop` (clear one cloth colour). Earlier guides give the same parts as before.
+- Seats from the planner fit the sitter's legs. A chair or charpai to sit on used to be three quarters of the character's height, so an adult with legs sat with the feet hanging in the air (first seen with `char_dada`). The planner now makes the seat 0.9 of the highest one on which the seated feet, or a long garment's hem, still reach the ground (`skeleton_rig.max_grounded_seat`, the same test the seated pose uses). A bed to sleep on keeps its size. Story JSON seats do not change.
+- Story `scripts/nayi-fasal.txt` (five scenes, nine of the new characters); tests `tests/test_new_bases.py`. Planner tests now expect the new characters. Tests that check an old character's limits name it explicitly: the fallback test gives `दादा` the old artwork, which has no gesture; the sitting test gives `माँ` the village mother, which has no seat rig; the fear test gives `मुनिया` the painted three-quarter girl.
+- Limits:
+  - the sari and ghagra bases do not run (the planner keeps their default acting and says so);
+  - the beard is for the man base only;
+  - white hair on the woman base leaves one darker eyebrow;
+  - the man's side dhoti has a straight back edge;
+  - small repair smudges on the woman's back and the girl's waist show only when an arm moves.
+
 ## V0.6.1a — New characters by changing clothes
 - A *look* is a new character made from a standard base (`char_std_grandmother`, `char_std_kid_boy`). It keeps the base's joints, every action, sitting and sleeping, held props, faces and lip sync. It changes clothes, hair and skin colours, can add a print (`dots`, `buti`, `stripes`, `checks`), and draws head extras: `glasses`, `bindi`, `tilak`, `moustache`, `topi`, `pagdi`. A look needs a registry entry only (`base`, `look`), no rigging and no code (`cartoon/skeleton/looks.py`).
 - Each base names its materials once, as colour ranges, in `wardrobe.json`. A sari border is told apart from the necklace by its width, irises are spared from hair colour, and the shading of folds and shadows is kept.

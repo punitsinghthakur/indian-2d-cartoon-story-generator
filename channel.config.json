@@ -52,7 +52,19 @@
       "char_nani": "boodhi",
       "char_padosan_amma": "boodhi",
       "char_kid_boy_b": "bachcha",
-      "char_kid_boy_c": "bachcha"
+      "char_kid_boy_c": "bachcha",
+      "char_std_man": "samanya",
+      "char_std_woman": "samanya",
+      "char_std_girl": "bachchi",
+      "char_kisan": "samanya",
+      "char_dukandar": "bhaari",
+      "char_pujari": "buzurg",
+      "char_dada": "buzurg",
+      "char_maa": "samanya",
+      "char_sabziwali": "samanya",
+      "char_chachi": "samanya",
+      "char_girl_b": "bachchi",
+      "char_girl_c": "bachchi"
     }
   }
 }

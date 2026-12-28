@@ -15,8 +15,8 @@ class ReleaseStoryTests(unittest.TestCase):
     def setUpClass(cls):
         cls.reg = registry()
 
-    def planned(self, text):
-        story, warnings = plan(text, self.reg)
+    def planned(self, text, overrides=None):
+        story, warnings = plan(text, self.reg, overrides)
         report = self.reg.preflight(story)
         self.assertTrue(report["ready_to_render"], report["errors"])
         return story, warnings
@@ -29,8 +29,9 @@ class ReleaseStoryTests(unittest.TestCase):
         self.assertEqual([s["background"] for s in story["scenes"]],
                          ["bg_village_day", "bg_pakka_house_veranda", "bg_village_well",
                           "bg_village_market", "bg_temple_exterior", "bg_village_night"])
-        # The only note: the village mother's rig has no namaste.
-        self.assertEqual(warnings, ["माँ: namaste unavailable, keeping default acting"])
+        # V0.6.0 had one note, the village mother's rig has no namaste; since
+        # V0.6.1b माँ is a standard look (char_maa) that has one.
+        self.assertEqual(warnings, [])
 
     def test_rain_in_every_outdoor_place(self):
         story, _ = self.planned("[मंदिर]\nमंदिर पहुँचते ही बारिश होने लगी।\nमाँ: जल्दी चलो!")
@@ -64,9 +65,15 @@ class ReleaseStoryTests(unittest.TestCase):
     def test_narrated_fear_on_a_painted_three_quarter_face(self):
         # An authored scared face needs the front or side view, so a painted
         # three-quarter girl keeps her other faces; the story stays renderable.
-        story, _ = self.planned("[जंगल]\nवहाँ मुनिया नाम की एक लड़की डर गई।\nफिर मुनिया मुस्कुराई।\nमुनिया: अब ठीक है।")
+        text = "[जंगल]\nवहाँ मुनिया नाम की एक लड़की डर गई।\nफिर मुनिया मुस्कुराई।\nमुनिया: अब ठीक है।"
+        story, _ = self.planned(text, {"मुनिया": "char_school_girl"})   # लड़की is a standard girl since V0.6.1b
         munia = self.actor(story["scenes"][0], "मुनिया")
         self.assertNotIn("scared", [b["expression"] for b in munia["beats"]])
+        self.assertEqual(munia["beats"][-1]["expression"], "happy")
+        # The standard girl has a side view, so she shows the fear.
+        story, _ = self.planned(text)
+        munia = self.actor(story["scenes"][0], "मुनिया")
+        self.assertEqual([b["expression"] for b in munia["beats"]][:1], ["scared"])
         self.assertEqual(munia["beats"][-1]["expression"], "happy")
 
 

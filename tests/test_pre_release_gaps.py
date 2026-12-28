@@ -121,7 +121,8 @@ class PlannerTests(unittest.TestCase):
             self.assertEqual(story["scenes"][0]["actors"][0]["beats"][0]["action"], "run")
 
     def test_village_character_cannot_sit_without_a_seat_rig(self):
-        story, warnings = plan("गाँव में माँ बैठ गई।", self.reg)
+        # माँ is a standard look since V0.6.1b; the village mother has no seat rig.
+        story, warnings = plan("गाँव में माँ बैठ गई।", self.reg, {"माँ": "char_mother_village"})
         self.assertNotIn("beats", story["scenes"][0]["actors"][0])
         self.assertIn("sitting needs a standardized character", str(warnings))
 

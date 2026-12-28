@@ -47,12 +47,47 @@ def _parts(name,view,index):
     contrast=np.abs(a[...,:3]-browfill).max(2);cut=a.copy();cut[...,3]=np.where(browhole,np.clip((contrast-10)*3.2,0,255),0)
     return box,a,eyehole,eyefill,browhole,browfill,cut
 
+def _components(mask):
+    """8-connected labels of a small boolean mask."""
+    lab=np.zeros(mask.shape,int);k=0
+    for y,x in zip(*np.nonzero(mask)):
+        if lab[y,x]:continue
+        k+=1;stack=[(y,x)];lab[y,x]=k
+        while stack:
+            cy,cx=stack.pop()
+            for ny in range(max(0,cy-1),min(mask.shape[0],cy+2)):
+                for nx in range(max(0,cx-1),min(mask.shape[1],cx+2)):
+                    if mask[ny,nx] and not lab[ny,nx]:lab[ny,nx]=k;stack.append((ny,nx))
+    return lab,k
+
+@lru_cache(maxsize=24)
+def brow_mask(name,view,index):
+    """V0.5.9: the brow alone. Hair that reaches into the brow box joins the
+    brow only through a thin neck: shrinking the mask by a pixel separates
+    them, the largest piece is the brow, and growing it back restores its
+    soft edge."""
+    browhole=_parts(name,view,index)[4]
+    core=np.asarray(Image.fromarray(np.uint8(browhole*255)).filter(ImageFilter.MinFilter(3)))>0
+    lab,k=_components(core)
+    if not k:return browhole
+    biggest=1+int(np.argmax([(lab==j).sum() for j in range(1,k+1)]))
+    grown=np.asarray(Image.fromarray(np.uint8((lab==biggest)*255)).filter(ImageFilter.MaxFilter(5)))>0
+    return browhole&grown
+
+def _brow_only(browhole,cut,keep):
+    cut=cut.copy();cut[~keep,3]=0
+    return keep,cut
+
+# V0.5.9: brow turn toward the nose (degrees, + raises the inner end) and lift.
+BROWS={'happy':(0,-1.5),'angry':(-12,1),'sad':(11,-1),'surprised':(0,-4)}
+
 @lru_cache(maxsize=256)
-def eye_patch(name,view,index,lid,scared):
+def eye_patch(name,view,index,lid,scared,emotion=None):
     """(box, RGBA) replacement for one eye and brow."""
     box,a,eyehole,eyefill,browhole,browfill,cut=_parts(name,view,index);eye,brow=EYES[name][view][index]
     x0,y0,x1,y1=box;w,h=x1-x0,y1-y0;cx,cy,rx,ry=eye;out=a.copy();S=6
-    if scared:out[browhole,:3]=browfill[browhole]
+    if emotion in BROWS and not scared:browhole,cut=_brow_only(browhole,cut,brow_mask(name,view,index))
+    if scared or emotion in BROWS:out[browhole,:3]=browfill[browhole]
     if scared or lid:
         if scared or lid==LIDS:out[eyehole,:3]=eyefill[eyehole]
     im=Image.fromarray(np.uint8(np.clip(out,0,255)),'RGBA');big=Image.new('RGBA',(w*S,h*S));d=ImageDraw.Draw(big)
@@ -80,13 +115,19 @@ def eye_patch(name,view,index,lid,scared):
         # Raise the inner end of each brow.
         turn=(13 if view=='side' or index==0 else -13);b=Image.fromarray(np.uint8(np.clip(cut,0,255)),'RGBA')
         b=b.rotate(turn,Image.Resampling.BICUBIC,center=((brow[0]+brow[2])/2-x0,(brow[1]+brow[3])/2-y0),translate=(0,-3));im.alpha_composite(b)
+    elif emotion in BROWS:
+        turn,lift=BROWS[emotion];turn=turn if view=='side' or index==0 else -turn
+        b=Image.fromarray(np.uint8(np.clip(cut,0,255)),'RGBA')
+        b=b.rotate(turn,Image.Resampling.BICUBIC,center=((brow[0]+brow[2])/2-x0,(brow[1]+brow[3])/2-y0),translate=(0,lift));im.alpha_composite(b)
     result=np.array(im);result[...,3]=np.uint8(a[...,3]);return box,Image.fromarray(result,'RGBA')
 
-def apply_eyes(posed,name,view,lid,scared,delta):
-    if view not in ('front','side') or not (lid or scared):return posed
+def apply_eyes(posed,name,view,lid,scared,*rest):
+    # rest is (delta,) or, since V0.5.9, (emotion, delta).
+    emotion,delta=(None,rest[0]) if len(rest)==1 else rest
+    if view not in ('front','side') or not (lid or scared or emotion in BROWS):return posed
     from cartoon.views.view_faces import paste_patch
     for i in range(len(EYES[name][view])):
-        box,patch=eye_patch(name,view,i,lid,scared);posed=paste_patch(posed,name,view,box,patch,delta)
+        box,patch=eye_patch(name,view,i,lid,scared,*((emotion,) if emotion in BROWS else ()));posed=paste_patch(posed,name,view,box,patch,delta)
     return posed
 
 def blink(ident,t):

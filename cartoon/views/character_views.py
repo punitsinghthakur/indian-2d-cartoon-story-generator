@@ -257,7 +257,7 @@ def talking_source(name,view,phase_i,amount_i,mouth=None,head=(0,0),eyes=(0,Fals
     im=apply_mouth(im,name,view,mouth,delta)
     if eyes!=(0,False):
         from cartoon.views.view_eyes import apply_eyes
-        im=apply_eyes(im,name,view,*eyes,delta)
+        im=apply_eyes(im,name,view,*eyes,delta)   # eyes: (lid, scared[, emotion])
     return apply_head(im,name,view,add(neck_point(name,view),delta),*head)
 
 @lru_cache(maxsize=256)

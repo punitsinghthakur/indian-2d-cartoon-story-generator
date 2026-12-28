@@ -149,11 +149,21 @@ def variant_sprite(actor,entry,t,scene,hh,width):
     if "spirit" in look:bob+=hover(ident,t,hh)/(width*9/16);action="float"
     return sprite,anchor,foot,x,bob,action,sw
 
+@lru_cache(maxsize=128)
+def art_width_ratio(path):
+    """Width/height of the painted body of an actor's registered art."""
+    try:
+        with Image.open(path) as im:
+            bounds=im.getchannel("A").getbbox() if "A" in im.getbands() else None
+    except OSError:
+        bounds=None
+    return (bounds[2]-bounds[0])/max(1,bounds[3]-bounds[1]) if bounds else .42
+
 def draw_frame(scene, t, width, height):
     d=scene["duration"]
     cam=scene.get("camera",{})
     directed="mode" in cam or "shots" in cam
-    subjects={}
+    subjects={};extents={}
     reg=registry();bg=reg.entry(scene["background"])
     canvas=_background(str(reg.safe_path(bg["file"])),width,height).copy()
     night=bg.get("lighting")=="night"
@@ -232,6 +242,8 @@ def draw_frame(scene, t, width, height):
                 if bounds:
                     top = (py-foot+bounds[1])/height
             subjects[a.get("id", a["asset"])] = (x, top, a["height"])
+            half=.5*art_width_ratio(str(reg.safe_path(entry["file"])))*a["height"]*height/width+.012
+            extents[a.get("id", a["asset"])] = (x-half, x+half)
         # Night plates are painted dark: light ordinary people to match them.
         if night and entry["renderer"]!="variant_rig":sprite=at_night(sprite)
         elif night and "spirit" not in entry["look"]:sprite=dim_variant(sprite)
@@ -257,7 +269,7 @@ def draw_frame(scene, t, width, height):
     for item in scene.get("props",[]):
         if item.get("layer","behind")=="front":static_place(canvas,item,width,height,reg,t,d,night,env)
     if directed:
-        box = camera.frame(scene, t, subjects)
+        box = camera.frame(scene, t, subjects, extents)
         if env:
             canvas = environment.foreground(canvas, env, t, 1/box[2], box[0]+box[2]/2-.5, night)
         canvas = camera.crop(canvas, box)

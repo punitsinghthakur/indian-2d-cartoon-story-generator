@@ -1,29 +1,49 @@
 """Expand a story's reusable role definitions into ordinary actors and dialogue."""
 from copy import deepcopy
 import re
+import unicodedata
 
 from cartoon.voice.delivery import DELIVERY
 from cartoon.voice.voice_settings import GENDERS
 
 
-# Deliberately conservative cues. A line override always wins.
+# Deliberately conservative cues. A line override always wins. The first
+# emotion with a cue wins; a cue ending in "*" is a word stem ("घबरा*" also
+# matches "घबराया"), any other cue a whole word or phrase.
 CUES = {
-    "scared": ("डर लग", "डर गया", "डर गई", "बचाओ", "भूत", "भागो", "खतरा"),
-    "angry": ("गुस्सा", "चुप रह", "चुप हो", "बस करो", "खबरदार", "हिम्मत कैसे"),
-    "sad": ("दुख", "दुःख", "उदास", "रो रहा", "रो रही", "अफसोस", "खो गया", "खो गई"),
-    "happy": ("खुश", "वाह", "शाबाश", "बधाई", "कमाल", "मज़ा", "मजा", "मिल गया", "मिल गई"),
-    "surprised": ("हैरान", "सच में", "अचानक", "ये कैसे", "अरे", "क्या हुआ"),
+    "scared": ("डर लग*", "डर गया", "डर गई", "डर गयी", "डरा हुआ", "डरी हुई", "डर के मारे", "बचाओ", "भूत",
+               "भागो", "खतरा", "काँप*", "कांप*", "सहम*", "घबरा*", "चीख*", "डरावन*", "बाप रे"),
+    "angry": ("गुस्सा", "गुस्से", "क्रोध*", "चुप रह", "चुप हो", "बस करो", "खबरदार", "हिम्मत कैसे", "नाराज़",
+              "नाराज", "बदतमीज़*", "बदतमीज*", "शर्म नहीं", "निकल जाओ", "दफा हो", "बहुत हुआ", "बेवकूफ़", "बेवकूफ",
+              "मूर्ख"),
+    "sad": ("दुख", "दुःख", "दुखी", "उदास*", "रो रहा", "रो रही", "रोने लग*", "आँसू", "आंसू", "अफसोस", "अफ़सोस",
+            "खो गया", "खो गई", "बेचारा", "बेचारी", "दिल टूट*"),
+    "happy": ("खुश", "खुशी", "वाह", "शाबाश", "बधाई", "कमाल", "मज़ा", "मजा", "मिल गया", "मिल गई", "धन्यवाद",
+              "शुक्रिया", "हँस*", "हंसने*", "हंसते*", "हंसी", "हंसा", "मुस्कुरा*", "मुस्करा*", "बहुत अच्छा",
+              "जीत गए", "जीत गया", "जीत गई", "स्वादिष्ट", "बढ़िया"),
+    "surprised": ("हैरान", "सच में", "अचानक", "ये कैसे", "अरे", "क्या हुआ", "सचमुच", "चौंक*", "विश्वास नहीं",
+                  "यकीन नहीं", "हे भगवान"),
 }
+NEGATED = re.compile(unicodedata.normalize("NFC", r"(?:डर नहीं लग|डर मत|खुश नहीं|गुस्सा नहीं|गुस्सा मत|नाराज़? मत|नाराज़? नहीं|"
+                     r"डरने की कोई बात नहीं|उदास मत|उदास नहीं|दुखी मत|दुखी नहीं|रोओ मत|रो मत|घबराओ मत|"
+                     r"घबराने की कोई बात नहीं)"))
+
+
+def _norm(text):
+    return unicodedata.normalize("NFC", " ".join(text.split()))
 
 
 def infer(text, mood):
-    text = " ".join(text.split())
-    text = re.sub(r"(?:डर नहीं लग|डर मत|खुश नहीं|गुस्सा नहीं|डरने की कोई बात नहीं)", "", text)
+    text = NEGATED.sub("", _norm(text))
     for emotion, cues in CUES.items():
         for cue in cues:
-            suffix = "" if cue == "डर लग" else r"(?=$|[\s।!?.,])"
-            if re.search(r"(?:^|[\s।!?.,])" + cue + suffix, text):
+            stem = cue.endswith("*")
+            cue = _norm(cue.rstrip("*"))
+            if re.search(r"(?:^|[\s।!?.,])" + cue + ("" if stem else r"(?=$|[\s।!?.,])"), text):
                 return emotion
+    # "?!" or a bare "क्या?" is astonishment even without a word for it.
+    if re.search(r"\?!|!\?", text) or re.fullmatch(r"क्या\s*[?!]+", text):
+        return "surprised"
     return mood
 
 

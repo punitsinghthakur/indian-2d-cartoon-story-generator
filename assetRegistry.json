@@ -1109,10 +1109,13 @@
         "walk"
       ],
       "expressions": [
-        "concerned",
-        "happy",
         "neutral",
-        "scared"
+        "happy",
+        "concerned",
+        "angry",
+        "sad",
+        "scared",
+        "surprised"
       ],
       "art_batch": "v0.4.1-village-family-01",
       "art_origin": "original generated 2D production art; reviewed extracted tile",
@@ -1166,10 +1169,13 @@
         "walk"
       ],
       "expressions": [
-        "concerned",
-        "happy",
         "neutral",
-        "scared"
+        "happy",
+        "concerned",
+        "angry",
+        "sad",
+        "scared",
+        "surprised"
       ],
       "gender": "female",
       "art_batch": "v0.4.1-village-family-01",
@@ -1219,9 +1225,13 @@
         "walk"
       ],
       "expressions": [
-        "concerned",
+        "neutral",
         "happy",
-        "neutral"
+        "concerned",
+        "angry",
+        "sad",
+        "scared",
+        "surprised"
       ],
       "art_batch": "v0.4.5-school-forest-temple-01",
       "art_origin": "original generated 2D production art; reviewed extracted tile",
@@ -1246,9 +1256,13 @@
         "walk"
       ],
       "expressions": [
-        "concerned",
+        "neutral",
         "happy",
-        "neutral"
+        "concerned",
+        "angry",
+        "sad",
+        "scared",
+        "surprised"
       ],
       "gender": "female",
       "art_batch": "v0.4.5-school-forest-temple-01",
@@ -1348,7 +1362,11 @@
       ],
       "expressions": [
         "neutral",
-        "scared"
+        "happy",
+        "angry",
+        "sad",
+        "scared",
+        "surprised"
       ],
       "art_batch": "v0.4.1-village-family-01",
       "art_origin": "original generated 2D production art; reviewed extracted tile",
@@ -1422,7 +1440,11 @@
       "expressions": [
         "neutral",
         "happy",
-        "concerned"
+        "concerned",
+        "angry",
+        "sad",
+        "scared",
+        "surprised"
       ],
       "legacy_actor": "woman",
       "dependencies": [],
@@ -1466,7 +1488,11 @@
       "expressions": [
         "neutral",
         "happy",
-        "concerned"
+        "concerned",
+        "angry",
+        "sad",
+        "scared",
+        "surprised"
       ],
       "legacy_actor": "elder",
       "dependencies": [],
@@ -1498,7 +1524,11 @@
       ],
       "expressions": [
         "neutral",
-        "scared"
+        "happy",
+        "angry",
+        "sad",
+        "scared",
+        "surprised"
       ],
       "gender": "female",
       "art_batch": "v0.4.1-village-family-01",
@@ -1569,7 +1599,11 @@
       "expressions": [
         "neutral",
         "happy",
-        "concerned"
+        "concerned",
+        "angry",
+        "sad",
+        "scared",
+        "surprised"
       ],
       "legacy_actor": "farmer",
       "dependencies": [
@@ -1617,7 +1651,12 @@
         "walk"
       ],
       "expressions": [
-        "neutral"
+        "neutral",
+        "happy",
+        "angry",
+        "sad",
+        "scared",
+        "surprised"
       ],
       "art_batch": "v0.4.5-school-forest-temple-01",
       "art_origin": "original generated 2D production art; reviewed extracted tile",
@@ -1647,7 +1686,11 @@
       ],
       "expressions": [
         "neutral",
-        "scared"
+        "happy",
+        "angry",
+        "sad",
+        "scared",
+        "surprised"
       ],
       "art_batch": "v0.4.1-village-family-01",
       "art_origin": "original generated 2D production art; reviewed extracted tile",
@@ -1697,7 +1740,12 @@
         "walk"
       ],
       "expressions": [
-        "neutral"
+        "neutral",
+        "happy",
+        "angry",
+        "sad",
+        "scared",
+        "surprised"
       ],
       "art_batch": "v0.4.5-school-forest-temple-01",
       "art_origin": "original generated 2D production art; reviewed extracted tile",
@@ -1773,7 +1821,12 @@
         "walk"
       ],
       "expressions": [
-        "neutral"
+        "neutral",
+        "happy",
+        "angry",
+        "sad",
+        "scared",
+        "surprised"
       ],
       "art_batch": "v0.4.5-school-forest-temple-01",
       "art_origin": "original generated 2D production art; reviewed extracted tile",
@@ -1802,10 +1855,13 @@
         "walk"
       ],
       "expressions": [
-        "concerned",
-        "happy",
         "neutral",
-        "scared"
+        "happy",
+        "concerned",
+        "angry",
+        "sad",
+        "scared",
+        "surprised"
       ],
       "gender": "female",
       "art_batch": "v0.4.1-village-family-01",
@@ -2231,7 +2287,12 @@
         "walk"
       ],
       "expressions": [
-        "neutral"
+        "neutral",
+        "happy",
+        "angry",
+        "sad",
+        "scared",
+        "surprised"
       ],
       "art_sha256": "d66dba5229703b776cd2bc59d94905b8a1472adb42558e631b44098a7024e815",
       "art_batch": "v0.4.7-mythology-royalty-01",
@@ -2257,9 +2318,13 @@
         "walk"
       ],
       "expressions": [
-        "concerned",
+        "neutral",
         "happy",
-        "neutral"
+        "concerned",
+        "angry",
+        "sad",
+        "scared",
+        "surprised"
       ],
       "gender": "female",
       "art_sha256": "92a73900f3b59674abacd9419eca5f6bee63612fac8dea0d55d9acdfcb1cedd9",
@@ -2285,9 +2350,13 @@
         "walk"
       ],
       "expressions": [
-        "concerned",
+        "neutral",
         "happy",
-        "neutral"
+        "concerned",
+        "angry",
+        "sad",
+        "scared",
+        "surprised"
       ],
       "art_sha256": "27b075ea7244f96f2cc9caaaa8e9eee29ca5925b4074b588363bbd0f9fe4a782",
       "art_batch": "v0.4.7-mythology-royalty-01",
@@ -2313,9 +2382,13 @@
         "walk"
       ],
       "expressions": [
-        "concerned",
+        "neutral",
         "happy",
-        "neutral"
+        "concerned",
+        "angry",
+        "sad",
+        "scared",
+        "surprised"
       ],
       "gender": "female",
       "art_sha256": "743ebb3e553662d800ecd9409dfff9c71351e47dee7266efc98d6f40fd65f027",
@@ -2341,7 +2414,12 @@
         "walk"
       ],
       "expressions": [
-        "neutral"
+        "neutral",
+        "happy",
+        "angry",
+        "sad",
+        "scared",
+        "surprised"
       ],
       "art_sha256": "c6438b01622a46be74a8743f6ce85d6c8968803eeac52cb5213d638840c24522",
       "art_batch": "v0.4.7-mythology-royalty-01",
@@ -2419,7 +2497,12 @@
         "walk"
       ],
       "expressions": [
-        "neutral"
+        "neutral",
+        "happy",
+        "angry",
+        "sad",
+        "scared",
+        "surprised"
       ],
       "art_sha256": "d64e451fa93a65a4b8750b9a60edfffe04c361e612dc438b165d79010ff99b0e",
       "art_batch": "v0.4.7-mythology-royalty-01",
@@ -2445,9 +2528,13 @@
         "walk"
       ],
       "expressions": [
-        "concerned",
+        "neutral",
         "happy",
-        "neutral"
+        "concerned",
+        "angry",
+        "sad",
+        "scared",
+        "surprised"
       ],
       "art_batch": "v0.4.5-school-forest-temple-01",
       "art_origin": "original generated 2D production art; reviewed extracted tile",

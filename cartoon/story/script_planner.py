@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import unicodedata
 
 from cartoon.catalog.asset_registry import write_json
 from cartoon.story.cast import infer
@@ -164,58 +165,363 @@ def _mentions(phrase, overrides, aliases):
     return [aliases.get(w, w) for w in words(phrase) if w in overrides or w in ROLES]
 
 
-def _narrated_action(name, text):
-    # Match the grammatical subject next to the cue, not every bystander.
-    cues = {"nod": "सिर हिलाया", "namaste": "नमस्ते", "point": "इशारा किया",
-            "walk": "चलकर आ", "run": "दौड़कर आ"}
-    for action, cue in cues.items():
-        if re.search(r"(?:^|\s)" + re.escape(name) + r"(?: ने)? " + cue, text):
-            return action
+# V0.5.9: narration verbs that become actions and postures. A cue may span
+# a compound verb ("बना दिया"); where two cues overlap the earlier row wins,
+# so "फ़ोन उठाया" is a phone call and not a pick-up.
+_END = r"(?=$|[\s।!?.,;:\"”])"
+_AUX = re.compile(r"(?:\s+(?:दिया|दी|दिए|दे|लिया|ली|लिए|ले|रहा|रही|रहे|था|थी|थे|है|हैं|गया|गई|गयी|"
+                  r"गए|चुका|चुकी|चुके|लगा|लगी|लगे|सका|सकी|कर|हुआ|हुई|हुए))+" + _END)
+_FOOD = r"(?:खाना|रोटी|रोटियाँ|रोटियां|सब्ज़ी|सब्जी|दाल|चावल|खीर|हलवा|पकवान|खिचड़ी|पूरी|पूरियाँ|पराठा|पराठे|लड्डू|मिठाई)"
+def _nfc(text):
+    # Nukta letters (ड़, फ़) come precomposed or with a separate nukta.
+    return unicodedata.normalize("NFC", text)
 
 
-def _stage(names, speech, cast, registry, warnings):
+ACTION_CUES = tuple((action, re.compile(_nfc(rx))) for action, rx in (
+    ("phone", r"(?:फ़ोन|फोन|मोबाइल)\S*\s+(?:पर|किया|की|लगाया|लगाई|उठाया|उठाई|मिलाया|मिलाई|आया|बजा)"),
+    ("serve", r"परोस"),
+    ("cook", _FOOD + r"\s+(?:बना|पका|तल|सेंक)|(?<!\S)(?:पका\s+(?:रहा|रही|रहे)|पकाने|पकाया|पकाई)"
+             r"|चूल्हे\s+पर|(?:करछी|कलछी)\s+चला"),
+    ("drink", r"(?:पानी|दूध|चाय|लस्सी|शरबत|छाछ|दवा)\s+(?:पी|पिया|पिए|पीने)"
+              r"|(?<!\S)(?:पिया|पी\s+लिया|पी\s+ली|पीने\s+लग|पी\s+रह)"),
+    ("eat", r"(?:" + _FOOD[3:-1] + r"|फल|आम|सेब|केला)\s+(?:खा|खाने)|खाने\s+(?:लगा|लगी|लगे|बैठ)"
+            r"|(?<!\S)(?:खा\s+रहा|खा\s+रही|खा\s+रहे|खाया|खाई|खा\s+लिया|खा\s+ली)" + _END),
+    ("give", r"(?<!\S)(?:दिया|दी|दिए|दे\s+दिया|दे\s+दी|थमाया|थमाई|थमा\s+दिया|थमा\s+दी|सौंपा|सौंपी"
+             r"|पकड़ाया|पकड़ाई)" + _END),
+    ("pick", r"(?<!\S)(?:उठाया|उठाई|उठा\s+लिया|उठा\s+ली|उठाकर|उठा\s+कर)" + _END),
+    ("namaste", r"नमस्ते|नमस्कार|प्रणाम|हाथ\s+जोड़"),
+    ("nod", r"सिर\s+हिला|हामी\s+भरी|सहमति\s+में"),
+    ("point", r"इशारा|(?:उँगली|उंगली)\s+(?:उठा|दिखा)"),
+    ("run", r"(?:दौड़|भाग)(?:कर|ते\s+हुए)\s+(?:आ|गया|गई|पहुँच|पहुंच)|दौड़\s+पड़"),
+    ("walk", r"चल(?:कर|ते\s+हुए)\s+(?:आ|पहुँच|पहुंच)|के\s+पास\s+(?:आया|आई|आए|गया|गई|पहुँच|पहुंच)"),
+))
+POSTURE_CUES = tuple((posture, re.compile(_nfc(rx))) for posture, rx in (
+    ("sleep", r"(?<!\S)सो\s+(?:गया|गई|गयी|गए|रहा|रही|रहे|जाता|जाती)|(?<!\S)सोने\s+(?:लगा|लगी|चला|चली|गया|गई)"
+              r"|(?<!\S)लेट\s+(?:गया|गई|गयी|गए)|(?<!\S)(?:लेटा|लेटी|लेटे)" + _END + r"|नींद\s+आ"),
+    ("sit", r"(?<!\S)बैठ(?:ा|ी|े|कर|ने)?" + _END),
+    ("stand", r"(?:खड़ा|खड़ी|खड़े)\s+(?:हो|हुआ|हुई|हुए)|(?<!\S)उठ\s+(?:गया|गई|गयी|गए|खड़ा|खड़ी)"
+              r"|(?<!\S)उठकर|जाग\s+(?:गया|गई|गयी|उठा|उठी)"),
+))
+_CLAUSE = re.compile(r"[।!?;,]|\s(?:और|फिर|तब|लेकिन|मगर|जबकि)\s")
+_OBJECT = {"को", "से", "के", "की", "का", "पर", "में", "लिए", "तक", "साथ", "पास"}
+_PRONOUN = {"वह", "वो", "उसने", "उन्होंने", "वे", "वही", "उसी"}
+_TOKEN = re.compile(r"[^\s।,!?“”\".():;]+")
+# Hand props the planner gives a standardized character for an action.
+ACTION_PROPS = {"cook": ("prop_ladle", "lead"), "drink": ("prop_steel_glass", "lead"),
+                "phone": ("prop_mobile_phone", "lead"), "serve": ("prop_food_thali", "both"),
+                "eat": ("prop_food_thali", "other")}
+GREETING = ("नमस्ते", "नमस्कार", "प्रणाम")
+# "दिया" after these words is not handing something over ("जवाब दिया",
+# "बता दिया"): a give also needs a receiver marked with "को".
+_NOT_GIVEN = set(_nfc("जवाब ध्यान धन्यवाद आशीर्वाद साथ आवाज़ आवाज सुझाव मौका बता सुना दिखा छोड़ खोल रख "
+                      "कर डाँट डांट मार गिरा जला लगा हटा भेज बुला समझा सिखा बना पका").split())
+
+
+def _cues(table, clause):
+    """[(start, end, name)] of the cues in a clause; spans include the auxiliaries."""
+    taken = []
+    for name, rx in table:
+        for m in rx.finditer(clause):
+            if name == "give":
+                before = _TOKEN.findall(clause[:m.start()])
+                if not before or before[-1] in _NOT_GIVEN or "को" not in before:
+                    continue
+            aux = _AUX.match(clause, m.end())
+            end = aux.end() if aux else m.end()
+            if not any(m.start() < e and s < end for s, e, _ in taken):
+                taken.append((m.start(), end, name))
+    return taken
+
+
+def _subject(clause, resolve):
+    """The first character of a clause that is not the object of a postposition."""
+    tokens = _TOKEN.findall(clause)
+    for i, token in enumerate(tokens):
+        name = resolve(token)
+        if name and (i+1 == len(tokens) or tokens[i+1] not in _OBJECT):
+            return name
+
+
+def narrated(text, resolve, last=None):
+    """V0.5.9: what narration says each character does, as
+    ({name: {"action":..., "posture":..., "state":bool}}, last subject).
+    A clause without its own subject continues the previous one; a line that
+    starts with a pronoun continues the previous line's subject."""
+    events = {}
+    first = _TOKEN.findall(text)[:1]
+    subject = last if first and first[0] in _PRONOUN else None
+    for clause in _CLAUSE.split(text):
+        if not clause.strip():
+            continue
+        subject = _subject(clause, resolve) or subject
+        if not subject:
+            continue
+        clause = _nfc(clause)
+        acts, posts = _cues(ACTION_CUES, clause), _cues(POSTURE_CUES, clause)
+        row = events.setdefault(subject, {})
+        if acts:
+            # The main verb ends a Hindi clause: "थाली उठाकर दी" gives.
+            row["action"] = max(acts)[2]
+        if posts:
+            start, end, posture = max(posts)
+            row["posture"] = posture
+            row["state"] = bool(re.search(r"(?<!\S)(?:था|थी|थे)" + _END, clause[start:end]))
+    return {k: v for k, v in events.items() if v}, subject
+
+
+def _speaker_action(line, actions=("namaste",)):
+    tokens = words(line["text"])
+    if tokens and tokens[0] in GREETING and "namaste" in actions:
+        return "namaste"
+    if tokens and tokens[0] in ("हाँ", "हां", "ठीक", "जी"):
+        return "nod"
+    if "?" in line["text"] or line["emotion"] in ("angry", "surprised"):
+        return "gesture"
+
+
+def _capabilities(entry):
+    if entry["renderer"] != "skeleton_rig":
+        return None
+    from cartoon.skeleton import skeleton_rig as sk
+    return sk.rig_of(entry["id"])["capabilities"] if entry["id"] in sk.RIGS else None
+
+
+def _clash(items, action, posture):
+    """True if these props in hand stop this movement (drink and phone bring
+    their own prop)."""
+    from cartoon.skeleton.prop_grip import held_issues
+    own = ACTION_PROPS.get(action) if action in ("drink", "phone") else None
+    if own and {"asset": own[0], "hand": own[1]} not in items:
+        items = items+[{"asset": own[0], "hand": own[1]}]
+    return bool(held_issues(items, [action] if action else [], (posture,)))
+
+
+def _props_for(events, start_posture, given=False, served=()):
+    """V0.5.9: hand props for the actions of one standardized character in a
+    scene. Each prop is held from the scene start, or from the line that
+    needs it, until a later movement needs that hand (or the character goes
+    to sleep). A served thali appears in the eater's hand on the serving
+    line; the server mimes it (given=True)."""
+    opened, before = [], []   # [item, from line, until line]; (action, posture) so far
+    for i, action, _, posture in events:
+        live = [w for w in opened if w[2] is None]
+        prop = None if action == "serve" and given else ACTION_PROPS.get(action)
+        if prop:
+            item = {"asset": prop[0], "hand": prop[1]}
+            if any(w[0] == item for w in live):
+                before.append((action, posture))
+                continue
+            for w in live:
+                if _clash([w[0], item], action, posture):
+                    w[2] = i
+            start = None
+            if action == "eat" and served:
+                start = max([s for s in served if s <= i], default=i)
+            elif (_clash([item], None, start_posture) or any(_clash([item], a, p) for a, p in before)
+                  or any(_clash([w[0], item], None, "stand") for w in opened)):
+                start = i
+            opened.append([item, start, None])
+        else:
+            for w in live:
+                if _clash([w[0]], action, posture):
+                    w[2] = i
+        before.append((action, posture))
+    held = []
+    for item, start, until in opened:
+        if start is not None:
+            item["from"] = {"line": start}
+        if until is not None:
+            item["until"] = {"line": until}
+        if start is None or until is None or until > start:
+            held.append(item)
+    return held
+
+
+def _seat(scene, actor, kind, sleeping, facing, index):
+    """Put a chair or charpai under a standardized character's lane and move
+    the character to its seat point (measured seats, see seating.py)."""
+    from cartoon.skeleton import seating
+    W, H = 960, 540
+    h = actor["height"]
+    item = {"asset": kind, "id": f"seat_{index+1}", "x": actor["_lane"], "y": .95,
+            "height": round(h/(.94*seating.MAX_SLEEPER)+.01 if sleeping else h*(.75 if kind == "prop_chair" else .73), 3),
+            "layer": "behind"}
+    if kind == "prop_chair":
+        item["facing"] = "left" if facing == "right" else "right"   # the chair opens toward the character's facing
+    geo = seating.geometry(item, W, H)
+    item["x"] = round(item["x"]+actor["_lane"]-geo["sit"][0]/W, 3)
+    geo = seating.geometry(item, W, H)
+    scene.setdefault("props", []).append(item)
+    return item["id"], round(geo["sit"][0]/W, 3), round(geo["ground"]/H, 3)
+
+
+def _seat_kind(sitting, text, background):
+    """A charpai to sleep on or where the story names one; a chair where the
+    story names one or in a room that has chairs."""
+    if "sleep" in sitting or re.search(_nfc("चारपाई|खाट|पलंग|बिस्तर"), text):
+        return "prop_charpai"
+    if re.search("कुर्सी|स्टूल", text) or background in CHAIR_ROOMS:
+        return "prop_chair"
+    return "prop_charpai"
+
+
+def _stage(names, speech, cast, registry, warnings, resolve=None, background=None):
     actors = []
+    count = len(names)
+    narration, last = [], None
+    for line in speech:
+        found = {}
+        if line["speaker"] == "narrator" and resolve:
+            found, last = narrated(line["text"], resolve, last)
+        narration.append(found)
+    hint = _nfc(" ".join(line["text"] for line in speech))
+    # A thali that is served passes to whoever eats from it.
+    servers = {i: {n for n, row in found.items() if row.get("action") == "serve"} for i, found in enumerate(narration, 1)}
+    eaters = {n for found in narration for n, row in found.items() if row.get("action") == "eat"}
     for index, name in enumerate(names):
         entry = registry.resolve(cast[name]["asset"])
         actor = {"role": name}
-        if cast[name].get("voice_style") in ("bachcha", "bachchi") and "height" not in cast[name]:
-            actor["height"] = min(.63, 2.1/len(names))
+        child = cast[name].get("voice_style") in ("bachcha", "bachchi")
+        if child and "height" not in cast[name]:
+            actor["height"] = min(.63, 2.1/count)
         actors.append(actor)
         if not entry or entry["renderer"] not in ("skeleton_rig", "legacy_actor", "village_rig"):
             continue
-        beats = []
+        caps = _capabilities(entry)
+        if caps:
+            actor["_caps"] = True
+        posture, events = "stand", []
         for i, line in enumerate(speech, 1):
-            tokens = words(line["text"])
             if line["speaker"] == name:
-                if tokens and tokens[0] in ("हाँ", "हां", "ठीक", "जी"):
-                    action = "nod"
-                elif "?" in line["text"] or line["emotion"] in ("angry", "surprised"):
-                    action = "gesture"
-                else:
-                    continue
-            elif line["speaker"] == "narrator":
-                action = _narrated_action(name, line["text"])
-                if not action:
-                    continue
+                action, change = _speaker_action(line, entry.get("actions", [])), None
+            elif name in narration[i-1]:
+                row = narration[i-1][name]
+                action, change = row.get("action"), row.get("posture")
+                if change and not caps:
+                    if change != "stand":
+                        warnings.append(f"{name}: {'sitting' if change == 'sit' else 'sleeping'} needs a standardized character, keeping default acting")
+                    change = None
+                elif change and change not in caps.get("postures", {}):
+                    warnings.append(f"{name}: {change} unavailable, keeping default acting")
+                    change = None
+                if change == posture or (change == "stand" and posture == "stand"):
+                    change = None
+                if change and row.get("state") and not events:
+                    # "दादी चारपाई पर बैठी थी": seated from the start.
+                    actor["posture"] = posture = change
+                    change = None
             else:
                 continue
-            if action not in entry.get("actions", []):
+            if change:
+                posture = change
+            if action and action not in entry.get("actions", []):
                 warnings.append(f"{name}: {action} unavailable, keeping default acting")
-                continue
-            beat = {"at":{"line":i}, "action":action}
+                action = None
+            if action and caps:
+                from cartoon.skeleton.skeleton_motion import posture_allows
+                if not posture_allows(posture, action):
+                    warnings.append(f"{name}: {action} is not played while {posture}, keeping default acting")
+                    action = None
+            if action or change:
+                events.append((i, action, change, posture))
+        if not events and "posture" not in actor:
+            continue
+        sitting = [c for _, _, c, _ in events if c in ("sit", "sleep")] + ([actor["posture"]] if "posture" in actor else [])
+        side_only = {a for _, a, _, _ in events if a and caps and "front" not in caps["action_views"].get(a, ["front"])}
+        if caps and (sitting or side_only):
+            actor["character_view"] = "side"
+        served = sorted(i for i, who in servers.items() if who - {name})
+        props_held = (_props_for(events, actor.get("posture", "stand"), bool(eaters - {name}), served)
+                      if caps else [])
+        if props_held:
+            actor["held_props"] = props_held
+        beats, entered = [], False
+        for i, action, change, now in events:
+            beat = {"at":{"line":i}}
+            if change:
+                beat["posture"] = change
             if action in ("walk", "run"):
                 # Only one entrance per scene. Stay in the actor's own lane.
-                if "x" in actor:
+                if entered or "x" in actor or now != "stand":
                     warnings.append(f"{name}: review repeated entrance")
-                    continue
-                dest = (index+.5)/len(names)
-                step = min(.26, .24/len(names))
-                actor["x"] = dest-step if dest <= .5 else dest+step
-                beat["end_x"] = dest
-            beats.extend([beat, {"at":{"line":i, "edge":"end"}, "action":"idle"}])
+                    action = None
+                else:
+                    dest = (index+.5)/count
+                    step = min(.26, .24/count)
+                    actor["x"] = dest-step if dest <= .5 else dest+step
+                    beat["end_x"] = dest
+                    entered = True
+            if action:
+                beat["action"] = action
+            if len(beat) > 1:
+                beats.append(beat)
+                if action:
+                    beats.append({"at":{"line":i, "edge":"end"}, "action":"idle"})
         if beats:
             actor["beats"] = beats
+        if props_held:
+            from cartoon.skeleton import prop_grip
+            problems = (prop_grip.timed_held_issues(props_held, actor, len(speech)) if prop_grip.timed(props_held)
+                        else prop_grip.held_issues(props_held, sorted({b.get("action", "idle") for b in beats}),
+                                                   {actor.get("posture", "stand"), *(b.get("posture", "stand") for b in beats)}))
+            if problems:
+                warnings.append(f"{name}: hand props left out ({problems[0][1]}), keeping default acting")
+                del actor["held_props"]
+                for beat in beats:
+                    if beat.get("action") in ("drink", "phone"):
+                        beat["action"] = "idle"
+        if sitting:
+            actor["_lane"] = (index+.5)/count
+            actor["_seat"] = _seat_kind(sitting, hint, background)
+            actor["_sleeps"] = "sleep" in sitting
+            actor["_child"] = child
+    # Standardized characters of one scene share a view: two characters in
+    # side view face each other, one in front view would look past the other.
+    if any(a.get("character_view") == "side" for a in actors if a.get("_caps")):
+        for actor in actors:
+            if actor.get("_caps"):
+                actor["character_view"] = "side"
+    for actor in actors:
+        actor.pop("_caps", None)
     return actors
+
+
+CHAIR_ROOMS = {"bg_school_classroom", "bg_hospital_room", "bg_shop_grocery", "bg_city_street"}
+
+
+def _seat_scene(scene, cast, warnings):
+    """Seats for the characters that sit or sleep, and a common scale so
+    that seated and standing characters of the scene stay comparable."""
+    seated = [a for a in scene["actors"] if "_seat" in a]
+    if not seated:
+        return
+    sleeping = any(a["_sleeps"] for a in seated)
+    for actor in scene["actors"]:
+        if "height" in cast[actor["role"]]:
+            continue
+        child = cast[actor["role"]].get("voice_style") in ("bachcha", "bachchi")
+        actor["height"] = (.4 if child else .5) if sleeping else (.42 if child else .55)
+    for index, actor in enumerate(scene["actors"]):
+        if "_seat" not in actor:
+            continue
+        facing = "right" if actor["_lane"] <= .5 else "left"
+        if "height" in cast[actor["role"]]:
+            actor["height"] = cast[actor["role"]]["height"]
+        ident, x, y = _seat(scene, actor, actor["_seat"], actor["_sleeps"], facing, index)
+        actor["facing"] = facing
+        actor["y"] = y
+        walk = [b for b in actor.get("beats", []) if "end_x" in b]
+        if walk:
+            walk[0]["end_x"] = x
+        else:
+            actor["x"] = x
+        if "posture" in actor:
+            actor["seat"] = ident
+        for beat in actor.get("beats", []):
+            if beat.get("posture") in ("sit", "sleep"):
+                beat["seat"] = ident
+        for key in ("_lane", "_seat", "_sleeps", "_child"):
+            del actor[key]
 
 
 def plan(text, registry, overrides=None):
@@ -251,13 +557,18 @@ def plan(text, registry, overrides=None):
         assets = [cast[name]["asset"] for name in names]
         if len(set(assets)) < len(assets):
             warnings.append(f"Scene {len(scenes)+1}: multiple roles share artwork, review cast")
-        actors = _stage(names, speech, cast, registry, warnings)
+        def resolve(word, names=names):
+            if word in overrides or word in ROLES:
+                name = aliases.get(word, word)
+                return name if name in names else None
+        actors = _stage(names, speech, cast, registry, warnings, resolve, background or "bg_village_day")
         if not actors:
             warnings.append(f"Scene {len(scenes)+1}: narration only, no recognized characters")
         dialogue = any(line["speaker"] != "narrator" for line in speech)
         scene = {"background":background or "bg_village_day", "duration":round(cursor+.3, 3),
                  "actors":actors, "speech":speech,
                  "camera":{"mode":"auto"} if dialogue else {"zoom":1.08, "pan":.02}}
+        _seat_scene(scene, cast, warnings)
         narration = " ".join(phrase for who, phrase, _ in group if who == "narrator")
         if scene["background"] in ("bg_village_day", "bg_village_market", "bg_farm_field",
                                     "bg_village_path", "bg_river_bank", "bg_forest_clearing"):
@@ -271,7 +582,7 @@ def plan(text, registry, overrides=None):
         scenes.append(scene)
     if not scenes:
         raise ValueError("Script contains no narration or dialogue")
-    story = {"title":title, "version":"0.5.7", "scenes":scenes,
+    story = {"title":title, "version":"0.5.9", "scenes":scenes,
              "settings":{"pacing":{"timing":"auto", "sceneLead":.4, "sceneTail":.4}}}
     if cast:
         story["cast"] = cast

@@ -223,3 +223,75 @@ def held_issues(held, actions, posture_kinds=('stand',)):
                     if ok != 'any' and not set(used[h].get('uses', [])) & set(ok):
                         out.append(('', f'{act} needs the {hand} hand free; it holds a prop'))
     return list(dict.fromkeys(out))
+
+
+WINDOW = ('from', 'until')
+
+
+def timed(held):
+    """True when a held prop is held only part of the scene (V0.5.9)."""
+    return any(isinstance(i, dict) and any(k in i for k in WINDOW) for i in held)
+
+
+def cue_position(cue, lines):
+    """A line cue as a sortable (line, edge) pair, or None if it is not one."""
+    if not isinstance(cue, dict) or set(cue) - {'line', 'edge'}:
+        return None
+    line, edge = cue.get('line'), cue.get('edge', 'start')
+    if isinstance(line, bool) or not isinstance(line, int) or not 1 <= line <= lines or edge not in ('start', 'end'):
+        return None
+    return (line, 0 if edge == 'start' else 1)
+
+
+def timed_held_issues(held, actor, lines, check_actions=True):
+    """V0.5.9: held_issues for props held from one speech line until another
+    ("from"/"until": {"line": n} or {"line": n, "edge": "end"}). The rules are
+    checked wherever a beat or a window starts or ends, with the props held
+    there; the beats must then be timed by line cues too."""
+    out, windows = [], []
+    for k, item in enumerate(held):
+        where = f'.held_props[{k}]'
+        if not isinstance(item, dict):
+            out.append((where, 'each held prop must be an object'))
+            continue
+        bounds = []
+        for key, default in zip(WINDOW, ((0, 0), (lines + 1, 0))):
+            if key not in item:
+                bounds.append(default)
+                continue
+            pos = cue_position(item[key], lines)
+            if pos is None:
+                out.append((where, f'{key} must be a line cue: {{"line": n}} or {{"line": n, "edge": "end"}}, n from 1 to {lines}'))
+            bounds.append(pos)
+        base = {x: v for x, v in item.items() if x not in WINDOW}
+        out += [(where, message) for _, message in held_issues([base], [], ('stand',))]
+        if None not in bounds and bounds[1] <= bounds[0]:
+            out.append((where, 'until must come after from'))
+        windows.append((k, base, *bounds))
+    if out:
+        return list(dict.fromkeys(out))
+    beats = [b for b in actor.get('beats', []) if isinstance(b, dict)] if isinstance(actor.get('beats'), list) else []
+    marks = [cue_position(b.get('at'), lines) for b in beats]
+    if None in marks:
+        return [('', 'held_props with from/until need every beat timed by a line cue ({"at": {"line": n}})')]
+    for point in sorted({(0, 0), *marks, *(w[2] for w in windows), *(w[3] for w in windows)}):
+        act, kind = actor.get('action', 'idle'), actor.get('posture', 'stand')
+        for b, mark in zip(beats, marks):
+            if mark <= point:
+                act, kind = b.get('action', 'idle'), b.get('posture', kind)
+        active = [(k, base) for k, base, lo, hi in windows if lo <= point < hi]
+        found = held_issues([base for _, base in active], [act] if check_actions else [],
+                            (kind,) if check_actions else ('stand',))
+        for suffix, message in found:
+            if suffix:
+                suffix = f'.held_props[{active[int(suffix.split("[")[1].rstrip("]"))][0]}]'
+            out.append((suffix, message))
+    return list(dict.fromkeys(out))
+
+
+def held_at(held, scene, t, cue_time):
+    """The held props of one moment: a windowed prop between its cues."""
+    if not timed(held):
+        return held
+    return [i for i in held
+            if ('from' not in i or t >= cue_time(i['from'], scene)) and ('until' not in i or t < cue_time(i['until'], scene))]

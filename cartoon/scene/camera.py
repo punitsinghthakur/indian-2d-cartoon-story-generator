@@ -80,12 +80,46 @@ def _close(subject, zoom=None, emphasis=0.):
     return _box(x, top+.42/zoom, zoom)
 
 
-def _key(shot, subjects):
+def _cut(x, size, l, r):
+    return l < x < r or l < x+size < r
+
+
+def clear_neighbours(box, who, subjects, extents):
+    """V0.5.9: a close-up shows a neighbour whole or not at all, never a
+    sliver of a body at the frame edge. extents: {actor: (left, right)} as
+    frame shares, from the art (stable while arms move). The frame slides,
+    and if that is not enough zooms a little, by the least that keeps the
+    speaker in its middle and cuts nobody."""
+    if not extents or who not in extents or box == WIDE:
+        return box
+    x, y, size = box
+    others = [(l, r) for k, (l, r) in extents.items() if k != who]
+    if not any(_cut(x, size, l, r) for l, r in others):
+        return box
+    cx, top, _ = subjects[who]
+    best = None
+    for step in range(-10, 18):
+        s = size*(1+.02*step)
+        if not 1/3 <= s <= 1:
+            continue
+        lo, hi = max(0., cx-.78*s), min(1.-s, cx-.22*s)
+        for c in [min(hi, max(lo, x+(size-s)/2))]+[c for l, r in others for c in (l-s-.01, r-s+.01, r+.01, l-.01)]:
+            if lo <= c <= hi and not any(_cut(c, s, l, r) for l, r in others):
+                cost = 2*abs(s/size-1)+abs(c-x)
+                if best is None or cost < best[0]:
+                    best = (cost, c, s)
+    if best is None:
+        return box
+    _, c, s = best
+    return (c, max(0., min(1-s, top+.42*s-s/2)), s)
+
+
+def _key(shot, subjects, extents=None):
     if shot["type"] == "wide":
         return WIDE
     if shot["type"] == "pan":
         return _box(shot["x"], shot["y"], shot["zoom"])
-    return _close(subjects[shot["target"]], shot.get("zoom"))
+    return clear_neighbours(_close(subjects[shot["target"]], shot.get("zoom")), shot["target"], subjects, extents)
 
 
 def _turns(lines):
@@ -104,7 +138,7 @@ def _turns(lines):
         yield current
 
 
-def frame(scene, t, subjects):
+def frame(scene, t, subjects, extents=None):
     """Evaluate from scene time alone so parallel workers and seeks agree."""
     cam = scene["camera"]
     if "shots" in cam:
@@ -114,9 +148,9 @@ def frame(scene, t, subjects):
         for shot in shots[1:]:
             if fraction < shot["at"]:
                 u = (fraction-prev["at"])/(shot["at"]-prev["at"])
-                return _mix(_key(prev, subjects), _key(shot, subjects), u)
+                return _mix(_key(prev, subjects, extents), _key(shot, subjects, extents), u)
             prev = shot
-        return _key(prev, subjects)
+        return _key(prev, subjects, extents)
 
     turns = tuple(_turns(scene.get("_speech_activity", ())))
     for line in turns:
@@ -136,7 +170,7 @@ def frame(scene, t, subjects):
             push = .13*ease(progress)
         elif emotion in ("surprised", "angry"):
             push = .10*(1-ease(progress))
-        close = _close(subjects[who], emphasis=push)
+        close = clear_neighbours(_close(subjects[who], emphasis=push), who, subjects, extents)
         ramp = min(.7, .32*duration)
         return _mix(WIDE, close, min(elapsed, end-t)/ramp)
     return WIDE

@@ -134,10 +134,19 @@ def solve(bones,root,target,bend):
     a,b,c=bones; mid,end=ik(root,target,length(sub(b,a)),length(sub(c,b)),bend)
     return root,mid,end
 
+# Painted eye centres of the legacy heads (the woman's far eye is visible too).
+LEGACY_EYES={"woman":((84,53),(100,47)),"elder":((111,54),),"farmer_walk":((154,52),)}
+
 def face(im,name,mouth,blink,expression):
     """Draw small mouth shapes and eyelids on the original portrait.
     No dialogue activity -> mouth remains closed/original.
     """
+    from cartoon.rigs import face_emotions
+    expression,shift=face_emotions.split(expression)
+    if shift or expression in ("angry","sad","scared","surprised"):
+        # V0.5.9: bend the painted brows and move the pupils; the painted
+        # mouth of these portraits stays (it is half hidden by a moustache).
+        im=face_emotions.emote(im,LEGACY_EYES[name],expression,shift,spacing=26,nose=1,key=("legacy",name))
     im=im.copy();d=ImageDraw.Draw(im)
     if name=="farmer_walk":x,y,ex,ey=155,75,154,52
     elif name=="woman":x,y=PORTRAITS[name]["mouth"];ex,ey=PORTRAITS[name]["eye"]

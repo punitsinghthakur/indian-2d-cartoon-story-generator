@@ -25,7 +25,7 @@ ACTOR_TYPES={"character","animal"}
 ACTIONS={"idle","walk","run","talk","sit","jump","hide","tremble","float","fight","pray","eat",
          "fly","swim","gesture","nod","bend","pet","crawl","fall","sleep","cry","laugh","chase",
          "pick","hold","give","carry","hug","cook","feed","transform","namaste","point","serve","drink","phone"}
-EXPRESSIONS={"neutral","happy","sad","angry","shocked","crying","thinking","scared","evil_smile","sleeping","concerned"}
+EXPRESSIONS={"neutral","happy","sad","angry","shocked","crying","thinking","scared","evil_smile","sleeping","concerned","surprised"}
 # Grip anchor on source prop PNG: center of the raised bucket handle.
 HAND_PROPS={"prop_bucket_well":(.50,.035)}
 HAND_PROP_SHA256={"prop_bucket_well":"914e7782b6bbf8391d62f7ca5e2e37a08fca239f756c1750d823d4b546e0daee"}
@@ -535,9 +535,13 @@ class AssetRegistry:
                     acts=sorted({a.get("action","idle")}|{b.get("action","idle") for b in bl})
                     kinds={a.get("posture","stand")}|{b.get("posture","stand") for b in bl}
                     from cartoon.skeleton.prop_handoff import tracks as skeleton_tracks
-                    if any(isinstance(st,dict) and st.get("actor")==a.get("id",a.get("asset")) for _,tr in skeleton_tracks(s,self) for st in tr["states"]):
+                    owner=any(isinstance(st,dict) and st.get("actor")==a.get("id",a.get("asset")) for _,tr in skeleton_tracks(s,self) for st in tr["states"])
+                    if owner:
                         acts,kinds=[],{"stand"}   # V0.5.2b: free hands are checked beat by beat with the track props
-                    for suffix,message in prop_grip.held_issues(held,acts,kinds):issue("invalid_prop",where+suffix,message,ent["id"])
+                    if prop_grip.timed(held):   # V0.5.9: props held from one line until another
+                        found=prop_grip.timed_held_issues(held,a,len(s.get("speech",[]) if isinstance(s.get("speech"),list) else []),not owner)
+                    else:found=prop_grip.held_issues(held,acts,kinds)
+                    for suffix,message in found:issue("invalid_prop",where+suffix,message,ent["id"])
                     if held and ent["id"] in sk.RIGS:
                         hv=sk.rig_of(ent["id"])["capabilities"].get("hold",[])
                         if not hv:issue("invalid_prop",where,"This rig predates hand props; run tools/rig_character.py rig and approve again",ent["id"])
@@ -553,6 +557,7 @@ class AssetRegistry:
                     if not isinstance(item,dict):issue("invalid_schema",hp,"Attachment must be an object");continue
                     prop=need(item.get("asset"),{"prop"},hp)
                     if prop and prop["id"] not in HAND_PROPS:issue("unsupported_action",hp,"Prop has no approved grip socket",prop["id"])
+                    if "from" in item or "until" in item:issue("invalid_schema",hp,"from/until (held part of a scene) need a standardized character")
                     hand=item.get("hand")
                     if hand not in ("left","right") or hand in used:issue("invalid_placement",hp,"Unique left/right hand required")
                     else:used.add(hand)

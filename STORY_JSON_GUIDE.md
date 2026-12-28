@@ -53,9 +53,27 @@ also accepts a TXT filename inside `scripts`.
 - Dialogue uses measured speech timing for nods, gestures, speaker close-ups
   and lip sync. Simple cues such as `बेटा दौड़कर आया`, `किसान ने सिर हिलाया`
   or `दादी ने नमस्ते की` can trigger supported actions during narration.
-  Narration scenes use gentle camera movement. The planner
-  does not infer arbitrary actions, complex prop contact or new character art.
-  Use the editable story JSON for those choices.
+  Narration scenes use gentle camera movement.
+- V0.5.9: narration can trigger walking, running, namaste, nodding, pointing,
+  giving, picking up, cooking, serving, eating, drinking and phoning, plus
+  sitting, sleeping and standing up. Each clause gets its own subject, so
+  `दादी ने खाना परोसा और गोलू खाना खाने लगा` serves and eats. A clause
+  without a subject continues the previous one, and a line that starts with
+  `वह`/`उसने` continues the previous line.
+  - Standardized characters (`char_std_*`) also get hand props: a ladle for
+    cooking, a glass for drinking, a phone, and a thali for eating. Each prop is
+    held only between the lines that need it (`from`/`until`, see below): a
+    served thali appears in the eater's hand on the serving line, and the glass
+    goes away before sleeping.
+  - Sitting and sleeping put a chair or charpai under the character (a charpai
+    to sleep on, a chair in a classroom, hospital room, shop or city street, or
+    where `कुर्सी` or `स्टूल` is named).
+    `दादी चारपाई पर बैठी थी` starts the scene seated.
+  - Village and legacy characters do the actions they have, but stay standing.
+    The plan report warns about every action it leaves out.
+  - The planner does not invent new prop contact (a hand-over between two
+    characters), new character art or actions a rig does not have. Use the
+    editable story JSON for those.
 - For other names, supply a JSON file such as
   `{"रीना":"char_school_girl","काका":{"asset":"char_grandfather","voice_style":"buzurg"}}`
   with `--cast-file roles.json`. Explicit bindings take priority. Unknown
@@ -115,6 +133,7 @@ You are writing a story file for a Hindi 2D cartoon renderer. Output one valid J
   - seated: `idle`, `talk`, `nod`, `gesture`, `namaste`, `point`, `give`, `serve`, `cook`, `eat`; asleep: `idle` only (eyes closed)
 - objects in the hands (V0.5.2, `side` and `front` views, standing or seated):
   - `"held_props": [{"asset": "prop_steel_glass", "hand": "lead"}]` for the whole scene
+  - V0.5.9: hold a prop for part of the scene with line cues: `"from": {"line": 5}` (appears when line 5 starts), `"until": {"line": 5}` (gone when line 5 starts), or `{"line": 5, "edge": "end"}`; with `from`/`until` every beat must use line cues too, and preflight checks the free-hand rules where each window and beat starts
   - `hand`: `lead` (the hand that acts: near hand in the side view, right hand in the front view), `other`, or `both` (a plate held from below)
   - props with an approved grip: `prop_steel_glass` (drink), `prop_mobile_phone` (phone), `prop_ladle` (stir with `cook`), `prop_food_thali` (`eat` from it in the `other` hand, `serve` it with `both`), `prop_bucket_well`, `prop_old_lantern`, `prop_books_bag` (carried by the handle)
   - size, grip point, depth and fingers come from the grip data: no `height` here
@@ -267,6 +286,11 @@ assume a flat floor and do not detect walls or furniture.
 
 ## Camera and scene transitions (V0.5.6)
 
+V0.5.9: a held close-up shows no sliver of a neighbour. The camera slides,
+or zooms a little closer or wider, until every visible character is either
+fully in the frame or out of it. During a camera move, a character can still
+cross the frame edge.
+
 Choose one camera style per scene. Existing `zoom` and `pan` settings keep
 their previous behavior. For dialogue, add `"camera":{"mode":"auto"}` to
 the scene. The camera follows the speaking actor's current position using
@@ -348,6 +372,15 @@ characters. Reserve `auto`, `male`, `female` and `narrator` for voice selection.
   facial acting. Compatible village and legacy humans use speech emphasis
   and listening nods. An explicit actor or beat expression takes control of
   that actor's face for the scene. Recorded speech retains its performance.
+- V0.5.9: every village and legacy human (`woman`, `elder`, `farmer_walk`)
+  shows `happy`, `angry`, `sad`, `scared` and `surprised` (brows, eyelids,
+  pupils, an open mouth for surprise) and looks at the speaker. Only the
+  eye and mouth area changes; `neutral` is the untouched painting. Spirits
+  keep their neutral face by design.
+- The cast reads more emotion words, including stems, nukta spellings and
+  negation (`घबराओ मत` stays neutral). A bare `क्या?!` is surprised.
+- Fear trembles (a slow vibrato and a quiet loudness tremor) and surprise
+  starts high and falls. Both are deterministic on synthesized speech.
 - Inspect `asset-preflight.json` under `cast` for the selected emotion, actual
   facial mapping and `limited` flag per line. A rig can use a concerned or
   neutral face when it lacks an expression. Missing art blocks rendering.

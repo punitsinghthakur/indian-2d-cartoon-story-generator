@@ -55,6 +55,14 @@ def beat_pose(actor,t,scene):
         x=dest
     return x,"idle",0,0,mouth,0,actor.get("expression","neutral")
 
+def attention_gaze(actor,facing,expression):
+    """V0.5.9: in a conversation, painted village and legacy eyes follow the
+    speaker. The sprite is mirrored when facing left, so the shift is too."""
+    if "_attention" not in actor:return expression
+    from cartoon.rigs.face_emotions import with_gaze
+    gaze=actor["_attention"][0]*(-1 if facing=="left" else 1)
+    return with_gaze(expression,round(gaze))
+
 def directed_actor(actor,t,scene,height,width):
     x,act,elapsed,amount,mouth,distance,expression=beat_pose(actor,t,scene)
     act,elapsed,amount=natural_pose(actor,scene,t,act,elapsed,amount,mouth)
@@ -66,6 +74,7 @@ def directed_actor(actor,t,scene,height,width):
     else:phase=(elapsed*(.85 if act in ("gesture","talk","nod") else .52)+offset)%1
     blink=max(0,1-abs(((t+offset*3)%4.1)-.10)/.10)
     if name in ("farmer","woman","elder"):
+        expression=attention_gaze(actor,facing,expression)
         sprite,ax,ay=rig_sprite(name,height,facing,act,round(phase*36)%36,round(amount*12),round(mouth*6),round(blink*4),expression)
         return sprite,ax,ay,x,0,act,max(10,height*.15)
     if name in ("calf","cow") and act=="walk":
@@ -103,6 +112,7 @@ def village_parameters(actor,t,scene,height,width):
     blink=max(0,1-abs(((t+offset*3)%4.1)-.1)/.1)
     if actor.get('_glowing_eyes'):blink=0.
     held=tuple(sorted(p['hand'] for p in actor.get('held_props',[])))
+    if actor.get('character_view','three_quarter')=='three_quarter':expression=attention_gaze(actor,facing,expression)
     return x,act,(name,height,facing,act,round(phase*36)%36,round(amount*12),round(mouth*6),round(blink*4),expression,held)
 
 def directed_village_actor(actor,t,scene,height,width):
@@ -116,13 +126,16 @@ def directed_village_actor(actor,t,scene,height,width):
         from cartoon.views.view_faces import quantize,head_quant,rest_shape,SCARED_REST
         from cartoon.views.view_eyes import blink
         ident=actor.get('id',actor['asset']);scared=actor.get('expression')=='scared' and view!='back'
-        rest=SCARED_REST if scared else rest_shape(actor['asset'],view)
+        # V0.5.9: brows for the other emotions; sad/angry lips frown like scared.
+        emotion=actor.get('expression') if view!='back' and actor.get('expression') in ('happy','angry','sad','surprised') else None
+        frown=scared or emotion in ('angry','sad')
+        rest=SCARED_REST if frown else ((.34,-.5) if emotion=='surprised' else rest_shape(actor['asset'],view))
         shape=mouth_state(scene,ident,t,rest) if view!='back' else None
-        mouth=quantize(shape if shape is not None else rest) if shape is not None or scared else None
-        if scared:mouth=(*mouth,1)
+        mouth=quantize(shape if shape is not None else rest) if shape is not None or frown or emotion=='surprised' else None
+        if frown:mouth=(*mouth,1)
         lid=0 if view=='back' else actor.get('_lid',blink(ident,t))
         sprite,ax,ay=view_sprite(actor['asset'],view,height,facing,round(phase*48)%48,round(amount*16),
-                                mouth,head_quant(head_motion(scene,ident,t)),(lid,scared))
+                                mouth,head_quant(head_motion(scene,ident,t)),(lid,scared,emotion) if emotion else (lid,scared))
         if scared and act!='walk':x+=.0011*math.sin(t*math.tau*8.5)
     else:
         sprite,ax,ay=village_sprite(*params)
@@ -260,7 +273,7 @@ def skeleton_parameters(actor,t,scene,height,width,frame_h=None,with_reach=True)
                 head = sk.quant_head((.22 * gaze, nod))
     if scared and act not in ('walk','run') and kind=='stand':x+=.0011*math.sin(t*math.tau*8.5)
     posture=('stand',0) if kind=='stand' else (kind,round(max(0.,min(1.,settle))*sk.SETTLE_STEPS))
-    hold=held_props(actor)
+    hold=held_props(actor,scene,t)
     tracked=bool(scene.get('prop_tracks'))
     if tracked:
         from cartoon.skeleton import prop_handoff
@@ -273,12 +286,15 @@ def skeleton_parameters(actor,t,scene,height,width,frame_h=None,with_reach=True)
         if reach:params+=(reach,)
     return x,act,params,bob
 
-def held_props(actor):
+def held_props(actor,scene=None,t=0.):
     """V0.5.2: a standardized character's held props as (registry id, hand)
-    pairs, in a fixed order (sprite cache key)."""
+    pairs, in a fixed order (sprite cache key). V0.5.9: a prop with from/until
+    line cues is held only between them."""
     from cartoon.catalog.asset_registry import registry
-    reg=registry()
-    return tuple(sorted((reg.entry(i['asset'])['id'],i['hand']) for i in actor.get('held_props',[])))
+    from cartoon.skeleton.prop_grip import held_at
+    reg=registry();held=actor.get('held_props',[])
+    if scene is not None:held=held_at(held,scene,t,cue_time)
+    return tuple(sorted((reg.entry(i['asset'])['id'],i['hand']) for i in held))
 
 def directed_skeleton_actor(actor,t,scene,height,width,frame_h=None):
     from cartoon.skeleton import skeleton_rig as sk

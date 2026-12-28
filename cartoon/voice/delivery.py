@@ -10,9 +10,15 @@ DELIVERY = {
     'happy':     (.97, (.4, 1.65, .35, 1.2, .65), .21),
     'sad':       (1.17, (-.4, -.8, -1.4, -.9, -2.1), .39),
     'angry':     (.94, (1.4, .25, -.6, .55, -1.65), .17),
-    'scared':    (.92, (.75, 2.1, .45, 1.85, .25), .33),
-    'surprised': (1.03, (.1, 2.45, .2, -.1, 2.2), .31),
+    'scared':    (.9, (1.1, 1.9, 1.3, 1.75, 1.2), .33),
+    'surprised': (1.04, (2.9, 1.1, -.3, .1, 2.3), .31),
 }
+# V0.5.9: fear trembles, surprise jumps. A scared voice gets a slow, uneven
+# vibrato and a matching loudness tremor: (vibrato Hz, depth in semitones,
+# tremor Hz, tremor depth). A surprised line starts high and loud: the share
+# of the line its onset accent covers and the extra gain at the very start.
+TREMOR = {'scared': (6.3, .6, 8.4, .18)}
+ONSET = {'surprised': (.22, .3)}
 
 
 def controls(line):
@@ -47,25 +53,42 @@ def tempo_filter(emotion):
     return f'atempo={1/(duration*2**(mean/12)):.6f}'
 
 
-def inflect(samples, emotion, text):
+def inflect(samples, emotion, text, rate=None):
     """Smooth, continuous pitch and stress over the utterance, with no cuts."""
     if emotion == 'neutral' or len(samples) < 2:
         return samples
+    if rate is None:
+        from cartoon.story.pacing import RATE as rate
     _, contour, _ = DELIVERY[emotion]
     shape = np.array(contour)
     if text.rstrip().endswith('?'):
         shape[-1] += .45
     # Integrate the pitch ratio to get a monotone sampling clock. Interpolate
-    # at sparse control points to keep the working memory small on long lines.
-    u = np.linspace(0., 1., 513)
+    # at sparse control points to keep the working memory small on long lines
+    # (dense enough to carry a tremor: at least 160 points a second).
+    seconds = len(samples)/rate
+    u = np.linspace(0., 1., max(513, round(seconds*160)+1))
     pitch = np.interp(u, np.linspace(0., 1., len(shape)), shape)
+    accent = pitch-pitch.mean()
+    gain = 1+.085*accent
+    if emotion in TREMOR:
+        hz, depth, tremor_hz, tremor = TREMOR[emotion]
+        t = u*seconds
+        # An uneven rate (a slow drift of the vibrato speed) sounds shaky,
+        # not like a singer's vibrato. Deterministic: same line, same take.
+        phase = 2*np.pi*hz*(t+.18*np.sin(2*np.pi*.7*t)/(2*np.pi*.7))
+        pitch = pitch+depth*np.sin(phase)
+        gain = gain*(1-tremor*(.5+.5*np.sin(2*np.pi*tremor_hz*t+1.3)))
+    if emotion in ONSET:
+        share, boost = ONSET[emotion]
+        gain = gain*(1+boost*np.clip(1-u/share, 0, 1)**2)
     clock = np.cumsum(np.exp2(-pitch/12))
     clock = (clock-clock[0])*(len(samples)-1)/(len(u)-1)
     out_time = np.arange(round(clock[-1])+1)
     source_time = np.interp(out_time, clock, u*(len(samples)-1))
     data = np.interp(source_time, np.arange(len(samples)), samples)
-    # Add a little stress on pitch accents, never on the quiet gaps.
-    data *= np.interp(out_time, clock, 1+.085*(pitch-pitch.mean()))
+    # Stress on pitch accents (and the tremor or onset), never on quiet gaps.
+    data *= np.interp(out_time, clock, gain)
     return data.astype(np.float32)
 
 

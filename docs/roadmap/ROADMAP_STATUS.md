@@ -30,7 +30,8 @@ Roadmap के नियम और हर version का तरीका वै�
 | V0.5.5a | Story cast and automatic acting | `ce88922` से `feature/v0.5.5a-story-cast` बनाई। कमिट `6567cda` पुश हुआ। [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52122772837)। V0.5.5a पूरा। |
 | V0.5.6 | Camera & Scene Direction | `feature/v0.5.6-camera` पर `8791ec1` पुश हुआ। [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52224282501)। V0.5.6 पूरा। |
 | V0.5.7 | Automatic Script-to-Animation | `feature/v0.5.7-script-to-animation` पर `a11958b` पुश हुआ। [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52228996114)। V0.5.7 पूरा। |
-| V0.5.8 | Testing & Performance | `a11958b` से `feature/v0.5.8-performance` बनाई। स्थानीय जाँच, बेंचमार्क और नमूना तैयार। उपयोगकर्ता का commit, push और CI बाकी। |
+| V0.5.8 | Testing & Performance | `feature/v0.5.8-performance` पर `c490b39` पुश हुआ। [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52234998025)। V0.5.8 पूरा। |
+| V0.5.9 | Pre-release gap fixes | आपका अनुरोध (2026-12-28): "वर्जन 0.6 के पहले उन सारी कमियों को तुम कंप्लीट करके ठीक कर दो... फिक्स ब्रांच, जहाँ पर तुम सारे कमियां जो है उनको सब एक बार में फिक्स करके डाल दो"। Branch `fix/v0.5.9-pre-release-gaps` (`c490b39` से)। स्थानीय जाँच, regression और नमूना तैयार। आपका commit, push और CI बाकी। विवरण नीचे "V0.5.9: प्रगति" में। |
 | V0.6.0 | Production-ready Release | शुरू नहीं हुआ |
 
 ## अगला कदम
@@ -41,10 +42,32 @@ Roadmap के नियम और हर version का तरीका वै�
    - V0.5.2 के लिए दी गई `.claude/settings.local.json` की खुली मंजूरी (`"Bash"`, `"PowerShell"`, `"Edit(./**)"`) हटा दी गई (2026-12-27)।
    - काम किसी दूसरे AI tool (जैसे Codex) में भी जारी हो सकता है: नियम `AGENTS.md` में हैं (वही जो `CLAUDE.md` में), स्थिति यही file। Codex cloud को सिर्फ़ push हुआ code दिखता है, इसलिए नई docs पहले commit/push करें।
 4. V0.5.3 और V0.5.4 के CI runs पास। Push पर default story `purani-haveli-ka-raaz.json` चलती है। असली Indic-TTS के साथ `facial-showcase.json` और `environment-showcase.json` के अलग renders बाकी हैं।
-5. उपयोगकर्ता की प्राथमिकता सहज बोलचाल वाली हिंदी है। किसी खास क्षेत्रीय उच्चारण की शर्त नहीं है। V0.5.8 के नमूने की समीक्षा, उपयोगकर्ता का commit और push, फिर CI की जाँच। अगला version **V0.6.0 Production-ready Release** है। पहले छोटा plan और मंज़ूरी, फिर `feature/v0.5.8-performance` से नई branch।
+5. उपयोगकर्ता की प्राथमिकता सहज बोलचाल वाली हिंदी है। किसी खास क्षेत्रीय उच्चारण की शर्त नहीं है। V0.5.9 (`fix/v0.5.9-pre-release-gaps`) की समीक्षा, उपयोगकर्ता का commit और push, फिर CI की जाँच। push के बाद, उपयोगकर्ता की अनुमति से, GitHub Actions पर `scripts/pre-release-showcase.txt` का असली Indic-TTS render और Kokoro वाला चरण। अगला version **V0.6.0 Production-ready Release** है। पहले छोटा plan और मंज़ूरी, फिर `fix/v0.5.9-pre-release-gaps` से नई branch।
 6. वैकल्पिक: GitHub Actions पर showcase `standard-rig-showcase.json` को असली Indic-TTS आवाज़ के साथ render करना।
    - यह "Run workflow" से होगा।
    - Branch `feature/v0.5.0-auto-rig` और story `standard-rig-showcase.json` चुननी होगी।
+
+## V0.5.9: प्रगति (2026-12-28)
+
+V0.5.3–V0.5.8 की cross-check में मिली कमियाँ इस एक branch पर ठीक कीं ([CHANGELOG](../../CHANGELOG.md), [guide](../../STORY_JSON_GUIDE.md))।
+
+- **चेहरे:** सभी village इंसान और legacy `woman`, `elder`, `farmer_walk` अब `happy`, `angry`, `sad`, `scared`, `surprised` दिखाते हैं और बोलने वाले की ओर देखते हैं (`cartoon/rigs/face_emotions.py`)। सिर्फ़ आँख और मुँह का हिस्सा बदलता है। `neutral` मूल painting ही है। Turnaround views में भौंह अब आकार से अलग की जाती है, इसलिए भाव के साथ भौंह साफ़ बदलती है। Spirits जानबूझकर neutral हैं।
+- **Script planner:** narration से 12 actions मिलते हैं (walk, run, namaste, nod, point, give, pick, cook, serve, eat, drink, phone) और बैठना, सोना, खड़े होना भी। हर clause का अपना कर्ता होता है, और सर्वनाम पिछली line का कर्ता लेते हैं। Standard characters को सामान मिलता है: कलछी, गिलास, फ़ोन, थाली। बैठने या सोने पर उनके नीचे चारपाई या कुर्सी भी लगती है।
+- **थोड़े समय के लिए सामान:** `held_props` में `from`/`until` line cue। Preflight हर window और beat के शुरू होने पर खाली-हाथ के नियम जाँचता है। परोसी गई थाली परोसने वाली line पर खाने वाले के हाथ में आती है, और गिलास सोने से पहले हट जाता है।
+- **भाव के शब्द और आवाज़:** ज़्यादा cue शब्द, शब्दों के stem, नुक्ता वाली spelling और निषेध (`घबराओ मत` neutral रहता है) पहचाने जाते हैं। डर में धीमा कंपन और आवाज़ का हल्का थरथराना आता है। हैरानी ऊँचे सुर से शुरू होकर नीचे आती है।
+- **Camera:** रुके हुए close-up में पड़ोसी पात्र का कटा हिस्सा नहीं दिखता। Camera थोड़ा खिसकता है या zoom बदलता है।
+- **जाँच:**
+  - नए tests `tests/test_pre_release_gaps.py`: 23 पास।
+  - Full suite: 322 में से 321 पास। सिर्फ़ इस computer पर पहले से दर्ज `test_small_resampled_eye_refinement` fail हुआ।
+  - `c490b39` से मिलान: 178 golden frames, 45 कहानियों के preflight results, 210 movement/posture poses और 146 सामान वाले poses समान।
+  - Ducking की जाँच असली रिकॉर्ड की हुई आवाज़ के साथ: बोलते समय music −12.4 dB और effects −4.4 dB, बीच के gap में वापस।
+- **नमूना:** `scripts/pre-release-showcase.txt` से `output/qa/fixgaps/pre-release-showcase.mp4` (960×540, 24 fps, 39.5 सेकंड)। इसमें इस computer की English SAPI आवाज़ सिर्फ़ timing के लिए है, असली हिंदी आवाज़ नहीं। 24 frames और zoom किए हुए frames देखे: रसोई (कलछी, दौड़ना, परोसना, थाली से खाना), आँगन (चारपाई पर बैठी दादी फ़ोन पर, गोलू पानी पीता है), खेत (भाव, नज़र, साफ़ close-up), रात (गोलू चारपाई पर सोता है)।
+- **बाकी:**
+  - असली Indic-TTS वाला render और Kokoro CI चरण push के बाद होंगे।
+  - ढलान वाली ज़मीन पर परछाईं नहीं बदली।
+  - "1" नाम वाले दो पुराने commit messages वैसे ही हैं।
+  - और characters को standard format में बदलना बाकी है।
+  - दो पात्रों के बीच सामान का planned hand-over नहीं होता: परोसने वाला सिर्फ़ हाथ से इशारा करता है।
 
 ## V0.5.8: प्रगति (2026-12-28)
 

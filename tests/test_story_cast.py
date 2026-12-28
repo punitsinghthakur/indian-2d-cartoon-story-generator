@@ -64,7 +64,9 @@ class CastTests(unittest.TestCase):
         self.assertEqual([a["id"] for a in scene["actors"]], ["bahu", "neha"])
 
     def test_cast_member_with_limited_expression_still_speaks(self):
-        self.story["cast"]["dada"] = "char_king"
+        # V0.5.9: village and legacy faces show every emotion; a horror look
+        # still has only its neutral face.
+        self.story["cast"]["dada"] = "char_mysterious_old_woman"
         report = self.reg.preflight(self.story)
         self.assertTrue(report["ready_to_render"], report["errors"])
         self.assertTrue(report["cast"][0]["limited"])
@@ -95,7 +97,7 @@ class CastTests(unittest.TestCase):
     def test_preflight_reports_face_and_missing_art(self):
         report = self.reg.preflight(self.story)
         self.assertTrue(report["ready_to_render"], report["errors"])
-        self.assertEqual(report["cast"][0]["face"], "concerned")
+        self.assertEqual(report["cast"][0]["face"], "sad")   # V0.5.9: was the painted "concerned" face
         self.story["cast"]["bahu"] = "char_unknown_person"
         errors = self.reg.preflight(self.story)["errors"]
         self.assertIn("unknown_asset", {e["code"] for e in errors})

@@ -17,6 +17,7 @@ from cartoon.rigs.animation import smooth
 from cartoon.rigs.expansion_rig_profiles import HUMANS,ARM_SCALE,HUMAN_SHA256
 from cartoon.rigs.royal_rig_profiles import ROYAL_HUMANS,ROYAL_ARM_SCALE,ROYAL_SHA256
 from cartoon.rigs.posture import POSTURE_ACTIONS,SEATED,forward_point,warp
+from cartoon.rigs import face_emotions
 from cartoon.rigs.rigging import PAD, chain, rigid, add, sub, rot, length, require_joint_attachment, alpha_connected_fraction, compose_arm_depth, mark_connected
 
 ASSETS=PROJECT_ROOT/'assets'
@@ -143,10 +144,22 @@ def postured_arm_pose(name,action,phase,amount,side='right',holding=False):
 # Only faces with unobstructed mouth/cheeks are approved for the expression
 # overlay. Moustaches and glasses retain their original neutral face.
 EXPRESSIVE={'char_kid_boy','char_kid_girl','char_teacher_female','char_school_boy','char_school_girl','char_pandit_pujari','char_queen','char_prince','char_princess'}
+def painted_expressions(name):
+    """Expressions drawn before V0.5.9. Their pixels must not change.
+    'scared' used to repaint a moustached or bespectacled mouth with a cheek
+    blot in this view (no story used it): it now bends the brows instead."""
+    return {'neutral','happy','concerned'} if name in EXPRESSIVE else {'neutral'}
+
 def expressions(name):
-    # 'scared' exists only in the painted front/side views (view_eyes.py).
-    from cartoon.views.view_eyes import EYES
-    return ({'neutral','happy','concerned'} if name in EXPRESSIVE else {'neutral'})|({'scared'} if name in EYES else set())
+    # V0.5.9: every face also bends its painted brows (face_emotions).
+    return painted_expressions(name)|face_emotions.FULL
+
+def emotion_mouth(name,expression):
+    """Mouth drawing for a new expression: a smile without a moustache
+    becomes the concerned downturn or a small round mouth."""
+    if expression in ('angry','sad','scared'):return 'concerned' if name in EXPRESSIVE else 'neutral'
+    if expression=='surprised':return 'surprised' if name in EXPRESSIVE else 'neutral'
+    return expression
 
 def expressive_face(img,name,expression,mouth):
     if name in CONTINUOUS_HUMANS:return expansion_face(img,name,mouth,0,expression,draw_mouth=False)
@@ -171,6 +184,9 @@ def expressive_face(img,name,expression,mouth):
         out[y-ry-4:y+ry+5,xx,:3]=rgb
     im=Image.composite(Image.fromarray(out,'RGBA'),im,mask)
     d=ImageDraw.Draw(im)
+    if expression=='surprised':
+        # V0.5.9: a small round mouth in place of the smile.
+        return face_emotions.round_mouth(im,x,y+1,p['mouth'][2],p['mouth'][3])
     # A small downturn signifies concern, preserving the original eyebrows.
     d.arc((x-10,y-3,x+10,y+7),200,340,fill=(105,49,34,255),width=2)
     return im
@@ -180,7 +196,7 @@ def expansion_face(img,name,mouth,blink,expression,draw_mouth=True):
     Mouth width/opening are proportional to the actual original smile.
     """
     p=CONTINUOUS_HUMANS[name];im=img.copy();x,y,w,h=p['mouth'];l,t,r,b=p['mouth_box']
-    if draw_mouth and (mouth>.12 or expression=='concerned'):
+    if draw_mouth and (mouth>.12 or expression in ('concerned','surprised')):
         # Fill the old mouth in the measured mouth-only region with adjacent
         # cheek/chin colour; keep the moustache above the lower-lip boundary.
         mask=Image.new('L',im.size);d=ImageDraw.Draw(mask)
@@ -202,6 +218,8 @@ def expansion_face(img,name,mouth,blink,expression,draw_mouth=True):
             if hh>=5:d.arc((x-ww*.32,y-hh*.10,x+ww*.32,y+hh*.42),0,180,fill=(224,105,86,255),width=2)
         elif expression=='concerned':
             d.arc((x-w*.42,y-2,x+w*.42,y+5),190,350,fill=(106,52,32,255),width=2)
+        elif expression=='surprised':
+            im=face_emotions.round_mouth(im,x,y,w,h);d=ImageDraw.Draw(im)
         else:
             d.arc((x-w*.45,y-5,x+w*.45,y+3),5,175,fill=(105,47,30,255),width=2)
     if expression=='happy':
@@ -221,6 +239,11 @@ def expansion_face(img,name,mouth,blink,expression,draw_mouth=True):
     return im
 
 def facial_patch(img,name,mouth,blink,expression='neutral'):
+    expression,shift=face_emotions.split(expression)
+    if shift or expression not in painted_expressions(name):
+        # V0.5.9: brows, lids and gaze first, then the usual mouth and blink.
+        img=face_emotions.emote(img,ALL_PROFILES[name]['eye'],expression,shift,key=name)
+        if expression not in painted_expressions(name):expression=emotion_mouth(name,expression)
     # Mouth coordinates are independently registered, not shared across faces.
     if name in CONTINUOUS_HUMANS:return expansion_face(img,name,mouth,blink,expression)
     p=ALL_PROFILES[name];x,y,w,h=p['mouth'];im=expressive_face(img,name,expression,mouth);d=ImageDraw.Draw(im)
@@ -356,7 +379,7 @@ def cutout_depth_layers(name,action,phase_idx,amount_idx,mouth_idx,blink_idx,exp
     p=ALL_PROFILES[name];phase=phase_idx/36;amount=amount_idx/12;mouth=mouth_idx/6;blink=blink_idx/4
     if held and name in CONTINUOUS_HUMANS:raise ValueError(f'{name}: grip has not been registered')
     if action not in capabilities(name):raise ValueError(f'{name}: unimplemented {action}')
-    if expression not in expressions(name):raise ValueError(f'{name}: unimplemented expression {expression}')
+    if face_emotions.split(expression)[0] not in expressions(name):raise ValueError(f'{name}: unimplemented expression {expression}')
     if name not in ARM_DEPTH_SIDES:raise ValueError(f'{name}: separate arm depth not registered')
     if action=='walk' and not held and amount_idx:
         from cartoon.rigs.village_shoulders import walking_layers
@@ -383,7 +406,7 @@ def pose_source(name,action,phase_idx,amount_idx,mouth_idx,blink_idx,expression=
     p=ALL_PROFILES[name];phase=phase_idx/36;amount=amount_idx/12;mouth=mouth_idx/6;blink=blink_idx/4
     if held and name in CONTINUOUS_HUMANS:raise ValueError(f'{name}: grip has not been registered')
     if action not in capabilities(name):raise ValueError(f'{name}: unimplemented {action}')
-    if expression not in expressions(name):raise ValueError(f'{name}: unimplemented expression {expression}')
+    if face_emotions.split(expression)[0] not in expressions(name):raise ValueError(f'{name}: unimplemented expression {expression}')
     if name in CONTINUOUS_HUMANS:return expansion_pose(name,action,phase,amount,mouth,blink,expression)
     body,far,near,overlap,area,dst=cutout_depth_layers(name,action,phase_idx,amount_idx,mouth_idx,blink_idx,expression,held)
     result=compose_arm_depth(body,far,near)

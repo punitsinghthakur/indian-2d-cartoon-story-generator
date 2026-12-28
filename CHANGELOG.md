@@ -1,4 +1,15 @@
 # Changelog
+## V0.5.9 — Gaps closed before V0.6.0
+- Faces: every village human and the legacy `woman`, `elder` and `farmer_walk` show `happy`, `angry`, `sad`, `scared` and `surprised` and look at the speaker (`cartoon/rigs/face_emotions.py`). Only the eye and mouth area changes, and `neutral` is the untouched painting. Turnaround views move only the brows: the brow is separated from the eye by shape, not by colour.
+- Script planner: narration triggers 12 actions plus sit, sleep and stand. Each clause has its own subject, and pronouns continue the previous subject. Auxiliary verbs, nukta spellings and false gives (`जवाब दिया`) are handled. Standardized characters get hand props, and a chair or charpai under them when they sit or sleep.
+- Hand props held for part of a scene: `held_props` items take `from`/`until` line cues. Preflight checks the free-hand rules wherever a window or beat starts. The planner uses this to hand over a served thali and to put a glass down before sleeping.
+- Emotion words: more cues, stems, nukta normalisation and negation (`घबराओ मत` stays neutral). A bare `क्या?!` is surprised.
+- Delivery: fear trembles (a slow vibrato and a loudness tremor) and surprise starts high and falls. Both are deterministic.
+- Camera: a held close-up slides or zooms until no neighbour is cut at the frame edge (`camera.clear_neighbours`).
+- Checked: the ducking of music and effects end to end with recorded speech (music −12.4 dB and effects −4.4 dB under speech, recovered in the gaps). Every old golden frame, pose hash and preflight result is unchanged.
+- Showcase `scripts/pre-release-showcase.txt`; tests `tests/test_pre_release_gaps.py`.
+- Not included: shadows on sloped ground, faces for spirits (neutral by design), more characters converted to the standard format, a planned hand-over between two characters (the server mimes; the thali appears in the eater's hand).
+
 ## V0.5.2b — Pick up, put down and hand over props (standardized characters)
 - `prop_tracks` now work for standardized characters (`cartoon/skeleton/prop_handoff.py`), side view: a prop rests on the floor or a table (`ground`: bottom centre) or is held by one named character and hand. It keeps the size it had in its first owner's hand, also in a smaller character's hand.
 - Pick up / put down: in a `pick` beat the hand goes to the prop's grip point by IK; the bend follows the grip height, characters with legs crouch as far as needed (hips stay above the knees), a sari bends but never crouches. Hand-over: both characters `give` and the prop changes hands at a point between them, chosen from their shoulder distance and arm lengths. The arm blends from the held position to the grip, so nothing jumps at a change.

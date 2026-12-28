@@ -33,9 +33,11 @@ Roadmap के नियम और हर version का तरीका वै�
 | V0.5.8 | Testing & Performance | `feature/v0.5.8-performance` पर `c490b39` पुश हुआ। [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52234998025)। V0.5.8 पूरा। |
 | V0.5.9 | Pre-release gap fixes | आपका अनुरोध (2026-12-28): "वर्जन 0.6 के पहले उन सारी कमियों को तुम कंप्लीट करके ठीक कर दो... फिक्स ब्रांच, जहाँ पर तुम सारे कमियां जो है उनको सब एक बार में फिक्स करके डाल दो"। Branch `fix/v0.5.9-pre-release-gaps` (`c490b39` से)। आपका commit `e3f5e12` push हुआ। [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52251560707)। V0.5.9 पूरा। विवरण नीचे "V0.5.9: प्रगति" में। |
 | V0.6.0 | Production-ready Release | Plan मंज़ूर (2026-12-28): कहानी Claude लिखेगा, आपके push के बाद GitHub Actions render भी Claude चलाएगा। Branch `release/v0.6.0` (`e3f5e12` से)। नई कहानी `scripts/mele-ka-din.txt`। आपका commit `d08adfd` push हुआ। [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52266387584) (default कहानी का Indic-TTS render सहित)। आपके चलाए [workflow run 52272764858](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52272764858) में `mele-ka-din.txt` का Indic-TTS render पास हुआ: 1920×1080, 30 fps, 65 सेकंड, आवाज़ सहित। Frames जाँचे। आपकी सुनकर मंज़ूरी बाकी। विवरण नीचे "V0.6.0: प्रगति" में। |
+| V0.6.1a | पोशाक बदलकर नए पात्र: look system (Roadmap के बाद का काम) | Plan मंज़ूर (2026-12-28), आपके शब्द: "V0.6.1a शुरू करो"। Branch `feature/v0.6.1-character-looks` (`1304624` से)। काम और local जाँच पूरी (2026-12-28)। Commit और push आप करेंगे, फिर CI। विवरण नीचे "V0.6.1a: प्रगति" में। |
 
 ## अगला कदम
 
+0. **V0.6.1a** (पोशाक बदलकर नए पात्र) local पर पूरा। आपका commit/push और CI बाकी। उसके बाद आपकी मंज़ूरी से V0.6.1b: मौजूदा art से 3 नए base (आदमी, जवान औरत, लड़की) और उनसे लगभग 10 पात्र।
 1. V0.5.0 `main` में merge नहीं होगा। यह आपका फ़ैसला है (2026-12-23)। `main` को न छुएँ।
 2. V0.5.2a और code layout सुधार पूरे और push हो चुके।
 3. V0.5.3 का plan मंज़ूर है। Branch `feature/v0.5.3-facial` को `feature/v0.5.2b-prop-handoff` के `0252b21` से बनाया गया। एक बार version मंज़ूर होने पर local जाँच और report तक काम चलेगा। Commit और push उपयोगकर्ता करेंगे।
@@ -46,6 +48,43 @@ Roadmap के नियम और हर version का तरीका वै�
 6. वैकल्पिक: GitHub Actions पर showcase `standard-rig-showcase.json` को असली Indic-TTS आवाज़ के साथ render करना।
    - यह "Run workflow" से होगा।
    - Branch `feature/v0.5.0-auto-rig` और story `standard-rig-showcase.json` चुननी होगी।
+
+## V0.6.1a: प्रगति (2026-12-28)
+
+- **बना:**
+  - `cartoon/skeleton/looks.py`: base की material पहचान और रंग बदलना, छपाई, सिर की चीज़ें (चश्मा, बिंदी, तिलक, मूँछ, टोपी, पगड़ी)।
+  - Base के लिए `wardrobe.json`: `char_std_grandmother` (साड़ी, बॉर्डर, गहने, बाल, त्वचा) और `char_std_kid_boy` (कमीज़, निक्कर, बाल, त्वचा)।
+  - `skeleton_rig.install_look`: look को base का rig मिलता है, सिर्फ़ part images बदलती हैं। Look के सिर के चारों ओर टोपी या पगड़ी के लिए जगह (`head_pad`)।
+  - Registry: look entry में `base`, `look`, base का `rig_sha256` और `wardrobe_sha256`। Base बदलने पर preflight `refresh` बताता है।
+  - `tools/character_look.py`: `masks`, `add`, `refresh`, `preview`।
+  - नए पात्र: `char_nani`, `char_padosan_amma`, `char_kid_boy_b`, `char_kid_boy_c` (preview `assets/character_looks/`)।
+  - Hindi planner: `नानी`, `पड़ोसन` शब्द। एक ही भूमिका के दूसरे और तीसरे नामित पात्र को अगला look (`alternates`)।
+  - कहानी `scripts/nani-ka-ghar.txt`, tests `tests/test_character_looks.py` (10)।
+- **जाँच:**
+  - 10 नए tests पास।
+  - Material map और चारों looks की review sheets देखीं (`output/qa/looks/`)।
+  - सिर की चीज़ों की test sheet देखी। टोपी और पगड़ी का आकार दो बार सुधारा।
+  - "नानी का घर" का local SAPI timing आवाज़ से render (`output/qa/v061/nani-timing.mp4`, 1920×1080, 36.7 s)। Frames देखे: हर पात्र का अपना look, बैठना, दौड़ना, परोसना और थाली के साथ खाना सही।
+  - c490b39 से तुलना: V0.5.1 के 210 poses, 146 prop poses, 178 golden frames, 45 कहानियों का preflight: सब IDENTICAL।
+  - पूरा suite: 339 tests, 338 pass। सिर्फ़ पुराना local fail `test_small_resampled_eye_refinement` (Pillow/numpy versions, CI पर pass)।
+  - `qa.skeleton_rig_qa` local पर नहीं चलाया: base rigs नहीं बदले और looks इस audit में शामिल नहीं होते। यह gate GitHub Actions पर push के बाद चलेगा।
+- **सीमाएँ:** शरीर, चेहरा और कपड़े का प्रकार base जैसे रहते हैं। एक base के दो looks साथ हों तो चेहरे मिलते-जुलते दिखते हैं। दाढ़ी अभी नहीं है; यह V0.6.1b में आदमी के base के साथ आएगी।
+
+## V0.6.1 plan (2026-12-28 को मंज़ूर)
+
+आपका लक्ष्य, आपके शब्दों में: "2-3 पात्र जो है जिसके अंदर तुमने सारी चीज़ें कर ली है, क्या उन्हीं पात्र को अपन मॉडिफाई करके जैसे उनका साड़ी चेंज करके दूसरी साड़ी पहनाना... हर अलग-अलग पात्र को अलग-अलग तरीके से पूरा ट्रेन करना, ये तो बहुत लेंदी काम हो जाएगा।"
+
+- **V0.6.1a, look system (2 मौजूदा standard पात्रों पर: `char_std_grandmother`, `char_std_kid_boy`):**
+  - नया पात्र = base + look, सिर्फ़ JSON से। कंकाल, हरकतें, बैठना-सोना, सामान, भाव और lip sync base से आते हैं।
+  - कपड़ों का रंग हिस्सेवार (साड़ी, ब्लाउज़, कुर्ता, पैंट), बाल और त्वचा का रंग।
+  - साड़ी पर बॉर्डर और छपाई।
+  - ऊपर से जोड़ी चीज़ें: चश्मा, पगड़ी, टोपी, मूँछ, दाढ़ी, बिंदी, गहने। ये सिर के साथ हिलती हैं।
+  - हिंदी कहानी में नाम (जैसे "नानी") से look वाला पात्र चुना जाए।
+  - नमूने: नानी, पड़ोसन दादी, दूसरा लड़का।
+- **V0.6.1b:** मौजूदा art से 3 नए base: आदमी (`char_father_village`), जवान औरत (`char_teacher_female`), लड़की (`char_kid_girl`)। फिर उनसे लगभग 10 पात्र।
+- **सीमाएँ:** शरीर और चेहरा base जैसा रहेगा। कपड़े का प्रकार नहीं बदलेगा (साड़ी से सलवार नहीं)। एक ही base के दो पात्र साथ हों तो चेहरे मिलते-जुलते दिखेंगे।
+- **बाद में (V0.6.2, "कहानी कवरेज"):** 17 बनी हुई जगहें हिंदी शब्दों से जोड़ना, अनजान जगह पर चेतावनी, बारिश में आसमान गहरा।
+- **छोड़ दी गईं (आपका फ़ैसला):** नमस्ते की art की कमी, पालथी, front/back view में सामान, एक हाथ से दूसरे हाथ, फ़ोन पर बाँह का चेहरे के आगे आना, थाली का सीधा दिखना, साड़ी वाली दादी का ज़मीन से उठाना। आपके शब्द: "इनसे ज़रूरी नहीं है कि इनका कोई काम हो अपनी स्टोरी में, उसको इग्नोर किया जा सकता है।"
 
 ## V0.6.0: प्रगति (2026-12-28)
 

@@ -6590,6 +6590,136 @@
       "art_origin": "cut from existing project turnaround art with tools/convert_to_standard.py; no new painting"
     },
     {
+      "id": "char_kid_boy_b",
+      "type": "character",
+      "group": "standard",
+      "description": "दूसरा लड़का (धारीदार कमीज़, काली निक्कर, काले बाल)",
+      "source": "project",
+      "status": "approved",
+      "renderer": "skeleton_rig",
+      "file": "character_looks/char_kid_boy_b.png",
+      "base": "char_std_kid_boy",
+      "look": {
+        "colors": {
+          "shirt": [
+            236,
+            238,
+            232
+          ],
+          "shorts": [
+            44,
+            44,
+            52
+          ],
+          "hair": [
+            30,
+            24,
+            22
+          ]
+        },
+        "print": {
+          "on": "shirt",
+          "pattern": "stripes",
+          "color": [
+            46,
+            92,
+            180
+          ],
+          "size": 1.0
+        }
+      },
+      "rig_sha256": "536e31f61c4d8900ee50e416f7c82077f67f4986d1e9cf62643a165e4fbd3400",
+      "wardrobe_sha256": "1513de204326e9e04480b0f568ca0c8ada37e50e528d449d3bc07cc062844da1",
+      "actions": [
+        "idle",
+        "walk",
+        "talk",
+        "gesture",
+        "nod",
+        "run",
+        "pick",
+        "namaste",
+        "point",
+        "eat",
+        "cook",
+        "serve",
+        "give",
+        "drink",
+        "phone"
+      ],
+      "expressions": [
+        "neutral",
+        "scared"
+      ],
+      "gender": "male",
+      "character_views": [
+        "side",
+        "front"
+      ],
+      "voice_style": "bachcha",
+      "art_origin": "look of char_std_kid_boy: recoloured parts and drawn extras (tools/character_look.py); no new painting"
+    },
+    {
+      "id": "char_kid_boy_c",
+      "type": "character",
+      "group": "standard",
+      "description": "तीसरा लड़का (हरी कमीज़, खाकी निक्कर, चश्मा)",
+      "source": "project",
+      "status": "approved",
+      "renderer": "skeleton_rig",
+      "file": "character_looks/char_kid_boy_c.png",
+      "base": "char_std_kid_boy",
+      "look": {
+        "colors": {
+          "shirt": [
+            44,
+            140,
+            92
+          ],
+          "shorts": [
+            176,
+            146,
+            96
+          ]
+        },
+        "extras": [
+          {
+            "kind": "glasses"
+          }
+        ]
+      },
+      "rig_sha256": "536e31f61c4d8900ee50e416f7c82077f67f4986d1e9cf62643a165e4fbd3400",
+      "wardrobe_sha256": "1513de204326e9e04480b0f568ca0c8ada37e50e528d449d3bc07cc062844da1",
+      "actions": [
+        "idle",
+        "walk",
+        "talk",
+        "gesture",
+        "nod",
+        "run",
+        "pick",
+        "namaste",
+        "point",
+        "eat",
+        "cook",
+        "serve",
+        "give",
+        "drink",
+        "phone"
+      ],
+      "expressions": [
+        "neutral",
+        "scared"
+      ],
+      "gender": "male",
+      "character_views": [
+        "side",
+        "front"
+      ],
+      "voice_style": "bachcha",
+      "art_origin": "look of char_std_kid_boy: recoloured parts and drawn extras (tools/character_look.py); no new painting"
+    },
+    {
       "id": "char_std_grandmother",
       "type": "character",
       "group": "standard",
@@ -6627,6 +6757,134 @@
       ],
       "voice_style": "boodhi",
       "art_origin": "cut from existing project turnaround art with tools/convert_to_standard.py; no new painting"
+    },
+    {
+      "id": "char_nani",
+      "type": "character",
+      "group": "standard",
+      "description": "नानी (हल्की सफ़ेद साड़ी, लाल बॉर्डर, सफ़ेद बाल)",
+      "source": "project",
+      "status": "approved",
+      "renderer": "skeleton_rig",
+      "file": "character_looks/char_nani.png",
+      "base": "char_std_grandmother",
+      "look": {
+        "colors": {
+          "saree": [
+            236,
+            230,
+            212
+          ],
+          "border": [
+            160,
+            28,
+            46
+          ],
+          "hair": [
+            240,
+            238,
+            234
+          ]
+        }
+      },
+      "rig_sha256": "bf7508e1bedf42866a73a79a8bb2a3f116143d329931c7d12ddf32992ce1aada",
+      "wardrobe_sha256": "a01d5a3677e00f1024f3344af0641cd0e797e4dadee756eb37a1f69d33b2b255",
+      "actions": [
+        "idle",
+        "walk",
+        "talk",
+        "gesture",
+        "nod",
+        "pick",
+        "namaste",
+        "point",
+        "eat",
+        "cook",
+        "serve",
+        "give",
+        "drink",
+        "phone"
+      ],
+      "expressions": [
+        "neutral",
+        "scared"
+      ],
+      "gender": "female",
+      "character_views": [
+        "side",
+        "front"
+      ],
+      "voice_style": "boodhi",
+      "art_origin": "look of char_std_grandmother: recoloured parts and drawn extras (tools/character_look.py); no new painting"
+    },
+    {
+      "id": "char_padosan_amma",
+      "type": "character",
+      "group": "standard",
+      "description": "पड़ोसन अम्मा (हरी बूटेदार साड़ी, लाल बॉर्डर)",
+      "source": "project",
+      "status": "approved",
+      "renderer": "skeleton_rig",
+      "file": "character_looks/char_padosan_amma.png",
+      "base": "char_std_grandmother",
+      "look": {
+        "colors": {
+          "saree": [
+            40,
+            118,
+            66
+          ],
+          "border": [
+            196,
+            44,
+            40
+          ],
+          "hair": [
+            118,
+            116,
+            112
+          ]
+        },
+        "print": {
+          "on": "saree",
+          "pattern": "buti",
+          "color": [
+            238,
+            204,
+            96
+          ],
+          "size": 1.0
+        }
+      },
+      "rig_sha256": "bf7508e1bedf42866a73a79a8bb2a3f116143d329931c7d12ddf32992ce1aada",
+      "wardrobe_sha256": "a01d5a3677e00f1024f3344af0641cd0e797e4dadee756eb37a1f69d33b2b255",
+      "actions": [
+        "idle",
+        "walk",
+        "talk",
+        "gesture",
+        "nod",
+        "pick",
+        "namaste",
+        "point",
+        "eat",
+        "cook",
+        "serve",
+        "give",
+        "drink",
+        "phone"
+      ],
+      "expressions": [
+        "neutral",
+        "scared"
+      ],
+      "gender": "female",
+      "character_views": [
+        "side",
+        "front"
+      ],
+      "voice_style": "boodhi",
+      "art_origin": "look of char_std_grandmother: recoloured parts and drawn extras (tools/character_look.py); no new painting"
     }
   ]
 }

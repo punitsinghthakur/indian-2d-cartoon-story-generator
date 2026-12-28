@@ -145,9 +145,16 @@ def _named_roles(text, overrides):
                 if role in ROLES:
                     bind(name, role)
         raw_lines.append(raw)
-    bindings = {}
+    bindings, used = {}, {}
     for name, role in definitions.items():
         asset, style = ROLES[role]
+        # V0.6.1a: a second or third named person of the same role wears one
+        # of the base's looks instead of looking like a twin of the first.
+        n = used.get(asset, 0)
+        used[asset] = n + 1
+        options = RULES.get("alternates", {}).get(asset, [])
+        if 0 < n <= len(options):
+            asset = options[n - 1]
         bindings[name] = {"asset": asset, "voice_style": style}
     # A role noun can stand in for a name only if it identifies one person.
     aliases = {}

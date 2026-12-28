@@ -163,6 +163,38 @@ You are writing a story file for a Hindi 2D cartoon renderer. Output one valid J
   - a prop can be held by one character at a time; changing hands within one character, ground-to-ground moves and props that turn in the hand are not supported yet
 - not supported yet: sitting in the front view, sitting on the floor
 
+## New characters by changing clothes (V0.6.1a)
+
+A *look* is a new character made from a standard base. It changes the colours of the base's clothes, hair or skin and can add a print or head extras. Everything else stays the base's own: the joints, every action above, sitting and sleeping, held props, faces and lip sync. A look needs no new rigging and no code.
+
+- Ready looks:
+  - `char_nani`: grandmother base, light sari, red border, white hair. The Hindi word `नानी` chooses her.
+  - `char_padosan_amma`: grandmother base, green sari with buti, red border. The Hindi word `पड़ोसन` chooses her.
+  - `char_kid_boy_b`: boy base, striped shirt, black shorts, black hair.
+  - `char_kid_boy_c`: boy base, green shirt, khaki shorts, glasses.
+- Use a look in story JSON like any standard character: `{"asset": "char_nani", "id": "nani", ...}`.
+- In Hindi text, a second or third named person of the same role gets the next look. For example, the second `लड़का` gets `char_kid_boy_b` and the third gets `char_kid_boy_c`. The list is `alternates` in `cartoon/story/hindi_roles.json`.
+- To make a new look:
+  1. See which materials the base has: `python tools/character_look.py masks char_std_grandmother`. The grandmother has `saree`, `border`, `jewelry`, `hair` and `skin`; the boy has `shirt`, `shorts`, `hair` and `skin`.
+  2. Add the look:
+
+     ```sh
+     python tools/character_look.py add char_meena_dadi --base char_std_grandmother --description "मीना दादी (नीली साड़ी)" --look '{"colors":{"saree":[40,70,160],"border":[230,190,80]},"print":{"on":"saree","pattern":"dots","color":[240,240,230]},"extras":[{"kind":"bindi"}]}'
+     ```
+
+     In PowerShell, put the look in a `.json` file and pass its path to `--look`. The command checks the look and draws its preview and the review sheet `output/qa/looks/<id>.png`. It also writes the registry entry and the voice. Look the sheet over before using the look.
+  3. To choose the look from Hindi text, add its word to `hindi_roles.json`.
+- Look fields:
+  - `colors`: material → `[r, g, b]`. The base's shading stays: folds, shadows and outlines keep their light and dark.
+  - `print`: `{"on": material, "pattern": "dots" | "buti" | "stripes" | "checks", "color": [r, g, b], "size": 0.4..2.5}`.
+  - `extras`: any of `glasses`, `bindi`, `tilak`, `moustache`, `topi` (Gandhi cap) and `pagdi` (turban), each with an optional `color`. A topi and a pagdi cannot be worn together. The extras sit on the head and move with it.
+- A base's materials are in its `wardrobe.json`, next to `character.json`, written once per base as colour ranges. The registry pins the base's rig and wardrobe. If either changes, preflight says to run `python tools/character_look.py refresh <id>` and look again.
+- Limits:
+  - The body shape and the face stay the base's. A young woman cannot be made from the grandmother.
+  - The kind of garment cannot change: no salwar from a sari, no kurta from a T-shirt.
+  - Two looks of one base standing together have similar faces. Hair colour, glasses or a moustache tell them apart.
+  - A base has to be approved first: `tools/rig_character.py` for new art, or `tools/convert_to_standard.py` for existing turnaround art.
+
 ## Three-quarter characters
 
 - `char_school_boy`: स्कूल यूनिफॉर्म और बैग में बच्चे (gesture, talk, walk)

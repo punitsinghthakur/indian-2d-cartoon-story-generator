@@ -1,7 +1,13 @@
 {
+  "alternates": {
+    "char_std_kid_boy": ["char_kid_boy_b", "char_kid_boy_c"],
+    "char_std_grandmother": ["char_padosan_amma", "char_nani"]
+  },
   "characters": [
     ["दादा|दादाजी|नाना|नानाजी", "char_grandfather", "buzurg"],
-    ["दादी|दादीजी|नानी|नानीजी", "char_std_grandmother", "boodhi"],
+    ["दादी|दादीजी", "char_std_grandmother", "boodhi"],
+    ["नानी|नानीजी", "char_nani", "boodhi"],
+    ["पड़ोसन|पड़ोसिन", "char_padosan_amma", "boodhi"],
     ["बहू|माँ|मां|अम्मा|महिला", "char_mother_village", "samanya"],
     ["पिता|बाबा|पापा|चाचा", "char_father_village", "samanya"],
     ["लड़का|लड़का|बेटा|बच्चा", "char_std_kid_boy", "bachcha"],

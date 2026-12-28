@@ -58,10 +58,14 @@ LEGACY_ACTIONS={
 class AssetPreflightError(ValueError):
     pass
 
+LOOK_FOLDER="character_looks"   # V0.6.1a previews of looks (tools/character_look.py preview)
+
 def skeleton_issues(a,root):
-    """Reviewed rig and every hash-pinned part must be unchanged and loaded."""
+    """Reviewed rig and every hash-pinned part must be unchanged and loaded.
+    A look (field "base") pins its base's rig and wardrobe instead."""
     from cartoon.skeleton import skeleton_rig as sk
     from cartoon.skeleton.standard_character import FOLDER
+    if a.get("base"):return look_issues(a,root)
     i=a["id"];folder=Path(root)/FOLDER/i
     if not (folder/"rig.json").is_file():return ["rig.json is missing"]
     if sk.rig_sha(folder)!=a["rig_sha256"]:return ["rig changed after approval; run tools/rig_character.py rig and review again"]
@@ -74,6 +78,26 @@ def skeleton_issues(a,root):
     if not set(a["actions"])<=set(caps["actions"]) or not set(a["expressions"])<=set(caps["expressions"]):
         return ["registered movements exceed the rig's capabilities"]
     if i not in sk.RIGS:sk.install(rig,folder)
+    return []
+
+def look_issues(a,root):
+    from cartoon.skeleton import looks, skeleton_rig as sk
+    from cartoon.skeleton.standard_character import FOLDER, file_sha
+    i,base=a["id"],a["base"];folder=Path(root)/FOLDER/base
+    if not (folder/"rig.json").is_file():return [f"base {base} has no rig.json"]
+    if sk.rig_sha(folder)!=a["rig_sha256"]:return [f"base {base} was rigged again after this look was approved; run tools/character_look.py refresh {i} and review"]
+    if not (folder/looks.WARDROBE).is_file():return [f"base {base} has no {looks.WARDROBE}"]
+    if file_sha(folder/looks.WARDROBE)!=a["wardrobe_sha256"]:return [f"{base}/{looks.WARDROBE} changed after this look was approved; run tools/character_look.py refresh {i} and review"]
+    if base in sk.PROBLEMS:return [sk.PROBLEMS[base]]
+    try:
+        rig=sk.read_rig(folder);sk.verify_files(rig,folder)
+        if rig.get("status")!="approved":return [f"base {base} is not approved"]
+        if base not in sk.RIGS:sk.install(rig,folder)
+        if i not in sk.RIGS:sk.install_look(i,base,a["look"])
+    except (ValueError,KeyError,OSError) as exc:return [str(exc)]
+    caps=rig["capabilities"]
+    if not set(a["actions"])<=set(caps["actions"]) or not set(a["expressions"])<=set(caps["expressions"]):
+        return ["registered movements exceed the base rig's capabilities"]
     return []
 
 def read_json(path):
@@ -133,10 +157,17 @@ class AssetRegistry:
                 from cartoon.catalog.character_packs import load_approved
                 packs=load_approved()
                 if i not in packs or a["status"]!="approved" or a.get("file")!=packs[i]["views"]["front"]["file"] or not set(a.get("actions",[]))<={"idle","talk","walk"} or not set(a.get("expressions",[]))<={"neutral","scared"}:raise ValueError(f"{i}: invalid character pack entry")
-            if mode=="skeleton_rig":
+            if mode=="skeleton_rig" and "base" in a:
+                # V0.6.1a look: a standard base with changed clothes (skeleton/looks.py).
+                sha=re.compile(r"[0-9a-f]{64}")
+                if a.get("status")!="approved" or a.get("file")!=f"{LOOK_FOLDER}/{i}.png" or not isinstance(a.get("base"),str) or not isinstance(a.get("look"),dict) \
+                        or not all(isinstance(a.get(k),str) and sha.fullmatch(a[k]) for k in ("rig_sha256","wardrobe_sha256")):
+                    raise ValueError(f"{i}: a look needs approval, base, look, its preview {LOOK_FOLDER}/{i}.png and the base's rig and wardrobe hashes")
+            elif mode=="skeleton_rig":
                 from cartoon.skeleton.standard_character import FOLDER
                 if a.get("status")!="approved" or a.get("file")!=f"{FOLDER}/{i}/preview.png" or not isinstance(a.get("rig_sha256"),str) or not re.fullmatch(r"[0-9a-f]{64}",a["rig_sha256"]):
                     raise ValueError(f"{i}: a skeleton rig entry needs approval, its preview and the reviewed rig hash")
+            if mode=="skeleton_rig":
                 from cartoon.skeleton.skeleton_motion import ACTIONS as SKELETON_ACTIONS
                 if not set(a.get("actions",[]))<=set(SKELETON_ACTIONS) or not set(a.get("expressions",[]))<={"neutral","scared"}:
                     raise ValueError(f"{i}: unsupported skeleton rig capabilities")
@@ -191,7 +222,22 @@ class AssetRegistry:
                 if not isinstance(alias,str) or not ID_RE.fullmatch(alias) or alias in self.entries or alias in self.aliases:
                     raise ValueError(f"{i}: alias collision: {alias}")
                 self.aliases[alias]=i
+        self._install_looks()
         self._checks={}
+
+    def _install_looks(self):
+        """Looks are drawable as soon as the registry is read (render needs no
+        preflight first). A missing or changed base is reported by inspect."""
+        looks=[a for a in self.entries.values() if a["renderer"]=="skeleton_rig" and a.get("base")]
+        if not looks:return
+        from cartoon.skeleton import skeleton_rig as sk
+        for a in looks:
+            base=self.entries.get(a["base"])
+            if not base or base["renderer"]!="skeleton_rig" or base.get("base"):
+                raise ValueError(f"{a['id']}: base {a['base']} must be a registered standard character (not another look)")
+            if a["base"] in sk.RIGS and a["id"] not in sk.LOOKS:
+                try:sk.install_look(a["id"],a["base"],a["look"])
+                except ValueError as exc:raise ValueError(f"{a['id']}: {exc}") from exc
 
     def safe_path(self,rel):
         if not isinstance(rel,str) or not rel or "\\" in rel or Path(rel).is_absolute() or ".." in Path(rel).parts:

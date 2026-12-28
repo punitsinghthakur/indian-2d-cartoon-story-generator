@@ -1,4 +1,17 @@
 # Changelog
+## V0.6.1a — New characters by changing clothes
+- A *look* is a new character made from a standard base (`char_std_grandmother`, `char_std_kid_boy`). It keeps the base's joints, every action, sitting and sleeping, held props, faces and lip sync. It changes clothes, hair and skin colours, can add a print (`dots`, `buti`, `stripes`, `checks`), and draws head extras: `glasses`, `bindi`, `tilak`, `moustache`, `topi`, `pagdi`. A look needs a registry entry only (`base`, `look`), no rigging and no code (`cartoon/skeleton/looks.py`).
+- Each base names its materials once, as colour ranges, in `wardrobe.json`. A sari border is told apart from the necklace by its width, irises are spared from hair colour, and the shading of folds and shadows is kept.
+- `tools/character_look.py`:
+  - `masks <base>`: a material map of the base;
+  - `add <id> --base --look --description`: checks the look, draws the preview and a review sheet, and writes the registry entry and the voice;
+  - `refresh <id>`: re-approves a look after its base changed.
+- The registry pins the base's rig and wardrobe hashes. Preflight reports a changed base and says what to run.
+- New characters: `char_nani` (light sari, red border, white hair), `char_padosan_amma` (green sari with buti), `char_kid_boy_b` (striped shirt), `char_kid_boy_c` (green shirt, glasses).
+- Hindi planner: `नानी` chooses `char_nani` and `पड़ोसन` chooses `char_padosan_amma`. A second or third named person of the same role gets the next look (`alternates` in `hindi_roles.json`), so two boys are no longer twins.
+- Story `scripts/nani-ka-ghar.txt`; tests `tests/test_character_looks.py`.
+- Limits: the body shape, face and kind of garment stay the base's. Looks of one base standing together have similar faces.
+
 ## V0.6.0 — Production-ready release: a new Hindi story from text to MP4
 - New story [`scripts/mele-ka-din.txt`](scripts/mele-ka-din.txt), 6 scenes: courtyard, well, fair, temple in the rain, night. Written as plain Hindi text and planned and rendered with no code for the story. The first run found four general gaps, fixed in the engine (not for this story), and the story was then run again with its words unchanged:
   - weather (`बारिश होने लगी`) works in every outdoor place, listed in `hindi_roles.json` (`outdoor`), not only six;

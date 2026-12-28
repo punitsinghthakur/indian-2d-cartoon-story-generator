@@ -74,7 +74,25 @@ def load_approved(root=ASSETS):
                 install(rig, path.parent)
         except (ValueError, KeyError, OSError, json.JSONDecodeError) as exc:
             PROBLEMS[path.parent.name] = str(exc)
-    return {k: v[0] for k, v in RIGS.items() if v[0].get('status') == 'approved'}
+    return {k: v[0] for k, v in RIGS.items() if v[0].get('status') == 'approved' and k not in LOOKS}
+
+
+LOOKS = {}           # V0.6.1a: look id -> (base id, look)
+LOOK_HEAD_PAD = .14  # room around a look's head for a cap or turban (body heights)
+
+
+def install_look(name, base, look):
+    """A new character from a standard base by changing clothes (looks.py).
+    It shares the base's reviewed rig, so every movement, posture, prop and
+    face of the base works unchanged; only the part images are recoloured."""
+    from cartoon.skeleton import looks
+    if base not in RIGS or base in LOOKS:
+        raise ValueError(f'{name}: base {base} is not an installed standard character')
+    rig, folder = RIGS[base]
+    looks.validate_look(look, looks.read_wardrobe(str(folder)))
+    RIGS[name] = ({**rig, 'id': name, 'look_of': base}, folder)
+    LOOKS[name] = (base, json.loads(json.dumps(look)))
+    clear_caches()
 
 
 def rig_of(name):
@@ -92,6 +110,11 @@ def view_of(name, view):
 
 @lru_cache(maxsize=32)
 def parts(name, view):
+    if name in LOOKS:
+        from cartoon.skeleton import looks
+        base, look = LOOKS[name]
+        return looks.recolor_parts(parts(base, view), look, looks.read_wardrobe(str(RIGS[base][1])),
+                                   view_of(base, view)['body_height'])
     rig, folder = RIGS[name]
     out = {}
     for part, p in rig['views'][view]['parts'].items():
@@ -1049,9 +1072,50 @@ def frown_layer(name, view, mouth):
     return p[mouth]
 
 
+def head_pad(name, view):
+    """Pixels of room on every side of head_image (a look's cap or turban)."""
+    return round(LOOK_HEAD_PAD * view_of(name, view)['body_height']) if name in LOOKS else 0
+
+
+@lru_cache(maxsize=16)
+def look_extras(name, view):
+    """A look's glasses, cap, turban, moustache, bindi or tilak on the padded
+    head canvas (head_pad pixels of room on every side)."""
+    from cartoon.skeleton import looks
+    base, look = LOOKS[name]
+    m = head_pad(name, view)
+    p = {k: _padded(im, m) for k, im in parts(base, view).items() if k == 'head' or k.startswith('eyes_')}
+    face = view_of(base, view)['face']
+    if face and face.get('mouth_region'):
+        x0, y0, x1, y1 = face['mouth_region']
+        face = {**face, 'mouth_region': [x0 + m, y0 + m, x1 + m, y1 + m]}
+    wardrobe = looks.read_wardrobe(str(RIGS[base][1]))
+    marks = looks.landmarks(p, face, view)
+    return looks.extras_layer(p['head'].size, view, look, marks, looks.hair_color(look, parts(base, view), wardrobe))
+
+
+def _padded(im, m):
+    if not m:
+        return im
+    out = Image.new('RGBA', (im.width + 2 * m, im.height + 2 * m))
+    out.paste(im, (m, m))
+    return out
+
+
 @lru_cache(maxsize=64)
 def head_image(name, view, mouth='mouth_rest', eyes=None):
-    """Head part with the active mouth and eye sprites, before posing."""
+    """Head part with the active mouth and eye sprites, before posing. A look's
+    head carries its extras on a canvas head_pad pixels larger on every side."""
+    im = _head_image(name, view, mouth, eyes)
+    if name in LOOKS:
+        extra = look_extras(name, view)
+        if extra is not None:
+            im = _padded(im, head_pad(name, view))
+            im.alpha_composite(extra)
+    return im
+
+
+def _head_image(name, view, mouth, eyes):
     p = parts(name, view)
     v = view_of(name, view)
     im = p['head'].copy()
@@ -1075,7 +1139,9 @@ def pose_image(name, view, action, phase_i, amount_i, head_i=(0, 0), mouth='mout
     below, above, pose, body = body_layers(name, view, action, phase_i, amount_i, head_i, posture, seat, hold, reach)
     out = below.copy()
     neck, neck2, ang = pose['neck']
-    head = _rigid(head_image(name, view, mouth if view != 'back' else None, eyes if view != 'back' else None), out.size, (neck, neck2, ang))
+    hi = head_image(name, view, mouth if view != 'back' else None, eyes if view != 'back' else None)
+    m = (hi.width - parts(name, view)['head'].width) // 2
+    head = _rigid(hi, out.size, (add(neck, (m, m)), neck2, ang))
     out.alpha_composite(head)
     out.alpha_composite(above)
     check = out
@@ -1284,7 +1350,7 @@ def qa_sweep(name, walk_step=6, other_step=12):
 
 
 def clear_caches():
-    for f in (parts, chain_image, body_layers, frown_layer, head_image, pose_image, sprite):
+    for f in (parts, chain_image, body_layers, frown_layer, head_image, pose_image, sprite, look_extras):
         f.cache_clear()
 
 

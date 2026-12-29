@@ -36,12 +36,13 @@ Roadmap के नियम और हर version का तरीका वै�
 | V0.6.1a | पोशाक बदलकर नए पात्र: look system (Roadmap के बाद का काम) | Plan मंज़ूर (2026-12-28), आपके शब्द: "V0.6.1a शुरू करो"। Branch `feature/v0.6.1-character-looks` (`1304624` से)। काम और local जाँच पूरी (2026-12-28)। आपका commit `e22c39d` push हुआ, [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52294332796)। विवरण नीचे "V0.6.1a: प्रगति" में। |
 | V0.6.1b | मौजूदा art से 3 नए base और 9 नए पात्र | आपके शब्द: "V0.6.1b शुरू करो"। Branch `feature/v0.6.1b-new-bases` (`e22c39d` से)। Commit `6c9fbf7` push, CI run `52315575954` पास। विवरण नीचे "V0.6.1b: प्रगति" में। |
 | V0.6.2 | कहानी कवरेज: हर बनी जगह के Hindi शब्द, बिना art वाली जगह पर चेतावनी, बारिश में गहरा आसमान | `feature/v0.6.2-story-coverage` पर `dfaa2de` पुश हुआ। [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52322988449)। V0.6.2 पूरा। |
-| V0.6.3 | संवाद की फ्रेमिंग और झोपड़ी की चारपाई | `feature/v0.6.3-scene-framing` पर `b0948bd` पुश हुआ। [CI जारी](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52475944680)। |
-| V0.6.4 | कहानी के अनुसार पात्र और आवाज़ें | `feature/v0.6.4-auto-cast` पर लोकल काम और जाँच पूरी। Commit और push बाकी। |
+| V0.6.3 | संवाद की फ्रेमिंग और झोपड़ी की चारपाई | `feature/v0.6.3-scene-framing` पर `b0948bd` पुश हुआ। [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52475944680)। |
+| V0.6.4 | कहानी के अनुसार पात्र और आवाज़ें | `feature/v0.6.4-auto-cast` पर `4389e09` पुश हुआ। [CI जारी](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52479644647)। |
+| V0.6.5 | हिंदी पैराग्राफ से संवाद, पात्र, जगह और एक्शन | `feature/v0.6.5-script-understanding` पर लोकल काम और जाँच पूरी। 18 रिग के 108 नमूना पोज़ पुराने संदर्भ से मिले। Commit और push बाकी। |
 
 ## अगला कदम
 
-0. **V0.6.4** की branch V0.6.3 के `b0948bd` से बनी। Commit और push उपयोगकर्ता करेंगे। अगली प्राथमिकता असली कहानियों में बचे हुए स्क्रिप्ट समझने के मुद्दे हैं। नया संस्करण अलग मंज़ूरी के बाद शुरू करें।
+0. **V0.6.5** की branch V0.6.4 के `4389e09` से बनी। Commit और push उपयोगकर्ता करेंगे। अपनी अगली असली कहानी से आगे की प्राथमिकता तय करें। नया संस्करण अलग मंज़ूरी के बाद शुरू करें।
 1. V0.5.0 `main` में merge नहीं होगा। यह आपका फ़ैसला है (2026-12-23)। `main` को न छुएँ।
 2. V0.5.2a और code layout सुधार पूरे और push हो चुके।
 3. V0.5.3 का plan मंज़ूर है। Branch `feature/v0.5.3-facial` को `feature/v0.5.2b-prop-handoff` के `0252b21` से बनाया गया। एक बार version मंज़ूर होने पर local जाँच और report तक काम चलेगा। Commit और push उपयोगकर्ता करेंगे।
@@ -52,6 +53,13 @@ Roadmap के नियम और हर version का तरीका वै�
 6. वैकल्पिक: GitHub Actions पर showcase `standard-rig-showcase.json` को असली Indic-TTS आवाज़ के साथ render करना।
    - यह "Run workflow" से होगा।
    - Branch `feature/v0.5.0-auto-rig` और story `standard-rig-showcase.json` चुननी होगी।
+
+## V0.6.5: प्रगति (2026-12-29)
+
+- बिना सीन हेडिंग या संवाद लेबल वाले हिंदी पैराग्राफ से दो कहानियाँ बनाईं। संवाद के आगे या पीछे वक्ता, सुनने वाले का नाम, छोटे सीधे संवाद और कुछ सर्वनाम पहचाने जाते हैं। अप्रत्यक्ष संवाद नैरेशन में रहता है। अनिश्चित वक्ता की चेतावनी मिलती है। लंबे वाक्यों, कई संभावित वक्ताओं और अपरिचित शब्दों की जाँच अभी ज़रूरी है।
+- अब सफ़र में गंतव्य की जगह चुनी जाती है। पिछले सीन के एक पात्र या जोड़ी को अगले सीन में “वह” या “दोनों” से आगे ले जा सकते हैं। “पानी नहीं पिया” पर पीने का एक्शन नहीं लगता। “चल पड़े” पहचानने से पुराने TXT में `badal-wala-din` के दूसरे सीन में जोड़ी का क्रम पिछले सीन जैसा रहता है और दोनों चलते हैं। `nani-ka-ghar` के तीसरे सीन में चिंटू चलता है।
+- लोकल Kokoro वीडियो 1280×720, 24 fps और ऑडियो सहित बने। `output/v065/pehli-boond.mp4` में पायल और दादी खेत से गाँव लौटती हैं (544 फ्रेम, 22.67 सेकंड)। `output/v065/thanda-paani.mp4` में रोहन और माँ हैं (290 फ्रेम, 12.08 सेकंड)। `output/qa/v065/check.png`, `paani.png` और `drink.png` देखे। रोहन पानी पीते समय गिलास मुँह तक उठाता है। गिलास सीन शुरू होने से ही हाथ में है।
+- 85 लक्षित टेस्ट पास। 10 TXT कहानियों का preflight पास। V0.6.4 से तुलना में 80 तैयार पात्रों और जानवरों के फ्रेम, 45 JSON कहानियों के preflight और 178 golden frames समान हैं। पूरी unittest suite और Indic-TTS रेंडर लोकल पर नहीं चलाए।
 
 ## V0.6.4: प्रगति (2026-12-29)
 

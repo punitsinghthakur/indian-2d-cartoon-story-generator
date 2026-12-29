@@ -40,11 +40,21 @@ also accepts a TXT filename inside `scripts`.
 - Use one named dialogue per line, for example `सीमा (शिक्षिका): शाबाश!`.
   A single role declaration works throughout the story. Later lines can say
   `सीमा: ...`. [Classroom example](scripts/classroom.txt).
-- Simple speech tags immediately before quotes work with a single-word
-  speaker. Introductions such as `रीना नाम की एक लड़की` and
-  `किसान का नाम रामू था` can bind names to roles. Other prose becomes
-  narration. Check the plan for indirect speech,
-  pronouns, ambiguous locations, quoted text without a speaker and negation.
+- A paragraph can include narration and direct speech. See
+  [पहली बूँद](scripts/pehli-boond.txt). Introductions such as
+  `रीना नाम की एक लड़की` and `किसान का नाम रामू था` bind names to roles.
+  - Put the speaker before or after a quote. For example,
+    `रीना ने रवि से पूछा, “कब?” “अभी।” रवि बोला।` keeps the listener in
+    the scene. A short unquoted reply such as `रवि ने कहा, चलो।` also works.
+    Indirect speech with `कि` stays narration. For ambiguous dialogue and
+    names with spaces use explicit speaker labels.
+  - A clear recent subject can supply the speaker for `उसने कहा`.
+    A scene beginning with `वह` can carry over a single actor, and `दोनों`
+    can carry over a pair. Use names when more people are present.
+  - On a trip such as `दोनों खेत से गाँव लौट आए।` the destination sets
+    the new background. A place in direct speech does not change scenes.
+    Simple negations such as `पानी नहीं पिया` skip the action. Review the
+    plan for longer clauses, unclear pronouns and missing speaker tags.
 - The planner matches [Hindi role and place cues](cartoon/story/hindi_roles.json)
   in narration. A change of recognized location starts a scene. Without a
   location, it keeps the previous one or starts in the village. Mentioned

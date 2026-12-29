@@ -33,6 +33,11 @@ A new story needs no new code. Example:
 [STORY_JSON_GUIDE.md](STORY_JSON_GUIDE.md#hindi-text-input-v057) lists what the
 planner understands and what it leaves out.
 
+**Hindi paragraphs (V0.6.5)** can mix narration and dialogue in a single
+paragraph. See [पहली बूँद](scripts/pehli-boond.txt). The planner recognizes
+speaker tags before and after a quote, for example `पायल ने दादी से पूछा, “कब?”`
+and `“अभी।” दादी ने कहा।`. Review uncertain speakers in the plan before rendering.
+
 **Automatic casting (V0.6.4)** supports Hindi dialogue labels with just a name.
 Try [चाबी का राज़](scripts/chabi-ka-raaz.txt). Run the following to preview the cast
 and read the warnings before rendering.

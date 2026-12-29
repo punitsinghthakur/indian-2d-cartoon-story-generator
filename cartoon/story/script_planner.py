@@ -21,9 +21,14 @@ LABEL = re.compile(r"^([^:：।!?“”\[\]]{1,48})[:：]\s*(.*)$")
 NAMED = re.compile(r"^([^:：()]+?)\s*\(([^()]+)\)\s*[:：](.*)$")
 INTRO = re.compile(r"(?<!\S)([^\s।,!?]+) नाम (?:का|की) (?:एक )?([^\s।,!?]+)")
 NAME_IS = re.compile(r"(?<!\S)([^\s।,!?]+) का नाम ([^\s।,!?]+) (?:था|थी|है)(?=[\s।,!?]|$)")
-ATTRIBUTION = re.compile(
-    r'([^\s।!?“”",:]+)\s+(?:ने\s+)?(?:कहा|पूछा|बोला|बोली|चिल्लाया|चिल्लाई|जवाब दिया)'
-    r'\s*[,ः:]?\s*["“]([^"”]+)["”]')
+_WORD = r'[^\s।!?“”"‘’,:ः.]+'
+_TAG = (rf'(?P<who>{_WORD})\s+(?:ने\s+)?(?:(?P<listener>(?!धीरे\s){_WORD})\s+से\s+)?'
+        r'(?:(?:मुस्कुराकर|हँसकर|धीरे से|खुश होकर|घबराकर|मुस्कुराते हुए)\s+)?'
+        r'(?:कहा|पूछा|बोला|बोली|चिल्लाया|चिल्लाई|जवाब दिया|आवाज़ दी)')
+_BEFORE = re.compile(r'(?<!\S)' + _TAG + r'\s*[,ः:—-]?\s*$')
+_AFTER = re.compile(r'\s*[,—-]?\s*' + _TAG + r'(?=\s*[।!?.]|$)')
+_DIRECT = re.compile(r'^' + _TAG + r'\s*[,ः:]\s*(?P<speech>.+)$')
+_QUOTE = re.compile(r'“([^”]+)”|"([^"]+)"|‘([^’]+)’')
 
 
 def words(text):
@@ -42,6 +47,14 @@ def _place(text, rules):
 
 
 def location(text):
+    # In a journey the destination, not the order of the location table,
+    # determines the new set. Keep the normal rules for non-travel prose.
+    if " से " in text and re.search(r"(?:लौट|पहुँच|पहुंच|गए|गया|गई|चले|चली|आए|आई|आया)", text):
+        source, _, destination = text.rpartition(" से ")
+        if _place(source, RULES["locations"]):
+            target = _place(destination, RULES["locations"])
+            if target:
+                return target[1]
     hit = _place(text, RULES["locations"])
     return hit[1] if hit else None
 
@@ -60,40 +73,56 @@ def sentences(text):
 
 
 def lines(text, warnings):
-    """Read labels, simple quoted dialogue and otherwise preserve narration."""
+    """Read labels and dialogue tags on either side of a quotation."""
     label = LABEL.match(text)
-    if label and not ATTRIBUTION.match(text):
+    if label and not _BEFORE.search(label[1]):
         name, speech = (s.strip() for s in label.groups())
         if not name or not speech:
             raise ValueError(f"Missing speaker or dialogue in {text!r}")
         yield ("narrator" if name in NARRATORS else name), speech.strip('“”"')
         return
+    def narration(fragment):
+        if any(q in fragment for q in '“”"‘’'):
+            warnings.append(f"Unattributed quote kept as narration: {fragment[:70]}")
+        for part in sentences(fragment):
+            direct = _DIRECT.match(part)
+            if direct and not _QUOTE.search(part) and not direct["speech"].startswith("कि "):
+                if direct["listener"]:
+                    yield "narrator", part[:direct.start("speech")].rstrip(" ,ः:")+"।"
+                yield direct["who"], direct["speech"]
+            else:
+                yield "narrator", part
+
     pos = 0
-    for match in ATTRIBUTION.finditer(text):
-        prefix = text[pos:match.start()].rstrip()
-        if pos:
-            prefix = prefix.lstrip("।, ")
-        # Keep the full attribution if its removal would leave a spoken fragment.
-        if prefix and prefix[-1] not in '।!?.':
-            prefix += " " + text[match.start():match.start(2)-1].rstrip(" ,ः:") + "।"
-        for part in sentences(prefix):
-            yield "narrator", part
-        yield match[1], match[2].strip()
-        pos = match.end()
-    tail = text[pos:].strip()
-    if pos:
-        tail = tail.lstrip("।, ")
-    if any(q in tail for q in '“”"'):
-        warnings.append(f"Unattributed quote kept as narration: {tail[:70]}")
-    for part in sentences(tail):
-        yield "narrator", part
+    for quote in _QUOTE.finditer(text):
+        before = text[pos:quote.start()].strip()
+        tag = _BEFORE.search(before)
+        after = None if tag else _AFTER.match(text, quote.end())
+        tag = tag or after
+        if not tag or tag["who"] in {"से", "ने", "कर", "हुए", "और", "फिर"}:
+            continue
+        prefix = before if after else before[:tag.start()].rstrip()
+        if not after and (tag["listener"] or (prefix and prefix[-1] not in "।!?.")):
+            prefix = before.rstrip(" ,ः:—-")+"।"
+        yield from narration(prefix)
+        yield tag["who"], next(s for s in quote.groups() if s).strip().rstrip(",")
+        if after and tag["listener"]:
+            yield "narrator", after[0].lstrip(" ,—-")+"।"
+        pos = after.end() if after else quote.end()
+        while pos < len(text) and text[pos] in "।, ":
+            pos += 1
+    yield from narration(text[pos:].strip())
 
 
-def _sections(text, warnings):
+def _sections(text, warnings, bindings, aliases):
     """Paragraphs, explicit locations and location changes define scene boundaries."""
     background = None
     group = []
     duration = 0
+    subject = None
+    def known(token):
+        if token in bindings or token in ROLES or token in NAME_HINTS:
+            return aliases.get(token, token)
     for raw in text.splitlines():
         raw = raw.strip()
         if not raw or (raw.startswith("[") and raw.endswith("]")):
@@ -101,6 +130,7 @@ def _sections(text, warnings):
                 yield background, group
                 group, duration = [], 0
             if raw:
+                subject = None
                 hint = raw[1:-1].strip()
                 background = hint if hint.startswith("bg_") else location(hint)
                 gap = None if background else missing_place(hint)
@@ -112,6 +142,21 @@ def _sections(text, warnings):
         for who, speech in lines(raw, warnings):
             if not speech:
                 raise ValueError("Empty dialogue")
+            if who in _PRONOUN:
+                if subject:
+                    who = subject
+                else:
+                    warnings.append(f"Unclear speaker {who!r}, keeping dialogue as narration: {speech[:60]}")
+                    who = "narrator"
+            if who == "narrator":
+                tokens = words(speech)
+                people = {person for w in tokens if (person := known(w))}
+                if people:
+                    subject = _subject(speech, known) if len(people) == 1 else None
+                elif "दोनों" in tokens:
+                    subject = None
+            else:
+                subject = aliases.get(who, who)
             place = location(speech) if who == "narrator" else None
             gap = missing_place(speech) if who == "narrator" and not place else None
             if gap:
@@ -202,6 +247,9 @@ def _estimate_roles(groups, registry, bindings, aliases, warnings):
             # A known name needs a subject cue. Avoid casting common nouns
             # such as पूजा or दीपक just because they occur in the text.
             tokens = words(phrase)
+            tag = _BEFORE.search(phrase.rstrip("।"))
+            if tag and tag["listener"] and tag["listener"] not in _PRONOUN | {"उस", "मुझ", "उन", "तुम"}:
+                dialogue.setdefault(tag["listener"], [])
             for i, word in enumerate(tokens[:-1]):
                 if word in NAME_HINTS and tokens[i+1] in ("ने", "अपने", "अपनी", "आया", "आई", "बोली", "बोला"):
                     dialogue.setdefault(word, [])
@@ -298,7 +346,8 @@ ACTION_CUES = tuple((action, re.compile(_nfc(rx))) for action, rx in (
     ("nod", r"सिर\s+हिला|हामी\s+भरी|सहमति\s+में"),
     ("point", r"इशारा|(?:उँगली|उंगली)\s+(?:उठा|दिखा)"),
     ("run", r"(?:दौड़|भाग)(?:कर|ते\s+हुए)\s+(?:आ|गया|गई|पहुँच|पहुंच)|दौड़\s+पड़"),
-    ("walk", r"चल(?:कर|ते\s+हुए)\s+(?:आ|पहुँच|पहुंच)|के\s+पास\s+(?:आया|आई|आए|गया|गई|पहुँच|पहुंच)"),
+    ("walk", r"चल(?:कर|ते\s+हुए)\s+(?:आ|पहुँच|पहुंच)|के\s+पास\s+(?:आया|आई|आए|गया|गई|पहुँच|पहुंच)"
+             r"|(?<!\S)(?:चल\s+पड़|लौट\s+(?:आया|आई|आए|गई|गए|गया))"),
 ))
 POSTURE_CUES = tuple((posture, re.compile(_nfc(rx))) for posture, rx in (
     ("sleep", r"(?<!\S)सो\s+(?:गया|गई|गयी|गए|रहा|रही|रहे|जाता|जाती)|(?<!\S)सोने\s+(?:लगा|लगी|चला|चली|गया|गई)"
@@ -310,6 +359,12 @@ POSTURE_CUES = tuple((posture, re.compile(_nfc(rx))) for posture, rx in (
 _CLAUSE = re.compile(r"[।!?;,]|\s(?:और|फिर|तब|लेकिन|मगर|जबकि)\s")
 _OBJECT = {"को", "से", "के", "की", "का", "पर", "में", "लिए", "तक", "साथ", "पास"}
 _PRONOUN = {"वह", "वो", "उसने", "उन्होंने", "वे", "वही", "उसी"}
+
+
+def _reference(text):
+    return next((w for w in words(text) if w not in {"फिर", "तब", "बाद", "में", "वहाँ", "वहां"}), None)
+
+
 _TOKEN = re.compile(r"[^\s।,!?“”\".():;]+")
 # Hand props the planner gives a standardized character for an action.
 ACTION_PROPS = {"cook": ("prop_ladle", "lead"), "drink": ("prop_steel_glass", "lead"),
@@ -327,6 +382,9 @@ def _cues(table, clause):
     taken = []
     for name, rx in table:
         for m in rx.finditer(clause):
+            if (re.search(r"(?:नहीं|मत)\s+$", clause[:m.start()])
+                    or re.match(r"\S*\s+(?:नहीं|मत)(?=\s|[।,.!?]|$)", clause[m.end():])):
+                continue
             if name == "give":
                 before = _TOKEN.findall(clause[:m.start()])
                 if not before or before[-1] in _NOT_GIVEN or "को" not in before:
@@ -347,24 +405,27 @@ def _subject(clause, resolve):
             return name
 
 
-def narrated(text, resolve, last=None):
+def narrated(text, resolve, last=None, pair=()):
     """V0.5.9: what narration says each character does, as
     ({name: {"action":..., "posture":..., "state":bool}}, last subject).
     A clause without its own subject continues the previous one; a line that
     starts with a pronoun continues the previous line's subject."""
     events = {}
-    first = _TOKEN.findall(text)[:1]
-    subject = last if first and first[0] in _PRONOUN else None
+    ref = _reference(text)
+    subject = last if ref in _PRONOUN else None
+    targets = pair if ref == "दोनों" and len(pair) == 2 else []
     for clause in _CLAUSE.split(text):
         if not clause.strip():
             continue
         subject = _subject(clause, resolve) or subject
-        if not subject:
+        if subject:
+            targets = [subject]
+        if not targets:
             continue
         feeling = infer(clause, "neutral")
         clause = _nfc(clause)
         acts, posts = _cues(ACTION_CUES, clause), _cues(POSTURE_CUES, clause)
-        row = events.setdefault(subject, {})
+        row = {}
         if feeling != "neutral":
             row["emotion"] = feeling   # V0.6.0: "मुनिया रो रही थी" makes her sad
         if acts:
@@ -374,6 +435,8 @@ def narrated(text, resolve, last=None):
             start, end, posture = max(posts)
             row["posture"] = posture
             row["state"] = bool(re.search(r"(?<!\S)(?:था|थी|थे)" + _END, clause[start:end]))
+        for person in targets:
+            events.setdefault(person, {}).update(row)
     return {k: v for k, v in events.items() if v}, subject
 
 
@@ -524,14 +587,16 @@ def _seat_kind(sitting, text, background):
     return "prop_charpai"
 
 
-def _stage(names, speech, cast, registry, warnings, resolve=None, background=None):
+def _stage(names, speech, cast, registry, warnings, resolve=None, background=None, previous=None):
     actors = []
     count = len(names)
-    narration, last = [], None
+    narration, last = [], previous
     for line in speech:
         found = {}
         if line["speaker"] == "narrator" and resolve:
-            found, last = narrated(line["text"], resolve, last)
+            found, last = narrated(line["text"], resolve, last, names)
+        elif line["speaker"] in names:
+            last = line["speaker"]
         narration.append(found)
     hint = _nfc(" ".join(line["text"] for line in speech))
     # A thali that is served passes to whoever eats from it.
@@ -712,12 +777,22 @@ def plan(text, registry, overrides=None):
     fixed = set(overrides)
     text, overrides, aliases = _named_roles(text, overrides)
     warnings, scenes = [], []
-    groups = list(_sections(text, warnings))
+    groups = list(_sections(text, warnings, overrides, aliases))
     cast = _auto_cast(groups, registry, overrides, aliases, fixed, warnings)
+    previous = []
     for background, group in groups:
         if not background:
             warnings.append(f"Scene {len(scenes)+1}: no location cue, using village day")
         names, speech = [], []
+        reference = _reference(group[0][1]) if group[0][0] == "narrator" else None
+        carried = None
+        if reference == "दोनों" and len(previous) == 2:
+            names.extend(previous)
+        elif reference in _PRONOUN and len(previous) == 1:
+            carried = previous[0]
+            names.append(carried)
+        elif previous and (reference == "दोनों" or reference in _PRONOUN):
+            warnings.append(f"Scene {len(scenes)+1}: unclear reference {reference!r}, review cast")
         cursor = .4
         for who, phrase, seconds in group:
             who = aliases.get(who, who)
@@ -737,7 +812,8 @@ def plan(text, registry, overrides=None):
             if word in overrides or word in ROLES:
                 name = aliases.get(word, word)
                 return name if name in names else None
-        actors = _stage(names, speech, cast, registry, warnings, resolve, background or "bg_village_day")
+        actors = _stage(names, speech, cast, registry, warnings, resolve, background or "bg_village_day", carried)
+        previous = names
         if not actors:
             warnings.append(f"Scene {len(scenes)+1}: narration only, no recognized characters")
         dialogue = any(line["speaker"] != "narrator" for line in speech)

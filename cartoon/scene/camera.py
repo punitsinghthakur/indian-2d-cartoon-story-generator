@@ -25,7 +25,7 @@ def validate(scene, first=False):
         if any(type(v) not in (int, float) or not isfinite(v) for v in cam.values()):
             raise ValueError("Camera zoom and pan must be finite numbers")
         return
-    if cam == {"mode": "auto"}:
+    if cam.get("mode") == "auto" and set(cam) <= {"mode", "cuts"} and isinstance(cam.get("cuts", False), bool):
         return
     shots = cam.get("shots")
     if set(cam) != {"shots"} or not isinstance(shots, list) or not shots:
@@ -153,11 +153,21 @@ def frame(scene, t, subjects, extents=None):
         return _key(prev, subjects, extents)
 
     turns = tuple(_turns(scene.get("_speech_activity", ())))
-    for line in turns:
+    cuts = cam.get("cuts") and extents and len(extents) > 1
+    for index, line in enumerate(turns):
         start, end = line["start"], line["end"]
         duration = end-start
         who = line["character"]
-        if not start <= t < end or duration < 1.35 or who not in subjects:
+        if duration < 1.35 or who not in subjects:
+            continue
+        # Hold across the dialogue gap instead of flashing a wide shot
+        # for just a few frames between consecutive speakers.
+        until = end
+        if cuts and index+1 < len(turns):
+            following = turns[index+1]
+            if following["character"] in subjects and 0 <= following["start"]-end <= .45:
+                until = following["start"]
+        if not start <= t < until:
             continue
         if any(other is not line and other["start"] < end and other["end"] > start
                and other["character"] != who for other in turns):
@@ -171,6 +181,13 @@ def frame(scene, t, subjects, extents=None):
         elif emotion in ("surprised", "angry"):
             push = .10*(1-ease(progress))
         close = clear_neighbours(_close(subjects[who], emphasis=push), who, subjects, extents)
+        if cuts:
+            # A continuous zoom from wide to a single speaker must cross
+            # the other actors. Cut directly, keeping the emotional push.
+            x, _, size = close
+            if any(_cut(x, size, *span) for name, span in extents.items() if name != who):
+                return WIDE
+            return close
         ramp = min(.7, .32*duration)
         return _mix(WIDE, close, min(elapsed, end-t)/ramp)
     return WIDE

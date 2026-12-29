@@ -99,15 +99,27 @@ def registered_picture(path):
     with Image.open(path) as im:return im.convert("RGBA")
 
 @lru_cache(maxsize=2)
-def _background(path, width, height):
+def _background(path, width, height, crop=None):
     """Keep only working-size plates. Each frame paints on a private copy."""
     with Image.open(path) as im:
-        return im.convert("RGBA").resize((width, height), Image.Resampling.LANCZOS)
+        box = None
+        if crop:
+            left, top, size = crop
+            box = (left*im.width, top*im.height, (left+size)*im.width, (top+size)*im.height)
+        return im.convert("RGBA").resize((width, height), Image.Resampling.LANCZOS, box=box)
 
 @lru_cache(maxsize=4)
-def _overcast_background(path, width, height, strength):
+def _overcast_background(path, width, height, strength, crop=None):
     """V0.6.2: the plate under rain clouds (environment.overcast), made once."""
-    return environment.overcast(_background(path, width, height), strength)
+    return environment.overcast(_background(path, width, height, crop), strength)
+
+
+def _room_crop(scene):
+    # The painted cot starts at 66% of the hut. Keep the open floor and
+    # window when the scene supplies its own functional seat or bed.
+    if scene["background"] == "bg_hut_interior" and any(
+            p["asset"] == "prop_charpai" for p in scene.get("props", ())):
+        return (0., .17, .65)
 
 @lru_cache(maxsize=128)
 def resized_cutout(path,height,facing="right"):
@@ -171,8 +183,9 @@ def draw_frame(scene, t, width, height):
     subjects={};extents={}
     reg=registry();bg=reg.entry(scene["background"])
     env=scene.get("environment")
-    if env and env.get("overcast"):canvas=_overcast_background(str(reg.safe_path(bg["file"])),width,height,env["overcast"]).copy()
-    else:canvas=_background(str(reg.safe_path(bg["file"])),width,height).copy()
+    crop = _room_crop(scene)
+    if env and env.get("overcast"):canvas=_overcast_background(str(reg.safe_path(bg["file"])),width,height,env["overcast"],crop).copy()
+    else:canvas=_background(str(reg.safe_path(bg["file"])),width,height,crop).copy()
     night=bg.get("lighting")=="night"
     if env:environment.behind(canvas,env,t)
     for item in scene.get("props",[]):
@@ -250,6 +263,10 @@ def draw_frame(scene, t, width, height):
             subjects[a.get("id", a["asset"])] = (x, top, a["height"])
             half=.5*art_width_ratio(str(reg.safe_path(entry["file"])))*a["height"]*height/width+.012
             extents[a.get("id", a["asset"])] = (x-half, x+half)
+            if cam.get("cuts") and (bounds := sprite.getbbox()):
+                extents[a.get("id", a["asset"])] = (
+                    min(x-half, (px-anchor+bounds[0])/width-.01),
+                    max(x+half, (px-anchor+bounds[2])/width+.01))
         # Night plates are painted dark: light ordinary people to match them.
         if night and entry["renderer"]!="variant_rig":sprite=at_night(sprite)
         elif night and "spirit" not in entry["look"]:sprite=dim_variant(sprite)

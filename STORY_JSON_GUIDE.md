@@ -381,6 +381,15 @@ silent renders, overlapping speakers and replies shorter than 1.35 seconds
 stay wide. Sad or scared lines gradually move closer. Surprised or angry
 lines start with a tighter framing and ease back.
 
+New TXT dialogue scenes use `"camera":{"mode":"auto","cuts":true}`. With
+multiple actors the camera cuts straight to the speaker so a zoom never
+passes through another character. If a clean close-up is unavailable the
+shot stays wide. Omit `cuts` for the original smooth zoom.
+
+In `bg_hut_interior`, adding a `prop_charpai` to the scene's `props` frames
+the left part of the room to keep the painted bed out of view. The actual
+seat, posture and actor coordinates stay unchanged.
+
 For a planned move, use a sequence of framing keyframes. This example starts
 wide, moves toward Tara, holds on her, then pans toward the right.
 

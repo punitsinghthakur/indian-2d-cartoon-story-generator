@@ -665,7 +665,7 @@ def plan(text, registry, overrides=None):
         dialogue = any(line["speaker"] != "narrator" for line in speech)
         scene = {"background":background or "bg_village_day", "duration":round(cursor+.3, 3),
                  "actors":actors, "speech":speech,
-                 "camera":{"mode":"auto"} if dialogue else {"zoom":1.08, "pan":.02}}
+                 "camera":{"mode":"auto", "cuts":True} if dialogue else {"zoom":1.08, "pan":.02}}
         _seat_scene(scene, cast, warnings, registry)
         narration = _nfc(" ".join(phrase for who, phrase, _ in group if who == "narrator"))
         if scene["background"] in RULES["outdoor"]:   # V0.6.0: every outdoor place in hindi_roles.json

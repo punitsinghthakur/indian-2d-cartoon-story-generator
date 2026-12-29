@@ -21,6 +21,34 @@ class CameraTests(unittest.TestCase):
     def box(self, t):
         return camera.frame(self.scene, t, self.subjects)
 
+    def test_dialogue_cuts_keep_neighbours_clear_through_both_ramps(self):
+        extents = {"left": (.10, .30), "right": (.69, .91)}
+        times = [n/24 for n in range(145)]
+        old = [camera.frame(self.scene, t, self.subjects, extents) for t in times]
+        self.assertTrue(any(camera._cut(x, size, *extents["right"]) for x, _, size in old))
+        self.scene["camera"]["cuts"] = True
+        camera.validate(self.scene)
+        for t, original in zip(times, old):
+            box = camera.frame(self.scene, t, self.subjects, extents)
+            self.assertFalse(camera._cut(box[0], box[2], *extents["right"]))
+            self.assertEqual(box == camera.WIDE, not 1 <= t < 5)
+            self.assertEqual(camera.frame(self.scene, t, self.subjects, {"left": extents["left"]}), original)
+
+    def test_dialogue_cut_holds_through_short_gap(self):
+        self.scene["camera"]["cuts"] = True
+        self.scene["_speech_activity"].append(dict(character="right", start=5.24, end=7.))
+        extents = {"left": (.10, .30), "right": (.69, .91)}
+        before = camera.frame(self.scene, 4.9, self.subjects, extents)
+        self.assertEqual(camera.frame(self.scene, 5.2, self.subjects, extents), before)
+        self.assertGreater(camera.frame(self.scene, 5.24, self.subjects, extents)[0], .5)
+
+    def test_impossible_close_stays_wide(self):
+        self.scene["camera"]["cuts"] = True
+        extents = {"left": (.1, .3), "right": (0., 1.)}
+        self.assertEqual(camera.frame(self.scene, 2, self.subjects, extents), camera.WIDE)
+        with self.assertRaises(ValueError):
+            camera.validate({"camera": {"mode": "auto", "cuts": "yes"}})
+
     def test_speaker_and_wide_returns(self):
         self.assertEqual(self.box(.9), camera.WIDE)
         self.assertEqual(self.box(5), camera.WIDE)

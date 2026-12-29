@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 from cartoon.catalog.asset_registry import registry
 from cartoon.paths import PROJECT_ROOT
-from cartoon.scene.render import main, read_story
+from cartoon.scene.render import main, read_story, _room_crop
 from cartoon.story.cast import expand
 from cartoon.story.choreography import skeleton_parameters
 from cartoon.story.script_planner import check_video, plan, prepare
@@ -17,6 +17,20 @@ class ScriptPlannerTests(unittest.TestCase):
     def setUp(self):
         self.reg = registry()
         self.sample = PROJECT_ROOT / "scripts/first-rain.txt"
+
+    def test_hut_charpai_and_dialogue_framing(self):
+        text = (PROJECT_ROOT / "scripts/badal-wala-din.txt").read_text(encoding="utf-8")
+        story, _ = plan(text, self.reg)
+        field, hut = story["scenes"][-2:]
+        self.assertTrue(field["camera"]["cuts"])
+        self.assertEqual(hut["props"][0]["asset"], "prop_charpai")
+        self.assertEqual(hut["actors"][0]["seat"], hut["props"][0]["id"])
+        left, top, size = _room_crop(hut)
+        self.assertLess(left+size, .66)
+        self.assertLessEqual(top+size, 1.)
+        self.assertIsNone(_room_crop(dict(hut, props=[])))
+        self.assertIsNone(_room_crop(dict(hut, props=[{"asset": "prop_chair"}])))
+        self.assertIsNone(_room_crop(dict(hut, background="bg_village_day")))
 
     def test_example_preserves_speakers_across_locations(self):
         text = self.sample.read_text(encoding="utf-8")

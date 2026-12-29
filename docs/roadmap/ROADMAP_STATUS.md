@@ -1,6 +1,6 @@
 # Roadmap की प्रगति: V0.4.23 से V0.6.0
 
-अंतिम update: 2026-12-28
+अंतिम update: 2026-12-29
 
 पूरा roadmap, मंज़ूर बदलाव, नियम और हर version का तरीका [CARTOON_ROADMAP_PROMPT.md](CARTOON_ROADMAP_PROMPT.md) में है। उसका "अभी का काम" वाला हिस्सा V0.5.0 की शुरुआत के समय का है। अब आगे क्या करना है, यह इसी file से तय होगा।
 
@@ -35,11 +35,12 @@ Roadmap के नियम और हर version का तरीका वै�
 | V0.6.0 | Production-ready Release | Plan मंज़ूर (2026-12-28): कहानी Claude लिखेगा, आपके push के बाद GitHub Actions render भी Claude चलाएगा। Branch `release/v0.6.0` (`e3f5e12` से)। नई कहानी `scripts/mele-ka-din.txt`। आपका commit `d08adfd` push हुआ। [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52266387584) (default कहानी का Indic-TTS render सहित)। आपके चलाए [workflow run 52272764858](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52272764858) में `mele-ka-din.txt` का Indic-TTS render पास हुआ: 1920×1080, 30 fps, 65 सेकंड, आवाज़ सहित। Frames जाँचे। आपकी सुनकर मंज़ूरी बाकी। विवरण नीचे "V0.6.0: प्रगति" में। |
 | V0.6.1a | पोशाक बदलकर नए पात्र: look system (Roadmap के बाद का काम) | Plan मंज़ूर (2026-12-28), आपके शब्द: "V0.6.1a शुरू करो"। Branch `feature/v0.6.1-character-looks` (`1304624` से)। काम और local जाँच पूरी (2026-12-28)। आपका commit `e22c39d` push हुआ, [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52294332796)। विवरण नीचे "V0.6.1a: प्रगति" में। |
 | V0.6.1b | मौजूदा art से 3 नए base और 9 नए पात्र | आपके शब्द: "V0.6.1b शुरू करो"। Branch `feature/v0.6.1b-new-bases` (`e22c39d` से)। Commit `6c9fbf7` push, CI run `52315575954` पास। विवरण नीचे "V0.6.1b: प्रगति" में। |
-| V0.6.2 | कहानी कवरेज: हर बनी जगह के Hindi शब्द, बिना art वाली जगह पर चेतावनी, बारिश में गहरा आसमान | आपके शब्द: "V0.6.2 शुरू करो"। Branch `feature/v0.6.2-story-coverage` (`6c9fbf7` से)। Local काम, जाँच और report पूरे; आपकी मंज़ूरी और commit/push बाकी। विवरण नीचे "V0.6.2: प्रगति" में। |
+| V0.6.2 | कहानी कवरेज: हर बनी जगह के Hindi शब्द, बिना art वाली जगह पर चेतावनी, बारिश में गहरा आसमान | `feature/v0.6.2-story-coverage` पर `dfaa2de` पुश हुआ। [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52322988449)। V0.6.2 पूरा। |
+| V0.6.3 | संवाद की फ्रेमिंग और झोपड़ी की चारपाई | `feature/v0.6.3-scene-framing` पर लोकल काम और जाँच पूरी। उपयोगकर्ता का commit और push बाकी। |
 
 ## अगला कदम
 
-0. **V0.6.2** ("कहानी कवरेज") local पर पूरा: regression, sample video और report हो गए। अब आपकी मंज़ूरी, फिर आपका commit/push और CI। V0.6.1b (`6c9fbf7`) push हो चुका और उसका CI पास है।
+0. **V0.6.3** की branch V0.6.2 के `dfaa2de` से बनी। इसके बाद प्रस्तावित V0.6.4 में कहानी के मुताबिक अलग पात्र और आवाज़ें चुनने को प्राथमिकता दें। अलग मंज़ूरी के बाद शुरू करें।
 1. V0.5.0 `main` में merge नहीं होगा। यह आपका फ़ैसला है (2026-12-23)। `main` को न छुएँ।
 2. V0.5.2a और code layout सुधार पूरे और push हो चुके।
 3. V0.5.3 का plan मंज़ूर है। Branch `feature/v0.5.3-facial` को `feature/v0.5.2b-prop-handoff` के `0252b21` से बनाया गया। एक बार version मंज़ूर होने पर local जाँच और report तक काम चलेगा। Commit और push उपयोगकर्ता करेंगे।
@@ -50,6 +51,13 @@ Roadmap के नियम और हर version का तरीका वै�
 6. वैकल्पिक: GitHub Actions पर showcase `standard-rig-showcase.json` को असली Indic-TTS आवाज़ के साथ render करना।
    - यह "Run workflow" से होगा।
    - Branch `feature/v0.5.0-auto-rig` और story `standard-rig-showcase.json` चुननी होगी।
+
+## V0.6.3: प्रगति (2026-12-29)
+
+- नई TXT कहानियों के संवाद में `camera.cuts` चालू है। कई पात्र हों तो कैमरा सीधे वक्ता पर जाता है और छोटे विराम में शॉट बनाए रखता है। साफ़ फ्रेम न मिले तो वाइड शॉट रहता है। पुराने JSON में बिना इस विकल्प के ज़ूम पहले जैसा है।
+- `bg_hut_interior` में `prop_charpai` हो तो कमरे का बायाँ हिस्सा दिखता है। इससे पृष्ठभूमि में बनी चारपाई फ्रेम से बाहर रहती है। मूल चित्र और बैठने की जगह नहीं बदली। यह बदलाव इसी कमरे और चारपाई तक सीमित है।
+- 50 लक्षित टेस्ट पास। `dfaa2de` से तुलना में 80 तैयार पात्रों और जानवरों के फ्रेम, 45 कहानियों के preflight, 178 golden frames, 2,954 पोज़ और सामान पकड़ने वाले 1,314 पोज़ समान। पूरी unittest suite और CI नहीं चलाए।
+- लोकल Kokoro से `scripts/badal-wala-din.txt` का `output/v063/badal-wala-din.mp4` बना। 1280×720, 24 fps, 1,019 फ्रेम, 42.46 सेकंड, ऑडियो सहित। चारों सीन के फ्रेम देखे (`output/qa/v063/early.png`, `output/qa/v063/check.png`)। इस बार Indic-TTS की जाँच नहीं हुई।
 
 ## V0.6.2: प्रगति (2026-12-28)
 

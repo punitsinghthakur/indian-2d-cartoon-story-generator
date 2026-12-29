@@ -96,8 +96,15 @@ def install_look(name, base, look):
 
 
 def supports_grounded_walk(name):
-    """Wardrobe looks reuse the approved base's leg geometry."""
-    return LOOKS.get(name, (name,))[0] in ('char_std_man', 'char_std_kid_boy')
+    """A grounded walker needs articulated legs and both pivot views."""
+    if name not in RIGS:
+        return False
+    rig = rig_of(name)
+    actions = rig['capabilities']['action_views']
+    return (rig['body_type'] == 'legs'
+            and 'side' in actions.get('walk', ())
+            and 'side' in actions.get('run', ())
+            and {'side', 'front'}.issubset(actions.get('idle', ())))
 
 
 def rig_of(name):

@@ -240,9 +240,14 @@ def skeleton_parameters(actor,t,scene,height,width,frame_h=None,with_reach=True)
         es=1. if kind=='sleep' else smooth(settle)
         x+=(geo['sit'][0]/width-x)*es;bob=(geo['ground']/fh-actor['y'])*es
     st=actor.get('_walk_state')
+    grounded=act=='walk' and actor.get('walk_quality')=='grounded'
     if act=='walk':
         travel=st['distance_heights'] if st else distance*width/max(1,height)
-        phase=walk_phase(travel,v['stride'],v['body_height'])
+        if grounded:
+            from cartoon.skeleton.skeleton_motion import GROUND_STRIDE
+            phase=walk_phase(travel,GROUND_STRIDE,1.)
+        else:
+            phase=walk_phase(travel,v['stride'],v['body_height'])
     elif act=='run':
         phase=run_phase(distance*width/max(1,height),v['stride'],v['body_height'])
     else:
@@ -280,7 +285,8 @@ def skeleton_parameters(actor,t,scene,height,width,frame_h=None,with_reach=True)
         extra=prop_handoff.held_now(actor,scene,t)
         if extra:hold=tuple(sorted(hold+tuple(extra)))
     if hold and view not in rig['capabilities'].get('hold',[]):raise ValueError(f'{name}: props are not held in the {view} view')
-    params=(name,view,height,facing,act,round(phase*sk.PHASES)%sk.PHASES,round(max(0.,min(1.,amount))*sk.AMOUNTS),head,mouth_sprite,eyes,posture,seat,hold)
+    pose_action='grounded_walk' if grounded else act
+    params=(name,view,height,facing,pose_action,round(phase*sk.PHASES)%sk.PHASES,round(max(0.,min(1.,amount))*sk.AMOUNTS),head,mouth_sprite,eyes,posture,seat,hold)
     if tracked and with_reach and act in ('pick','give'):
         reach=prop_handoff.reach_for(actor,scene,t,params,x,bob,width,frame_h or round(height/actor['height']))
         if reach:params+=(reach,)

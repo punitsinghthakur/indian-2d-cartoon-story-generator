@@ -18,11 +18,41 @@ class ScriptPlannerTests(unittest.TestCase):
         self.reg = registry()
         self.sample = PROJECT_ROOT / "scripts/first-rain.txt"
 
+    def test_group_shots_include_listeners_and_workers(self):
+        from cartoon.scene import camera
+        for count, text in [
+            (2, "मोहन: क्या हुआ?\nराघव: कुछ नहीं।"),
+            (4, "मोहन: क्या हुआ?\nराघव: कुछ नहीं।\nमीरा: सच में?\nकमला: हाँ।"),
+            (2, "[रसोई]\nमाँ खाना बना रही थी और दादी ने खाना परोसा।"),
+            (2, "[रास्ते में]\nकिसान और बेटा रास्ते पर चल रहे थे।"),
+        ]:
+            with self.subTest(text=text):
+                story, _ = plan(text, self.reg)
+                self.assertTrue(self.reg.preflight(story)["ready_to_render"])
+                scene, = expand(story, self.reg)["scenes"]
+                self.assertEqual(len(scene["actors"]), count)
+                self.assertEqual(scene["camera"], {"shots":[{"at":0, "type":"wide"}]})
+                scene["_speech_activity"] = [dict(line, character=line["speaker"])
+                                             for line in scene["speech"]]
+                for t in range(int(scene["duration"] * 24)):
+                    self.assertEqual(camera.frame(scene, t/24, {}), camera.WIDE)
+                if "मोहन:" in text:
+                    left, right = scene["actors"][0], scene["actors"][-1]
+                    self.assertEqual((left["facing"], right["facing"]), ("right", "left"))
+                    self.assertEqual((left["character_view"], right["character_view"]), ("side", "side"))
+                if "रास्ते" in text:
+                    for actor in scene["actors"]:
+                        self.assertEqual(actor["walk_quality"], "grounded")
+
+    def test_single_speaker_keeps_camera(self):
+        story, _ = plan("मोहन: मुझे तुम्हारी बात समझ में आ गई।", self.reg)
+        self.assertEqual(story["scenes"][0]["camera"], {"mode":"auto", "cuts":True})
+
     def test_hut_charpai_and_dialogue_framing(self):
         text = (PROJECT_ROOT / "scripts/badal-wala-din.txt").read_text(encoding="utf-8")
         story, _ = plan(text, self.reg)
         field, hut = story["scenes"][-2:]
-        self.assertTrue(field["camera"]["cuts"])
+        self.assertEqual(field["camera"], {"shots":[{"at":0, "type":"wide"}]})
         self.assertEqual(hut["props"][0]["asset"], "prop_charpai")
         self.assertEqual(hut["actors"][0]["seat"], hut["props"][0]["id"])
         left, top, size = _room_crop(hut)

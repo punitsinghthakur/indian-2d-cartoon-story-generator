@@ -95,6 +95,11 @@ def install_look(name, base, look):
     clear_caches()
 
 
+def supports_grounded_walk(name):
+    """Wardrobe looks reuse the approved base's leg geometry."""
+    return LOOKS.get(name, (name,))[0] in ('char_std_man', 'char_std_kid_boy')
+
+
 def rig_of(name):
     if name not in RIGS:
         raise ValueError(f'{name}: no installed skeleton rig')
@@ -337,9 +342,14 @@ def solve_pose(name, view, action, phase_i, amount_i, head_i=(0, 0), posture=('s
     body_type = rig['body_type']
     head = (head_i[0] / TILT_STEPS, head_i[1] / NOD_STEPS)
     grips = tuple((hand, grip_of(pid)['grip']) for pid, hand, _ in hold_items(hold))
+    grounded = action == 'grounded_walk'
+    if grounded:
+        action = 'walk'
     m = motion.pose(view, body_type, action, phase_i / PHASES, amount_i / AMOUNTS, v, head,
                     (posture[0], posture[1] / SETTLE_STEPS), grips,
                     (reach[0], (reach[2], reach[3])) + tuple(reach[4:]) if reach else None)
+    if grounded:
+        motion.grounded_step(m, phase_i / PHASES, amount_i / AMOUNTS, v['body_height'])
     use = use_contact(name, view, action, m, hold)
     take = reach[1] if reach else None      # grip of the prop being taken or handed over
     sides = sc.SIDES[view]

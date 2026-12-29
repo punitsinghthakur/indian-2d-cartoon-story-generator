@@ -509,8 +509,8 @@ class AssetRegistry:
                         allowed=(set(ent.get("character_views",[]))|{"auto"})&SKELETON_VIEWS
                         if view not in allowed:raise ValueError(f"character_view must be one of {sorted(allowed)}")
                         if view=="auto" and not a.get("walk_path"):raise ValueError("Automatic direction requires walk_path")
-                        if a.get("walk_quality") is not None:
-                            raise ValueError("Auto-rigged characters do not take walk_quality")
+                        if a.get("walk_quality") not in (None, "grounded"):
+                            raise ValueError("Only grounded walk_quality is supported for standard rigs")
                     except ValueError as exc:issue("unsupported_character_view",where,str(exc))
                     # V0.5.1: posture, seat and per-view movement checks.
                     from cartoon.skeleton import skeleton_rig as sk; from cartoon.skeleton import seating
@@ -540,11 +540,15 @@ class AssetRegistry:
                     from cartoon.rigs.village_gait import PROFILES as NATURAL_GAIT
                     quality=a["walk_quality"]
                     allowed=SHOULDER_READY_IDS|VILLAGE_SHOULDERS.keys() if quality=="full_shoulder" else SHOULDER_READY_IDS|ARM_DEPTH_SIDES.keys() if quality=="depth_layered" else NATURAL_GAIT.keys() if quality=="natural_gait" else ()
+                    if quality=="grounded" and view=="side" and a.get("walk_path"):
+                        from cartoon.skeleton.skeleton_rig import supports_grounded_walk
+                        if skeleton and supports_grounded_walk(ent["id"]):
+                            allowed={ent["id"]}
                     if quality=="multi_view":
                         from cartoon.views.character_views import PROFILES as TURNAROUND
                         allowed=TURNAROUND.keys() if view in ("front","side","back","auto") and a.get("walk_path") and a.get("action")=="walk" else ()
                     if not ent or ent["id"] not in allowed or "walk" not in ent.get("actions",[]) or (quality in ("full_shoulder","natural_gait") and ent["id"] in VILLAGE_SHOULDERS and (a.get("held_props") or s.get("prop_tracks") or a.get("action")!="walk")) or (quality=="natural_gait" and not a.get("walk_path")):
-                        issue("unsupported_walk_quality",where,"full_shoulder requires a verified shoulder rig; depth_layered requires a measured separate-arm depth rig; natural_gait requires a measured village gait with an unencumbered walk_path; multi_view requires a registered turnaround and free walk_path")
+                        issue("unsupported_walk_quality",where,"grounded requires a side walk_path on char_std_man, char_std_kid_boy or their wardrobe looks; full_shoulder requires a verified shoulder rig; depth_layered requires a measured separate-arm depth rig; natural_gait requires a measured village gait with an unencumbered walk_path; multi_view requires a registered turnaround and free walk_path")
                 if "walk_path" in a:
                     from cartoon.story.walk_path import validate as validate_walk_path
                     try:

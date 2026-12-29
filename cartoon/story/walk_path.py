@@ -58,7 +58,18 @@ def state(actor,t,duration,width,height):
     p=actor['walk_path'];pts=tuple(tuple(pt) for pt in p['points'])
     elapsed=t-p['start']*duration;span=(p['end']-p['start'])*duration
     raw=max(0.,min(1.,elapsed/span));progress=_smooth(raw)
-    x,y,h=_curve(pts,progress);arc=_arc(pts,width/height)
+    arc=_arc(pts,width/height)
+    if actor.get('walk_quality') == 'grounded':
+        # Accelerate over a short interval, cruise at constant physical
+        # speed, then brake. Invert the same arc used for foot placement.
+        from bisect import bisect_right
+        ramp=min(.36/span, .22)
+        edge=min(raw, 1.-raw)
+        travelled=(edge*edge/(2*ramp) if edge<ramp else edge-ramp/2)/(1-ramp)
+        target=arc[-1]*(travelled if raw<=.5 else 1.-travelled)
+        j=min(len(arc)-2,bisect_right(arc,target)-1)
+        progress=(j+(target-arc[j])/(arc[j+1]-arc[j]))/(len(arc)-1)
+    x,y,h=_curve(pts,progress)
     v=progress*(len(arc)-1);i=min(len(arc)-2,int(v));dist=arc[i]+(arc[i+1]-arc[i])*(v-i)
     # Screen-space tangent, independent of easing speed. A stable heading at
     # stopped endpoints still selects the start/end view deterministically.

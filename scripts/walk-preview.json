@@ -1,0 +1,377 @@
+{
+  "title": "Morning walk",
+  "settings": {
+    "pacing": {
+      "timing": "fixed"
+    }
+  },
+  "scenes": [
+    {
+      "background": "bg_village_path",
+      "duration": 8,
+      "actors": [
+        {
+          "id": "man",
+          "asset": "char_std_man",
+          "x": 0.71,
+          "y": 0.61,
+          "height": 0.22,
+          "facing": "left",
+          "character_view": "side",
+          "action": "walk",
+          "facial_animation": true,
+          "walk_quality": "grounded",
+          "walk_path": {
+            "start": 0.05,
+            "end": 0.92,
+            "points": [
+              [
+                0.71,
+                0.61,
+                0.22
+              ],
+              [
+                0.58,
+                0.7,
+                0.32
+              ],
+              [
+                0.48,
+                0.79,
+                0.44
+              ],
+              [
+                0.29,
+                0.95,
+                0.65
+              ]
+            ]
+          }
+        }
+      ],
+      "speech": [],
+      "environment": {
+        "light": "morning",
+        "shadows": 0.36,
+        "wind": 0.22
+      },
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "pan",
+            "x": 0.62,
+            "y": 0.53,
+            "zoom": 1.38
+          },
+          {
+            "at": 0.8,
+            "type": "pan",
+            "x": 0.36,
+            "y": 0.63,
+            "zoom": 1.26
+          },
+          {
+            "at": 1,
+            "type": "pan",
+            "x": 0.36,
+            "y": 0.63,
+            "zoom": 1.26
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_village_day",
+      "duration": 6,
+      "actors": [
+        {
+          "id": "kid_boy",
+          "asset": "char_std_kid_boy",
+          "x": 0.16,
+          "y": 0.92,
+          "height": 0.46,
+          "facing": "right",
+          "character_view": "side",
+          "action": "walk",
+          "facial_animation": true,
+          "walk_quality": "grounded",
+          "walk_path": {
+            "start": 0.05,
+            "end": 0.92,
+            "points": [
+              [
+                0.16,
+                0.92,
+                0.46
+              ],
+              [
+                0.83,
+                0.92,
+                0.46
+              ]
+            ]
+          }
+        }
+      ],
+      "speech": [],
+      "environment": {
+        "light": "morning",
+        "shadows": 0.36,
+        "wind": 0.22
+      },
+      "transition": {
+        "type": "cut"
+      },
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "pan",
+            "x": 0.31,
+            "y": 0.68,
+            "zoom": 1.62
+          },
+          {
+            "at": 0.92,
+            "type": "pan",
+            "x": 0.69,
+            "y": 0.68,
+            "zoom": 1.62
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_pakka_house_veranda",
+      "duration": 6,
+      "actors": [
+        {
+          "id": "man",
+          "asset": "char_std_man",
+          "x": 0.89,
+          "y": 0.95,
+          "height": 0.68,
+          "facing": "left",
+          "character_view": "side",
+          "action": "walk",
+          "facial_animation": true,
+          "walk_quality": "grounded",
+          "walk_path": {
+            "start": 0.04,
+            "end": 0.49,
+            "points": [
+              [
+                0.89,
+                0.95,
+                0.68
+              ],
+              [
+                0.56,
+                0.95,
+                0.68
+              ]
+            ]
+          }
+        },
+        {
+          "id": "kid_boy",
+          "asset": "char_std_kid_boy",
+          "x": 0.29,
+          "y": 0.95,
+          "height": 0.49,
+          "facing": "right",
+          "character_view": "side",
+          "action": "idle",
+          "facial_animation": true,
+          "beats": [
+            {
+              "at": 0.32,
+              "action": "namaste"
+            },
+            {
+              "at": 0.76,
+              "action": "idle"
+            }
+          ],
+          "expression": "happy"
+        }
+      ],
+      "speech": [],
+      "environment": {
+        "light": "morning",
+        "shadows": 0.36,
+        "wind": 0.22
+      },
+      "transition": {
+        "type": "cut"
+      }
+    },
+    {
+      "background": "bg_pakka_house_veranda",
+      "duration": 4,
+      "actors": [
+        {
+          "id": "man",
+          "asset": "char_std_man",
+          "x": 0.56,
+          "y": 0.95,
+          "height": 0.68,
+          "facing": "right",
+          "character_view": "front",
+          "action": "idle",
+          "facial_animation": true,
+          "expression": "happy",
+          "beats": [
+            {
+              "at": 0.44,
+              "action": "nod"
+            },
+            {
+              "at": 0.94,
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "id": "kid_boy",
+          "asset": "char_std_kid_boy",
+          "x": 0.29,
+          "y": 0.95,
+          "height": 0.49,
+          "facing": "right",
+          "character_view": "side",
+          "action": "idle",
+          "facial_animation": true,
+          "expression": "surprised",
+          "beats": [
+            {
+              "at": 0.09,
+              "action": "point"
+            },
+            {
+              "at": 0.7,
+              "action": "idle"
+            }
+          ]
+        }
+      ],
+      "speech": [],
+      "environment": {
+        "light": "morning",
+        "shadows": 0.36,
+        "wind": 0.22
+      },
+      "transition": {
+        "type": "cut"
+      },
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "pan",
+            "x": 0.48,
+            "y": 0.612,
+            "zoom": 1.22
+          },
+          {
+            "at": 1,
+            "type": "pan",
+            "x": 0.48,
+            "y": 0.612,
+            "zoom": 1.22
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_village_day",
+      "duration": 6,
+      "actors": [
+        {
+          "id": "man",
+          "asset": "char_std_man",
+          "x": 0.29,
+          "y": 0.88,
+          "height": 0.58,
+          "facing": "right",
+          "character_view": "side",
+          "action": "walk",
+          "facial_animation": true,
+          "walk_quality": "grounded",
+          "walk_path": {
+            "start": 0.12,
+            "end": 0.89,
+            "points": [
+              [
+                0.29,
+                0.88,
+                0.58
+              ],
+              [
+                0.87,
+                0.88,
+                0.58
+              ]
+            ]
+          }
+        },
+        {
+          "id": "kid_boy",
+          "asset": "char_std_kid_boy",
+          "x": 0.16,
+          "y": 0.95,
+          "height": 0.44,
+          "facing": "right",
+          "character_view": "side",
+          "action": "walk",
+          "facial_animation": true,
+          "walk_quality": "grounded",
+          "walk_path": {
+            "start": 0.06,
+            "end": 0.94,
+            "points": [
+              [
+                0.16,
+                0.95,
+                0.44
+              ],
+              [
+                0.71,
+                0.95,
+                0.44
+              ]
+            ]
+          }
+        }
+      ],
+      "speech": [],
+      "environment": {
+        "light": "morning",
+        "shadows": 0.36,
+        "wind": 0.22
+      },
+      "transition": {
+        "type": "cut"
+      },
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "pan",
+            "x": 0.34,
+            "y": 0.611,
+            "zoom": 1.28
+          },
+          {
+            "at": 0.9,
+            "type": "pan",
+            "x": 0.66,
+            "y": 0.611,
+            "zoom": 1.28
+          }
+        ]
+      }
+    }
+  ]
+}

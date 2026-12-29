@@ -96,10 +96,10 @@ also accepts a TXT filename inside `scripts`.
     depths, dimmer light and a grey sky. `बादल छा` or `बादल घिर` without rain
     gives `"environment": {"overcast": 0.7}`. Fog and snow stay
     `atmosphere.weather`. Indoors no weather is added.
-- Dialogue uses measured speech timing for nods, gestures, speaker close-ups
+- Dialogue uses measured speech timing for nods, gestures
   and lip sync. Simple cues such as `बेटा दौड़कर आया`, `किसान ने सिर हिलाया`
   or `दादी ने नमस्ते की` can trigger supported actions during narration.
-  Narration scenes use gentle camera movement.
+  Solo narration scenes use gentle camera movement. Group scenes stay wide.
 - V0.5.9: narration can trigger walking, running, namaste, nodding, pointing,
   giving, picking up, cooking, serving, eating, drinking and phoning, plus
   sitting, sleeping and standing up. Each clause gets its own subject, so
@@ -175,7 +175,7 @@ You are writing a story file for a Hindi 2D cartoon renderer. Output one valid J
 - `text` is Devanagari only. Write numbers as words. Use commas and ।  for pauses. One or two short sentences per line.
 - `speaker` is `narrator` or the `id` of an actor in the SAME scene. Give each character the same `id` in every scene.
 - `start`/`end` in seconds must not overlap and must stay inside `duration`. Allow about 0.09 s per character, 0.3 s between lines. Final timing follows the real voice.
-- For dialogue start with 1–3 visible actors. Check spacing in wider group shots. `x` runs from 0 left to 1 right (two people at 0.28 and 0.68). Set `y` at the feet on the painted ground. Starting foreground values are 0.95–0.98 for `y` and 0.62 (child) or 0.78 (adult) for `height`. Reduce height for distant figures.
+- Include every participant in a group conversation. Check spacing in wider group shots. `x` runs from 0 left to 1 right (two people at 0.28 and 0.68). Set `y` at the feet on the painted ground. Starting foreground values are 0.95–0.98 for `y` and 0.62 (child) or 0.78 (adult) for `height`. Reduce height for distant figures.
 - Set `facing` to `left` or `right` so people talking face each other. For sitting and holding objects use compatible standard rigs below.
 - Multi-view characters: standing uses `"action":"talk"` with `character_view` `front`, `side` or `back`. A frightened face is `"expression":"scared"` with front or side.
 - Multi-view walking: exactly the form in the example. The first point must equal `x`,`y`,`height`; `character_view` is `auto`.
@@ -234,6 +234,24 @@ You are writing a story file for a Hindi 2D cartoon renderer. Output one valid J
   - preflight measures every change and says what to move: "stand mohan near x 0.456", "put mohan near x 0.41", "put the prop higher, on a table", "dadi must face mohan"
   - a prop can be held by one character at a time; changing hands within one character, ground-to-ground moves and props that turn in the hand are not supported yet
 - not supported yet: sitting in the front view, sitting on the floor
+
+### Side walking (V0.6.7)
+
+See [the 30-second silent example](scripts/walk-preview.json). On
+`char_std_man`, `char_std_kid_boy` or their wardrobe looks
+(`char_kisan`, `char_dada`, `char_dukandar`, `char_pujari`,
+`char_kid_boy_b`, `char_kid_boy_c`), set `action` to `walk`,
+`character_view` to `side`, `walk_quality` to `grounded` and supply a
+`walk_path`. Face the direction of travel. Keep a single direction in
+each shot. The path accelerates briefly, cruises by distance relative to
+body height, then slows down. Set the time between path start and end
+to suit the distance. As a starting point allow about two seconds to
+travel one body height. Use fixed pacing for silent action shots.
+
+The example uses pan keyframes for the camera and a cut to front view
+when the man looks up. Continuous turns and other rigs are outside this
+preview. Omitting the quality setting retains the original gait.
+The TXT planner sets it for these rigs on uninterrupted village road paths.
 
 ## New characters by changing clothes (V0.6.1a, V0.6.1b)
 
@@ -438,10 +456,12 @@ silent renders, overlapping speakers and replies shorter than 1.35 seconds
 stay wide. Sad or scared lines gradually move closer. Surprised or angry
 lines start with a tighter framing and ease back.
 
-New TXT dialogue scenes use `"camera":{"mode":"auto","cuts":true}`. With
-multiple actors the camera cuts straight to the speaker so a zoom never
-passes through another character. If a clean close-up is unavailable the
-shot stays wide. Omit `cuts` for the original smooth zoom.
+V0.6.7 TXT scenes with two or more actors use one wide shot for
+dialogue, work and travel, including silent listeners. In simple conversation,
+the outer standard actors face inward while the middle actors can shift
+their gaze. Paths, posture and prop handling keep their own directions.
+A solo speaker
+keeps automatic framing. Existing JSON keeps its authored camera settings.
 
 In `bg_hut_interior`, adding a `prop_charpai` to the scene's `props` frames
 the left part of the room to keep the painted bed out of view. The actual

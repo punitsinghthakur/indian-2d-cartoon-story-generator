@@ -734,7 +734,10 @@ def _stage(names, speech, cast, registry, warnings, resolve=None, background=Non
             and [b.get("action") for b in a.get("beats", [])] == ["walk", "idle"]
             and not any("expression" in b or "posture" in b for b in a["beats"])
             for a in actors)):
+        from cartoon.skeleton.skeleton_rig import supports_grounded_walk
         for actor, path in zip(actors, paths):
+            if supports_grounded_walk(cast[actor["role"]]["asset"]):
+                actor["walk_quality"] = "grounded"
             del actor["beats"]
             scale = .76 if cast[actor["role"]].get("voice_style") in ("bachcha", "bachchi") else 1.
             points = [[x, y, round(h*scale, 3)] for x, y, h in path]
@@ -748,6 +751,16 @@ def _stage(names, speech, cast, registry, warnings, resolve=None, background=Non
         for actor in actors:
             if actor.get("_caps"):
                 actor["character_view"] = "side"
+    elif (count >= 2 and any(line["speaker"] != "narrator" for line in speech)
+          and all(not a.get("held_props") and not a.get("posture")
+                  and all(b.get("action", "idle") in ("idle", "nod", "gesture", "talk", "namaste")
+                          and "posture" not in b for b in a.get("beats", ()))
+                  for a in actors)):
+        # Keep the middle listeners front-facing for gaze shifts. The
+        # two outer participants look inwards across the shared shot.
+        for actor, facing in ((actors[0], "right"), (actors[-1], "left")):
+            if actor.get("_caps"):
+                actor.update(character_view="side", facing=facing)
     for actor in actors:
         actor.pop("_caps", None)
     return actors
@@ -856,6 +869,9 @@ def plan(text, registry, overrides=None):
         scene = {"background":background or "bg_village_day", "duration":round(cursor+.3, 3),
                  "actors":actors, "speech":speech,
                  "camera":{"mode":"auto", "cuts":True} if dialogue else {"zoom":1.08, "pan":.02}}
+        # Include silent listeners and people working during narration.
+        if len(actors) >= 2:
+            scene["camera"] = {"shots":[{"at":0, "type":"wide"}]}
         _seat_scene(scene, cast, warnings, registry)
         narration = _nfc(" ".join(phrase for who, phrase, _ in group if who == "narrator"))
         # Only narration and location headings set the clock. A character

@@ -418,6 +418,30 @@ def _hands(view, body_type, action, phase, a, out, sides, sign, lead, H, reach=N
         out['arms'][other] = (sign[other] * .25 * a, sign[other] * .20 * a)
 
 
+# Stance travel as a fraction of standing height. The same measure
+# drives both the gait clock and the IK targets.
+GROUND_STRIDE = .265
+
+
+def grounded_step(m, phase, weight, height):
+    """Animate a side walk in local coordinates before the leg IK solve."""
+    beat = math.cos(math.tau * 2 * (phase - .05))
+    m['torso'] = (.055 + .018 * beat) * weight
+    m['head'] -= (.04 + .014 * beat) * weight
+    # Knees absorb the extra drop at contact, feet remain on their targets.
+    m['root'] = (0., height * .006 * (1 + beat) * weight)
+    for i, side in enumerate(('far', 'near')):
+        q = (phase + .5*i) % 1.
+        dx, dy, planted = foot_motion(q, height * GROUND_STRIDE, height * .057)
+        swing = max(0., (q - STANCE)/(1. - STANCE))
+        roll = .19 * math.sin(math.tau * swing)
+        depth = .005 * height if side == 'far' else 0.
+        m['feet'][side] = (dx*weight, (dy-depth)*weight, roll*weight, planted)
+        arm = math.cos(math.tau * (q - .051))
+        elbow = math.cos(math.tau * (q - .115))
+        m['arms'][side] = (.37*arm*weight, (-.22 + .14*elbow)*weight)
+
+
 def cycle_ratio(stride, body_height):
     """Body heights travelled per full walk cycle (feet stay planted)."""
     return stride / body_height / STANCE

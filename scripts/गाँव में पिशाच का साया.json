@@ -1,0 +1,1102 @@
+{
+  "title": "गाँव में पिशाच का साया",
+  "scenes": [
+    {
+      "background": "bg_village_night",
+      "duration": 10.0,
+      "actors": [
+        {
+          "id": "mohan",
+          "asset": "char_father_village",
+          "x": 0.28,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "right",
+          "action": "talk",
+          "character_view": "side"
+        },
+        {
+          "id": "raghav",
+          "asset": "char_shopkeeper",
+          "x": 0.68,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "left",
+          "action": "talk"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.4,
+          "end": 3.4,
+          "speaker": "narrator",
+          "text": "गाँव में सूरज ढल चुका था और चारों तरफ़ गहरा सन्नाटा था।"
+        },
+        {
+          "start": 3.7,
+          "end": 6.8,
+          "speaker": "mohan",
+          "text": "अरे राघव, आज इतनी जल्दी दुकान क्यों बंद कर रहे हो?"
+        },
+        {
+          "start": 7.1,
+          "end": 9.8,
+          "speaker": "raghav",
+          "text": "मोहन, आज अमावस की रात है। जल्दी घर जाओ।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_cricket_night",
+          "at": 0.05,
+          "volume": 0.6
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_vignette_dark",
+          "intensity": 0.5
+        }
+      ]
+    },
+    {
+      "background": "bg_village_night",
+      "duration": 9.5,
+      "actors": [
+        {
+          "id": "mohan",
+          "asset": "char_father_village",
+          "x": 0.28,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "right",
+          "action": "talk",
+          "character_view": "side"
+        },
+        {
+          "id": "raghav",
+          "asset": "char_shopkeeper",
+          "x": 0.68,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "left",
+          "action": "gesture"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.4,
+          "end": 4.8,
+          "speaker": "raghav",
+          "text": "सुना नहीं क्या? पुराने कुएँ के पास कल रात किसी ने अजीब परछाई देखी है।"
+        },
+        {
+          "start": 5.1,
+          "end": 9.1,
+          "speaker": "mohan",
+          "text": "अरे, वो सब वहम है भाई। इस गाँव में ऐसा कुछ नहीं है।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_owl_hoot",
+          "at": 0.35,
+          "volume": 0.7
+        }
+      ]
+    },
+    {
+      "background": "bg_pakka_house_veranda",
+      "atmosphere": {
+        "timeOfDay": "night"
+      },
+      "duration": 10.5,
+      "actors": [
+        {
+          "id": "mohan",
+          "asset": "char_father_village",
+          "x": 0.28,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "right",
+          "action": "talk",
+          "character_view": "side"
+        },
+        {
+          "id": "meera",
+          "asset": "char_mother_village",
+          "x": 0.68,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "left",
+          "action": "talk"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.4,
+          "end": 3.0,
+          "speaker": "narrator",
+          "text": "मोहन अपने घर के आँगन में पहुँचा।"
+        },
+        {
+          "start": 3.3,
+          "end": 6.4,
+          "speaker": "meera",
+          "text": "इतनी देर कर दी आज? खाना ठंडा हो रहा है।"
+        },
+        {
+          "start": 6.7,
+          "end": 10.2,
+          "speaker": "mohan",
+          "text": "मीरा, बाज़ार में लोग कह रहे थे कि गाँव में पिशाच आ गया है।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_wind_howl",
+          "at": 0.6,
+          "volume": 0.5
+        }
+      ]
+    },
+    {
+      "background": "bg_pakka_house_veranda",
+      "atmosphere": {
+        "timeOfDay": "night"
+      },
+      "duration": 8.5,
+      "actors": [
+        {
+          "id": "mohan",
+          "asset": "char_father_village",
+          "x": 0.28,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "right",
+          "action": "talk",
+          "character_view": "side"
+        },
+        {
+          "id": "meera",
+          "asset": "char_mother_village",
+          "x": 0.68,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "left",
+          "action": "gesture"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.4,
+          "end": 4.4,
+          "speaker": "meera",
+          "text": "क्या कह रहे हो? कहीं वो दादी की पुरानी कहानी सच तो नहीं?"
+        },
+        {
+          "start": 4.7,
+          "end": 8.2,
+          "speaker": "mohan",
+          "text": "तुम भी डर गईं? दरवाज़ा बंद कर दो, सब ठीक रहेगा।"
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_flickering_light",
+          "intensity": 0.4
+        }
+      ]
+    },
+    {
+      "background": "bg_village_kitchen",
+      "atmosphere": {
+        "timeOfDay": "night"
+      },
+      "duration": 10.5,
+      "actors": [
+        {
+          "id": "mohan",
+          "asset": "char_father_village",
+          "x": 0.22,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "right",
+          "action": "talk",
+          "character_view": "side"
+        },
+        {
+          "id": "golu",
+          "asset": "char_kid_boy",
+          "x": 0.52,
+          "y": 0.97,
+          "height": 0.62,
+          "facing": "left",
+          "action": "talk",
+          "character_view": "side",
+          "expression": "scared"
+        },
+        {
+          "id": "meera",
+          "asset": "char_mother_village",
+          "x": 0.78,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "left",
+          "action": "talk"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.4,
+          "end": 3.5,
+          "speaker": "golu",
+          "text": "बाबा, बाहर कोई हमारे घर का दरवाज़ा खटखटा रहा है।"
+        },
+        {
+          "start": 3.8,
+          "end": 6.4,
+          "speaker": "meera",
+          "text": "मोहन, बिल्कुल दरवाज़ा मत खोलना!"
+        },
+        {
+          "start": 6.7,
+          "end": 10.2,
+          "speaker": "mohan",
+          "text": "मैं देखता हूँ कौन है। शायद हवा से खटका होगा।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_creaking_door",
+          "at": 0.1,
+          "volume": 1.0
+        },
+        {
+          "asset": "sfx_heartbeat_fast",
+          "at": 0.5,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "background": "bg_pakka_house_veranda",
+      "atmosphere": {
+        "timeOfDay": "night"
+      },
+      "duration": 10.5,
+      "actors": [
+        {
+          "id": "mohan",
+          "asset": "char_father_village",
+          "x": 0.28,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "right",
+          "action": "talk",
+          "character_view": "side",
+          "expression": "scared"
+        },
+        {
+          "id": "pishach",
+          "asset": "char_bhoot_ghost_male",
+          "x": 0.72,
+          "y": 0.92,
+          "height": 0.82,
+          "facing": "left",
+          "action": "float",
+          "visibility": {
+            "appear": 0.2,
+            "vanish": 1.0
+          }
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.4,
+          "end": 4.2,
+          "speaker": "narrator",
+          "text": "मोहन बाहर आया तो चारों तरफ़ घना कोहरा छा गया। सामने एक काला साया था।"
+        },
+        {
+          "start": 4.5,
+          "end": 7.0,
+          "speaker": "mohan",
+          "text": "कौन है वहाँ? सामने आओ!"
+        },
+        {
+          "start": 7.3,
+          "end": 10.2,
+          "speaker": "pishach",
+          "text": "हा हा हा! मैं बहुत सालों बाद इस गाँव में लौटा हूँ।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_sudden_violin_screech",
+          "at": 0.2,
+          "volume": 1.1
+        },
+        {
+          "asset": "sfx_ghost_whisper",
+          "at": 0.7,
+          "volume": 0.9
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_heavy_fog_scroll",
+          "intensity": 0.8
+        },
+        {
+          "asset": "vfx_ghost_aura_mist",
+          "intensity": 0.7
+        }
+      ]
+    },
+    {
+      "background": "bg_pakka_house_veranda",
+      "atmosphere": {
+        "timeOfDay": "night"
+      },
+      "duration": 9.5,
+      "actors": [
+        {
+          "id": "mohan",
+          "asset": "char_father_village",
+          "x": 0.28,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "right",
+          "action": "talk",
+          "character_view": "side",
+          "expression": "scared"
+        },
+        {
+          "id": "pishach",
+          "asset": "char_bhoot_ghost_male",
+          "x": 0.68,
+          "y": 0.90,
+          "height": 0.84,
+          "facing": "left",
+          "action": "float",
+          "end_x": 0.56
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.4,
+          "end": 3.0,
+          "speaker": "mohan",
+          "text": "तुम कौन हो? हमसे क्या चाहिए?"
+        },
+        {
+          "start": 3.3,
+          "end": 6.8,
+          "speaker": "pishach",
+          "text": "मुझे अंधेरा और डर चाहिए। आज से इस गाँव पर मेरा राज होगा।"
+        },
+        {
+          "start": 7.1,
+          "end": 9.2,
+          "speaker": "narrator",
+          "text": "मोहन डरकर भागकर अंदर चला गया।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_thunder_crack",
+          "at": 0.35,
+          "volume": 1.2
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_lightning_flash",
+          "intensity": 0.8
+        },
+        {
+          "asset": "vfx_screen_shake",
+          "intensity": 0.5
+        }
+      ]
+    },
+    {
+      "background": "bg_village_day",
+      "duration": 10.5,
+      "actors": [
+        {
+          "id": "ramesh",
+          "asset": "char_pandit_pujari",
+          "x": 0.28,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "right",
+          "action": "gesture"
+        },
+        {
+          "id": "mohan",
+          "asset": "char_father_village",
+          "x": 0.68,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "left",
+          "action": "talk",
+          "character_view": "side",
+          "expression": "scared"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.4,
+          "end": 3.2,
+          "speaker": "narrator",
+          "text": "अगली सुबह गाँव में सब लोग जमा हो गए।"
+        },
+        {
+          "start": 3.5,
+          "end": 6.7,
+          "speaker": "ramesh",
+          "text": "गाँव वालों, शांत हो जाओ। घबराने से काम नहीं चलेगा।"
+        },
+        {
+          "start": 7.0,
+          "end": 10.2,
+          "speaker": "mohan",
+          "text": "पंडित जी, मैंने उसे देखा है। वो बहुत ताकतवर पिशाच है।"
+        }
+      ]
+    },
+    {
+      "background": "bg_village_day",
+      "duration": 10.0,
+      "actors": [
+        {
+          "id": "kamla",
+          "asset": "char_grandmother",
+          "x": 0.25,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "right",
+          "action": "talk",
+          "character_view": "side"
+        },
+        {
+          "id": "raghav",
+          "asset": "char_shopkeeper",
+          "x": 0.56,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "right",
+          "action": "talk"
+        },
+        {
+          "id": "ramesh",
+          "asset": "char_pandit_pujari",
+          "x": 0.80,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "left",
+          "action": "talk"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.4,
+          "end": 4.4,
+          "speaker": "kamla",
+          "text": "मैंने पहले ही कहा था, पुराने कुएँ के पास कोई न जाए। वही पिशाच जाग गया है।"
+        },
+        {
+          "start": 4.7,
+          "end": 7.4,
+          "speaker": "raghav",
+          "text": "अब क्या करें पंडित जी? क्या गाँव छोड़कर जाना होगा?"
+        },
+        {
+          "start": 7.7,
+          "end": 9.8,
+          "speaker": "ramesh",
+          "text": "नहीं, भागना हल नहीं है।"
+        }
+      ]
+    },
+    {
+      "background": "bg_temple_exterior",
+      "duration": 10.0,
+      "actors": [
+        {
+          "id": "ramesh",
+          "asset": "char_pandit_pujari",
+          "x": 0.28,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "right",
+          "action": "talk"
+        },
+        {
+          "id": "meera",
+          "asset": "char_mother_village",
+          "x": 0.68,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "left",
+          "action": "talk"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.4,
+          "end": 3.8,
+          "speaker": "meera",
+          "text": "लेकिन पंडित जी, एक इंसान भला पिशाच से कैसे लड़ेगा?"
+        },
+        {
+          "start": 4.1,
+          "end": 9.6,
+          "speaker": "ramesh",
+          "text": "पिशाच अंधेरे में ताकतवर होता है। उसे सिर्फ़ उजाले और मंत्रों की शक्ति से रोका जा सकता है।"
+        }
+      ]
+    },
+    {
+      "background": "bg_temple_exterior",
+      "duration": 10.0,
+      "actors": [
+        {
+          "id": "kamla",
+          "asset": "char_grandmother",
+          "x": 0.25,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "right",
+          "action": "talk",
+          "character_view": "side"
+        },
+        {
+          "id": "ramesh",
+          "asset": "char_pandit_pujari",
+          "x": 0.68,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "left",
+          "action": "gesture"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.4,
+          "end": 3.8,
+          "speaker": "kamla",
+          "text": "पंडित जी, क्या मिट्टी के दीयों से वो सच में भाग जाएगा?"
+        },
+        {
+          "start": 4.1,
+          "end": 9.6,
+          "speaker": "ramesh",
+          "text": "दादी, ये साधारण दीये नहीं हैं। इनमें हवन की पवित्र राख और मंत्रों की ताकत है।"
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_sunrays",
+          "intensity": 0.4
+        }
+      ]
+    },
+    {
+      "background": "bg_temple_exterior",
+      "duration": 9.5,
+      "actors": [
+        {
+          "id": "golu",
+          "asset": "char_kid_boy",
+          "x": 0.28,
+          "y": 0.97,
+          "height": 0.62,
+          "facing": "right",
+          "action": "talk",
+          "character_view": "side"
+        },
+        {
+          "id": "mohan",
+          "asset": "char_father_village",
+          "x": 0.68,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "left",
+          "action": "talk",
+          "character_view": "side"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.4,
+          "end": 3.2,
+          "speaker": "golu",
+          "text": "बाबा, क्या मैं भी एक दीया जलाऊँ?"
+        },
+        {
+          "start": 3.5,
+          "end": 6.6,
+          "speaker": "mohan",
+          "text": "नहीं बेटा, तुम आज रात घर के अंदर ही रहना।"
+        },
+        {
+          "start": 6.9,
+          "end": 9.3,
+          "speaker": "narrator",
+          "text": "सब लोग रात की तैयारी में जुट गए।"
+        }
+      ]
+    },
+    {
+      "background": "bg_dark_forest_fog",
+      "duration": 10.5,
+      "actors": [
+        {
+          "id": "raghav",
+          "asset": "char_shopkeeper",
+          "x": 0.28,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "right",
+          "action": "talk"
+        },
+        {
+          "id": "ramesh",
+          "asset": "char_pandit_pujari",
+          "x": 0.68,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "left",
+          "action": "talk"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.4,
+          "end": 3.5,
+          "speaker": "narrator",
+          "text": "रात होते ही मोहन, राघव और पंडित जी जंगल में पहुँचे।"
+        },
+        {
+          "start": 3.8,
+          "end": 7.0,
+          "speaker": "raghav",
+          "text": "पंडित जी, मुझे बहुत डर लग रहा है। वापस चलें क्या?"
+        },
+        {
+          "start": 7.3,
+          "end": 10.2,
+          "speaker": "ramesh",
+          "text": "हिम्मत रखो राघव। अगर हम डर गए तो पिशाच जीत जाएगा।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_wind_howl",
+          "at": 0.1,
+          "volume": 0.8
+        },
+        {
+          "asset": "sfx_owl_hoot",
+          "at": 0.6,
+          "volume": 0.7
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_heavy_fog_scroll",
+          "intensity": 0.9
+        }
+      ]
+    },
+    {
+      "background": "bg_abandoned_well_night",
+      "duration": 10.5,
+      "actors": [
+        {
+          "id": "mohan",
+          "asset": "char_father_village",
+          "x": 0.22,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "right",
+          "action": "talk",
+          "character_view": "side",
+          "expression": "scared"
+        },
+        {
+          "id": "ramesh",
+          "asset": "char_pandit_pujari",
+          "x": 0.46,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "right",
+          "action": "gesture"
+        },
+        {
+          "id": "pishach",
+          "asset": "char_bhoot_ghost_male",
+          "x": 0.78,
+          "y": 0.88,
+          "height": 0.84,
+          "facing": "left",
+          "action": "float"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.4,
+          "end": 3.4,
+          "speaker": "narrator",
+          "text": "तीनों पुराने कुएँ के पास पहुँचे जहाँ पिशाच मंडरा रहा था।"
+        },
+        {
+          "start": 3.7,
+          "end": 7.5,
+          "speaker": "pishach",
+          "text": "तुम इंसान मेरी ताकत के सामने कुछ नहीं हो! आज सबका अंत होगा!"
+        },
+        {
+          "start": 7.8,
+          "end": 10.1,
+          "speaker": "mohan",
+          "text": "पंडित जी, जल्दी कीजिए!"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_thunder_crack",
+          "at": 0.3,
+          "volume": 1.3
+        },
+        {
+          "asset": "sfx_sudden_violin_screech",
+          "at": 0.65,
+          "volume": 1.0
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_ghost_aura_mist",
+          "intensity": 0.9
+        },
+        {
+          "asset": "vfx_lightning_flash",
+          "intensity": 0.7
+        }
+      ]
+    },
+    {
+      "background": "bg_abandoned_well_night",
+      "duration": 9.0,
+      "actors": [
+        {
+          "id": "ramesh",
+          "asset": "char_pandit_pujari",
+          "x": 0.28,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "right",
+          "action": "gesture"
+        },
+        {
+          "id": "pishach",
+          "asset": "char_bhoot_ghost_male",
+          "x": 0.68,
+          "y": 0.88,
+          "height": 0.84,
+          "facing": "left",
+          "action": "float",
+          "end_x": 0.82
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.4,
+          "end": 4.2,
+          "speaker": "narrator",
+          "text": "रमेश ने हवा में पवित्र भभूत फेंकी और ज़ोर से मंत्र पढ़ना शुरू किया।"
+        },
+        {
+          "start": 4.5,
+          "end": 8.6,
+          "speaker": "pishach",
+          "text": "आआआह! यह क्या जलन है! मैं इसे सह नहीं सकता!"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_ghost_whisper",
+          "at": 0.45,
+          "volume": 1.2
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_magic_sparkles",
+          "intensity": 0.9
+        },
+        {
+          "asset": "vfx_screen_shake",
+          "intensity": 0.6
+        }
+      ]
+    },
+    {
+      "background": "bg_village_night",
+      "duration": 10.5,
+      "actors": [
+        {
+          "id": "pishach",
+          "asset": "char_bhoot_ghost_male",
+          "x": 0.24,
+          "y": 0.88,
+          "height": 0.82,
+          "facing": "right",
+          "action": "float",
+          "visibility": {
+            "appear": 0.0,
+            "vanish": 0.95
+          }
+        },
+        {
+          "id": "meera",
+          "asset": "char_mother_village",
+          "x": 0.58,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "left",
+          "action": "gesture"
+        },
+        {
+          "id": "ramesh",
+          "asset": "char_pandit_pujari",
+          "x": 0.80,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "left",
+          "action": "gesture"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.4,
+          "end": 3.8,
+          "speaker": "narrator",
+          "text": "पिशाच गाँव भागा, लेकिन वहाँ सैकड़ों दीयों की रोशनी चमक रही थी।"
+        },
+        {
+          "start": 4.1,
+          "end": 6.8,
+          "speaker": "meera",
+          "text": "सब लोग अपने दीये और ऊपर करो!"
+        },
+        {
+          "start": 7.1,
+          "end": 10.2,
+          "speaker": "pishach",
+          "text": "नहीं! इतनी रोशनी मुझे खत्म कर रही है!"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_thunder_crack",
+          "at": 0.65,
+          "volume": 1.1
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_floating_embers",
+          "intensity": 0.9
+        },
+        {
+          "asset": "vfx_magic_sparkles",
+          "intensity": 0.8
+        }
+      ]
+    },
+    {
+      "background": "bg_temple_exterior",
+      "atmosphere": {
+        "timeOfDay": "night"
+      },
+      "duration": 9.5,
+      "actors": [
+        {
+          "id": "ramesh",
+          "asset": "char_pandit_pujari",
+          "x": 0.28,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "right",
+          "action": "gesture"
+        },
+        {
+          "id": "pishach",
+          "asset": "char_bhoot_ghost_male",
+          "x": 0.68,
+          "y": 0.88,
+          "height": 0.80,
+          "facing": "left",
+          "action": "float",
+          "visibility": {
+            "appear": 0.0,
+            "vanish": 0.75
+          }
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.4,
+          "end": 3.8,
+          "speaker": "ramesh",
+          "text": "अब तुम्हारा अंत आ गया है पिशाच! इस गाँव को छोड़ दो!"
+        },
+        {
+          "start": 4.1,
+          "end": 7.4,
+          "speaker": "narrator",
+          "text": "मंत्रों और रोशनी के बीच पिशाच हमेशा के लिए धुएँ में गायब हो गया।"
+        }
+      ],
+      "sfx": [
+        {
+          "asset": "sfx_sudden_violin_screech",
+          "at": 0.55,
+          "volume": 0.9
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_magic_sparkles",
+          "intensity": 1.0
+        },
+        {
+          "asset": "vfx_smoke_dust",
+          "intensity": 0.8
+        }
+      ]
+    },
+    {
+      "background": "bg_village_day",
+      "duration": 10.5,
+      "actors": [
+        {
+          "id": "mohan",
+          "asset": "char_father_village",
+          "x": 0.28,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "right",
+          "action": "talk",
+          "character_view": "side"
+        },
+        {
+          "id": "raghav",
+          "asset": "char_shopkeeper",
+          "x": 0.68,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "left",
+          "action": "talk"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.4,
+          "end": 3.4,
+          "speaker": "narrator",
+          "text": "अगली सुबह गाँव में फिर से चहल-पहल लौट आई।"
+        },
+        {
+          "start": 3.7,
+          "end": 6.6,
+          "speaker": "mohan",
+          "text": "राघव भाई, आज फिर से दुकान खुल गई?"
+        },
+        {
+          "start": 6.9,
+          "end": 10.2,
+          "speaker": "raghav",
+          "text": "हाँ मोहन! हमारी एकता ने पिशाच को हरा दिया।"
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_sunrays",
+          "intensity": 0.5
+        }
+      ]
+    },
+    {
+      "background": "bg_village_day",
+      "duration": 10.0,
+      "actors": [
+        {
+          "id": "meera",
+          "asset": "char_mother_village",
+          "x": 0.25,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "right",
+          "action": "talk"
+        },
+        {
+          "id": "ramesh",
+          "asset": "char_pandit_pujari",
+          "x": 0.56,
+          "y": 0.96,
+          "height": 0.78,
+          "facing": "left",
+          "action": "talk"
+        },
+        {
+          "id": "golu",
+          "asset": "char_kid_boy",
+          "x": 0.80,
+          "y": 0.97,
+          "height": 0.62,
+          "facing": "left",
+          "action": "walk",
+          "character_view": "auto",
+          "walk_path": [
+            {
+              "x": 0.80,
+              "y": 0.97,
+              "height": 0.62
+            },
+            {
+              "x": 0.72,
+              "y": 0.97,
+              "height": 0.62
+            }
+          ]
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.4,
+          "end": 3.8,
+          "speaker": "meera",
+          "text": "पंडित जी, आपका बहुत धन्यवाद। आपने पूरे गाँव को बचा लिया।"
+        },
+        {
+          "start": 4.1,
+          "end": 9.4,
+          "speaker": "ramesh",
+          "text": "जहाँ एकता और प्रकाश होता है, वहाँ अंधेरा और बुराई कभी नहीं टिक सकते।"
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_confetti_celebration",
+          "intensity": 0.4
+        }
+      ]
+    }
+  ]
+}

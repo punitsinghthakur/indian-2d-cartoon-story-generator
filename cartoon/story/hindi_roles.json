@@ -11,6 +11,8 @@
     "char_std_girl": ["char_girl_b", "char_girl_c"]
   },
   "characters": [
+    ["पिशाच|साया|प्रेत", "char_shadow_entity", "bhootiya"],
+    ["भूत", "char_bhoot_ghost_male", "bhootiya"],
     ["दादा|दादाजी|नाना|नानाजी", "char_dada", "buzurg"],
     ["दादी|दादीजी|सास", "char_std_grandmother", "boodhi"],
     ["नानी|नानीजी", "char_nani", "boodhi"],
@@ -36,6 +38,18 @@
     ["ऋषि|साधु|गुरुजी", "char_sage_rishi", "buzurg"],
     ["पुजारी|पंडित", "char_pujari", "buzurg"]
   ],
+  "night_locations": {
+    "bg_village_day": "bg_village_night",
+    "bg_forest_clearing": "bg_dark_forest_fog",
+    "bg_village_well": "bg_abandoned_well_night"
+  },
+  "walk_paths": {
+    "bg_village_path": [
+      [[0.53, 0.69, 0.26], [0.41, 0.81, 0.36], [0.23, 0.98, 0.52]],
+      [[0.60, 0.62, 0.21], [0.53, 0.76, 0.32], [0.41, 0.91, 0.45]],
+      [[0.66, 0.58, 0.17], [0.62, 0.69, 0.26], [0.565, 0.84, 0.39]]
+    ]
+  },
   "locations": [
     ["गर्भगृह|मंदिर के अंदर|मंदिर के भीतर|मूर्ति के सामने", "bg_temple_garbhagriha"],
     ["जगन्नाथ मंदिर|जगन्नाथ धाम|जगन्नाथ पुरी|जगन्नाथ जी के मंदिर", "bg_jagannath_sanctum"],

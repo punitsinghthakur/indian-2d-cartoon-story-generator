@@ -22,8 +22,8 @@ NAMED = re.compile(r"^([^:：()]+?)\s*\(([^()]+)\)\s*[:：](.*)$")
 INTRO = re.compile(r"(?<!\S)([^\s।,!?]+) नाम (?:का|की) (?:एक )?([^\s।,!?]+)")
 NAME_IS = re.compile(r"(?<!\S)([^\s।,!?]+) का नाम ([^\s।,!?]+) (?:था|थी|है)(?=[\s।,!?]|$)")
 _WORD = r'[^\s।!?“”"‘’,:ः.]+'
-_TAG = (rf'(?P<who>{_WORD})\s+(?:ने\s+)?(?:(?P<listener>(?!धीरे\s){_WORD})\s+से\s+)?'
-        r'(?:(?:मुस्कुराकर|हँसकर|धीरे से|खुश होकर|घबराकर|मुस्कुराते हुए)\s+)?'
+_TAG = (rf'(?P<who>{_WORD})\s+(?:ने\s+)?(?:(?P<listener>(?!(?:धीरे|ज़ोर|जोर|ज़ोर)\s){_WORD})\s+से\s+)?'
+        r'(?:(?:मुस्कुराकर|हँसकर|धीरे से|ज़ोर से|जोर से|ज़ोर से|खुश होकर|घबराकर|मुस्कुराते हुए)\s+)?'
         r'(?:कहा|पूछा|बोला|बोली|चिल्लाया|चिल्लाई|जवाब दिया|आवाज़ दी)')
 _BEFORE = re.compile(r'(?<!\S)' + _TAG + r'\s*[,ः:—-]?\s*$')
 _AFTER = re.compile(r'\s*[,—-]?\s*' + _TAG + r'(?=\s*[।!?.]|$)')
@@ -345,9 +345,12 @@ ACTION_CUES = tuple((action, re.compile(_nfc(rx))) for action, rx in (
     ("namaste", r"नमस्ते|नमस्कार|प्रणाम|हाथ\s+जोड़"),
     ("nod", r"सिर\s+हिला|हामी\s+भरी|सहमति\s+में"),
     ("point", r"इशारा|(?:उँगली|उंगली)\s+(?:उठा|दिखा)"),
-    ("run", r"(?:दौड़|भाग)(?:कर|ते\s+हुए)\s+(?:आ|गया|गई|पहुँच|पहुंच)|दौड़\s+पड़"),
+    ("run", r"(?:दौड़|भाग)(?:कर|ते\s+हुए)\s+(?:आ|गया|गई|पहुँच|पहुंच)|दौड़\s+पड़"
+            r"|(?<!\S)(?:भागकर|भागा|भागी|भागे|दौड़ा|दौड़ी|दौड़े)" + _END),
     ("walk", r"चल(?:कर|ते\s+हुए)\s+(?:आ|पहुँच|पहुंच)|के\s+पास\s+(?:आया|आई|आए|गया|गई|पहुँच|पहुंच)"
-             r"|(?<!\S)(?:चल\s+पड़|लौट\s+(?:आया|आई|आए|गई|गए|गया))"),
+             r"|(?<!\S)(?:चल\s+पड़|लौट\s+(?:आया|आई|आए|गई|गए|गया))"
+             r"|(?<!\S)(?:पैदल\s+चल|चलते\s+हुए|चलती\s+हुई|(?:चल|जा|आ)\s+रह[ाीे]|"
+             r"पहुँच[ाीे]|पहुंच[ाीे]|में\s+(?:आया|आई|आए|गया|गई|गए))" + _END),
 ))
 POSTURE_CUES = tuple((posture, re.compile(_nfc(rx))) for posture, rx in (
     ("sleep", r"(?<!\S)सो\s+(?:गया|गई|गयी|गए|रहा|रही|रहे|जाता|जाती)|(?<!\S)सोने\s+(?:लगा|लगी|चला|चली|गया|गई)"
@@ -437,6 +440,17 @@ def narrated(text, resolve, last=None, pair=()):
             row["state"] = bool(re.search(r"(?<!\S)(?:था|थी|थे)" + _END, clause[start:end]))
         for person in targets:
             events.setdefault(person, {}).update(row)
+    # A list of travellers shares a plural movement verb. Do not extend it
+    # to every bystander or to the object of a postposition.
+    if subject and events.get(subject, {}).get("action") in ("walk", "run") and re.search(
+            r"(?:पहुँचे|पहुंचे|चल पड़े|जा रहे|चल रहे|आए|लौट गए|भागे|दौड़े)(?: थे| हैं)?[।.!?\s]*$", text):
+        travellers = re.match(r"^((?:[^\s,।]+,\s*)*[^\s,।]+\s+और\s+[^\s,।]+)\s+", text)
+        if travellers:
+            group = [resolve(w) for w in words(travellers[1]) if w != "और"]
+            if all(group) and subject in group:
+                for name in group:
+                    events.setdefault(name, {})["action"] = events[subject]["action"]
+                subject = None
     return {k: v for k, v in events.items() if v}, subject
 
 
@@ -609,6 +623,11 @@ def _stage(names, speech, cast, registry, warnings, resolve=None, background=Non
         if child and "height" not in cast[name]:
             actor["height"] = min(.63, 2.1/count)
         actors.append(actor)
+        if entry and entry["renderer"] == "variant_rig" and "spirit" in entry["look"]:
+            lane = (index+.5)/count
+            actor.update(action="float", y=.82, height=min(.69, 2.1/count),
+                         end_x=lane+(.055 if lane < .5 else -.055))
+            continue
         if not entry or entry["renderer"] not in ("skeleton_rig", "legacy_actor", "village_rig"):
             continue
         caps = _capabilities(entry)
@@ -674,7 +693,7 @@ def _stage(names, speech, cast, registry, warnings, resolve=None, background=Non
                     action = None
                 else:
                     dest = (index+.5)/count
-                    step = min(.26, .24/count)
+                    step = .30/count
                     actor["x"] = dest-step if dest <= .5 else dest+step
                     beat["end_x"] = dest
                     entered = True
@@ -707,6 +726,22 @@ def _stage(names, speech, cast, registry, warnings, resolve=None, background=Non
             actor["_seat"] = _seat_kind(sitting, hint, background)
             actor["_sleeps"] = "sleep" in sitting
             actor["_child"] = child
+    # An uninterrupted journey can use the ground perspective of the
+    # painted road. Keep dialogue, hand props and timed entrances intact.
+    paths = RULES["walk_paths"].get(background, [])
+    if (len(speech) == 1 and count <= len(paths) and all(
+            a.get("_caps") and "height" not in cast[a["role"]] and not a.get("held_props")
+            and [b.get("action") for b in a.get("beats", [])] == ["walk", "idle"]
+            and not any("expression" in b or "posture" in b for b in a["beats"])
+            for a in actors)):
+        for actor, path in zip(actors, paths):
+            del actor["beats"]
+            scale = .76 if cast[actor["role"]].get("voice_style") in ("bachcha", "bachchi") else 1.
+            points = [[x, y, round(h*scale, 3)] for x, y, h in path]
+            x, y, height = points[0]
+            actor.update(x=x, y=y, height=height, character_view="side", action="walk",
+                         facing="left" if x > points[-1][0] else "right",
+                         walk_path={"points":points, "start":.03, "end":.97})
     # Standardized characters of one scene share a view: two characters in
     # side view face each other, one in front view would look past the other.
     if any(a.get("character_view") == "side" for a in actors if a.get("_caps")):
@@ -780,6 +815,7 @@ def plan(text, registry, overrides=None):
     groups = list(_sections(text, warnings, overrides, aliases))
     cast = _auto_cast(groups, registry, overrides, aliases, fixed, warnings)
     previous = []
+    night = False
     for background, group in groups:
         if not background:
             warnings.append(f"Scene {len(scenes)+1}: no location cue, using village day")
@@ -822,6 +858,13 @@ def plan(text, registry, overrides=None):
                  "camera":{"mode":"auto", "cuts":True} if dialogue else {"zoom":1.08, "pan":.02}}
         _seat_scene(scene, cast, warnings, registry)
         narration = _nfc(" ".join(phrase for who, phrase, _ in group if who == "narrator"))
+        # Only narration and location headings set the clock. A character
+        # mentioning last night in dialogue must not change a daytime shot.
+        if re.search(r"(?<!\S)(?:सुबह|सवेरा|दोपहर|सूरज निकल)", narration):
+            night = False
+        elif scene["background"] == "bg_village_night" or re.search(
+                r"(?<!\S)(?:रात होते|रात में|रात हो गई|आधी रात|सूरज ढल)", narration):
+            night = True
         if scene["background"] in RULES["outdoor"]:   # V0.6.0: every outdoor place in hindi_roles.json
             for cue, weather in WEATHER_CUES:
                 if _nfc(cue) in narration:
@@ -833,6 +876,12 @@ def plan(text, registry, overrides=None):
             else:
                 if any(_nfc(cue) in narration for cue in CLOUD_CUES):
                     scene["environment"] = {"overcast": CLOUDY}
+        if night:
+            bg = scene["background"]
+            mapped = RULES["night_locations"].get(bg, bg)
+            scene["background"] = mapped
+            if (registry.resolve(mapped) or {}).get("lighting") != "night":
+                scene.setdefault("atmosphere", {})["timeOfDay"] = "night"
         if scenes:
             scene["transition"] = {"type":"dissolve", "seconds":.35}
         scenes.append(scene)

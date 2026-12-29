@@ -1,5 +1,18 @@
 # Indian 2D Cartoon Story Generator
 
+**Start with a directed story.** [हिंदी में AI प्रॉम्प्ट](docs/STORY_PROMPT_HI.md) and
+[गाँव में पिशाच का साया](scripts/गाँव%20में%20पिशाच%20का%20साया.json)
+show how to direct walking paths, night locations, props and a shadow apparition.
+
+On push, the workflow picks added or modified `.txt` and `.json` stories directly
+inside `scripts/`. If both versions of a story change in that push, JSON wins.
+A new branch uses the tip commit compared with its first parent. Other pushes
+use the full range and fall back to the original haveli demo if no story changed.
+**Run workflow** still accepts a single filename with the extension.
+The `indian-cartoon-preview` artifact includes `stories.json` in render order.
+One story produces `cartoon.mp4`. Multiple stories use `story-01/cartoon.mp4`,
+`story-02/cartoon.mp4` and so on. They share one QA run and all must pass preflight.
+
 ## Quick start (V0.6.0): Hindi story text to MP4
 
 A new story needs no new code. Example:

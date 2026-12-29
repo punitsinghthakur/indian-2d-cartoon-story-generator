@@ -1,6 +1,24 @@
 # Story JSON guide
 
+किसी AI से नई कहानी लिखवाने या मौजूदा कहानी को वीडियो स्क्रिप्ट में बदलने के लिए [हिंदी स्टोरी प्रॉम्प्ट](docs/STORY_PROMPT_HI.md) कॉपी करें।
+
+For a new topic with specific visuals, start with [direct story JSON](#writing-story-json-directly).
+See [गाँव में पिशाच का साया](scripts/गाँव%20में%20पिशाच%20का%20साया.json)
+for paths, timed appearances and lamps. Check the file locally, then inspect
+frames at important moments. Preflight checks supported assets and actions.
+It cannot tell whether the image matches the story.
+
+```sh
+python -m cartoon.catalog.asset_registry preflight "scripts/गाँव में पिशाच का साया.json" --report output/check.json
+```
+
 ## Hindi text input (V0.5.7)
+
+TXT produces an editable JSON draft using local rules. V0.6.6 recognizes
+additional night, morning, group travel and shadow cues. Check who moves,
+where they stop and when they appear. For precise staging, edit the JSON.
+When both formats with the same stem change in one push, the render
+workflow picks JSON. Changing only TXT generates a fresh draft.
 
 Save a UTF-8 `.txt` file. The optional first line beginning with `#` supplies
 the title. Use blank lines for scene breaks. A bracketed heading like
@@ -145,26 +163,27 @@ story JSON to keep the old voice selection.
 
 ## Writing story JSON directly
 
-Give this whole file to any AI and add at the end: **"इन नियमों से 5 मिनट की Hindi horror कहानी का JSON बनाओ। सिर्फ़ JSON दो।"**
+Give the AI the JSON prompt in [हिंदी स्टोरी प्रॉम्प्ट](docs/STORY_PROMPT_HI.md)
+and the sections below. Include the story, desired length and key visual details.
 
 You are writing a story file for a Hindi 2D cartoon renderer. Output one valid JSON object only. Use ONLY the IDs and actions listed here: anything else stops the render.
 
 ## Rules
 
-- Top level: `title`, `scenes`. Each scene needs `background`, `duration`, `actors`, `speech`; `sfx` and `effects` are optional.
+- Top level: `title`, `scenes`, optional `cast` and `settings`. Give each scene a `background`, `duration`, `actors` and `speech`. Cast scenes can infer actors from speech. Add `sfx` and `effects` as needed.
 - Length: about 8 seconds per scene. For 5 minutes write 35-40 scenes and about 4000 Hindi characters of speech.
 - `text` is Devanagari only. Write numbers as words. Use commas and ।  for pauses. One or two short sentences per line.
 - `speaker` is `narrator` or the `id` of an actor in the SAME scene. Give each character the same `id` in every scene.
 - `start`/`end` in seconds must not overlap and must stay inside `duration`. Allow about 0.09 s per character, 0.3 s between lines. Final timing follows the real voice.
-- Use 1 or 2 actors per scene, at most 3. `x` 0 left to 1 right (two people: 0.28 and 0.68). `y` is the feet: 0.95-0.98. `height`: child 0.62, adult 0.78, close shot 0.90.
-- Any actor may have `facing` `left` or `right`; people talking face each other. Drawings do not hold objects or sit.
+- For dialogue start with 1–3 visible actors. Check spacing in wider group shots. `x` runs from 0 left to 1 right (two people at 0.28 and 0.68). Set `y` at the feet on the painted ground. Starting foreground values are 0.95–0.98 for `y` and 0.62 (child) or 0.78 (adult) for `height`. Reduce height for distant figures.
+- Set `facing` to `left` or `right` so people talking face each other. For sitting and holding objects use compatible standard rigs below.
 - Multi-view characters: standing uses `"action":"talk"` with `character_view` `front`, `side` or `back`. A frightened face is `"expression":"scared"` with front or side.
 - Multi-view walking: exactly the form in the example. The first point must equal `x`,`y`,`height`; `character_view` is `auto`.
 - Three-quarter characters: never write `character_view` or `scared`. Use `talk`, or `walk` with `end_x` if `walk` is listed.
 - Ghosts marked `float`: `"action":"float"`, optional `end_x`. Horror characters can use `visibility` with `appear` and `vanish` as scene fractions.
 - `sfx` `at` is a scene fraction from 0 to below 1, or `{"line":1,"edge":"end"}`; `volume` up to 1.5.
 - Day backgrounds can become evening or night with `"atmosphere":{"timeOfDay":"night"}`. Do not add this to backgrounds marked night.
-- Do not use `beats`, `props`, `prop_tracks`, `held_props` or `overlays`.
+- Use `beats`, `props`, `prop_tracks` and `held_props` according to the rig and action rules below. Keep `beats` and `walk_path` on separate placements. For a standard rig walking in profile use `character_view` set to `side` as in the village story.
 
 ## Multi-view characters (best choice)
 
@@ -404,8 +423,14 @@ fully in the frame or out of it. During a camera move, a character can still
 cross the frame edge.
 
 Choose one camera style per scene. Existing `zoom` and `pan` settings keep
-their previous behavior. For dialogue, add `"camera":{"mode":"auto"}` to
-the scene. The camera follows the speaking actor's current position using
+their previous behavior. For two or more people talking or working together,
+keep everyone in view throughout the scene with
+`"camera":{"shots":[{"at":0,"type":"wide"}]}`. Space the actors so faces,
+hands and shared objects remain visible as they move. Keep this framing
+across speaker changes.
+
+For an explicitly requested speaker close-up, `"camera":{"mode":"auto"}`
+follows the speaking actor's current position using
 the final audio times. It holds the framing through pauses up to 0.45 seconds
 between consecutive lines with the same speaker and emotion. It eases back
 to a group view between other turns. Narration,

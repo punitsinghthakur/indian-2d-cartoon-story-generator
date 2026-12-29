@@ -1,0 +1,783 @@
+{
+  "title": "गाँव में पिशाच का साया",
+  "version": "0.6.0",
+  "scenes": [
+    {
+      "background": "bg_village_night",
+      "duration": 4.25,
+      "actors": [],
+      "speech": [{"speaker": "narrator", "text": "गाँव में पिशाच का साया", "start": 0.4, "end": 3.75, "emotion": "neutral"}],
+      "camera": {"zoom": 1.12},
+      "atmosphere": {"theme": "horror"},
+      "effects": [{"asset": "vfx_heavy_fog_scroll", "intensity": 0.35}]
+    },
+    {
+      "background": "bg_village_market",
+      "duration": 36.05,
+      "actors": [
+        {
+          "role": "मोहन",
+          "beats": [
+            {"at": {"line": 2}, "action": "gesture"},
+            {"at": {"line": 2, "edge": "end"}, "action": "idle"},
+            {"at": {"line": 4}, "action": "gesture"},
+            {"at": {"line": 4, "edge": "end"}, "action": "idle"}
+          ]
+        },
+        {"role": "राघव", "beats": [{"at": {"line": 3}, "action": "gesture"}, {"at": {"line": 3, "edge": "end"}, "action": "idle"}]}
+      ],
+      "speech": [
+        {"speaker": "narrator", "text": "गाँव में सूरज ढल चुका था।", "start": 0.4, "end": 4.3, "emotion": "neutral"},
+        {
+          "speaker": "मोहन",
+          "text": "अरे राघव, आज इतनी जल्दी दुकान क्यों बंद कर रहे हो?",
+          "start": 4.5,
+          "end": 11.15,
+          "emotion": "surprised"
+        },
+        {
+          "speaker": "राघव",
+          "text": "मोहन, सुना नहीं क्या? पुराने कुएँ के पास कल रात किसी ने अजीब परछाई देखी है।",
+          "start": 11.35,
+          "end": 20.75,
+          "emotion": "neutral"
+        },
+        {
+          "speaker": "मोहन",
+          "text": "अरे, वो सब वहम है। इस गाँव में ऐसा कुछ नहीं है।",
+          "start": 20.95,
+          "end": 28.15,
+          "emotion": "surprised"
+        },
+        {
+          "speaker": "राघव",
+          "text": "वहम नहीं है भाई, आज अमावस की रात है। जल्दी घर जाओ।",
+          "start": 28.35,
+          "end": 35.55,
+          "emotion": "neutral"
+        }
+      ],
+      "camera": {"mode": "auto", "cuts": true},
+      "transition": {"type": "dissolve", "seconds": 0.32},
+      "atmosphere": {"timeOfDay": "evening"},
+      "environment": {"overcast": 0.9}
+    },
+    {
+      "background": "bg_pakka_house_veranda",
+      "duration": 41.5,
+      "actors": [
+        {
+          "role": "मोहन",
+          "beats": [
+            {"at": {"line": 1}, "action": "walk", "end_x": 0.32},
+            {"at": {"line": 1, "edge": "end"}, "action": "idle"},
+            {"at": {"line": 7}, "action": "gesture"},
+            {"at": {"line": 7, "edge": "end"}, "action": "idle"}
+          ],
+          "x": 0.09,
+          "height": 0.7,
+          "facing": "right",
+          "character_view": "side"
+        },
+        {
+          "role": "मीरा",
+          "beats": [
+            {"at": {"line": 3}, "action": "gesture", "expression": "neutral"},
+            {"at": {"line": 3, "edge": "end"}, "action": "idle", "expression": "neutral"},
+            {"at": {"line": 5}, "expression": "scared"},
+            {"at": {"line": 6}, "action": "gesture", "expression": "scared"},
+            {"at": {"line": 6, "edge": "end"}, "action": "idle", "expression": "scared"}
+          ],
+          "height": 0.68,
+          "character_view": "side"
+        }
+      ],
+      "speech": [
+        {"speaker": "narrator", "text": "मोहन घर के आँगन में आया।", "start": 0.4, "end": 4.3, "emotion": "neutral"},
+        {"speaker": "narrator", "text": "मीरा दीया जला रही थी।", "start": 4.5, "end": 7.85, "emotion": "neutral"},
+        {"speaker": "मीरा", "text": "इतनी देर कर दी आज? खाना ठंडा हो रहा है।", "start": 8.05, "end": 14.15, "emotion": "neutral"},
+        {
+          "speaker": "मोहन",
+          "text": "मीरा, बाज़ार में लोग डर रहे हैं। कह रहे हैं गाँव में कोई पिशाच आ गया है।",
+          "start": 14.35,
+          "end": 24.3,
+          "emotion": "neutral"
+        },
+        {"speaker": "narrator", "text": "मीरा घबरा गई।", "start": 24.5, "end": 26.75, "emotion": "scared"},
+        {
+          "speaker": "मीरा",
+          "text": "क्या कह रहे हो? कहीं दादी की पुरानी कहानी सच तो नहीं?",
+          "start": 26.95,
+          "end": 34.15,
+          "emotion": "neutral"
+        },
+        {
+          "speaker": "मोहन",
+          "text": "तुम भी डर गईं? दरवाज़ा बंद कर दो, सब ठीक रहेगा।",
+          "start": 34.35,
+          "end": 41.0,
+          "emotion": "neutral"
+        }
+      ],
+      "camera": {"mode": "auto", "cuts": true},
+      "transition": {"type": "dissolve", "seconds": 0.32},
+      "props": [{"asset": "prop_clay_diya", "x": 0.49, "y": 0.83, "height": 0.084}],
+      "atmosphere": {"timeOfDay": "night"},
+      "environment": {"overcast": 0.9, "lamp": [0.49, 0.79, 0.41]}
+    },
+    {
+      "background": "bg_village_kitchen",
+      "duration": 24.5,
+      "actors": [
+        {
+          "role": "मीरा",
+          "beats": [{"at": {"line": 1}, "action": "serve"}, {"at": {"line": 1, "edge": "end"}, "action": "idle"}],
+          "character_view": "side",
+          "height": 0.55
+        },
+        {
+          "role": "मोहन",
+          "character_view": "side",
+          "held_props": [{"asset": "prop_food_thali", "hand": "other"}],
+          "beats": [{"at": {"line": 1}, "action": "eat"}, {"at": {"line": 1, "edge": "end"}, "action": "idle"}],
+          "height": 0.55
+        },
+        {
+          "role": "गोलू",
+          "height": 0.42,
+          "posture": "sit",
+          "character_view": "side",
+          "facing": "left",
+          "y": 0.915,
+          "x": 0.833,
+          "seat": "seat_3"
+        }
+      ],
+      "speech": [
+        {"speaker": "narrator", "text": "मीरा ने खाना परोसा और मोहन खाना खाने लगा।", "start": 0.4, "end": 5.95, "emotion": "neutral"},
+        {"speaker": "narrator", "text": "गोलू भी रसोई में बैठा था।", "start": 6.15, "end": 10.05, "emotion": "neutral"},
+        {"speaker": "गोलू", "text": "बाबा, बाहर कोई दरवाज़ा खटखटा रहा है।", "start": 10.25, "end": 14.7, "emotion": "neutral"},
+        {"speaker": "मीरा", "text": "मोहन, दरवाज़ा मत खोलना।", "start": 14.9, "end": 17.7, "emotion": "neutral"},
+        {"speaker": "मोहन", "text": "मैं देखता हूँ कौन है। शायद हवा से खटका होगा।", "start": 17.9, "end": 24.0, "emotion": "neutral"}
+      ],
+      "camera": {"mode": "auto", "cuts": true},
+      "props": [{"asset": "prop_charpai", "id": "seat_3", "x": 0.819, "y": 0.95, "height": 0.197, "layer": "behind"}],
+      "transition": {"type": "dissolve", "seconds": 0.32},
+      "atmosphere": {"timeOfDay": "evening"},
+      "environment": {"lamp": [0.42, 0.66, 0.32]}
+    },
+    {
+      "background": "bg_pakka_house_veranda",
+      "duration": 7.8,
+      "actors": [
+        {
+          "role": "मोहन",
+          "x": 0.16,
+          "height": 0.55,
+          "y": 0.85,
+          "action": "walk",
+          "character_view": "side",
+          "facing": "right",
+          "walk_path": {"start": 0.03, "end": 0.73, "points": [[0.16, 0.85, 0.55], [0.35, 0.91, 0.66], [0.56, 0.94, 0.73]]}
+        }
+      ],
+      "speech": [
+        {"speaker": "narrator", "text": "मोहन बाहर आँगन में आया।", "start": 0.4, "end": 3.75, "emotion": "neutral"},
+        {"speaker": "narrator", "text": "आँगन में कोहरा छाने लगा।", "start": 3.95, "end": 7.3, "emotion": "neutral"}
+      ],
+      "camera": {"zoom": 1.04},
+      "transition": {"type": "dissolve", "seconds": 0.32},
+      "atmosphere": {"timeOfDay": "night", "theme": "horror"},
+      "effects": [{"asset": "vfx_heavy_fog_scroll", "intensity": 0.42}],
+      "environment": {"overcast": 0.9}
+    },
+    {
+      "background": "bg_cursed_banyan_tree",
+      "duration": 36.0,
+      "actors": [
+        {
+          "role": "मोहन",
+          "x": 0.23,
+          "height": 0.68,
+          "y": 0.94,
+          "expression": "scared",
+          "facing": "right",
+          "character_view": "side",
+          "beats": [
+            {"at": {"line": 4}, "expression": "scared", "action": "gesture"},
+            {"at": {"line": 6}, "expression": "scared", "action": "gesture"}
+          ]
+        },
+        {
+          "role": "पिशाच",
+          "x": 0.79,
+          "height": 0.7,
+          "y": 0.83,
+          "action": "float",
+          "end_x": 0.65,
+          "facing": "left",
+          "visibility": {"appear": [0.02, 0.17]}
+        }
+      ],
+      "speech": [
+        {"speaker": "narrator", "text": "पेड़ के नीचे एक लंबी काली परछाई खड़ी थी।", "start": 0.4, "end": 5.95, "emotion": "neutral"},
+        {"speaker": "narrator", "text": "उसकी आँखें लाल चमक रही थीं।", "start": 6.15, "end": 10.05, "emotion": "neutral"},
+        {"speaker": "narrator", "text": "मोहन घबरा गया।", "start": 10.25, "end": 12.5, "emotion": "scared"},
+        {"speaker": "मोहन", "text": "कौन है वहाँ? सामने आओ!", "start": 12.7, "end": 16.05, "emotion": "neutral"},
+        {
+          "speaker": "पिशाच",
+          "text": "हा हा हा! मैं बहुत सालों बाद इस गाँव में लौटा हूँ।",
+          "start": 16.25,
+          "end": 23.45,
+          "emotion": "neutral"
+        },
+        {"speaker": "मोहन", "text": "तुम कौन हो? हमसे क्या चाहिए?", "start": 23.65, "end": 27.55, "emotion": "neutral"},
+        {
+          "speaker": "पिशाच",
+          "text": "मुझे अंधेरा और डर चाहिए। आज से इस गाँव पर मेरा राज होगा।",
+          "start": 27.75,
+          "end": 35.5,
+          "emotion": "neutral"
+        }
+      ],
+      "camera": {"mode": "auto", "cuts": true},
+      "transition": {"type": "dissolve", "seconds": 0.32},
+      "atmosphere": {"theme": "horror"},
+      "effects": [{"asset": "vfx_heavy_fog_scroll", "intensity": 0.37}]
+    },
+    {
+      "background": "bg_pakka_house_veranda",
+      "duration": 4.25,
+      "actors": [
+        {
+          "role": "मोहन",
+          "x": 0.1,
+          "height": 0.64,
+          "y": 0.94,
+          "character_view": "side",
+          "facing": "right",
+          "expression": "scared",
+          "beats": [{"at": 0.05, "action": "run", "end_x": 0.73}, {"at": 0.93, "action": "idle"}]
+        }
+      ],
+      "speech": [{"speaker": "narrator", "text": "मोहन भागकर अंदर चला गया।", "start": 0.4, "end": 3.75, "emotion": "neutral"}],
+      "camera": {"zoom": 1.04},
+      "transition": {"type": "dissolve", "seconds": 0.32},
+      "atmosphere": {"timeOfDay": "night", "theme": "horror"},
+      "effects": [{"asset": "vfx_heavy_fog_scroll", "intensity": 0.32}],
+      "environment": {"overcast": 0.9}
+    },
+    {
+      "background": "bg_panchayat",
+      "duration": 61.8,
+      "actors": [
+        {"role": "रमेश"},
+        {"role": "मोहन"},
+        {"role": "राघव", "beats": [{"at": {"line": 6}, "action": "gesture"}, {"at": {"line": 6, "edge": "end"}, "action": "idle"}]},
+        {"role": "मीरा", "beats": [{"at": {"line": 8}, "action": "gesture"}, {"at": {"line": 8, "edge": "end"}, "action": "idle"}]},
+        {"role": "कमला"}
+      ],
+      "speech": [
+        {"speaker": "narrator", "text": "अगली सुबह गाँव में सब लोग जमा हो गए।", "start": 0.4, "end": 5.95, "emotion": "neutral"},
+        {"speaker": "narrator", "text": "रमेश, मोहन, राघव, मीरा और कमला वहीं थे।", "start": 6.15, "end": 11.15, "emotion": "neutral"},
+        {
+          "speaker": "रमेश",
+          "text": "गाँव वालों, शांत हो जाओ। घबराने से काम नहीं चलेगा।",
+          "start": 11.35,
+          "end": 17.45,
+          "emotion": "scared"
+        },
+        {
+          "speaker": "मोहन",
+          "text": "पंडित जी, मैंने उसे देखा है। वो बहुत ताकतवर पिशाच है।",
+          "start": 17.65,
+          "end": 24.3,
+          "emotion": "neutral"
+        },
+        {
+          "speaker": "कमला",
+          "text": "मैंने पहले ही कहा था, पुराने कुएँ के पास कोई न जाए। वही पिशाच जाग गया है।",
+          "start": 24.5,
+          "end": 34.45,
+          "emotion": "neutral"
+        },
+        {
+          "speaker": "राघव",
+          "text": "अब क्या करें पंडित जी? क्या गाँव छोड़कर जाना होगा?",
+          "start": 34.65,
+          "end": 40.75,
+          "emotion": "neutral"
+        },
+        {
+          "speaker": "रमेश",
+          "text": "नहीं, भागना हल नहीं है। हमें उसका सामना करना होगा।",
+          "start": 40.95,
+          "end": 47.05,
+          "emotion": "neutral"
+        },
+        {"speaker": "मीरा", "text": "लेकिन इंसान भला पिशाच से कैसे लड़ेगा?", "start": 47.25, "end": 51.7, "emotion": "neutral"},
+        {
+          "speaker": "रमेश",
+          "text": "पिशाच अंधेरे में ताकतवर होता है। उसे सिर्फ़ उजाले और मंत्रों से रोका जा सकता है।",
+          "start": 51.9,
+          "end": 61.3,
+          "emotion": "neutral"
+        }
+      ],
+      "camera": {"mode": "auto", "cuts": true},
+      "transition": {"type": "dissolve", "seconds": 0.32},
+      "environment": {"light": "morning"}
+    },
+    {
+      "background": "bg_temple_exterior",
+      "duration": 44.25,
+      "actors": [
+        {"role": "रमेश"},
+        {"role": "मोहन"},
+        {"role": "राघव"},
+        {"role": "कमला", "beats": [{"at": {"line": 3}, "action": "gesture"}, {"at": {"line": 3, "edge": "end"}, "action": "idle"}]},
+        {
+          "role": "गोलू",
+          "height": 0.42000000000000004,
+          "beats": [{"at": {"line": 5}, "action": "gesture"}, {"at": {"line": 5, "edge": "end"}, "action": "idle"}]
+        }
+      ],
+      "speech": [
+        {"speaker": "narrator", "text": "पुजारी ने मंदिर में पूजा की तैयारी की।", "start": 0.4, "end": 5.4, "emotion": "neutral"},
+        {"speaker": "narrator", "text": "मोहन, राघव, कमला और गोलू भी वहाँ मौजूद थे।", "start": 5.6, "end": 11.15, "emotion": "neutral"},
+        {
+          "speaker": "कमला",
+          "text": "पंडित जी, क्या दीयों से वो सच में भाग जाएगा?",
+          "start": 11.35,
+          "end": 17.45,
+          "emotion": "surprised"
+        },
+        {
+          "speaker": "रमेश",
+          "text": "दादी, ये साधारण दीये नहीं हैं। इनमें हवन की राख और मंत्रों की ताकत है।",
+          "start": 17.65,
+          "end": 26.5,
+          "emotion": "neutral"
+        },
+        {"speaker": "गोलू", "text": "बाबा, क्या मैं भी दीया जलाऊँ?", "start": 26.7, "end": 30.6, "emotion": "neutral"},
+        {"speaker": "मोहन", "text": "नहीं बेटा, तुम आज घर के अंदर ही रहना।", "start": 30.8, "end": 36.35, "emotion": "neutral"},
+        {
+          "speaker": "रमेश",
+          "text": "जैसे ही रात हो, कोई अकेला न रहे। सब एक साथ रहें।",
+          "start": 36.55,
+          "end": 43.75,
+          "emotion": "neutral"
+        }
+      ],
+      "camera": {"mode": "auto", "cuts": true},
+      "transition": {"type": "dissolve", "seconds": 0.32},
+      "props": [
+        {"asset": "prop_clay_diya", "x": 0.35, "y": 0.75, "height": 0.044},
+        {"asset": "prop_clay_diya", "x": 0.42, "y": 0.75, "height": 0.044},
+        {"asset": "prop_clay_diya", "x": 0.49, "y": 0.75, "height": 0.044},
+        {"asset": "prop_clay_diya", "x": 0.56, "y": 0.75, "height": 0.044},
+        {"asset": "prop_clay_diya", "x": 0.63, "y": 0.75, "height": 0.044}
+      ]
+    },
+    {
+      "background": "bg_village_path",
+      "duration": 7.0,
+      "actors": [
+        {
+          "role": "मोहन",
+          "x": 0.53,
+          "height": 0.26,
+          "y": 0.69,
+          "action": "walk",
+          "character_view": "side",
+          "facing": "left",
+          "walk_path": {"start": 0.03, "end": 0.95, "points": [[0.53, 0.69, 0.26], [0.41, 0.81, 0.36], [0.23, 0.98, 0.52]]}
+        },
+        {
+          "role": "राघव",
+          "x": 0.6,
+          "height": 0.21,
+          "y": 0.62,
+          "action": "walk",
+          "character_view": "side",
+          "facing": "left",
+          "walk_path": {"start": 0.03, "end": 0.95, "points": [[0.6, 0.62, 0.21], [0.53, 0.76, 0.32], [0.41, 0.91, 0.45]]}
+        },
+        {
+          "role": "रमेश",
+          "x": 0.66,
+          "height": 0.17,
+          "y": 0.58,
+          "action": "walk",
+          "character_view": "side",
+          "facing": "left",
+          "walk_path": {"start": 0.03, "end": 0.95, "points": [[0.66, 0.58, 0.17], [0.62, 0.69, 0.26], [0.565, 0.84, 0.39]]}
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "text": "रात होते ही मोहन, राघव और रमेश जंगल में पहुँचे।",
+          "start": 0.4,
+          "end": 6.5,
+          "emotion": "neutral"
+        }
+      ],
+      "camera": {"zoom": 1.08},
+      "transition": {"type": "dissolve", "seconds": 0.32},
+      "atmosphere": {"timeOfDay": "night", "theme": "horror"},
+      "effects": [{"asset": "vfx_heavy_fog_scroll", "intensity": 0.16}],
+      "environment": {"overcast": 0.9}
+    },
+    {
+      "background": "bg_dark_forest_fog",
+      "duration": 19.3,
+      "actors": [
+        {"role": "मोहन"},
+        {
+          "role": "राघव",
+          "beats": [
+            {"at": {"line": 2}, "expression": "scared"},
+            {"at": {"line": 3}, "action": "gesture", "expression": "scared"},
+            {"at": {"line": 3, "edge": "end"}, "action": "idle", "expression": "scared"}
+          ]
+        },
+        {"role": "रमेश"}
+      ],
+      "speech": [
+        {"speaker": "narrator", "text": "कोहरा छाने लगा।", "start": 0.4, "end": 2.65, "emotion": "neutral"},
+        {"speaker": "narrator", "text": "राघव घबरा गया।", "start": 2.85, "end": 5.1, "emotion": "scared"},
+        {
+          "speaker": "राघव",
+          "text": "पंडित जी, मुझे बहुत डर लग रहा है। वापस चलें क्या?",
+          "start": 5.3,
+          "end": 11.95,
+          "emotion": "scared"
+        },
+        {
+          "speaker": "रमेश",
+          "text": "हिम्मत रखो राघव। अगर हम डर गए तो पिशाच जीत जाएगा।",
+          "start": 12.15,
+          "end": 18.8,
+          "emotion": "neutral"
+        }
+      ],
+      "camera": {"mode": "auto", "cuts": true},
+      "transition": {"type": "dissolve", "seconds": 0.32},
+      "atmosphere": {"theme": "horror"},
+      "effects": [{"asset": "vfx_heavy_fog_scroll", "intensity": 0.34}]
+    },
+    {
+      "background": "bg_abandoned_well_night",
+      "duration": 6.45,
+      "actors": [
+        {
+          "role": "मोहन",
+          "x": 0.06,
+          "height": 0.34,
+          "y": 0.83,
+          "action": "walk",
+          "character_view": "side",
+          "facing": "right",
+          "walk_path": {"start": 0.02, "end": 0.94, "points": [[0.06, 0.83, 0.34], [0.105, 0.9, 0.41], [0.15, 0.96, 0.47]]}
+        },
+        {
+          "role": "राघव",
+          "x": 0.2,
+          "height": 0.34,
+          "y": 0.83,
+          "action": "walk",
+          "character_view": "side",
+          "facing": "right",
+          "walk_path": {"start": 0.04, "end": 0.96, "points": [[0.2, 0.83, 0.34], [0.265, 0.9, 0.41], [0.33, 0.96, 0.47]]}
+        },
+        {
+          "role": "रमेश",
+          "x": 0.34,
+          "height": 0.34,
+          "y": 0.83,
+          "action": "walk",
+          "character_view": "side",
+          "facing": "right",
+          "walk_path": {"start": 0.06, "end": 0.98, "points": [[0.34, 0.83, 0.34], [0.425, 0.9, 0.41], [0.51, 0.96, 0.47]]}
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "text": "मोहन, राघव और रमेश पुराने कुएँ के पास पहुँचे।",
+          "start": 0.4,
+          "end": 5.95,
+          "emotion": "neutral"
+        }
+      ],
+      "camera": {"zoom": 1.03},
+      "transition": {"type": "dissolve", "seconds": 0.32},
+      "atmosphere": {"theme": "horror"},
+      "effects": [{"asset": "vfx_heavy_fog_scroll", "intensity": 0.22}]
+    },
+    {
+      "background": "bg_abandoned_well_night",
+      "duration": 28.05,
+      "actors": [
+        {"role": "मोहन", "x": 0.15, "height": 0.48, "y": 0.94, "character_view": "side", "facing": "right"},
+        {"role": "राघव", "x": 0.33, "height": 0.48, "y": 0.94, "character_view": "side", "facing": "right"},
+        {
+          "role": "रमेश",
+          "x": 0.51,
+          "height": 0.48,
+          "y": 0.94,
+          "character_view": "side",
+          "facing": "right",
+          "beats": [{"at": {"line": 4}, "action": "namaste"}, {"at": {"line": 4, "edge": "end"}, "action": "idle"}]
+        },
+        {
+          "role": "पिशाच",
+          "x": 0.8,
+          "height": 0.46,
+          "y": 0.56,
+          "action": "float",
+          "end_x": 0.76,
+          "facing": "left",
+          "visibility": {"appear": [0.01, 0.12]}
+        }
+      ],
+      "speech": [
+        {"speaker": "narrator", "text": "कुएँ के ऊपर पिशाच खड़ा था।", "start": 0.4, "end": 4.3, "emotion": "neutral"},
+        {
+          "speaker": "पिशाच",
+          "text": "तुम इंसान मेरी ताकत के सामने कुछ नहीं हो! आज सबका अंत होगा!",
+          "start": 4.5,
+          "end": 12.25,
+          "emotion": "neutral"
+        },
+        {"speaker": "मोहन", "text": "पंडित जी, जल्दी कीजिए!", "start": 12.45, "end": 15.25, "emotion": "neutral"},
+        {"speaker": "narrator", "text": "रमेश ने मंत्र पढ़ना शुरू किया।", "start": 15.45, "end": 19.35, "emotion": "neutral"},
+        {"speaker": "narrator", "text": "पिशाच घबरा गया और ज़ोर से चिल्लाया।", "start": 19.55, "end": 24.0, "emotion": "scared"},
+        {"speaker": "पिशाच", "text": "आआआह! यह क्या जलन है!", "start": 24.2, "end": 27.55, "emotion": "neutral"}
+      ],
+      "camera": {"mode": "auto", "cuts": true},
+      "transition": {"type": "dissolve", "seconds": 0.32},
+      "atmosphere": {"theme": "horror"},
+      "effects": [{"asset": "vfx_heavy_fog_scroll", "intensity": 0.23}]
+    },
+    {
+      "background": "bg_village_path",
+      "duration": 4.8,
+      "actors": [{"role": "पिशाच", "x": 0.14, "height": 0.66, "y": 0.8, "action": "float", "end_x": 0.87, "facing": "right"}],
+      "speech": [{"speaker": "narrator", "text": "पिशाच डरकर गाँव की तरफ़ भागा।", "start": 0.4, "end": 4.3, "emotion": "neutral"}],
+      "camera": {"zoom": 1.02},
+      "transition": {"type": "dissolve", "seconds": 0.32},
+      "atmosphere": {"timeOfDay": "night", "theme": "horror"},
+      "effects": [{"asset": "vfx_heavy_fog_scroll", "intensity": 0.38}],
+      "environment": {"overcast": 0.9}
+    },
+    {
+      "background": "bg_pakka_house_veranda",
+      "duration": 10.3,
+      "actors": [{"role": "मीरा"}, {"role": "कमला"}],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "text": "मीरा, कमला और गाँव के लोगों ने आँगन और रास्ते में सैकड़ों दीये जला दिए थे।",
+          "start": 0.4,
+          "end": 9.8,
+          "emotion": "neutral"
+        }
+      ],
+      "camera": {"zoom": 1.08, "pan": 0.02},
+      "transition": {"type": "dissolve", "seconds": 0.32},
+      "props": [
+        {"asset": "prop_clay_diya", "x": 0.07, "y": 0.997, "height": 0.064},
+        {"asset": "prop_clay_diya", "x": 0.17, "y": 0.997, "height": 0.064},
+        {"asset": "prop_clay_diya", "x": 0.27, "y": 0.997, "height": 0.064},
+        {"asset": "prop_clay_diya", "x": 0.37, "y": 0.997, "height": 0.064},
+        {"asset": "prop_clay_diya", "x": 0.47, "y": 0.997, "height": 0.064},
+        {"asset": "prop_clay_diya", "x": 0.57, "y": 0.997, "height": 0.064},
+        {"asset": "prop_clay_diya", "x": 0.67, "y": 0.997, "height": 0.064},
+        {"asset": "prop_clay_diya", "x": 0.77, "y": 0.997, "height": 0.064},
+        {"asset": "prop_clay_diya", "x": 0.87, "y": 0.997, "height": 0.064},
+        {"asset": "prop_clay_diya", "x": 0.96, "y": 0.997, "height": 0.064},
+        {"asset": "prop_clay_diya", "x": 0.32, "y": 0.76, "height": 0.045},
+        {"asset": "prop_clay_diya", "x": 0.42, "y": 0.76, "height": 0.045},
+        {"asset": "prop_clay_diya", "x": 0.52, "y": 0.76, "height": 0.045},
+        {"asset": "prop_clay_diya", "x": 0.62, "y": 0.76, "height": 0.045},
+        {"asset": "prop_clay_diya", "x": 0.72, "y": 0.76, "height": 0.045}
+      ],
+      "atmosphere": {"timeOfDay": "night"},
+      "environment": {"overcast": 0.9, "lamp": [0.49, 0.94, 0.41]}
+    },
+    {
+      "background": "bg_village_night",
+      "duration": 25.05,
+      "actors": [
+        {"role": "पिशाच", "x": 0.13, "height": 0.63, "y": 0.8, "action": "float", "end_x": 0.27, "facing": "right"},
+        {"role": "मीरा"},
+        {
+          "role": "रमेश",
+          "x": 0.94,
+          "beats": [{"at": {"line": 4}, "end_x": 0.74, "action": "run"}, {"at": {"line": 4, "edge": "end"}, "action": "idle"}],
+          "character_view": "side",
+          "facing": "left"
+        }
+      ],
+      "speech": [
+        {"speaker": "narrator", "text": "पूरा गाँव रोशनी से चमक रहा था।", "start": 0.4, "end": 4.85, "emotion": "neutral"},
+        {"speaker": "पिशाच", "text": "नहीं! इतनी रोशनी! मैं इसे सह नहीं सकता!", "start": 5.05, "end": 10.05, "emotion": "neutral"},
+        {"speaker": "मीरा", "text": "सब लोग अपने दीये और ऊपर करो!", "start": 10.25, "end": 14.7, "emotion": "neutral"},
+        {"speaker": "narrator", "text": "रमेश दौड़कर आया।", "start": 14.9, "end": 17.15, "emotion": "neutral"},
+        {
+          "speaker": "रमेश",
+          "text": "अब तुम्हारा अंत आ गया है पिशाच! इस गाँव को छोड़ दो!",
+          "start": 17.35,
+          "end": 24.55,
+          "emotion": "neutral"
+        }
+      ],
+      "camera": {"mode": "auto", "cuts": true},
+      "transition": {"type": "dissolve", "seconds": 0.32},
+      "props": [
+        {"asset": "prop_clay_diya", "x": 0.06, "y": 0.99, "height": 0.06},
+        {"asset": "prop_clay_diya", "x": 0.15, "y": 0.99, "height": 0.06},
+        {"asset": "prop_clay_diya", "x": 0.24, "y": 0.99, "height": 0.06},
+        {"asset": "prop_clay_diya", "x": 0.33, "y": 0.99, "height": 0.06},
+        {"asset": "prop_clay_diya", "x": 0.42, "y": 0.99, "height": 0.06},
+        {"asset": "prop_clay_diya", "x": 0.51, "y": 0.99, "height": 0.06},
+        {"asset": "prop_clay_diya", "x": 0.6, "y": 0.99, "height": 0.06},
+        {"asset": "prop_clay_diya", "x": 0.69, "y": 0.99, "height": 0.06},
+        {"asset": "prop_clay_diya", "x": 0.78, "y": 0.99, "height": 0.06},
+        {"asset": "prop_clay_diya", "x": 0.87, "y": 0.99, "height": 0.06},
+        {"asset": "prop_clay_diya", "x": 0.96, "y": 0.99, "height": 0.06}
+      ]
+    },
+    {
+      "background": "bg_temple_exterior",
+      "duration": 24.5,
+      "actors": [
+        {
+          "role": "रमेश",
+          "x": 0.27,
+          "height": 0.67,
+          "y": 0.94,
+          "beats": [{"at": {"line": 2}, "action": "namaste"}, {"at": {"line": 3}, "action": "idle"}]
+        },
+        {
+          "role": "पिशाच",
+          "x": 0.72,
+          "height": 0.68,
+          "y": 0.8,
+          "action": "float",
+          "end_x": 0.63,
+          "facing": "left",
+          "visibility": {"vanish": [0.77, 0.96]}
+        }
+      ],
+      "speech": [
+        {"speaker": "narrator", "text": "गाँव के सभी लोग मंदिर के सामने जमा हो गए।", "start": 0.4, "end": 6.5, "emotion": "neutral"},
+        {"speaker": "narrator", "text": "रमेश ने मंत्र दोहराए।", "start": 6.7, "end": 9.5, "emotion": "neutral"},
+        {"speaker": "narrator", "text": "पिशाच डरकर काँपने लगा।", "start": 9.7, "end": 12.5, "emotion": "scared"},
+        {"speaker": "पिशाच", "text": "नहीं, यह रोशनी मुझे खत्म कर रही है!", "start": 12.7, "end": 17.7, "emotion": "neutral"},
+        {
+          "speaker": "narrator",
+          "text": "पिशाच धुएँ में बदलकर हमेशा के लिए गायब हो गया।",
+          "start": 17.9,
+          "end": 24.0,
+          "emotion": "neutral"
+        }
+      ],
+      "camera": {"mode": "auto", "cuts": true},
+      "transition": {"type": "dissolve", "seconds": 0.32},
+      "props": [
+        {"asset": "prop_clay_diya", "x": 0.06, "y": 0.993, "height": 0.073},
+        {"asset": "prop_clay_diya", "x": 0.15, "y": 0.993, "height": 0.073},
+        {"asset": "prop_clay_diya", "x": 0.24, "y": 0.993, "height": 0.073},
+        {"asset": "prop_clay_diya", "x": 0.33, "y": 0.993, "height": 0.073},
+        {"asset": "prop_clay_diya", "x": 0.42, "y": 0.993, "height": 0.073},
+        {"asset": "prop_clay_diya", "x": 0.51, "y": 0.993, "height": 0.073},
+        {"asset": "prop_clay_diya", "x": 0.6, "y": 0.993, "height": 0.073},
+        {"asset": "prop_clay_diya", "x": 0.69, "y": 0.993, "height": 0.073},
+        {"asset": "prop_clay_diya", "x": 0.78, "y": 0.993, "height": 0.073},
+        {"asset": "prop_clay_diya", "x": 0.87, "y": 0.993, "height": 0.073},
+        {"asset": "prop_clay_diya", "x": 0.96, "y": 0.993, "height": 0.073}
+      ],
+      "atmosphere": {"timeOfDay": "night"},
+      "effects": [{"asset": "vfx_heavy_fog_scroll", "intensity": 0.92, "window": [0.74, 1.0], "region": [0.36, 0, 0.64, 0.93]}],
+      "environment": {"overcast": 0.9, "lamp": [0.49, 0.94, 0.41], "smoke": [0.67, 0.77, 0.64]}
+    },
+    {
+      "background": "bg_village_market",
+      "duration": 40.8,
+      "actors": [
+        {"role": "मोहन", "beats": [{"at": {"line": 2}, "action": "gesture"}, {"at": {"line": 2, "edge": "end"}, "action": "idle"}]},
+        {"role": "राघव", "beats": [{"at": {"line": 3}, "action": "nod"}, {"at": {"line": 3, "edge": "end"}, "action": "idle"}]},
+        {
+          "role": "मीरा",
+          "beats": [
+            {"at": {"line": 4}, "expression": "happy"},
+            {"at": {"line": 5}, "expression": "happy"},
+            {"at": {"line": 5, "edge": "end"}, "expression": "happy"}
+          ]
+        },
+        {"role": "रमेश"}
+      ],
+      "speech": [
+        {"speaker": "narrator", "text": "अगली सुबह गाँव में फिर से चहल-पहल लौट आई।", "start": 0.4, "end": 5.95, "emotion": "neutral"},
+        {"speaker": "मोहन", "text": "राघव भाई, आज फिर से दुकान खुल गई?", "start": 6.15, "end": 11.15, "emotion": "neutral"},
+        {
+          "speaker": "राघव",
+          "text": "हाँ मोहन! अब कोई डर नहीं है। हमारी एकता ने पिशाच को हरा दिया।",
+          "start": 11.35,
+          "end": 19.65,
+          "emotion": "neutral"
+        },
+        {"speaker": "narrator", "text": "मीरा मुस्कुराई।", "start": 19.85, "end": 21.65, "emotion": "happy"},
+        {
+          "speaker": "मीरा",
+          "text": "पंडित जी, आपका बहुत धन्यवाद। आपने पूरे गाँव को बचा लिया।",
+          "start": 21.85,
+          "end": 28.5,
+          "emotion": "happy"
+        },
+        {
+          "speaker": "रमेश",
+          "text": "धन्यवाद मुझे नहीं, पूरे गाँव के साहस को दो। जहाँ एकता और प्रकाश होता है, वहाँ अंधेरा नहीं टिक सकता।",
+          "start": 28.7,
+          "end": 40.3,
+          "emotion": "happy"
+        }
+      ],
+      "camera": {"mode": "auto", "cuts": true},
+      "transition": {"type": "dissolve", "seconds": 0.32},
+      "environment": {"light": "morning"}
+    },
+    {
+      "background": "bg_pakka_house_veranda",
+      "duration": 5.35,
+      "actors": [
+        {
+          "role": "गोलू",
+          "x": 0.16,
+          "height": 0.5,
+          "y": 0.94,
+          "character_view": "side",
+          "facing": "right",
+          "expression": "happy",
+          "beats": [{"at": 0.03, "action": "run", "end_x": 0.79}, {"at": 0.92, "action": "idle"}]
+        }
+      ],
+      "speech": [{"speaker": "narrator", "text": "गोलू खुशी से आँगन में खेलने लगा।", "start": 0.4, "end": 4.85, "emotion": "happy"}],
+      "camera": {"zoom": 1.04},
+      "transition": {"type": "dissolve", "seconds": 0.32}
+    }
+  ],
+  "settings": {"pacing": {"timing": "auto", "sceneLead": 0.4, "sceneTail": 0.4}, "autoVoices": true},
+  "cast": {
+    "पिशाच": {"asset": "char_shadow_entity", "voice_style": "bhootiya"},
+    "मोहन": {"asset": "char_kisan", "voice_style": "samanya"},
+    "राघव": {"asset": "char_dukandar", "voice_style": "bhaari"},
+    "मीरा": {"asset": "char_maa", "voice_style": "samanya"},
+    "गोलू": {"asset": "char_std_kid_boy", "voice_style": "bachcha"},
+    "रमेश": {"asset": "char_pujari", "voice_style": "buzurg"},
+    "कमला": {"asset": "char_std_grandmother", "voice_style": "boodhi"}
+  }
+}

@@ -52,6 +52,8 @@ jobs:
       INDIC_THREADS: '2'
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -74,16 +76,11 @@ jobs:
         run: pip install -r requirements.txt
       - name: Asset registry preflight
         env:
-          STORY: ${{ inputs.story || 'purani-haveli-ka-raaz.json' }}
+          STORY: ${{ inputs.story }}
+          BEFORE: ${{ github.event.before }}
         run: |
-          [[ ( "$STORY" == *.json || "$STORY" == *.txt ) && "$STORY" != */* && "$STORY" != *..* ]] || exit 1
           python -m cartoon.catalog.asset_registry stats --report output/asset-catalog-status.json
-          source_file="scripts/$STORY"
-          if [[ "$STORY" == *.txt ]]; then
-            python render.py "$source_file" --plan-only --output output/cartoon.mp4
-            source_file=output/cartoon.story.json
-          fi
-          python -m cartoon.catalog.asset_registry preflight "$source_file" --report output/asset-preflight.json --prompts output/missing_assets_prompts.json
+          python tools/workflow_stories.py preflight
       - name: Run regression tests
         run: python -m unittest discover -s tests -v
       - name: Rig attachment quality gate
@@ -141,14 +138,7 @@ jobs:
           python -m cartoon.voice.kokoro
       - name: Render
         if: env.PREFLIGHT_ONLY != 'true'
-        env:
-          STORY: ${{ inputs.story || 'purani-haveli-ka-raaz.json' }}
-        run: |
-          [[ ( "$STORY" == *.json || "$STORY" == *.txt ) && "$STORY" != */* && "$STORY" != *..* ]] || exit 1
-          args=()
-          [[ "$SILENT" == true ]] && args+=(--silent)
-          python render.py "scripts/$STORY" --output output/cartoon.mp4 --voice "$VOICE" --narration-out output/narration.wav --voice-plan-out output/voice-plan.json "${args[@]}"
-          ffprobe -v error -show_format -show_streams -of json output/cartoon.mp4 > output/qa.json
+        run: python tools/workflow_stories.py render
       - uses: actions/upload-artifact@v4
         if: always()
         with:

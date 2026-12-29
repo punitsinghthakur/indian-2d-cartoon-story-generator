@@ -342,6 +342,9 @@ def solve_pose(name, view, action, phase_i, amount_i, head_i=(0, 0), posture=('s
     body_type = rig['body_type']
     head = (head_i[0] / TILT_STEPS, head_i[1] / NOD_STEPS)
     grips = tuple((hand, grip_of(pid)['grip']) for pid, hand, _ in hold_items(hold))
+    pivot = action == 'pivot'
+    if pivot:
+        action = 'idle'
     grounded = action == 'grounded_walk'
     if grounded:
         action = 'walk'
@@ -350,6 +353,8 @@ def solve_pose(name, view, action, phase_i, amount_i, head_i=(0, 0), posture=('s
                     (reach[0], (reach[2], reach[3])) + tuple(reach[4:]) if reach else None)
     if grounded:
         motion.grounded_step(m, phase_i / PHASES, amount_i / AMOUNTS, v['body_height'])
+    if pivot:
+        motion.pivot_step(m, view, phase_i / PHASES, v['body_height'])
     use = use_contact(name, view, action, m, hold)
     take = reach[1] if reach else None      # grip of the prop being taken or handed over
     sides = sc.SIDES[view]
@@ -1165,14 +1170,22 @@ def _head_image(name, view, mouth, eyes):
     return im
 
 
+def pivot_head(phase):
+    # Lead the shoulders with the gaze. Quantize exactly as pose_image does.
+    return 'front' if 6 <= round(phase * PHASES) < 26 else 'side'
+
+
 @lru_cache(maxsize=192)
 def pose_image(name, view, action, phase_i, amount_i, head_i=(0, 0), mouth='mouth_rest', eyes=None,
                posture=('stand', 0), seat=None, hold=(), reach=None):
     below, above, pose, body = body_layers(name, view, action, phase_i, amount_i, head_i, posture, seat, hold, reach)
     out = below.copy()
     neck, neck2, ang = pose['neck']
-    hi = head_image(name, view, mouth if view != 'back' else None, eyes if view != 'back' else None)
-    m = (hi.width - parts(name, view)['head'].width) // 2
+    hv = pivot_head(phase_i / PHASES) if action == 'pivot' else view
+    if hv != view:
+        neck = tuple(view_of(name, hv)['joints']['neck'])
+    hi = head_image(name, hv, mouth if hv != 'back' else None, eyes if hv != 'back' else None)
+    m = (hi.width - parts(name, hv)['head'].width) // 2
     head = _rigid(hi, out.size, (add(neck, (m, m)), neck2, ang))
     out.alpha_composite(head)
     out.alpha_composite(above)
@@ -1199,7 +1212,7 @@ def sprite(name, view, height, facing, action, phase_i, amount_i, head_i=(0, 0),
     im = im.resize((max(1, round(im.width * scale)), max(1, round(im.height * scale))), Image.Resampling.LANCZOS)
     x = round((PAD + margin(v, posture)[0] + v['anchor_x']) * scale)
     y = round((PAD + v['ground']) * scale)
-    if view == 'side' and facing == 'left':
+    if (view == 'side' or action == 'pivot') and facing == 'left':
         im = ImageOps.mirror(im)
         x = im.width - x
     return im, x, y

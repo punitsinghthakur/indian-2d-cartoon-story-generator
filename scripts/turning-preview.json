@@ -1,0 +1,200 @@
+{
+  "title": "The way back",
+  "settings": {
+    "pacing": {
+      "timing": "fixed"
+    }
+  },
+  "scenes": [
+    {
+      "background": "bg_village_path",
+      "duration": 11,
+      "actors": [
+        {
+          "id": "walker",
+          "asset": "char_kisan",
+          "x": 0.66,
+          "y": 0.6,
+          "height": 0.24,
+          "action": "walk",
+          "facing": "left",
+          "character_view": "side",
+          "walk_quality": "grounded",
+          "facial_animation": true,
+          "walk_path": {
+            "start": 0.03,
+            "end": 0.97,
+            "points": [
+              [
+                0.66,
+                0.6,
+                0.24
+              ],
+              [
+                0.56,
+                0.71,
+                0.33
+              ],
+              [
+                0.45,
+                0.83,
+                0.45
+              ],
+              [
+                0.31,
+                0.95,
+                0.61
+              ]
+            ],
+            "turn": {
+              "start": 0.39,
+              "end": 0.59,
+              "return": "walk"
+            }
+          }
+        }
+      ],
+      "speech": [],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      },
+      "environment": {
+        "light": "morning",
+        "shadows": 0.32
+      }
+    },
+    {
+      "background": "bg_village_day",
+      "duration": 9,
+      "actors": [
+        {
+          "id": "walker",
+          "asset": "char_kid_boy_b",
+          "x": 0.88,
+          "y": 0.93,
+          "height": 0.5,
+          "action": "walk",
+          "facing": "left",
+          "character_view": "side",
+          "walk_quality": "grounded",
+          "facial_animation": true,
+          "walk_path": {
+            "start": 0.03,
+            "end": 0.97,
+            "points": [
+              [
+                0.88,
+                0.93,
+                0.5
+              ],
+              [
+                0.235,
+                0.93,
+                0.5
+              ]
+            ],
+            "turn": {
+              "start": 0.54,
+              "end": 0.74,
+              "return": "run"
+            }
+          },
+          "expression": "scared"
+        }
+      ],
+      "speech": [],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      },
+      "environment": {
+        "light": "morning",
+        "shadows": 0.32
+      }
+    },
+    {
+      "background": "bg_pakka_house_veranda",
+      "duration": 10,
+      "actors": [
+        {
+          "id": "walker",
+          "asset": "char_std_man",
+          "x": 0.13,
+          "y": 0.95,
+          "height": 0.66,
+          "action": "walk",
+          "facing": "right",
+          "character_view": "side",
+          "walk_quality": "grounded",
+          "facial_animation": true,
+          "walk_path": {
+            "start": 0.03,
+            "end": 0.97,
+            "points": [
+              [
+                0.13,
+                0.95,
+                0.66
+              ],
+              [
+                0.63,
+                0.95,
+                0.66
+              ]
+            ],
+            "turn": {
+              "start": 0.39,
+              "end": 0.59,
+              "return": "walk"
+            }
+          }
+        },
+        {
+          "asset": "char_std_kid_boy",
+          "id": "child",
+          "x": 0.84,
+          "y": 0.95,
+          "height": 0.49,
+          "character_view": "side",
+          "facing": "left",
+          "beats": [
+            {
+              "at": 0.24,
+              "action": "namaste"
+            },
+            {
+              "at": 0.43,
+              "action": "point"
+            },
+            {
+              "at": 0.57,
+              "action": "idle"
+            }
+          ]
+        }
+      ],
+      "speech": [],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      },
+      "environment": {
+        "light": "morning",
+        "shadows": 0.32
+      }
+    }
+  ]
+}

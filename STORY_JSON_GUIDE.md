@@ -242,16 +242,42 @@ See [the 30-second silent example](scripts/walk-preview.json). On
 (`char_kisan`, `char_dada`, `char_dukandar`, `char_pujari`,
 `char_kid_boy_b`, `char_kid_boy_c`), set `action` to `walk`,
 `character_view` to `side`, `walk_quality` to `grounded` and supply a
-`walk_path`. Face the direction of travel. Keep a single direction in
-each shot. The path accelerates briefly, cruises by distance relative to
+`walk_path`. Face the direction of travel. Keep the points in travel order. The path accelerates briefly, cruises by distance relative to
 body height, then slows down. Set the time between path start and end
 to suit the distance. As a starting point allow about two seconds to
 travel one body height. Use fixed pacing for silent action shots.
 
 The example uses pan keyframes for the camera and a cut to front view
-when the man looks up. Continuous turns and other rigs are outside this
-preview. Omitting the quality setting retains the original gait.
+when the man looks up. Omitting the quality setting retains the original gait.
 The TXT planner sets it for these rigs on uninterrupted village road paths.
+
+### Stop, turn and return (V0.6.8)
+
+For any of the eight grounded side walkers above, add a `turn` inside
+`walk_path`. See [three full shots](scripts/turning-preview.json). In this
+example a walker starts on the left, brakes at x=0.76, looks around,
+steps through the front pose and runs back to x=0.18.
+
+```json
+{
+  "id": "walker", "asset": "char_kisan",
+  "action": "walk", "character_view": "side", "facing": "right",
+  "walk_quality": "grounded", "x": 0.18, "y": 0.94, "height": 0.58,
+  "walk_path": {
+    "start": 0.03, "end": 0.97,
+    "points": [[0.18,0.94,0.58],[0.76,0.94,0.58]],
+    "turn": {"start": 0.54, "end": 0.74, "return": "run"}
+  }
+}
+```
+
+All times are fractions of the full paced scene. Keep both turn times
+strictly inside the path interval. Allow about 1–2 seconds for the turn.
+Use increasing x coordinates when facing right and decreasing x when facing
+left. Write the outward points once. After the turn the actor retraces them
+with `return` set to `walk` or `run`. The head leads the body through separate
+front and side drawings. The actor stays facing the return direction at
+the end. This supports one reversal per path. TXT does not infer turns.
 
 ## New characters by changing clothes (V0.6.1a, V0.6.1b)
 

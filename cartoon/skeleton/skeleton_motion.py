@@ -423,6 +423,23 @@ def _hands(view, body_type, action, phase, a, out, sides, sign, lead, H, reach=N
 GROUND_STRIDE = .265
 
 
+def pivot_step(m, view, phase, height):
+    """Two weight transfers with a planted support foot and a leading head."""
+    def pulse(start, end):
+        u = max(0., min(1., (phase-start)/(end-start)))
+        return math.sin(math.pi*u)**2
+
+    first, second = pulse(.12, .53), pulse(.54, .94)
+    lean = first - second
+    m['root'] = (.019*height*lean, .013*height*(first+second))
+    m['torso'] = -.062*lean
+    m['head'] = .045*lean + .064*pulse(.01, .27)
+    sides = ('far', 'near') if view == 'side' else ('left', 'right')
+    for sign, side, lift in zip((-1, 1), sides, (first, second)):
+        m['feet'][side] = (.012*height*sign*lift, -.032*height*lift, .08*sign*lift, lift < .001)
+        m['arms'][side] = (.18*sign*lean, -.16*lift)
+
+
 def grounded_step(m, phase, weight, height):
     """Animate a side walk in local coordinates before the leg IK solve."""
     beat = math.cos(math.tau * 2 * (phase - .05))

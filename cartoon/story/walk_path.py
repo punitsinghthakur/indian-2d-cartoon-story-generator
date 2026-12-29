@@ -11,7 +11,7 @@ def _number(v,lo=0.,hi=1.):
 
 def validate(actor):
     p=actor.get('walk_path')
-    if not isinstance(p,dict) or set(p)!={'start','end','points'}:raise ValueError('walk_path needs start, end and points')
+    if not isinstance(p,dict) or set(p)-{'turn'}!={'start','end','points'}:raise ValueError('walk_path needs start, end and points')
     if not _number(p['start']) or not _number(p['end']) or p['start']>=p['end']:raise ValueError('walk_path time range must increase in 0..1')
     pts=p['points']
     if not isinstance(pts,list) or not 2<=len(pts)<=12:raise ValueError('walk_path needs 2 to 12 [x,y,height] points')
@@ -21,6 +21,18 @@ def validate(actor):
     if any(math.hypot(b[0]-a[0],b[1]-a[1])<.005 for a,b in zip(pts,pts[1:])):raise ValueError('walk_path points must have distinct ground positions')
     if actor.get('action')!='walk' or any(k in actor for k in ('end_x','start','start_on','move_seconds','beats','held_props','performance')):raise ValueError('walk_path requires walk and cannot combine with legacy movement, beats, performance or held props')
     if actor.get('facing','right') not in ('left','right'):raise ValueError('walk_path requires a left or right source view')
+    if 'turn' in p:
+        turn = p['turn']
+        if actor.get('walk_quality') != 'grounded' or actor.get('character_view', 'side') != 'side':
+            raise ValueError('turn requires a grounded side walk')
+        if (not isinstance(turn, dict) or set(turn) != {'start', 'end', 'return'}
+                or not _number(turn['start']) or not _number(turn['end'])
+                or not p['start'] < turn['start'] < turn['end'] < p['end']
+                or turn['return'] not in ('walk', 'run')):
+            raise ValueError('turn needs increasing start and end inside walk_path and return walk or run')
+        direction = 1 if actor.get('facing', 'right') == 'right' else -1
+        if any((b[0]-a[0])*direction <= 0 for a,b in zip(pts, pts[1:])):
+            raise ValueError('turn points must advance in facing direction up to the pivot')
     return p
 
 def _smooth(x):
@@ -56,6 +68,28 @@ def _arc(pts,aspect):
 
 def state(actor,t,duration,width,height):
     p=actor['walk_path'];pts=tuple(tuple(pt) for pt in p['points'])
+    turn = p.get('turn')
+    if turn:
+        # The authored points describe only the outward journey. The
+        # return reuses their ground contact and perspective in reverse.
+        begin, finish = turn['start']*duration, turn['end']*duration
+        facing = actor.get('facing', 'right')
+        opposite = 'left' if facing == 'right' else 'right'
+        if begin <= t < finish:
+            x, y, h = pts[-1]
+            phase = (t-begin)/(finish-begin)
+            return dict(x=x, y=y, height=h, distance_heights=0., heading=(0.,0.),
+                        action='idle', amount=0., elapsed=t-begin, pivot=phase,
+                        facing=facing if phase < .32 else opposite)
+        returning = t >= finish
+        leg = dict(start=turn['end'] if returning else p['start'],
+                   end=p['end'] if returning else turn['start'],
+                   points=pts[::-1] if returning else pts)
+        result = state(dict(actor, walk_path=leg), t, duration, width, height)
+        result['facing'] = opposite if returning else facing
+        if returning and result['action'] == 'walk':
+            result['action'] = turn['return']
+        return result
     elapsed=t-p['start']*duration;span=(p['end']-p['start'])*duration
     raw=max(0.,min(1.,elapsed/span));progress=_smooth(raw)
     arc=_arc(pts,width/height)

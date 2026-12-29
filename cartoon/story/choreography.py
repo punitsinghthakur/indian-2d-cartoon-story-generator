@@ -222,7 +222,13 @@ def skeleton_parameters(actor,t,scene,height,width,frame_h=None,with_reach=True)
     if act=='idle' and is_speaking(scene,ident,t):act,amount='talk',.65
     if act=='talk' and amount==0:amount=.65
     if act not in rig['capabilities']['actions']:raise ValueError(f'{name}: movement {act!r} is not in its rig')
-    view,facing=sk.select_view(actor,rig);v=rig['views'][view]
+    view,facing=sk.select_view(actor,rig)
+    path_state = actor.get('_walk_state') or {}
+    facing = path_state.get('facing', facing)
+    pivot = path_state.get('pivot')
+    if pivot is not None:
+        view = 'front' if .32 <= pivot < .81 else 'side'
+    v=rig['views'][view]
     kind,settle,seat_ref,changing,settled=posture_at(actor,t,scene)
     if changing:act,amount='idle',0.
     elif t-settled<SETTLE_RAMP:amount*=smooth((t-settled)/SETTLE_RAMP)
@@ -239,7 +245,7 @@ def skeleton_parameters(actor,t,scene,height,width,frame_h=None,with_reach=True)
         seat=seating.seat_params(geo,height,v['body_height'],facing)
         es=1. if kind=='sleep' else smooth(settle)
         x+=(geo['sit'][0]/width-x)*es;bob=(geo['ground']/fh-actor['y'])*es
-    st=actor.get('_walk_state')
+    st=path_state
     grounded=act=='walk' and actor.get('walk_quality')=='grounded'
     if act=='walk':
         travel=st['distance_heights'] if st else distance*width/max(1,height)
@@ -249,11 +255,13 @@ def skeleton_parameters(actor,t,scene,height,width,frame_h=None,with_reach=True)
         else:
             phase=walk_phase(travel,v['stride'],v['body_height'])
     elif act=='run':
-        phase=run_phase(distance*width/max(1,height),v['stride'],v['body_height'])
+        travel=st['distance_heights'] if st else distance*width/max(1,height)
+        phase=run_phase(travel,v['stride'],v['body_height'])
     else:
         offset=(sum((i+1)*ord(c) for i,c in enumerate(ident))%29)/29
         phase=(elapsed*(.75 if act in ('talk','gesture','nod') else .48)+offset)%1
-    face=v['face'];scared=expression=='scared' and 'scared' in rig['capabilities']['expressions'] and bool(face)
+    head_view = sk.pivot_head(pivot) if pivot is not None else view
+    face=rig['views'][head_view]['face'];scared=expression=='scared' and 'scared' in rig['capabilities']['expressions'] and bool(face)
     asleep=kind=='sleep' and settle>.4
     mouth_sprite=eyes=None;head=(0,0)
     if face:
@@ -265,7 +273,7 @@ def skeleton_parameters(actor,t,scene,height,width,frame_h=None,with_reach=True)
             w=smooth(.5-.5*math.cos(math.tau*phase))
             if w>.85:mouth_sprite=sk.viseme((.5,0.),face['mouths'])
             elif w<.55:mouth_sprite=sk.viseme((.2 if int(t*7)%2 else .05,0.),face['mouths'])
-        eyes=sk.eyes_for(rig,view,3 if asleep else actor.get('_lid',blink(ident,t)),scared and not asleep and not enhanced)
+        eyes=sk.eyes_for(rig,head_view,3 if asleep else actor.get('_lid',blink(ident,t)),scared and not asleep and not enhanced)
         if enhanced:
             eyes=facial.state(actor,scene,t,ident,expression,eyes,cue_time)
         head=sk.quant_head(head_motion(scene,ident,t))
@@ -286,7 +294,12 @@ def skeleton_parameters(actor,t,scene,height,width,frame_h=None,with_reach=True)
         if extra:hold=tuple(sorted(hold+tuple(extra)))
     if hold and view not in rig['capabilities'].get('hold',[]):raise ValueError(f'{name}: props are not held in the {view} view')
     pose_action='grounded_walk' if grounded else act
-    params=(name,view,height,facing,pose_action,round(phase*sk.PHASES)%sk.PHASES,round(max(0.,min(1.,amount))*sk.AMOUNTS),head,mouth_sprite,eyes,posture,seat,hold)
+    phase_i=round(phase*sk.PHASES)%sk.PHASES
+    if pivot is not None:
+        pose_action='pivot'
+        phase_i=round(pivot*sk.PHASES)
+        amount=1.
+    params=(name,view,height,facing,pose_action,phase_i,round(max(0.,min(1.,amount))*sk.AMOUNTS),head,mouth_sprite,eyes,posture,seat,hold)
     if tracked and with_reach and act in ('pick','give'):
         reach=prop_handoff.reach_for(actor,scene,t,params,x,bob,width,frame_h or round(height/actor['height']))
         if reach:params+=(reach,)

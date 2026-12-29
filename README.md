@@ -33,6 +33,19 @@ A new story needs no new code. Example:
 [STORY_JSON_GUIDE.md](STORY_JSON_GUIDE.md#hindi-text-input-v057) lists what the
 planner understands and what it leaves out.
 
+**Automatic casting (V0.6.4)** supports Hindi dialogue labels with just a name.
+Try [चाबी का राज़](scripts/chabi-ka-raaz.txt). Run the following to preview the cast
+and read the warnings before rendering.
+
+```sh
+python render.py scripts/chabi-ka-raaz.txt --output output/chabi.mp4 --plan-only
+```
+
+The planner reuses available artwork across scenes. Check estimated roles in
+`output/chabi.plan.json`. For example, write `नैना (लड़की): ...` once to set a
+child role. New TXT plans also select different voices where available.
+See [the story guide](STORY_JSON_GUIDE.md#automatic-casting-v064) for limits.
+
 **New characters by changing clothes (V0.6.1a, V0.6.1b):** a fully animated standard character can be
 re-dressed into a new one (new sari or shirt colours, a print, glasses, a beard, a topi or a pagdi)
 with one command and no rigging. Five bases are ready (grandmother, boy, man, young woman,

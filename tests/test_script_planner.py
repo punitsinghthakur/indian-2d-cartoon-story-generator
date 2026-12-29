@@ -87,20 +87,87 @@ class ScriptPlannerTests(unittest.TestCase):
         self.assertEqual(list(story["cast"]), ["रवि", "अमन"])
         self.assertIn("share artwork", str(warnings))
 
-    def test_unknown_name_blocks_render_and_leaves_report(self):
+    def test_plain_name_gets_reviewable_cast_and_accepts_override(self):
         with tempfile.TemporaryDirectory() as tmp:
             src = Path(tmp)/"story.txt"
             src.write_text("रीना: नमस्ते।", encoding="utf-8-sig")
             out = Path(tmp)/"result.mp4"
-            with self.assertRaisesRegex(ValueError, "Resolve script"):
-                prepare(src, out, self.reg)
+            prepare(src, out, self.reg)
             report = json.loads(out.with_suffix(".plan.json").read_text(encoding="utf-8"))
             self.assertIn("रीना", str(report["warnings"]))
-            self.assertFalse(report["preflight"]["ready_to_render"])
+            self.assertTrue(report["preflight"]["ready_to_render"])
             cast = Path(tmp)/"roles.json"
             cast.write_text('{"रीना":"char_school_girl"}', encoding="utf-8")
             path = prepare(src, out, self.reg, cast)
-            self.assertEqual(read_story(path)["scenes"][0]["actors"][0]["id"], "रीना")
+            actor = read_story(path)["scenes"][0]["actors"][0]
+            self.assertEqual((actor["id"], actor["asset"]), ("रीना", "char_school_girl"))
+
+    def test_missing_asset_still_blocks_render(self):
+        story, _ = plan("char_nonexistent: नमस्ते।", self.reg)
+        self.assertFalse(self.reg.preflight(story)["ready_to_render"])
+
+    def test_estimated_names_keep_look_and_voice_across_scenes(self):
+        text = (PROJECT_ROOT / "scripts/chabi-ka-raaz.txt").read_text(encoding="utf-8")
+        story, warnings = plan(text, self.reg)
+        self.assertEqual(len(warnings), 4)
+        self.assertEqual(len({s["asset"] for s in story["cast"].values()}), 4)
+        self.assertEqual(plan(text, self.reg)[0], story)
+        rows = voice_plan(story, engine="kokoro")
+        self.assertEqual([[r["speaker"] for r in scene] for scene in rows],
+                         [["hf_alpha", "hf_beta"], ["hm_omega", "hm_psi"], ["hf_alpha", "hf_beta"]])
+        indic = voice_plan(story, engine="indictts")
+        self.assertTrue(all(not r["speaker"] for scene in indic for r in scene))
+        self.assertEqual(indic[0][1]["voiceVariant"], indic[2][1]["voiceVariant"])
+        self.assertNotIn("voiceVariant", indic[0][0])
+
+    def test_later_role_reserves_look_and_voice(self):
+        text = "[गाँव]\nनैना: नमस्ते।\nरीना: हाँ।\nचाची: बोलो।"
+        story, _ = plan(text, self.reg)
+        self.assertEqual(story["cast"]["चाची"]["asset"], "char_chachi")
+        self.assertEqual(story["cast"]["रीना"]["asset"], "char_sabziwali")
+        story["settings"]["voiceProfiles"] = {"चाची": {"speaker": "hf_alpha"}}
+        rows = voice_plan(story, engine="kokoro")[0]
+        self.assertEqual(rows[0]["speaker"], "hf_beta")
+        self.assertEqual(rows[2]["speaker"], "hf_alpha")
+        self.assertNotIn("voiceVariant", rows[2])
+        self.assertIn("voiceVariant", rows[1])
+        story["settings"]["autoVoices"] = False
+        self.assertIsNone(voice_plan(story, engine="kokoro")[0][0]["speaker"])
+
+    def test_narrator_keeps_the_default_voice(self):
+        story, _ = plan("[गाँव]\nरमेश: हाँ।\nरात हो गई।", self.reg)
+        rows = [row for scene in voice_plan(story, channel={}, engine="kokoro") for row in scene]
+        self.assertEqual(rows[0]["speaker"], "hm_psi")
+        self.assertIsNone(rows[1]["speaker"])
+        self.assertNotIn("voiceVariant", rows[1])
+
+    def test_new_names_use_dialogue_cues_and_keep_recorded_audio(self):
+        story, _ = plan("[गाँव]\nअक्ष: मैं जा रही हूँ।\nकिरण: मैं भी जाऊँगा।\nबहू: अच्छा।", self.reg)
+        self.assertEqual(story["cast"]["अक्ष"]["asset"], "char_chachi")
+        self.assertEqual(story["cast"]["किरण"]["asset"], "char_std_man")
+        story["scenes"][0]["speech"][0]["audio"] = "spoken.wav"
+        rows = voice_plan(story, engine="kokoro")[0]
+        self.assertIsNone(rows[0]["speaker"])
+        self.assertEqual(rows[2]["speaker"], "hf_alpha")
+
+    def test_more_roles_than_looks_warns(self):
+        text = "[गाँव]\n" + "\n".join(f"{n} (लड़का): आओ।" for n in ("क", "ख", "ग", "घ"))
+        story, warnings = plan(text, self.reg)
+        self.assertEqual(len(story["cast"]), 4)
+        self.assertTrue(any("No distinct look" in w for w in warnings))
+
+    def test_named_family_in_narration_without_dialogue(self):
+        text = ("[गाँव]\nसीमा अपने पति रमेश और सास कमला के साथ रहती थी। "
+                "रमेश अपने दोस्त सुरेश से मिलने गया।")
+        story, _ = plan(text, self.reg)
+        self.assertEqual(list(story["cast"]), ["सीमा", "रमेश", "कमला", "सुरेश"])
+        self.assertEqual(story["cast"]["कमला"]["asset"], "char_std_grandmother")
+        self.assertEqual(len({s["asset"] for s in story["cast"].values()}), 4)
+        self.assertTrue(self.reg.preflight(story)["ready_to_render"])
+        story, _ = plan("रिया और माया स्टेशन पर मिलीं।", self.reg)
+        self.assertEqual(list(story["cast"]), ["रिया", "माया"])
+        story, _ = plan("पति घर से बाहर गया। दीपक जला।", self.reg)
+        self.assertEqual(list(story["cast"]), ["पति"])
 
     def test_silent_listener_and_fallback_action(self):
         # An artwork without a gesture (the V0.6.1b दादा look has one).

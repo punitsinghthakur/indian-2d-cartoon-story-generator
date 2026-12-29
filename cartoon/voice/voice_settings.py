@@ -47,7 +47,40 @@ def _merge(p, extra):
         p.pop("speaker",None)
     p.update(extra)
 
-def voice_plan(story, channel=None):
+def _assign_voices(rows, engine):
+    """Share a stable voice across scenes, reserving any authored speakers first."""
+    choices = {}
+    if engine == "kokoro":
+        from cartoon.voice.kokoro import VOICES
+        choices = VOICES
+    used, assigned = {}, {}
+    for row, automatic in rows:
+        if not automatic:
+            model = row.get("model", row["gender"])
+            default = choices.get(model, (None,))[0]
+            used.setdefault(model, []).append((row["speaker"] or default, row.get("style", "samanya"), 0))
+    for row, automatic in rows:
+        if not automatic:
+            continue
+        model = row.get("model", row["gender"])
+        style = row.get("style", "samanya")
+        key = (row["character"], model, style)
+        if key not in assigned:
+            taken = used.setdefault(model, [])
+            # Prefer a different native speaker. Only vary pitch when a
+            # native speaker and delivery style would otherwise repeat.
+            candidates = [(speaker, style, variant) for variant in (0, -1, 1, -2, 2)
+                          for speaker in choices.get(model, (None,))]
+            selected = min(candidates, key=lambda c: (
+                taken.count(c), abs(c[2]), sum(s == c[0] for s, _, _ in taken)))
+            assigned[key] = selected
+            taken.append(selected)
+        row["speaker"], _, variant = assigned[key]
+        if variant:
+            row["voiceVariant"] = variant
+
+
+def voice_plan(story, channel=None, engine=None):
     # CI resolves the engine before installing NumPy and the audio dependencies.
     from cartoon.voice.delivery import controls
     from cartoon.catalog.asset_registry import registry
@@ -58,6 +91,10 @@ def voice_plan(story, channel=None):
         channel=json.loads((ROOT/"channel.config.json").read_text(encoding="utf-8"))
     defaults=_settings(channel.get("settings", {}), "Channel")
     override=_settings(story.get("settings", {}), "Story")
+    auto = override.get("autoVoices", False)
+    if not isinstance(auto, bool):
+        raise ValueError("autoVoices must be true or false")
+    rows = []
     profiles={**_settings(defaults.get("voiceProfiles",{}),"Global profiles"), **_settings(override.get("voiceProfiles",{}),"Story profiles")}
     genders={**_settings(defaults.get("characterGenders",{}),"Global characters"), **_settings(override.get("characterGenders",{}),"Story characters")}
     for key,value in genders.items():
@@ -125,6 +162,11 @@ def voice_plan(story, channel=None):
             if style:row["style"]=style
             # "gender" describes the character; "model" is the native voice used.
             if model and model!=p["gender"]:row["model"]=model;row["speaker"]=None
+            if auto and not line.get("audio"):
+                rows.append((row, character is not None and character not in profiles and line.get("voiceProfile") is None
+                             and selector not in GENDERS and row["speaker"] is None))
             scene_plan.append(row)
         result.append(scene_plan)
+    if rows and engine in ("kokoro", "indictts"):
+        _assign_voices(rows, engine)
     return result

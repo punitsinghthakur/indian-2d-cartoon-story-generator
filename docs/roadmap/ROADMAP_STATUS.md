@@ -36,11 +36,12 @@ Roadmap के नियम और हर version का तरीका वै�
 | V0.6.1a | पोशाक बदलकर नए पात्र: look system (Roadmap के बाद का काम) | Plan मंज़ूर (2026-12-28), आपके शब्द: "V0.6.1a शुरू करो"। Branch `feature/v0.6.1-character-looks` (`1304624` से)। काम और local जाँच पूरी (2026-12-28)। आपका commit `e22c39d` push हुआ, [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52294332796)। विवरण नीचे "V0.6.1a: प्रगति" में। |
 | V0.6.1b | मौजूदा art से 3 नए base और 9 नए पात्र | आपके शब्द: "V0.6.1b शुरू करो"। Branch `feature/v0.6.1b-new-bases` (`e22c39d` से)। Commit `6c9fbf7` push, CI run `52315575954` पास। विवरण नीचे "V0.6.1b: प्रगति" में। |
 | V0.6.2 | कहानी कवरेज: हर बनी जगह के Hindi शब्द, बिना art वाली जगह पर चेतावनी, बारिश में गहरा आसमान | `feature/v0.6.2-story-coverage` पर `dfaa2de` पुश हुआ। [CI पास](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52322988449)। V0.6.2 पूरा। |
-| V0.6.3 | संवाद की फ्रेमिंग और झोपड़ी की चारपाई | `feature/v0.6.3-scene-framing` पर लोकल काम और जाँच पूरी। उपयोगकर्ता का commit और push बाकी। |
+| V0.6.3 | संवाद की फ्रेमिंग और झोपड़ी की चारपाई | `feature/v0.6.3-scene-framing` पर `b0948bd` पुश हुआ। [CI जारी](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52475944680)। |
+| V0.6.4 | कहानी के अनुसार पात्र और आवाज़ें | `feature/v0.6.4-auto-cast` पर लोकल काम और जाँच पूरी। Commit और push बाकी। |
 
 ## अगला कदम
 
-0. **V0.6.3** की branch V0.6.2 के `dfaa2de` से बनी। इसके बाद प्रस्तावित V0.6.4 में कहानी के मुताबिक अलग पात्र और आवाज़ें चुनने को प्राथमिकता दें। अलग मंज़ूरी के बाद शुरू करें।
+0. **V0.6.4** की branch V0.6.3 के `b0948bd` से बनी। Commit और push उपयोगकर्ता करेंगे। अगली प्राथमिकता असली कहानियों में बचे हुए स्क्रिप्ट समझने के मुद्दे हैं। नया संस्करण अलग मंज़ूरी के बाद शुरू करें।
 1. V0.5.0 `main` में merge नहीं होगा। यह आपका फ़ैसला है (2026-12-23)। `main` को न छुएँ।
 2. V0.5.2a और code layout सुधार पूरे और push हो चुके।
 3. V0.5.3 का plan मंज़ूर है। Branch `feature/v0.5.3-facial` को `feature/v0.5.2b-prop-handoff` के `0252b21` से बनाया गया। एक बार version मंज़ूर होने पर local जाँच और report तक काम चलेगा। Commit और push उपयोगकर्ता करेंगे।
@@ -51,6 +52,15 @@ Roadmap के नियम और हर version का तरीका वै�
 6. वैकल्पिक: GitHub Actions पर showcase `standard-rig-showcase.json` को असली Indic-TTS आवाज़ के साथ render करना।
    - यह "Run workflow" से होगा।
    - Branch `feature/v0.5.0-auto-rig` और story `standard-rig-showcase.json` चुननी होगी।
+
+## V0.6.4: प्रगति (2026-12-29)
+
+- नाम वाले हिंदी संवाद, कुछ पारिवारिक रिश्ते, परिचय और बोलने वाले के वाक्य से पूरी कहानी के लिए एक बार पात्र चुने जाते हैं। लिखी हुई भूमिकाओं और cast फ़ाइल को प्राथमिकता है। अनुमान और उपलब्ध लुक की कमी `.plan.json` में दिखती है। संकेत न मिलने पर क्रम से पुरुष या महिला का अस्थायी लुक लगता है। नाम के साथ भूमिका लिखकर बदलें।
+- मौजूदा art से पोशाक और लुक चुने जाते हैं। कुछ चेहरे एक जैसे हैं। नया चेहरा बनाने या मनमाने गद्य से हर नाम पहचानने की सुविधा नहीं है।
+- नई TXT कहानी में `settings.autoVoices` चालू है। रिकॉर्डिंग, कथावाचक और तय voice profiles सुरक्षित हैं। Kokoro की हिंदी आवाज़ें और एक जैसी आवाज़ व शैली दोहराने पर हल्का pitch बदलाव उपलब्ध है। पुराने JSON में यह विकल्प अपने आप चालू नहीं होता।
+- नमूना `scripts/chabi-ka-raaz.txt` से `output/v064/chabi-ka-raaz.mp4` बना। लोकल Kokoro, 1280×720, 24 fps, 337 फ्रेम, 14.04 सेकंड। चार नामों को चार लुक और चार आवाज़ें मिलीं। तीनों सीन के फ्रेम `output/qa/v064/check.png` और आवाज़ रिपोर्ट `output/qa/v064/voice.json` जाँची।
+
+- 90 लक्षित टेस्ट और आठ TXT कहानियों के preflight पास। V0.6.3 के 80 तैयार पात्रों और जानवरों के फ्रेम, 45 JSON कहानियों के preflight और 178 golden frames समान। सभी 18 रिग के 108 नमूना पोज़ पुरानी जाँच में मिले। पूरी पोज़ जाँच और पूरी unittest suite दोबारा नहीं चलाई। Indic-TTS का voice plan और FFmpeg का pitch बदलाव जाँचा, असली Indic-TTS रेंडर बाकी है।
 
 ## V0.6.3: प्रगति (2026-12-29)
 

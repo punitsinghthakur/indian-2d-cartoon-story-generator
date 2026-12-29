@@ -316,7 +316,7 @@ def draw_frame(scene, t, width, height):
 def audio_for(story, out, silent, story_dir, voice="auto", model_dir=DEFAULT_MODEL_DIR, voice_plan_out=None, fps=30):
     voice=resolve_engine(voice)
     silent=silent or voice=="none"
-    plan=voice_plan(story)
+    plan=voice_plan(story, engine=voice)
     defaults=json.loads((ROOT/"channel.config.json").read_text(encoding="utf-8")).get("settings",{}).get("pacing",{})
     cfg={**defaults,**story.get("settings",{}).get("pacing",{})}
     generator=None;runtime=[];scene_clips=[];report=[];cache=None
@@ -356,7 +356,9 @@ def audio_for(story, out, silent, story_dir, voice="auto", model_dir=DEFAULT_MOD
                         subprocess.run(["espeak-ng","-v","hi+f3" if opts.get("model",opts["gender"])=="female" else "hi","-s",str(line.get("speed",145)),"-w",str(src),"--",text],check=True)
                     raw=subprocess.check_output(["ffmpeg","-v","error","-i",str(src),"-ar",str(RATE),"-ac","1","-f","s16le","-"])
                     data=np.frombuffer(raw,dtype="<i2").astype(np.float32)/32768
-                    chain=voice_styles.filters(opts["style"]) if opts.get("style") and not line.get("audio") else None
+                    chain=None
+                    if not line.get("audio") and (opts.get("style") or opts.get("voiceVariant")):
+                        chain=voice_styles.filters(opts.get("style", "samanya"), opts.get("voiceVariant", 0))
                     emotion=opts.get("emotion","neutral") if not line.get("audio") else "neutral"
                     if emotion!="neutral":
                         chain=",".join(filter(None,(chain,delivery.tempo_filter(emotion))))

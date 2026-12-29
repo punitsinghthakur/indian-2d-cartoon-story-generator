@@ -1,20 +1,24 @@
 {
+  "name_hints": {
+    "महिला": ["सीमा", "नैना", "रीना", "रिया", "माया", "गीता", "पूजा", "नेहा", "राधा", "सुनीता", "सुमन", "प्रिया", "आशा", "मीरा", "कमला"],
+    "आदमी": ["विहान", "रमेश", "सुरेश", "रवि", "अजय", "मोहन", "रोहन", "अमित", "राजेश", "राहुल", "विजय", "अमन", "दीपक"]
+  },
   "alternates": {
     "char_std_kid_boy": ["char_kid_boy_b", "char_kid_boy_c"],
     "char_std_grandmother": ["char_padosan_amma", "char_nani"],
     "char_std_man": ["char_kisan", "char_dukandar"],
-    "char_maa": ["char_chachi", "char_sabziwali"],
+    "char_maa": ["char_chachi", "char_sabziwali", "char_std_woman"],
     "char_std_girl": ["char_girl_b", "char_girl_c"]
   },
   "characters": [
     ["दादा|दादाजी|नाना|नानाजी", "char_dada", "buzurg"],
-    ["दादी|दादीजी", "char_std_grandmother", "boodhi"],
+    ["दादी|दादीजी|सास", "char_std_grandmother", "boodhi"],
     ["नानी|नानीजी", "char_nani", "boodhi"],
     ["पड़ोसन|पड़ोसिन", "char_padosan_amma", "boodhi"],
-    ["बहू|माँ|मां|अम्मा|महिला", "char_maa", "samanya"],
+    ["बहू|माँ|मां|अम्मा|महिला|पत्नी|बहन|सहेली", "char_maa", "samanya"],
     ["चाची|चाचीजी|बुआ|मौसी", "char_chachi", "samanya"],
     ["सब्ज़ीवाली|सब्जीवाली", "char_sabziwali", "samanya"],
-    ["पिता|बाबा|पापा|चाचा", "char_std_man", "samanya"],
+    ["पिता|बाबा|पापा|चाचा|आदमी|पति|भाई", "char_std_man", "samanya"],
     ["लड़का|लड़का|बेटा|बच्चा", "char_std_kid_boy", "bachcha"],
     ["लड़की|लड़की|बेटी|बच्ची", "char_std_girl", "bachchi"],
     ["छात्रा", "char_school_girl", "bachchi"],

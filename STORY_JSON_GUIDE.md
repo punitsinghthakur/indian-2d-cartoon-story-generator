@@ -102,14 +102,36 @@ also accepts a TXT filename inside `scripts`.
   - Food comes into the hand when it is served or when eating starts.
   - `बारिश होने लगी`, `कोहरा छा` or `बर्फ गिर` add weather in every outdoor
     place of `hindi_roles.json` (its `outdoor` list), never in a room.
-  - The rain does not darken the sky yet.
   - The planner does not invent new prop contact (a hand-over between two
     characters), new character art or actions a rig does not have. Use the
     editable story JSON for those.
 - For other names, supply a JSON file such as
   `{"रीना":"char_school_girl","काका":{"asset":"char_grandfather","voice_style":"buzurg"}}`
-  with `--cast-file roles.json`. Explicit bindings take priority. Unknown
-  speakers leave a draft and a report and block rendering until assigned.
+  with `--cast-file roles.json`. Explicit bindings take priority.
+
+### Automatic casting (V0.6.4)
+
+Use one or two Hindi words as a speaker name. The planner first checks
+role labels, introductions and cast overrides. It can also recognize some
+family relationships, first-person phrases such as `मैं जा रही हूँ`, and
+common names listed in `cartoon/story/hindi_roles.json`. It can pick up
+some silent characters, for example `रिया और माया स्टेशन पर मिलीं।`.
+It cannot identify every name in free prose.
+
+Check the warnings in the generated `.plan.json`. When no clue is available
+the planner assigns a provisional adult look, alternating between male and
+female by order of appearance. To correct the assignment, label the speaker
+once, for example `रीना (शिक्षिका): नमस्ते।`. An invalid asset ID still
+blocks rendering. The planner selects existing looks across the whole story.
+It warns when alternatives run out. Some looks share the same face.
+
+New TXT plans enable `settings.autoVoices`. Kokoro uses its two Hindi voices
+per model gender. When a voice and style repeat, including on Indic-TTS,
+small pitch variations help distinguish speakers. The choices are finite.
+Recorded clips, narrator settings and explicit voice profiles are preserved.
+Use `--voice-plan-out output/voices.json` during rendering to inspect
+`speaker` and any `voiceVariant`. Set `autoVoices` to false in the edited
+story JSON to keep the old voice selection.
 
 ## Writing story JSON directly
 

@@ -25,9 +25,11 @@ def check(name,where='voice style'):
     if name not in STYLES:raise ValueError(f'{where}: unknown voice style {name!r}; use {sorted(STYLES)}')
     return name
 
-def filters(name):
+def filters(name, variant=0):
     """FFmpeg chain, or None when the native voice is wanted."""
     s=STYLES[check(name)]
+    if variant:
+        s = {**s, "size": s["size"] * 1.045**variant}
     if s['size']==1. and s['speed']==1. and 'extra' not in s:return None
     # Resampling moves pitch and vocal-tract colour together; atempo then
     # restores the requested speaking rate.

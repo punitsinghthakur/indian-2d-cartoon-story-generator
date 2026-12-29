@@ -12,6 +12,10 @@ from cartoon.story.cast import infer
 RULES = json.loads(Path(__file__).with_name("hindi_roles.json").read_text(encoding="utf-8"))
 ROLES = {key: (asset, style) for names, asset, style in RULES["characters"]
          for key in names.split("|")}
+NAME_HINTS = {name: role for role, names in RULES["name_hints"].items() for name in names}
+HINDI_NAME = re.compile(r"[अ-हक़-य़][\u0900-\u0963]*(?: [अ-हक़-य़][\u0900-\u0963]*)?")
+FAMILY = re.compile(r"(?<!\S)(पति|पत्नी|सास|बहू|भाई|बहन|दोस्त) ([^\s।,!?]+) "
+                    r"(?=और |के साथ|से |को |ने )")
 NARRATORS = {"कथावाचक", "वाचक", "वर्णन", "narrator"}
 LABEL = re.compile(r"^([^:：।!?“”\[\]]{1,48})[:：]\s*(.*)$")
 NAMED = re.compile(r"^([^:：()]+?)\s*\(([^()]+)\)\s*[:：](.*)$")
@@ -166,16 +170,9 @@ def _named_roles(text, overrides):
                 if role in ROLES:
                     bind(name, role)
         raw_lines.append(raw)
-    bindings, used = {}, {}
+    bindings = {}
     for name, role in definitions.items():
         asset, style = ROLES[role]
-        # V0.6.1a: a second or third named person of the same role wears one
-        # of the base's looks instead of looking like a twin of the first.
-        n = used.get(asset, 0)
-        used[asset] = n + 1
-        options = RULES.get("alternates", {}).get(asset, [])
-        if 0 < n <= len(options):
-            asset = options[n - 1]
         bindings[name] = {"asset": asset, "voice_style": style}
     # A role noun can stand in for a name only if it identifies one person.
     aliases = {}
@@ -191,6 +188,86 @@ def _mentions(phrase, overrides, aliases):
     phrase = INTRO.sub(lambda m: m[1] if m[2] in ROLES else m[0], phrase)
     phrase = NAME_IS.sub(lambda m: m[2] if m[1] in ROLES else m[0], phrase)
     return [aliases.get(w, w) for w in words(phrase) if w in overrides or w in ROLES]
+
+
+def _estimate_roles(groups, registry, bindings, aliases, warnings):
+    dialogue = {}
+    relations = {}
+    speakers = {who for _, group in groups for who, _, _ in group if who != "narrator"}
+    for _, group in groups:
+        for who, phrase, _ in group:
+            if who != "narrator":
+                dialogue.setdefault(aliases.get(who, who), []).append(phrase)
+                continue
+            # A known name needs a subject cue. Avoid casting common nouns
+            # such as पूजा or दीपक just because they occur in the text.
+            tokens = words(phrase)
+            for i, word in enumerate(tokens[:-1]):
+                if word in NAME_HINTS and tokens[i+1] in ("ने", "अपने", "अपनी", "आया", "आई", "बोली", "बोला"):
+                    dialogue.setdefault(word, [])
+                if (i+2 < len(tokens) and tokens[i+1] == "और"
+                        and word in NAME_HINTS and tokens[i+2] in NAME_HINTS):
+                    dialogue.setdefault(word, [])
+                    dialogue.setdefault(tokens[i+2], [])
+            for role, name in FAMILY.findall(phrase):
+                if name in NAME_HINTS or name in speakers or name in bindings:
+                    dialogue.setdefault(name, [])
+                    if role != "दोस्त" and name not in ROLES:
+                        relations[name] = role
+                        if role not in bindings and role not in aliases:
+                            aliases[role] = name
+                        elif aliases.get(role) in relations and aliases[role] != name:
+                            aliases[role] = role
+    inferred = {}
+    for name, phrases in dialogue.items():
+        if aliases.get(name, name) != name:
+            continue
+        if name in bindings or name in ROLES or registry.resolve(name):
+            continue
+        # Only simple Hindi speaker labels qualify. Missing asset IDs must
+        # still fail preflight instead of silently turning into a person.
+        if not HINDI_NAME.fullmatch(name):
+            continue
+        cues = {role for role, pattern in (
+            ("महिला", r"मैं (?:भी |तो )?(?:आई|गई|आऊँगी|जाऊँगी|करूँगी|आ रही|जा रही|कर रही)"),
+            ("आदमी", r"मैं (?:भी |तो )?(?:आया|गया|आऊँगा|जाऊँगा|करूँगा|आ रहा|जा रहा|कर रहा)"))
+            if any(re.search(r"(?<!\S)"+pattern+r"(?=[\s।,!?]|$)", p) for p in phrases)}
+        role = relations.get(name) or (next(iter(cues)) if len(cues) == 1 else NAME_HINTS.get(name))
+        reason = "Estimated role" if role else "Uncertain adult placeholder"
+        role = role or ("आदमी" if len(inferred) % 2 == 0 else "महिला")
+        asset, style = ROLES[role]
+        inferred[name] = {"asset": asset, "voice_style": style}
+        warnings.append(f"{reason} for {name}: {role}. Use a role label such as {name} (बेटी) to correct it.")
+    return inferred
+
+
+def _auto_cast(groups, registry, bindings, aliases, fixed, warnings):
+    """Choose once for the entire story. Reserve requested art before filling gaps."""
+    inferred = _estimate_roles(groups, registry, bindings, aliases, warnings)
+    bindings.update(inferred)
+    names = dict.fromkeys(name for _, group in groups for who, phrase, _ in group
+                          for name in (_mentions(phrase, bindings, aliases) if who == "narrator"
+                                       else [aliases.get(who, who)]))
+    specs = {name: _choose(name, bindings, registry, warnings) for name in names}
+    reserved = {s["asset"] for s in specs.values()}
+    used = set()
+    def priority(name):
+        if name in fixed or name.startswith("char_") or registry.resolve(name):
+            return 0
+        return 2 if name in inferred else 1
+    for name in sorted(names, key=priority):
+        spec = specs[name]
+        asset = spec["asset"]
+        if asset in used and priority(name):
+            for alt in RULES["alternates"].get(asset, []):
+                if (alt not in reserved and alt not in used
+                        and (registry.resolve(alt) or {}).get("status") == "approved"):
+                    spec["asset"] = alt
+                    break
+            else:
+                warnings.append(f"No distinct look for {name}, reusing {asset}. Review cast.")
+        used.add(spec["asset"])
+    return specs
 
 
 # V0.5.9: narration verbs that become actions and postures. A cue may span
@@ -632,9 +709,12 @@ def plan(text, registry, overrides=None):
         overrides = {}
     if not isinstance(overrides, dict):
         raise ValueError("Cast file must map names to character assets")
+    fixed = set(overrides)
     text, overrides, aliases = _named_roles(text, overrides)
-    warnings, scenes, cast = [], [], {}
-    for background, group in _sections(text, warnings):
+    warnings, scenes = [], []
+    groups = list(_sections(text, warnings))
+    cast = _auto_cast(groups, registry, overrides, aliases, fixed, warnings)
+    for background, group in groups:
         if not background:
             warnings.append(f"Scene {len(scenes)+1}: no location cue, using village day")
         names, speech = [], []
@@ -645,8 +725,6 @@ def plan(text, registry, overrides=None):
             for name in mentions:
                 if name not in names:
                     names.append(name)
-                if name not in cast:
-                    cast[name] = _choose(name, overrides, registry, warnings)
             speech.append({"speaker":who, "text":phrase, "start":round(cursor, 3),
                            "end":round(cursor+seconds-.2, 3), "emotion":infer(phrase, "neutral")})
             cursor += seconds
@@ -688,6 +766,7 @@ def plan(text, registry, overrides=None):
              "settings":{"pacing":{"timing":"auto", "sceneLead":.4, "sceneTail":.4}}}
     if cast:
         story["cast"] = cast
+        story["settings"]["autoVoices"] = True
     return story, list(dict.fromkeys(warnings))
 
 

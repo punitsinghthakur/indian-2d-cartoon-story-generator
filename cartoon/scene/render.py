@@ -14,7 +14,7 @@ from cartoon.rigs.animation import frame_actor
 from cartoon.story.choreography import directed_actor, directed_village_actor, directed_domestic_actor, directed_stride_actor, directed_skeleton_actor, village_sockets, ACTIONS, EXPRESSIONS, cue_time
 from cartoon.catalog.asset_registry import registry, write_json, HAND_PROPS
 from cartoon.scene.atmosphere import scene_atmosphere,world_effects
-from cartoon.scene import camera, environment
+from cartoon.scene import camera, environment, interaction
 from cartoon.rigs.horror_cast import at_night,dim_variant
 from cartoon.story.prop_tracks import active_state,actor_with_tracks,track_dimensions,validate_contacts
 
@@ -204,12 +204,17 @@ def draw_frame(scene, t, width, height):
             canvas.alpha_composite(im,(left,top))
         elif "ground" in st:
             static_place(canvas,{"asset":track["asset"],"height":track["height"],**st["ground"]},width,height,reg,t,env=env)
+    door = scene.get("doorway")
+    if door:
+        interaction.draw_door(canvas, scene, t/d)
     canvas=world_effects(canvas,scene,t,reg)
     from cartoon.story.walk_path import state as perspective_walk_state
     actors=[]
     for item in scene.get("actors",[]):
         if "walk_path" in item:
             ws=perspective_walk_state(item,t,d,width,height)
+            if door and item.get("id") == door["actor"]:
+                ws=interaction.entry_state(item,door,t,d,width,height,ws)
             item={**item,"x":ws["x"],"y":ws["y"],"height":ws["height"],"_walk_state":ws}
         actors.append(item)
     if scene.get("conversation"):
@@ -270,6 +275,9 @@ def draw_frame(scene, t, width, height):
         # Night plates are painted dark: light ordinary people to match them.
         if night and entry["renderer"]!="variant_rig":sprite=at_night(sprite)
         elif night and "spirit" not in entry["look"]:sprite=dim_variant(sprite)
+        mask=interaction.mask_for(scene,a,t/d,canvas.size) if door or scene.get("occluders") else None
+        if mask:
+            before=canvas.copy()
         if action not in ("fly","float"):
             shadow=Image.new("RGBA",canvas.size)
             draw=ImageDraw.Draw(shadow)
@@ -289,6 +297,8 @@ def draw_frame(scene, t, width, height):
                 # Prop behind hand, palm drawn above handle; gravity keeps bucket vertical.
                 canvas.alpha_composite(cutout,(px-anchor+gx-round(cutout.width*grip[0]),py-foot+gy-round(cutout.height*grip[1])))
         canvas.alpha_composite(sprite,(px-anchor,py-foot))
+        if mask:
+            canvas.paste(before,(0,0),mask)
     for item in scene.get("props",[]):
         if item.get("layer","behind")=="front":static_place(canvas,item,width,height,reg,t,d,night,env)
     if directed:

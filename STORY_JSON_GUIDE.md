@@ -279,6 +279,45 @@ with `return` set to `walk` or `run`. The head leads the body through separate
 front and side drawings. The actor stays facing the return direction at
 the end. This supports one reversal per path. TXT does not infer turns.
 
+### Painted objects and veranda entry (V0.6.9)
+
+See [Back home](scripts/interaction-entry.json). Add `occluders` to a
+scene to let specific actors pass behind a tree, pillar or wall already
+painted on the background. Trace its outline in the original background
+before the camera crop, using 3–64 normalized points. Coordinates start
+at the top left. Use the actor IDs after cast expansion.
+
+```json
+{
+  "occluders": [{
+    "actors": ["farmer"],
+    "points": [[0.12,0.22],[0.19,0.22],[0.17,0.59],[0.22,0.68],[0.05,0.68]]
+  }]
+}
+```
+
+Only the named actors and their shadows pass behind this outline. Keep
+the actor on that depth layer for the whole shot. For a different tree
+trace a new polygon. Check the first and last contact frames.
+
+For `bg_pakka_house_veranda`, give a grounded walker a side path facing
+left. For an adult try ending the approach at `[0.401,0.565,0.282]` by
+scene fraction 0.45. Use an explicit actor ID. Add this at scene level.
+
+```json
+{
+  "doorway": {"actor":"farmer","open":[0.51,0.66],"enter":[0.69,0.945]},
+  "sfx": [{"asset":"sfx_creaking_door","at":0.51,"volume":0.65}]
+}
+```
+
+All times are fractions of the full scene. Leave time after the approach
+to reach for the latch. The door swings inward, then the actor takes
+shorter steps into the room and passes behind the jamb. Keep the hand free
+and omit `walk_path.turn`. Preflight checks the hand position on the
+16:9 plate. Add a separate interior shot to continue the action. The
+door stays open. These interactions require JSON directions.
+
 ## New characters by changing clothes (V0.6.1a, V0.6.1b)
 
 A *look* is a new character made from a standard base. It changes the colours of the base's clothes, hair or skin and can add a print or head extras. Everything else stays the base's own: the joints, every action above, sitting and sleeping, held props, faces and lip sync. A look needs no new rigging and no code.

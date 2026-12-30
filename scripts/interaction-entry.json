@@ -1,0 +1,239 @@
+{
+  "title": "Back home",
+  "settings": {
+    "pacing": {
+      "timing": "fixed"
+    }
+  },
+  "scenes": [
+    {
+      "background": "bg_forest_clearing",
+      "duration": 8,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "farmer",
+          "facing": "right",
+          "x": 0.039,
+          "y": 0.624,
+          "height": 0.31,
+          "action": "walk",
+          "character_view": "side",
+          "walk_quality": "grounded",
+          "walk_path": {
+            "points": [
+              [
+                0.039,
+                0.624,
+                0.31
+              ],
+              [
+                0.39,
+                0.62,
+                0.32
+              ],
+              [
+                0.733,
+                0.635,
+                0.35
+              ]
+            ],
+            "start": 0.02,
+            "end": 0.98
+          }
+        }
+      ],
+      "speech": [],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      },
+      "occluders": [
+        {
+          "actors": [
+            "farmer"
+          ],
+          "points": [
+            [
+              0.12981,
+              0.13034
+            ],
+            [
+              0.18029,
+              0.11966
+            ],
+            [
+              0.17548,
+              0.27564
+            ],
+            [
+              0.16707,
+              0.47009
+            ],
+            [
+              0.17067,
+              0.55128
+            ],
+            [
+              0.18149,
+              0.61111
+            ],
+            [
+              0.21034,
+              0.66026
+            ],
+            [
+              0.21635,
+              0.6859
+            ],
+            [
+              0.04928,
+              0.68376
+            ],
+            [
+              0.05168,
+              0.61111
+            ],
+            [
+              0.08293,
+              0.48077
+            ],
+            [
+              0.09495,
+              0.38034
+            ],
+            [
+              0.10337,
+              0.25855
+            ],
+            [
+              0.12139,
+              0.17308
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "background": "bg_pakka_house_veranda",
+      "duration": 9,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "farmer",
+          "facing": "left",
+          "x": 0.743,
+          "y": 0.562,
+          "height": 0.282,
+          "action": "walk",
+          "character_view": "side",
+          "walk_quality": "grounded",
+          "walk_path": {
+            "points": [
+              [
+                0.743,
+                0.562,
+                0.282
+              ],
+              [
+                0.401,
+                0.565,
+                0.282
+              ]
+            ],
+            "start": 0.02,
+            "end": 0.45
+          }
+        }
+      ],
+      "speech": [],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "pan",
+            "x": 0.54,
+            "y": 0.435,
+            "zoom": 1.5
+          },
+          {
+            "at": 0.46,
+            "type": "pan",
+            "x": 0.388,
+            "y": 0.425,
+            "zoom": 2.25
+          }
+        ]
+      },
+      "doorway": {
+        "actor": "farmer",
+        "open": [
+          0.51,
+          0.66
+        ],
+        "enter": [
+          0.69,
+          0.945
+        ]
+      },
+      "sfx": [
+        {
+          "asset": "sfx_creaking_door",
+          "at": 0.51,
+          "volume": 0.65
+        }
+      ]
+    },
+    {
+      "background": "bg_hut_interior",
+      "duration": 5,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "farmer",
+          "facing": "left",
+          "x": 0.517,
+          "y": 0.67,
+          "height": 0.403,
+          "action": "walk",
+          "character_view": "side",
+          "walk_quality": "grounded",
+          "walk_path": {
+            "points": [
+              [
+                0.517,
+                0.67,
+                0.403
+              ],
+              [
+                0.405,
+                0.795,
+                0.54
+              ],
+              [
+                0.217,
+                0.952,
+                0.677
+              ]
+            ],
+            "start": 0.02,
+            "end": 0.84
+          }
+        }
+      ],
+      "speech": [],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    }
+  ]
+}

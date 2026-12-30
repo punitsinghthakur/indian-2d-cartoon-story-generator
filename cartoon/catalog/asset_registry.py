@@ -463,6 +463,12 @@ class AssetRegistry:
             actors=s.get("actors",[])
             if not isinstance(actors,list):issue("invalid_schema",loc+".actors","actors must be a list");actors=[]
             from cartoon.story import conversation
+            if "doorway" in s or "occluders" in s:
+                from cartoon.scene import interaction
+                try:
+                    interaction.validate(s, actors)
+                except (ValueError, TypeError, KeyError) as exc:
+                    issue("invalid_interaction", loc, str(exc))
             try:
                 conversation.validate(s, actors)
             except ValueError as exc:

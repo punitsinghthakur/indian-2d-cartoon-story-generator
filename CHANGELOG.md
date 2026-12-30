@@ -1,4 +1,23 @@
 # Changelog
+
+## V0.6.10 — Automatic scene interactions from Hindi TXT
+- Reuse the verified forest tree mask, grounded road turn and veranda entry
+  from V0.6.8–9. Explicit single-actor narration builds the original
+  `walk_path`, `occluders`, `doorway`, camera and SFX schema automatically.
+- Shared measured background profiles; door latch endpoint derived from the
+  selected rig's hand geometry. A compatible wardrobe look needs no new code.
+- Conservative cue detection (Unicode normalization, completed motion, single
+  clear subject); warn and keep normal acting for unverified backgrounds,
+  unresolved groups, repeated/negated requests, prop/posture conflicts or an
+  incompatible rig. No changes to authored JSON movement.
+- Optional `minimum_duration` prevents fast narration from truncating an
+  auto-paced action shot, without affecting earlier scenes.
+- Original three-scene Hindi TXT example `scripts/auto-scene-interaction.txt`;
+  tests in `tests/test_auto_scene_interactions.py`.
+- Scope: measured backgrounds only, eight grounded walkers, one interaction
+  per narration-only scene; entry interior is a separate shot. No arbitrary
+  background analysis, multi-person path planning or word-level synchronization.
+
 ## V0.6.2 — Story coverage: every painted place, missing places, rain clouds
 - Hindi words for the 17 painted backgrounds the planner could not reach: barn (`खलिहान`), hut (`झोपड़ी`), modern house, living room and kitchen (`बंगला`, `सोफ़े`, `किचन`), children's room, school playground, royal garden, temple sanctum (`मंदिर के अंदर`), Jagannath temple, Ganga ghat, heaven (`स्वर्गलोक`), haunted haveli hall, foggy forest, cursed banyan, haunted well, village path (`रास्ते में`). Every approved background now has words.
 - Place rules can be phrases as well as single words; the first matching rule wins and both nukta spellings match.

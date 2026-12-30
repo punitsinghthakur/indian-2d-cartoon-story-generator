@@ -76,6 +76,15 @@ phrases such as `मंदिर के अंदर` or `रास्ते म
 or a mountain, is named in a planner warning. Rain in a story darkens the sky to rain clouds
 (`environment.overcast`).
 
+**Automatic scene interaction (V0.6.10):** write one clear narrated action in a
+paragraph with one grounded walker. The planner can now compose the verified
+forest tree passage, village-path stop/turn/return and veranda door opening
+followed by entry (with the existing creak effect). See
+[sample Hindi text](scripts/auto-scene-interaction.txt) and
+[the interaction guide](STORY_JSON_GUIDE.md#automatic-scene-interaction-v0610).
+Use `--plan-only` to inspect any warnings before rendering. Unverified locations,
+ambiguous characters, or conflicting actions retain default acting with a warning.
+
 ## Measuring render performance (V0.5.8)
 
 The optional benchmark uses `psutil` to sample memory every 50 ms. Install

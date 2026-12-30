@@ -1,14 +1,24 @@
-# Roadmap की प्रगति: V0.4.23 से V0.6.0
+# Roadmap की प्रगति: V0.4.23 से V0.6.10
 
 अंतिम update: 2026-12-30
 
 पूरा roadmap, मंज़ूर बदलाव, नियम और हर version का तरीका [CARTOON_ROADMAP_PROMPT.md](CARTOON_ROADMAP_PROMPT.md) में है। उसका "अभी का काम" वाला हिस्सा V0.5.0 की शुरुआत के समय का है। अब आगे क्या करना है, यह इसी file से तय होगा।
 
+## V0.6.10 — हिंदी TXT से automatic scene interaction (2026-12-30)
+
+- उपयोगकर्ता ने V0.6.10 के plan को मंज़ूरी दी। लोकल branch `feature/v0.6.10-auto-scene-interaction` का आधार `feature/v0.6.9-background-interaction` का commit `e4d5422` है। Main को नहीं छुआ; implementation और local QA चरण में कोई commit/push नहीं किया गया।
+- तीन interactions अब clear single-actor Hindi narration से बनते हैं: जंगल की तस्वीर में पेड़ के पीछे से निकलना, पगडंडी पर रुककर मुड़ना और चलकर/दौड़कर लौटना, घर के बरामदे में कुंडी तक चलना, दरवाज़ा खोलना और अंदर जाना। दरवाज़े की आवाज़ भी plan होती है। `cartoon/story/scene_interaction_profiles.json` में painted-space geometry, `scene_interactions.py` में shared planning; हाथ की कुंडी तक की जगह rig से निकाली जाती है। आठों grounded पात्र/looks पर preflight जाँचा।
+- एक ही scene में कई actions/पात्र, गलत या बिना verified profile वाला background, अधूरी/नकारात्मक/अस्पष्ट narration, incompatible rig या prop/posture conflicts पर review warning आती है; default acting सुरक्षित रहती है। केवल तीन measured backgrounds। दूसरे घर के दरवाज़े की geometry, अन्य कलाकारों की चाल, समूह का interaction, बंद करना और अंदर के कमरे का shot अपने आप नहीं बनते। Word-level timing नहीं है। कोई नई 3D या API dependency नहीं।
+- `minimum_duration` से auto pacing छोटे voice clip के कारण path को अत्यधिक तेज़ नहीं करती; tree 8, turn 11, door 9 सेकंड। लंबे dialogue पर scene बढ़ सकता है; fixed pacing और पुरानी stories का behavior अपरिवर्तित।
+- [नई TXT](../../scripts/auto-scene-interaction.txt) से 3 scenes अपने आप plan हुए, zero warnings और preflight पास। Visual-only स्थानीय render `output/v0610/auto-scene-interaction.mp4`: 28.083 सेकंड, 832×468, 24 fps, 674 frames। `output/v0610/scene1-review.jpg` से `scene3-review.jpg` तक 18 frames देखे: पेड़ की आड़ और फिर दिखना, stationary turn/दिशा/वापसी, latch reach/open/entry और चौखट के पीछे disappearance। Delivered preview में उसी engine SFX को 23.69s से mix किया; video stream का SHA-256 raw render के समान। स्थानीय Indic-TTS उपलब्ध नहीं; वास्तविक हिंदी आवाज़ का render और सुनकर approval बाकी।
+- जाँच: 14 नए tests और 119 संबंधित regression tests पास (final code)। V0.6.9 reference से 49 पुरानी JSON preflights, 11 TXT plans + warnings, 289 sampled scene frames, सभी 80 ready पात्र/पशु frames और 108 standardized rig poses pixel/hash-identical। कोई audit error नहीं। पूरा CI और 1080p Indic-TTS final render उपयोगकर्ता के push के बाद बाकी।
+- उपयोगकर्ता ने 2026-12-30 को V0.6.10 के लिए assistant को commit/push की एक बार अनुमति दी। इस isolated feature branch का push तैयार है; CI व Indic-TTS render को GitHub Actions पर verify करना बाकी है। Main को न छुएँ और अगले version के लिए अलग मंज़ूरी लें। भविष्य में सामान्य commit/push नियम यथावत।
+
 ## V0.6.9 पेड़ और दरवाज़े के साथ एनीमेशन (2026-12-30)
 
 - मूल प्रोजेक्ट की `feature/v0.6.9-background-interaction` ब्रांच V0.6.8 के `ccbfa0a` से बनी। [कहानी का JSON](../../scripts/interaction-entry.json) और [AI प्रॉम्प्ट](../STORY_PROMPT_HI.md) देखें।
 - `occluders` की सीमा से केवल चुने हुए पात्र और उनकी परछाईं छिपती हैं। दूसरी तस्वीर के लिए सीमा अलग से तय करनी होती है। `doorway` अभी 16:9 के `bg_pakka_house_veranda` और बाईं तरफ जाते grounded पात्र के लिए है। कुंडी पर हाथ, पल्ले का खुलना और चौखट के पीछे से अंदर जाना एक ही शॉट में हैं। अंदर का कमरा अलग शॉट है। TXT से ये निर्देश अपने आप नहीं बनते।
-- लोकल `output/v069/home.mp4` 22 सेकंड, 832×468, 24 fps और 528 फ़्रेम। मूक रेंडर में उसी JSON के अनुसार इंजन की दरवाज़े की आवाज़ 12.59 सेकंड पर जोड़ी। `output/v069/frames.jpg` में 16 फ्रेम देखे। 29 लक्षित टेस्ट पास। पिछले संस्करण से 80 उपलब्ध पात्र व पशु, 48 पुरानी JSON के preflight, 190 फ्रेम और 18 रिग के 108 पोज़ मेल खाते हैं। पूरी टेस्ट सूट और इस संस्करण की CI बाकी हैं।
+- लोकल `output/v069/home.mp4` 22 सेकंड, 832×468, 24 fps और 528 फ़्रेम। मूक रेंडर में उसी JSON के अनुसार इंजन की दरवाज़े की आवाज़ 12.59 सेकंड पर जोड़ी। `output/v069/frames.jpg` में 16 फ्रेम देखे। 29 लक्षित टेस्ट पास। पिछले संस्करण से 80 उपलब्ध पात्र व पशु, 48 पुरानी JSON के preflight, 190 फ्रेम और 18 रिग के 108 पोज़ मेल खाते हैं। उस समय पूरी टेस्ट सूट और CI बाकी थीं; बाद में `e4d5422` के [CI run 52703309923](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52703309923) में regression tests, quality gates, Indic-TTS render और artifact upload पास हुए।
 
 ## V0.6.8 रुकना, मुड़ना और लौटना (2026-12-29)
 
@@ -66,9 +76,12 @@ Roadmap के नियम और हर version का तरीका वै�
 | V0.6.6 | पुश की कहानी का रेंडर और सीन का निर्देशन | पुश हुआ। |
 | V0.6.7 | समूह का कैमरा और चाल | `1cb9f61` पुश हुआ। |
 | V0.6.8 | मुड़कर लौटना | `ccbfa0a` की CI पास। |
-| V0.6.9 | पेड़ और दरवाज़े के साथ एनीमेशन | लोकल नमूना तैयार। उपयोगकर्ता का commit और push बाकी। |
+| V0.6.9 | पेड़ और दरवाज़े के साथ एनीमेशन | `e4d5422` push, CI run `52703309923` पास। |
+| V0.6.10 | TXT से automatic scene interaction | लोकल implementation और 14 नए + 119 संबंधित tests, pixel/hash regression, sample render और visual review पास। User की मंज़ूरी से isolated branch का commit/push तैयार; full CI बाकी। |
 
 ## अगला कदम
+
+**V0.6.10:** User की एक बार मिली अनुमति से V0.6.10 की feature branch push करें। Full regression CI एवं असली Hindi Indic-TTS render verify होने के बाद अगले version का छोटा plan और नई मंज़ूरी लें। `main` को न छुएँ।
 
 **समूह के सीन में कैमरा (उपयोगकर्ता की प्राथमिकता)** — दो या अधिक लोग बातचीत या साथ काम करें तो सभी पूरे सीन में एक ही वाइड शॉट में दिखें। वक्ता बदलने पर ज़ूम या कट न हो। चेहरे, हाथ और साझा काम दिखें। JSON प्रॉम्प्ट में नियम जोड़ दिया है। TXT प्लानर में अब दो या अधिक पात्रों का सीन वाइड रहता है। पहले से लिखे JSON के कैमरा निर्देश सुरक्षित हैं।
 

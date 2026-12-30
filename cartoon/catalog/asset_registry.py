@@ -427,6 +427,9 @@ class AssetRegistry:
             loc=f"scene[{si+1}]"
             if not isinstance(s,dict):issue("invalid_schema",loc,"Scene must be an object");continue
             need(s.get("background"),{"background"},loc+".background")
+            if "minimum_duration" in s:
+                if not finite_number(s["minimum_duration"],1.2,120) or not finite_number(s.get("duration"),s["minimum_duration"],120):
+                    issue("invalid_duration",loc,"minimum_duration must be 1.2..duration seconds (up to 120)")
             if "camera" in s or "transition" in s:
                 from cartoon.scene import camera
                 try:

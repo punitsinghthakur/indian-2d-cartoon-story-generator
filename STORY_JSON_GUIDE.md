@@ -277,7 +277,7 @@ Use increasing x coordinates when facing right and decreasing x when facing
 left. Write the outward points once. After the turn the actor retraces them
 with `return` set to `walk` or `run`. The head leads the body through separate
 front and side drawings. The actor stays facing the return direction at
-the end. This supports one reversal per path. TXT does not infer turns.
+the end. This supports one reversal per path. V0.6.10 can infer a clear narrated turn on the measured village path (see below).
 
 ### Painted objects and veranda entry (V0.6.9)
 
@@ -316,7 +316,58 @@ to reach for the latch. The door swings inward, then the actor takes
 shorter steps into the room and passes behind the jamb. Keep the hand free
 and omit `walk_path.turn`. Preflight checks the hand position on the
 16:9 plate. Add a separate interior shot to continue the action. The
-door stays open. These interactions require JSON directions.
+door stays open. V0.6.10 can plan these interactions for the measured backgrounds
+from clear Hindi narration. Other backgrounds still need authored directions.
+
+### Automatic scene interaction (V0.6.10)
+
+Write one interaction in its own narration-only paragraph; keep one unambiguous
+grounded walker in the shot. Examples (no custom JSON or per-character code):
+
+```text
+[जंगल]
+किसान बड़े पेड़ के पीछे से होकर गुज़रा और आगे निकल गया।
+
+[पगडंडी]
+किसान पगडंडी पर चलते हुए रुका, फिर पीछे मुड़ा और वापस दौड़ गया।
+
+किसान ने घर का दरवाज़ा खोला। वह अंदर चला गया।
+```
+
+The TXT planner uses the verified data profiles in
+`cartoon/story/scene_interaction_profiles.json`:
+
+- `bg_forest_clearing`: a measured tree polygon and a path behind it.
+- `bg_village_path`: a path outward, a stationary turn and return (walk or run).
+- `bg_pakka_house_veranda`: left-facing approach, a computed palm/latch
+  alignment for the actor, hinged door, door-creak cue and entry. A clear
+  house-door opening can choose this exterior without a location heading.
+
+All eight grounded side walkers share the logic. The planner cannot safely
+infer a tree silhouette in a different painting, a door on another house,
+open-only/close-only actions, a second simultaneous mover, dialogue mixed
+with these paths, or complex/negated/ambiguous actions. It preserves default
+acting and records a review warning rather than inventing contact or dropping
+existing prop/posture beats. Separate complex actions into shots or direct
+them in JSON. An interior shot after entry must be written separately.
+Not every Hindi paraphrase is recognized.
+
+The planner sets an optional scene field `minimum_duration` (seconds), 8 for
+tree, 11 for turning, 9 for door. It must lie between 1.2 and authored
+`duration` (inclusive), and is used only to prevent automatic voice pacing
+from shrinking a shot below the time reserved for the animation. Longer
+speech can still extend it; fixed pacing is unchanged. The path and door
+timings are scene fractions, not word-level narration alignment.
+
+```sh
+python render.py scripts/auto-scene-interaction.txt --output output/interaction.mp4 --plan-only
+python render.py scripts/auto-scene-interaction.txt --output output/interaction.mp4
+```
+
+The second command requires the project's local Hindi voice backend; use
+`--silent` for a visual-only preview or push the TXT to render with Indic-TTS
+on GitHub Actions. Preview the generated `.plan.json` and `.story.json`.
+
 
 ## New characters by changing clothes (V0.6.1a, V0.6.1b)
 

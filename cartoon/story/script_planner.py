@@ -7,6 +7,7 @@ import unicodedata
 
 from cartoon.catalog.asset_registry import write_json
 from cartoon.story.cast import infer
+from cartoon.story import scene_interactions
 
 
 RULES = json.loads(Path(__file__).with_name("hindi_roles.json").read_text(encoding="utf-8"))
@@ -157,7 +158,7 @@ def _sections(text, warnings, bindings, aliases):
                     subject = None
             else:
                 subject = aliases.get(who, who)
-            place = location(speech) if who == "narrator" else None
+            place = scene_interactions.location_hint(speech, location(speech)) if who == "narrator" else None
             gap = missing_place(speech) if who == "narrator" and not place else None
             if gap:
                 warnings.append(f"No background yet for {gap[0]!r} ({gap[1]} is planned), keeping the scene's place")
@@ -861,7 +862,8 @@ def plan(text, registry, overrides=None):
             if word in overrides or word in ROLES:
                 name = aliases.get(word, word)
                 return name if name in names else None
-        actors = _stage(names, speech, cast, registry, warnings, resolve, background or "bg_village_day", carried)
+        stage_warnings = []
+        actors = _stage(names, speech, cast, registry, stage_warnings, resolve, background or "bg_village_day", carried)
         previous = names
         if not actors:
             warnings.append(f"Scene {len(scenes)+1}: narration only, no recognized characters")
@@ -872,7 +874,7 @@ def plan(text, registry, overrides=None):
         # Include silent listeners and people working during narration.
         if len(actors) >= 2:
             scene["camera"] = {"shots":[{"at":0, "type":"wide"}]}
-        _seat_scene(scene, cast, warnings, registry)
+        _seat_scene(scene, cast, stage_warnings, registry)
         narration = _nfc(" ".join(phrase for who, phrase, _ in group if who == "narrator"))
         # Only narration and location headings set the clock. A character
         # mentioning last night in dialogue must not change a daytime shot.
@@ -898,6 +900,11 @@ def plan(text, registry, overrides=None):
             scene["background"] = mapped
             if (registry.resolve(mapped) or {}).get("lighting") != "night":
                 scene.setdefault("atmosphere", {})["timeOfDay"] = "night"
+        if scene_interactions.apply(scene, cast, stage_warnings, len(scenes)+1,
+                                    lambda phrase: _subject(phrase, resolve), carried):
+            # A repeated entrance is deliberate in the measured return path.
+            stage_warnings = [w for w in stage_warnings if w != f"{names[0]}: review repeated entrance"]
+        warnings.extend(stage_warnings)
         if scenes:
             scene["transition"] = {"type":"dissolve", "seconds":.35}
         scenes.append(scene)

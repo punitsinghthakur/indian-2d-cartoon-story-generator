@@ -23,6 +23,12 @@ def _hand(asset):
     return (x-v['anchor_x'])/v['body_height'], (v['ground']-y)/v['body_height']
 
 
+def approach_point(asset, height, foot_y=.565):
+    """Ground point whose fully extended lead palm reaches the painted latch."""
+    dx, _ = _hand(asset)
+    return [round((295 + dx*height*468)/832, 6), foot_y, height]
+
+
 def latch(actor):
     """Place the latch at the palm of the fully extended left-facing pose."""
     x, y, h = actor['walk_path']['points'][-1]

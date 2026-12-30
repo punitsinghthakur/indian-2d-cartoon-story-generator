@@ -74,7 +74,7 @@ def pace_scene(scene, clips, plan, cfg, fps):
         cursor=end+round(opts.get("pause_after",gap)*RATE)
     actual=old
     if timing=="auto" and chunks:
-        actual=math.ceil(max(1.2,(chunks[-1][0]+len(chunks[-1][1]))/RATE+tail)*fps)/fps
+        actual=math.ceil(max(1.2,scene.get("minimum_duration",0),(chunks[-1][0]+len(chunks[-1][1]))/RATE+tail)*fps)/fps
     new={**scene,"duration":actual,"_speech_activity":activity}
     factor=actual/old if old else 1
     actors=[]

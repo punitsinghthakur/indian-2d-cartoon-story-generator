@@ -1,5 +1,21 @@
 # Changelog
 
+## V0.6.11 — Expanded automatic scene interaction coverage
+- Six more measured background/action combinations: night forest and riverbank
+  tree passage; village day, village night, market and school playground
+  stop/turn/return. Nine combinations total, using the same pose library,
+  depth masks and path renderer.
+- For a verified interaction with an explicit/current forest location, a
+  generic night cue alone no longer relocates the shot to the village.
+  An explicit new location still wins.
+- Geometry is stored in shared profiles, including right-to-left tree passage
+  on the riverbank. No per-story/character animation code or new art/API.
+- Sample `scripts/auto-scene-coverage.txt`; coverage, rig compatibility,
+  masking, night-location and return-state regression tests.
+- Scope is unchanged: a single clear grounded mover, verified geometry and
+  distinct narration-only shots. Other doors/objects, arbitrary painted
+  background analysis and group paths still need review.
+
 ## V0.6.10 — Automatic scene interactions from Hindi TXT
 - Reuse the verified forest tree mask, grounded road turn and veranda entry
   from V0.6.8–9. Explicit single-actor narration builds the original

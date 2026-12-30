@@ -316,7 +316,7 @@ to reach for the latch. The door swings inward, then the actor takes
 shorter steps into the room and passes behind the jamb. Keep the hand free
 and omit `walk_path.turn`. Preflight checks the hand position on the
 16:9 plate. Add a separate interior shot to continue the action. The
-door stays open. V0.6.10 can plan these interactions for the measured backgrounds
+door stays open. V0.6.10–11 can plan these interactions for the measured backgrounds
 from clear Hindi narration. Other backgrounds still need authored directions.
 
 ### Automatic scene interaction (V0.6.10)
@@ -337,11 +337,20 @@ grounded walker in the shot. Examples (no custom JSON or per-character code):
 The TXT planner uses the verified data profiles in
 `cartoon/story/scene_interaction_profiles.json`:
 
-- `bg_forest_clearing`: a measured tree polygon and a path behind it.
-- `bg_village_path`: a path outward, a stationary turn and return (walk or run).
+- Tree passage: `bg_forest_clearing`, `bg_dark_forest_fog` and
+  `bg_river_bank`, each with a measured mask and grounded path.
+- Turn and return (walk or run): `bg_village_path`, `bg_village_day`,
+  `bg_village_night`, `bg_village_market` and `bg_school_playground`.
+  Each path follows the usable ground of its painting; the forest night variant
+  reuses its source painting's mask. A generic night cue on a supported
+  forest interaction keeps the forest rather than switching to the village.
 - `bg_pakka_house_veranda`: left-facing approach, a computed palm/latch
   alignment for the actor, hinged door, door-creak cue and entry. A clear
   house-door opening can choose this exterior without a location heading.
+
+See `scripts/auto-scene-coverage.txt` for V0.6.11 examples. New stories using
+these profiles need no code; adding another painting needs a measured data
+profile and visual review, not another character-specific motion implementation.
 
 All eight grounded side walkers share the logic. The planner cannot safely
 infer a tree silhouette in a different painting, a door on another house,

@@ -141,7 +141,7 @@ class AutoSceneInteractionTests(unittest.TestCase):
             ("[आँगन]\nकिसान ने दरवाज़ा खोला।","not recognized"),
             ("[अस्पताल]\nकिसान ने दरवाज़ा खोला और अंदर चला गया।","verified door profile"),
             ("[जंगल]\nमाँ पेड़ के पीछे से गुज़री।","no grounded side-walk rig"),
-            ("[जंगल]\nरात में किसान पेड़ के पीछे से गुज़रा।","verified tree profile"),
+            ("[स्कूल का मैदान]\nकिसान पेड़ के पीछे से गुज़रा।","verified tree profile"),
             ("[पगडंडी]\nकिसान रुका और मुड़ा।","not recognized"),
         ]
         for text,reason in cases:
@@ -193,3 +193,63 @@ class AutoSceneInteractionTests(unittest.TestCase):
             s["scenes"][0]["minimum_duration"] = value
             with self.subTest(value=value):
                 self.assertFalse(self.reg.preflight(s)["ready_to_render"])
+
+    def test_expanded_coverage_story_and_all_grounded_rigs(self):
+        source = self.source.with_name("auto-scene-coverage.txt").read_text(encoding="utf-8")
+        expected = ["bg_dark_forest_fog", "bg_river_bank", "bg_village_day",
+                    "bg_village_market", "bg_school_playground", "bg_village_night"]
+        for asset in (name for name in self.reg.entries if supports_grounded_walk(name)):
+            with self.subTest(asset=asset):
+                style = "bachcha" if "kid" in asset else "samanya"
+                overrides = {name:{"asset":asset,"voice_style":style} for name in ("किसान", "बच्चा")}
+                story, warnings = self.planned(source, overrides)
+                self.assertEqual(warnings, [])
+                scenes = expand(story, self.reg)["scenes"]
+                self.assertEqual([s["background"] for s in scenes], expected)
+                for n, scene in enumerate(scenes):
+                    actor = scene["actors"][0]
+                    self.assertEqual(actor["asset"], asset)
+                    self.assertEqual(actor["walk_quality"], "grounded")
+                    self.assertGreaterEqual(scene["duration"], 8 if n < 2 else 11)
+                    if n < 2:
+                        self.assertEqual(scene["occluders"][0]["actors"], [actor["id"]])
+                    else:
+                        d = scene["duration"]
+                        self.assertEqual(state(actor,.49*d,d,832,468)["action"], "idle")
+                        returned = state(actor,d,d,832,468)
+                        self.assertAlmostEqual(returned["x"], actor["x"])
+                        self.assertAlmostEqual(returned["y"], actor["y"])
+
+    def test_night_is_time_cue_not_relocation_for_measured_forest(self):
+        for text in (
+            "[जंगल]\nरात में किसान पेड़ के पीछे से गुज़रा।",
+            "[डरावना जंगल]\nकिसान पेड़ के पीछे से गुज़रा।",
+            "रात में जंगल में किसान पेड़ के पीछे से गुज़रा।",
+        ):
+            with self.subTest(text=text):
+                story,warnings = self.planned(text)
+                self.assertEqual(warnings,[])
+                self.assertEqual(story["scenes"][0]["background"],"bg_dark_forest_fog")
+                self.assertIn("occluders",story["scenes"][0])
+        # An actual named location still wins, rather than inheriting a forest mask.
+        story,warnings=self.planned("[जंगल]\nरात में किसान गाँव में पेड़ के पीछे से गुज़रा।")
+        self.assertEqual(story["scenes"][0]["background"],"bg_village_night")
+        self.assertNotIn("occluders",story["scenes"][0])
+        self.assertTrue(any("needs review" in w for w in warnings))
+
+    def test_new_tree_masks_hide_actor_then_reveal(self):
+        for heading in ("डरावना जंगल", "नदी"):
+            with self.subTest(heading=heading):
+                story,warnings=self.planned(f"[{heading}]\nकिसान पेड़ के पीछे से निकल गया।")
+                self.assertEqual(warnings,[])
+                scene=expand(story,self.reg)["scenes"][0]
+                bare=dict(scene,actors=[],occluders=[])
+                visible=dict(scene,occluders=[])
+                def changes(s,f):
+                    t=f*scene["duration"]
+                    return ImageChops.difference(draw_frame(s,t,416,234).convert("RGB"),
+                                                 draw_frame(bare,t,416,234).convert("RGB")).getbbox()
+                hidden=.15625 if heading=="डरावना जंगल" else .19
+                self.assertTrue(changes(visible,hidden))
+                self.assertFalse(changes(scene,hidden))
+                self.assertTrue(changes(scene,.83))

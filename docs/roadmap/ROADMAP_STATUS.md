@@ -1,8 +1,16 @@
-# Roadmap की प्रगति: V0.4.23 से V0.6.10
+# Roadmap की प्रगति: V0.4.23 से V0.6.11
 
 अंतिम update: 2026-12-30
 
 पूरा roadmap, मंज़ूर बदलाव, नियम और हर version का तरीका [CARTOON_ROADMAP_PROMPT.md](CARTOON_ROADMAP_PROMPT.md) में है। उसका "अभी का काम" वाला हिस्सा V0.5.0 की शुरुआत के समय का है। अब आगे क्या करना है, यह इसी file से तय होगा।
+
+## V0.6.11 — automatic scene interaction coverage (2026-12-30)
+
+- उपयोगकर्ता के "Kro" से V0.6.11 का plan मंज़ूर। नई local branch `feature/v0.6.11-scene-interaction-coverage` V0.6.10 के verified commit `9a90430` से बनी। Main untouched. 2026-12-30 को उपयोगकर्ता ने इस version के लिए स्पष्ट रूप से "Push it" कहकर assistant को एक बार commit/push की अनुमति दी। नियमित Git workflow में आगे कोई commit/push बिना नई अनुमति नहीं।
+- तीन से नौ measured background/action profiles: रात के जंगल व नदी किनारे पेड़ की आड़, दिन/रात के गाँव, बाज़ार और स्कूल के मैदान में रुककर चल/दौड़कर लौटना। पुरानी तीन profiles व shared rig/pose renderer unchanged। नदी किनारे right-to-left mask और रास्ता, बाकी measured ground paths data file में हैं। रात के जंगल में "रात में" अकेले गाँव की location नहीं बनाता; स्पष्ट दूसरी जगह फिर भी प्राथमिक है।
+- `scripts/auto-scene-coverage.txt` के छह नए scenes में कोई plan warning नहीं। V0.6.10 TXT का plan और warnings पहले जैसे। नई script या compatible existing walker के लिए नया animation code नहीं। नई painting पर geometry/mask एक बार measure और review करना है; अलग दरवाज़े, arbitrary image, कई actors और word-level timing अभी supported नहीं।
+- Targeted tests: 80 + 40 पास (17 automatic interaction tests पहले समूह में शामिल)। आठ grounded rigs पर 6 नए scene profiles preflight और return-state जाँच। V0.6.10 baseline से 49 JSON preflights, 11 पुरानी TXT plans/warnings (और V0.6.10 sample का अलग plan compare), 289 sampled scene frames, सभी 80 ready characters/animals और 108 standardized pose hashes बिल्कुल समान; audit errors 0।
+- `output/v0611/coverage.mp4`: 60 सेकंड, 832×468, 24 fps, 1440 frames; छह दृश्यों के 42 extracted frames `output/v0611/video-scene-1.jpg` से `video-scene-6.jpg` तक देखे। पेड़ की सही आड़/फिर दिखाई देना, जमीन पर walk/run और stationary turn/return दिखे। स्थानीय वीडियो मूक है; असली हिंदी Indic-TTS और पूरा CI उपयोगकर्ता के push के बाद बाकी।
 
 ## V0.6.10 — हिंदी TXT से automatic scene interaction (2026-12-30)
 
@@ -12,7 +20,7 @@
 - `minimum_duration` से auto pacing छोटे voice clip के कारण path को अत्यधिक तेज़ नहीं करती; tree 8, turn 11, door 9 सेकंड। लंबे dialogue पर scene बढ़ सकता है; fixed pacing और पुरानी stories का behavior अपरिवर्तित।
 - [नई TXT](../../scripts/auto-scene-interaction.txt) से 3 scenes अपने आप plan हुए, zero warnings और preflight पास। Visual-only स्थानीय render `output/v0610/auto-scene-interaction.mp4`: 28.083 सेकंड, 832×468, 24 fps, 674 frames। `output/v0610/scene1-review.jpg` से `scene3-review.jpg` तक 18 frames देखे: पेड़ की आड़ और फिर दिखना, stationary turn/दिशा/वापसी, latch reach/open/entry और चौखट के पीछे disappearance। Delivered preview में उसी engine SFX को 23.69s से mix किया; video stream का SHA-256 raw render के समान। स्थानीय Indic-TTS उपलब्ध नहीं; वास्तविक हिंदी आवाज़ का render और सुनकर approval बाकी।
 - जाँच: 14 नए tests और 119 संबंधित regression tests पास (final code)। V0.6.9 reference से 49 पुरानी JSON preflights, 11 TXT plans + warnings, 289 sampled scene frames, सभी 80 ready पात्र/पशु frames और 108 standardized rig poses pixel/hash-identical। कोई audit error नहीं। पूरा CI और 1080p Indic-TTS final render उपयोगकर्ता के push के बाद बाकी।
-- उपयोगकर्ता ने 2026-12-30 को V0.6.10 के लिए assistant को commit/push की एक बार अनुमति दी। इस isolated feature branch का push तैयार है; CI व Indic-TTS render को GitHub Actions पर verify करना बाकी है। Main को न छुएँ और अगले version के लिए अलग मंज़ूरी लें। भविष्य में सामान्य commit/push नियम यथावत।
+- उपयोगकर्ता की एक बार मिली अनुमति से isolated branch का commit `9a90430` push हुआ। [GitHub Actions run 52718115682](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52718115682) 2026-12-30 को पूरा success: regression tests, rig gates, Hindi model preparation, render और artifact upload पास। Generated CI video की अंतिम visual/audio review अभी बाकी है। भविष्य में सामान्य commit/push नियम यथावत।
 
 ## V0.6.9 पेड़ और दरवाज़े के साथ एनीमेशन (2026-12-30)
 
@@ -77,11 +85,12 @@ Roadmap के नियम और हर version का तरीका वै�
 | V0.6.7 | समूह का कैमरा और चाल | `1cb9f61` पुश हुआ। |
 | V0.6.8 | मुड़कर लौटना | `ccbfa0a` की CI पास। |
 | V0.6.9 | पेड़ और दरवाज़े के साथ एनीमेशन | `e4d5422` push, CI run `52703309923` पास। |
-| V0.6.10 | TXT से automatic scene interaction | लोकल implementation और 14 नए + 119 संबंधित tests, pixel/hash regression, sample render और visual review पास। User की मंज़ूरी से isolated branch का commit/push तैयार; full CI बाकी। |
+| V0.6.10 | TXT से automatic scene interaction | `9a90430` push, [CI run 52718115682](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52718115682) पास। |
+| V0.6.11 | Automatic interaction coverage: 6 नए profiles | Local implementation, 120 targeted tests, पुराने poses/frames और preflight regression, sample render और visual review पास। User की एक बार मिली अनुमति से isolated feature branch के commit/push के लिए तैयार; full CI बाकी। |
 
 ## अगला कदम
 
-**V0.6.10:** User की एक बार मिली अनुमति से V0.6.10 की feature branch push करें। Full regression CI एवं असली Hindi Indic-TTS render verify होने के बाद अगले version का छोटा plan और नई मंज़ूरी लें। `main` को न छुएँ।
+**V0.6.11:** Local regression और sample review पूरे। User की V0.6.11-only अनुमति से feature branch commit/push करें। GitHub Actions से full suite और Indic-TTS render verify करें। उससे पहले नया version शुरू न करें। `main` को न छुएँ।
 
 **समूह के सीन में कैमरा (उपयोगकर्ता की प्राथमिकता)** — दो या अधिक लोग बातचीत या साथ काम करें तो सभी पूरे सीन में एक ही वाइड शॉट में दिखें। वक्ता बदलने पर ज़ूम या कट न हो। चेहरे, हाथ और साझा काम दिखें। JSON प्रॉम्प्ट में नियम जोड़ दिया है। TXT प्लानर में अब दो या अधिक पात्रों का सीन वाइड रहता है। पहले से लिखे JSON के कैमरा निर्देश सुरक्षित हैं।
 

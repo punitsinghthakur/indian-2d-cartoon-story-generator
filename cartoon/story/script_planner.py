@@ -159,6 +159,15 @@ def _sections(text, warnings, bindings, aliases):
             else:
                 subject = aliases.get(who, who)
             place = scene_interactions.location_hint(speech, location(speech)) if who == "narrator" else None
+            # "रात में" alone is a time cue, not a move from an explicit
+            # forest to the village. Keep a verified interaction's night plate.
+            if place == "bg_village_night" and background in RULES["night_locations"]:
+                mapped = RULES["night_locations"][background]
+                kinds = scene_interactions.requested(speech)
+                other_places = [rule for rule in RULES["locations"] if rule[1] != "bg_village_night"]
+                if (len(kinds) == 1 and mapped in scene_interactions.PROFILES[kinds[0]]
+                        and not _place(speech, other_places) and not missing_place(speech)):
+                    place = mapped
             gap = missing_place(speech) if who == "narrator" and not place else None
             if gap:
                 warnings.append(f"No background yet for {gap[0]!r} ({gap[1]} is planned), keeping the scene's place")

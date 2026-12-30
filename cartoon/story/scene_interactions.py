@@ -1,6 +1,7 @@
 """Conservative TXT choreography for the existing, measured 2D interactions.
 
-Only isolated narration with one compatible actor is promoted to a path.
+Isolated narration with one compatible walker, optionally one explicitly
+stationary observer in a measured layout, is promoted to a path.
 The painter's coordinates live in a data profile, not in character code;
 an unsupported background, cast, or competing action gets a review note.
 """
@@ -31,6 +32,7 @@ _HOME = _rx(r"घर\s+(?:का|के|की|में|पर)")
 _TURN = _rx(r"मुड़(?:ा|ी|े|कर|\s+(?:गया|गई|गए))|पलट(?:ा|ी|े|कर|\s+(?:गया|गई|गए))")
 _RETURN = _rx(r"(?:वापस\s+(?:उसी रास्ते से\s+)?(?:चल|दौड़|भाग|गया|गई|गए|आया|आई|आए|लौट|हो)|लौट(?:ा|ी|े|कर|\s+गया|\s+गई|\s+गए))")
 _RUN = _rx(r"दौड़|भाग")
+_OBSERVER = _rx(r"^(?P<motion>.+?)\s+जबकि\s+(?P<name>[^\s।,!?]+)\s+(?:वहीं|वहीँ)\s+ख(?:ड़ा|ड़ी|ड़े)\s+(?:रहा|रही|रहे)[।.]?$")
 _GROUP = _rx(r"(?<!\S)(?:दोनों|तीनों|चारों|सभी|सब|वे|लोग)(?=$|[\s।,!?])|(?:^|[।!?]\s*)[^\s।,!?]+\s+और\s+[^\s।,!?]+")
 _CLAUSE = _rx(r"[।!?;,]|\s(?:और|फिर|तब|लेकिन|मगर|जबकि)\s")
 _CONTINUATION = set(_rx(r"\S+").findall(unicodedata.normalize("NFC",
@@ -148,12 +150,48 @@ def apply(scene, cast, warnings, number, subject_for, carried=None):
     profile = profiles.get(scene["background"])
     if profile is None:
         return review(f"only {', '.join(profiles)} has a verified {kind} profile")
-    if len(scene["actors"]) != 1 or any(line["speaker"] != "narrator" for line in speech):
+    actors = scene["actors"]
+    if any(line["speaker"] != "narrator" for line in speech):
         return review("use one actor and narration-only for the interaction")
-    slot = scene["actors"][0]
+    observer = None
+    motion = text
+    if len(actors) == 2:
+        # An intentionally narrow grammar: only a named stationary bystander,
+        # never a guess about another mover or a second action.
+        match = _OBSERVER.fullmatch(_norm(text))
+        if not match or "observer" not in profile:
+            return review("use a verified layout and an explicit stationary observer, or one actor")
+        motion = match["motion"]
+        other = subject_for(match["name"])
+        stationary = next((a for a in actors if a["role"] == other), None)
+        if stationary is None:
+            return review("the stationary observer is not an unambiguous subject")
+        slot = next(a for a in actors if a["role"] != other)
+        other_spec = cast[other]
+        from cartoon.skeleton.skeleton_rig import rig_of
+        try:
+            front_idle = "front" in rig_of(other_spec["asset"])["capabilities"]["action_views"].get("idle", [])
+        except (ValueError, KeyError, TypeError, FileNotFoundError):
+            front_idle = False
+        if (not front_idle or "height" in other_spec
+                or other_spec["asset"] == cast[slot["role"]]["asset"]
+                or set(stationary) - {"role", "height", "action"}
+                or stationary.get("action", "idle") != "idle"):
+            return review("observer needs distinct standardized front-idle artwork and no competing action")
+        ox, oy, oh = profile["observer"]
+        if other_spec.get("voice_style") in ("bachcha", "bachchi"):
+            oh = round(oh * .76, 4)
+        observer = dict(role=other, x=ox, y=oy, height=oh, action="idle",
+                        character_view="front", facing="left")
+    elif len(actors) == 1:
+        if _rx(r"(?<!\S)जबकि(?=\s)").search(_norm(text)):
+            return review("the stationary observer was not resolved")
+        slot = actors[0]
+    else:
+        return review("use one actor or one mover with an explicit stationary observer")
     role = slot["role"]
     spec = cast[role]
-    if not _clear_subject(text, kind, role, subject_for, carried):
+    if not _clear_subject(motion, kind, role, subject_for, carried):
         return review("the moving character is not an unambiguous subject")
     if "height" in spec or not _compatible(slot) or scene.get("props"):
         return review("custom placement, props, facial or posture acting conflicts with this path")
@@ -179,7 +217,7 @@ def apply(scene, cast, warnings, number, subject_for, carried=None):
                 character_view="side", walk_quality="grounded",
                 facing="right" if points[-1][0] > x else "left",
                 walk_path=dict(points=points, start=profile["start"], end=profile["end"]))
-    candidate.update(actors=[slot], camera={"shots":[{"at":0,"type":"wide"}]},
+    candidate.update(actors=[slot] + ([observer] if observer else []), camera={"shots":[{"at":0,"type":"wide"}]},
                      minimum_duration=profile["minimum_duration"],
                      duration=max(scene["duration"], profile["minimum_duration"]))
     if kind == "tree":
@@ -195,7 +233,8 @@ def apply(scene, cast, warnings, number, subject_for, carried=None):
     resolved = dict(slot, id=role, asset=asset)
     try:
         validate_path(resolved)
-        interaction.validate(candidate, [resolved])
+        others = [dict(observer, id=observer["role"], asset=cast[observer["role"]]["asset"])] if observer else []
+        interaction.validate(candidate, [resolved] + others)
     except (ValueError, TypeError, KeyError) as exc:
         return review(str(exc))
     scene.update(candidate)

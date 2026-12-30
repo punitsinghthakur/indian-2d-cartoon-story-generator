@@ -1,8 +1,15 @@
-# Roadmap की प्रगति: V0.4.23 से V0.6.11
+# Roadmap की प्रगति: V0.4.23 से V0.6.12
 
 अंतिम update: 2026-12-30
 
 पूरा roadmap, मंज़ूर बदलाव, नियम और हर version का तरीका [CARTOON_ROADMAP_PROMPT.md](CARTOON_ROADMAP_PROMPT.md) में है। उसका "अभी का काम" वाला हिस्सा V0.5.0 की शुरुआत के समय का है। अब आगे क्या करना है, यह इसी file से तय होगा।
+
+## V0.6.12 — automatic scene interactions with a stationary observer (2026-12-30)
+
+- V0.6.11 commit `e6a5fd2` की [CI run 52749692752](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52749692752) सफल: regression, सभी 17 quality gates, Hindi Indic-TTS model, 60s Full HD render और upload पास। उपयोगकर्ता ने video मंज़ूर किया और "Ok kro" से अगला version मंज़ूर किया। अलग local branch `feature/v0.6.12-multi-actor-interaction` बनी। Local QA के बाद उपयोगकर्ता ने "Kro" कहकर केवल V0.6.12 के commit/push को मंजूरी दी। Main और अन्य versions untouched; CI verification बाकी।
+- तीन measured daytime layouts: forest tree passage तथा village/school-ground turn-return। स्पष्ट हिंदी narration में एक grounded mover और दूसरा अलग standard front-idle पात्र "जबकि माँ वहीं खड़ी रही" जैसे शब्दों से plan होता है। Observer की अलग measured position, wide shot और केवल mover पर tree mask। पुराने single-actor profiles/rig/voice unchanged। दूसरे backgrounds, कई movers, dialogue, अनजान observer, custom height और conflicting actions में review warning। Observer की gaze tracking नहीं है।
+- `scripts/auto-scene-observer.txt`: 3 scenes, zero warnings, preflight pass। Local silent preview `output/v0612/observer.mp4`: 30s, 832×468, 24fps, 720 frames; 15 frames `output/v0612/review.jpg` में देखे। Forest mask से mover छिपा और निकला, observer दिखाई दिया; village में walk-return, school में run-return।
+- 70 targeted tests (5 observer + 17 interaction + 24 story + 24 planner) पास; 49 JSON preflights, 13 पुरानी TXT plans/warnings, 289 scene frames, सभी 80 ready character/animal frames और 108 standardized pose hashes V0.6.11 baseline से समान। Audit errors 0। सभी 8 grounded walker assets पर observer layout preflight पास। पूरी CI suite और वास्तविक Hindi Indic-TTS preview बाकी।
 
 ## V0.6.11 — automatic scene interaction coverage (2026-12-30)
 
@@ -86,11 +93,12 @@ Roadmap के नियम और हर version का तरीका वै�
 | V0.6.8 | मुड़कर लौटना | `ccbfa0a` की CI पास। |
 | V0.6.9 | पेड़ और दरवाज़े के साथ एनीमेशन | `e4d5422` push, CI run `52703309923` पास। |
 | V0.6.10 | TXT से automatic scene interaction | `9a90430` push, [CI run 52718115682](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52718115682) पास। |
-| V0.6.11 | Automatic interaction coverage: 6 नए profiles | Local implementation, 120 targeted tests, पुराने poses/frames और preflight regression, sample render और visual review पास। User की एक बार मिली अनुमति से isolated feature branch के commit/push के लिए तैयार; full CI बाकी। |
+| V0.6.11 | Automatic interaction coverage: 6 नए profiles | `e6a5fd2` push, CI run `52749692752` pass, user approval मिला। |
+| V0.6.12 | Stationary observer in automatic interactions | Local implementation और targeted/regression QA pass, silent preview देखा। User ने commit/push मंजूर किया; CI verification बाकी। |
 
 ## अगला कदम
 
-**V0.6.11:** Local regression और sample review पूरे। User की V0.6.11-only अनुमति से feature branch commit/push करें। GitHub Actions से full suite और Indic-TTS render verify करें। उससे पहले नया version शुरू न करें। `main` को न छुएँ।
+**V0.6.12:** Local implementation, targeted regression और sample review पूरे। User की V0.6.12-only अनुमति से isolated branch commit/push करें। उसके बाद full CI और Indic-TTS video verify करें। अगला version अभी शुरू न करें। `main` को न छुएँ।
 
 **समूह के सीन में कैमरा (उपयोगकर्ता की प्राथमिकता)** — दो या अधिक लोग बातचीत या साथ काम करें तो सभी पूरे सीन में एक ही वाइड शॉट में दिखें। वक्ता बदलने पर ज़ूम या कट न हो। चेहरे, हाथ और साझा काम दिखें। JSON प्रॉम्प्ट में नियम जोड़ दिया है। TXT प्लानर में अब दो या अधिक पात्रों का सीन वाइड रहता है। पहले से लिखे JSON के कैमरा निर्देश सुरक्षित हैं।
 

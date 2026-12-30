@@ -361,6 +361,17 @@ existing prop/posture beats. Separate complex actions into shots or direct
 them in JSON. An interior shot after entry must be written separately.
 Not every Hindi paraphrase is recognized.
 
+**V0.6.12 — one mover with a stationary observer.** In the daytime forest
+(tree passage), daytime village and school playground (turn/return), write
+one narrated action followed by `जबकि <name> वहीं खड़ा रहा` or
+`जबकि <name> वहीं खड़ी रही`. The second name must resolve to a distinct
+standardized character with a front idle pose. Keep both in the same
+paragraph and omit dialogue/extra actions. The observer stays in a measured
+position outside the walking lane; the tree mask applies only to the mover.
+The camera is wide throughout. Other backgrounds, joint movement, custom
+heights and conflicting actions fall back to default acting with a review
+warning. Example: `scripts/auto-scene-observer.txt`.
+
 The planner sets an optional scene field `minimum_duration` (seconds), 8 for
 tree, 11 for turning, 9 for door. It must lie between 1.2 and authored
 `duration` (inclusive), and is used only to prevent automatic voice pacing

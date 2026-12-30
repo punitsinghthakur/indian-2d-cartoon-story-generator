@@ -87,6 +87,15 @@ followed by entry (with the existing creak effect). See
 Use `--plan-only` to inspect any warnings before rendering. Unverified locations,
 ambiguous characters, or conflicting actions retain default acting with a warning.
 
+**Stationary observer (V0.6.12):** in the measured daytime forest, village
+and school-ground layouts, append `जबकि माँ वहीं खड़ी रही` (use the actual
+second character's name and the appropriate gender). A compatible moving
+character follows its path; a distinct standardized front-idle character
+stays in a separately measured position. Both share a wide shot. See
+[scripts/auto-scene-observer.txt](scripts/auto-scene-observer.txt).
+Other two-person choreography, unrecognized roles and mixed dialogue still
+require review; the single-walker profiles remain unchanged.
+
 ## Measuring render performance (V0.5.8)
 
 The optional benchmark uses `psutil` to sample memory every 50 ms. Install

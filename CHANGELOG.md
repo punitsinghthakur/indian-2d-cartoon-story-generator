@@ -1,5 +1,15 @@
 # Changelog
 
+## V0.6.12 — A stationary observer in automatic interaction shots
+- Explicit two-person Hindi narration: one verified walker and one distinct
+  standardized front-idle observer. Measured positions for daytime forest,
+  village and school-ground profiles. Wide camera, original mover path and
+  targeted occlusion retained.
+- Conservative fallback for unknown observers, unsupported layouts, dialogue,
+  custom placement, or conflicting actions; no arbitrary multi-actor paths.
+- New sample `scripts/auto-scene-observer.txt` and planner/raster tests. Old
+  character motion, voice settings and existing one-actor profiles unchanged.
+
 ## V0.6.11 — Expanded automatic scene interaction coverage
 - Six more measured background/action combinations: night forest and riverbank
   tree passage; village day, village night, market and school playground

@@ -1,8 +1,16 @@
-# Roadmap की प्रगति: V0.4.23 से V0.6.12
+# Roadmap की प्रगति: V0.4.23 से V0.6.13
 
-अंतिम update: 2026-12-30
+अंतिम update: 2026-12-31
 
 पूरा roadmap, मंज़ूर बदलाव, नियम और हर version का तरीका [CARTOON_ROADMAP_PROMPT.md](CARTOON_ROADMAP_PROMPT.md) में है। उसका "अभी का काम" वाला हिस्सा V0.5.0 की शुरुआत के समय का है। अब आगे क्या करना है, यह इसी file से तय होगा।
+
+## V0.6.13 — CPU asset generation prototype (2026-12-31)
+
+- User की मंजूरी से V0.6.12 के verified remote commit `5c9223a` से branch `feature/v0.6.13-cpu-asset-prototype` बनाई। V0.6.12 [CI run 52758923106](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52758923106) सफल: regression, सभी 17 QA gates, Indic-TTS और render artifact upload।
+- Separate OpenVINO GenAI CPU benchmark: `OpenVINO/LCM_Dreamshaper_v7-int8-ov` (~2.29 GB, pinned revision), 4 steps, 1 character + 2 backgrounds. `tools/asset_generation/cases.json` में prompts/seeds; dedicated Actions workflow, model cache, per-image inference time, pipeline load time और peak process RSS report।
+- सभी outputs drafts हैं: registry या renderer में auto-import नहीं। Existing assets, movement, voice, render code और main unchanged। Model card MIT, upstream DreamShaper CreativeML OpenRAIL-M; production use से पहले terms review।
+- छह offline prototype unit tests पास (mock images, वास्तविक model inference नहीं)। 30s silent regression preview `output/v0613/observer-regression.mp4` (640×360, 12 fps, 360 frames), 9 frames `output/v0613/observer-review.jpg` में देखे। Regression: 49 JSON preflight, 12 पुराने TXT plans/warnings, 289 scene frame hashes, सभी 80 ready character/animal frames और 108 rig pose hashes V0.6.11 baseline के बराबर; 2 नए TXT समेत 14 plans, 0 audit errors।
+- Actual Hugging Face download/inference, CPU timing, RAM और visual quality GitHub Actions पर verify बाकी। Local environment में OpenVINO/model उपलब्ध नहीं। Existing full suite CI पर चलेगी। User ने "Ha kro" से V0.6.13 के लिए एक बार isolated branch commit/push और CI benchmark की अनुमति दी। Main तथा पुराने versions unchanged रखने हैं।
 
 ## V0.6.12 — automatic scene interactions with a stationary observer (2026-12-30)
 
@@ -94,11 +102,12 @@ Roadmap के नियम और हर version का तरीका वै�
 | V0.6.9 | पेड़ और दरवाज़े के साथ एनीमेशन | `e4d5422` push, CI run `52703309923` पास। |
 | V0.6.10 | TXT से automatic scene interaction | `9a90430` push, [CI run 52718115682](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52718115682) पास। |
 | V0.6.11 | Automatic interaction coverage: 6 नए profiles | `e6a5fd2` push, CI run `52749692752` pass, user approval मिला। |
-| V0.6.12 | Stationary observer in automatic interactions | Local implementation और targeted/regression QA pass, silent preview देखा। User ने commit/push मंजूर किया; CI verification बाकी। |
+| V0.6.12 | Stationary observer in automatic interactions | Push `5c9223a`, CI run `52758923106` सफल। |
+| V0.6.13 | CPU asset generation prototype | Local implementation + offline tests; benchmark inference/visual QA pending. |
 
 ## अगला कदम
 
-**V0.6.12:** Local implementation, targeted regression और sample review पूरे। User की V0.6.12-only अनुमति से isolated branch commit/push करें। उसके बाद full CI और Indic-TTS video verify करें। अगला version अभी शुरू न करें। `main` को न छुएँ।
+**V0.6.13:** User की V0.6.13-only अनुमति से prototype को उसकी अलग branch में push कर GitHub Actions benchmark verify करें। तीन असली images, model cache, timing और RSS report review करें; unsuitable draft reject करें। अभी production integration/auto-rig का दावा नहीं। `main` untouched। अगला version user approval के बाद।
 
 **समूह के सीन में कैमरा (उपयोगकर्ता की प्राथमिकता)** — दो या अधिक लोग बातचीत या साथ काम करें तो सभी पूरे सीन में एक ही वाइड शॉट में दिखें। वक्ता बदलने पर ज़ूम या कट न हो। चेहरे, हाथ और साझा काम दिखें। JSON प्रॉम्प्ट में नियम जोड़ दिया है। TXT प्लानर में अब दो या अधिक पात्रों का सीन वाइड रहता है। पहले से लिखे JSON के कैमरा निर्देश सुरक्षित हैं।
 

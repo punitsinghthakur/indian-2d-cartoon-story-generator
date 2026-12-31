@@ -1,5 +1,14 @@
 # Changelog
 
+## V0.6.13 — CPU asset-generation prototype (experimental)
+- Separate pinned OpenVINO INT8 LCM benchmark and branch-triggered Actions job;
+  one character and two environment drafts, four inference steps, cache,
+  timing, peak process RSS and downloadable report. No paid inference API.
+- Offline tests cover case validation, output isolation, draft status and
+  failed image checks. No change to approved assets, rig, voice or renderer.
+- Actual model inference, visual review, license assessment and production
+  asset/rig integration remain pending.
+
 ## V0.6.12 — A stationary observer in automatic interaction shots
 - Explicit two-person Hindi narration: one verified walker and one distinct
   standardized front-idle observer. Measured positions for daytime forest,

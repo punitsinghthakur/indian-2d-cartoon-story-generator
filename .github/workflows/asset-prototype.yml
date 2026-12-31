@@ -1,0 +1,50 @@
+name: CPU Asset Prototype
+on:
+  push:
+    branches: ['feature/v0.6.13-cpu-asset-prototype']
+    paths:
+      - 'tools/asset_generation/**'
+      - 'tests/test_asset_prototype.py'
+      - '.github/workflows/asset-prototype.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      HF_HOME: ${{ github.workspace }}/models/hf
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      HF_XET_CHUNK_CACHE_SIZE_BYTES: '0'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install independent CPU dependencies
+        run: python -m pip install --no-cache-dir -r tools/asset_generation/requirements.txt
+      - name: Run offline unit tests
+        run: python -m unittest discover -s tests -p test_asset_prototype.py
+      - name: Cache pinned model
+        uses: actions/cache@v4
+        with:
+          path: models/hf/hub
+          key: hf-lcm-dreamshaper-v7-int8-340a03e-v1
+      - name: Check runner capacity
+        run: |
+          nproc
+          free -h
+          df -h .
+      - name: Generate three draft images and measure performance
+        run: python -m tools.asset_generation.benchmark --run-name ci-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Upload draft images and benchmark report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cpu-asset-prototype-${{ github.run_id }}-${{ github.run_attempt }}
+          path: output/asset-prototype/
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "village_farmer",
+    "kind": "character",
+    "width": 512,
+    "height": 512,
+    "seed": 111,
+    "prompt": "Original Indian 2D flat cartoon puppet design, full body adult village farmer wearing yellow kurta and green dhoti, standing upright facing forward, both arms slightly separated from torso, visible hands and feet, simple bold clean dark outlines, flat solid colors, on a plain white background, one character, centered with generous margin, no text"
+  },
+  {
+    "id": "village_courtyard",
+    "kind": "background",
+    "width": 768,
+    "height": 448,
+    "seed": 222,
+    "prompt": "Original Indian 2D flat cartoon background, traditional central Indian village courtyard with mud houses and tiled roofs, neem tree on one side, clear wide level empty ground in foreground for puppet characters, daytime, clean outlines and warm solid colors, simple layered scenery, wide eye-level view, no people, no text"
+  },
+  {
+    "id": "forest_path",
+    "kind": "background",
+    "width": 768,
+    "height": 448,
+    "seed": 333,
+    "prompt": "Original Indian 2D flat cartoon background, lush central Indian forest with tree trunks and foliage, a broad uncluttered walkable path across the foreground, one large tree near the side, daylight, clean outlines, flat colors, wide eye-level view, simple composition, no people, no text"
+  }
+]

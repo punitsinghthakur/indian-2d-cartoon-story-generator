@@ -11,6 +11,7 @@
     "char_std_girl": ["char_girl_b", "char_girl_c"]
   },
   "characters": [
+    ["डाकिया|डाकिए|डाकिये|पोस्टमैन", "char_postman_hari", "samanya"],
     ["पिशाच|साया|प्रेत", "char_shadow_entity", "bhootiya"],
     ["भूत", "char_bhoot_ghost_male", "bhootiya"],
     ["दादा|दादाजी|नाना|नानाजी", "char_dada", "buzurg"],
@@ -51,6 +52,7 @@
     ]
   },
   "locations": [
+    ["डाकघर|डाक घर|पोस्ट ऑफिस|पोस्ट ऑफ़िस", "bg_village_post_office_pilot"],
     ["गर्भगृह|मंदिर के अंदर|मंदिर के भीतर|मूर्ति के सामने", "bg_temple_garbhagriha"],
     ["जगन्नाथ मंदिर|जगन्नाथ धाम|जगन्नाथ पुरी|जगन्नाथ जी के मंदिर", "bg_jagannath_sanctum"],
     ["हवेली के अंदर|हवेली के भीतर|हवेली का हॉल|हवेली के हॉल", "bg_haunted_haveli_hall"],
@@ -124,7 +126,7 @@
     ["चाँद पर|चांद पर", "bg_moon_surface"],
     ["हाईवे|राजमार्ग", "bg_city_highway_flyover"]
   ],
-  "outdoor": ["bg_village_day", "bg_village_market", "bg_farm_field", "bg_village_path", "bg_river_bank",
+  "outdoor": ["bg_village_post_office_pilot", "bg_village_day", "bg_village_market", "bg_farm_field", "bg_village_path", "bg_river_bank",
               "bg_forest_clearing", "bg_village_well", "bg_village_pond_ghat", "bg_temple_exterior",
               "bg_village_school_ext", "bg_royal_palace_exterior", "bg_haunted_haveli_ext", "bg_city_street",
               "bg_gurukul_ashram", "bg_panchayat", "bg_pakka_house_veranda", "bg_village_night",

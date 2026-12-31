@@ -32,6 +32,9 @@ class PlaceWordTests(unittest.TestCase):
     def test_new_place_words_and_phrases(self):
         for text, bg in (("वे मंदिर के अंदर गए।", "bg_temple_garbhagriha"),
                          ("वे मंदिर पहुँचे।", "bg_temple_exterior"),
+                         ("गाँव के डाकघर में चिट्ठी आई।", "bg_village_post_office_pilot"),
+                         ("वह डाक घर पहुँचा।", "bg_village_post_office_pilot"),
+                         ("वे पोस्ट ऑफ़िस पहुँचे।", "bg_village_post_office_pilot"),
                          ("सब जगन्नाथ पुरी पहुँचे।", "bg_jagannath_sanctum"),
                          ("हवेली के अंदर अँधेरा था।", "bg_haunted_haveli_hall"),
                          ("भूतिया कुएँ के पास कोई नहीं जाता था।", "bg_abandoned_well_night"),
@@ -57,6 +60,12 @@ class PlaceWordTests(unittest.TestCase):
     def test_heading_with_a_phrase(self):
         story, warnings = plan("[मंदिर के अंदर]\nपुजारी: आइए।", self.reg)
         self.assertEqual(story["scenes"][0]["background"], "bg_temple_garbhagriha")
+        self.assertEqual(warnings, [])
+
+    def test_post_office_and_postman_from_hindi_txt(self):
+        story, warnings = plan("[डाकघर]\nडाकिया: चिट्ठी आ गई।", self.reg)
+        self.assertEqual(story["scenes"][0]["background"], "bg_village_post_office_pilot")
+        self.assertEqual(story["cast"]["डाकिया"]["asset"], "char_postman_hari")
         self.assertEqual(warnings, [])
 
     def test_place_without_art_is_named(self):

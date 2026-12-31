@@ -10,7 +10,7 @@
 - Separate GitHub artifact-to-preview workflow; exact source and sprite hashes,
   visible-region checks, fail closed on unavailable source. New tests and
   complete previous-version hash audit pass locally; GitHub CI pending.
-- Pilot story `ek-chitthi-ka-safar.json` (48s): two newly registered JSON
+- Pilot story `ek-chitthi-ka-safar.json` (48s minimum, speech-led timing): two newly registered JSON
   wardrobe looks, durable new post-office plate, walking, two-way dialogue,
   letter grip and handoff, front-view reaction. No new animation or voice engine.
 - Structured JSON visual briefs for new postman and sorting-room image drafts:

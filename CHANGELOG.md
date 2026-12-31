@@ -1,5 +1,22 @@
 # Changelog
 
+## V0.6.15 — Data-driven background landmark review
+- Compose hash-pinned original transparent landmark art over an existing real
+  AI background draft; reusable layout JSON, controlled pixel boxes and walk
+  path. No new model inference or paid API.
+- First candidate has a red mailbox and bilingual post-office sign, actual
+  6-second walking preview and planned manifest. Draft only; visual review first, then a separate durable pilot plate. The composed
+  draft workflow never auto-approves assets.
+- Separate GitHub artifact-to-preview workflow; exact source and sprite hashes,
+  visible-region checks, fail closed on unavailable source. New tests and
+  complete previous-version hash audit pass locally; GitHub CI pending.
+- Pilot story `ek-chitthi-ka-safar.json` (48s): two newly registered JSON
+  wardrobe looks, durable new post-office plate, walking, two-way dialogue,
+  letter grip and handoff, front-view reaction. No new animation or voice engine.
+- Structured JSON visual briefs for new postman and sorting-room image drafts:
+  validated prompt composition, isolated GitHub CPU benchmark, no auto-rig
+  claim or automatic registry mutation.
+
 ## V0.6.14 — GitHub-only background draft automation
 - Data-driven background requests; skip approved IDs, reject collisions, exact
   fingerprint cache with image/report integrity checks and no re-inference on hits.

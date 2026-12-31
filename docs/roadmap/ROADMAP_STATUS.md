@@ -1,8 +1,20 @@
-# Roadmap की प्रगति: V0.4.23 से V0.6.14
+# Roadmap की प्रगति: V0.4.23 से V0.6.15
 
 अंतिम update: 2026-12-31
 
 पूरा roadmap, मंज़ूर बदलाव, नियम और हर version का तरीका [CARTOON_ROADMAP_PROMPT.md](CARTOON_ROADMAP_PROMPT.md) में है। उसका "अभी का काम" वाला हिस्सा V0.5.0 की शुरुआत के समय का है। अब आगे क्या करना है, यह इसी file से तय होगा।
+
+## V0.6.15 — Data-driven background landmark review (2026-12-31)
+
+- User के "Kro work" से अगला version मंज़ूर। V0.6.14 के `bc730dd` से local branch `feature/v0.6.15-background-landmarks`। Main untouched; commit/push अभी नहीं।
+- पहले वास्तविक GitHub AI draft ([run 52901428913](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52901428913/artifacts/18302474986)) की exact SHA-verified plate पर दो नए original transparent PNG landmark layers: red mailbox और bilingual डाकघर / POST OFFICE sign। नया ID `bg_village_post_office_composed`, original request/plate और approved art untouched। कोई नई inference नहीं। Placement और walk geometry JSON में author की हुई हैं, AI auto-placement नहीं।
+- Layout schema checks source run/name/fingerprint, raw/report/crop hash, sprite hash/size/alpha/aspect, non-overlapping bounded boxes, walking ground-line clearance, visible pixel changes, unchanged pixels outside boxes। Existing renderer से disposable sandbox preview। `AI Background Landmark Review` workflow exact prior artifact download (read-only Actions access), layout validation, compose + strict preview, PNG/MP4/QA/planned manifest upload; no model install or download. Original inference workflow अब request JSON/model changes पर चलता है, shared preview edits पर नहीं। Source artifact 14 दिन बाद expire हो सकता है; fails closed, automatic fallback inference नहीं।
+- 10 new + 10 original draft tests pass; V0.6.14 regression audit exact match: 80 character/animal frames, 108 rig poses, 289 scene frames, 49 JSON preflights, 14 TXT plans/warnings, 0 errors। Production assets/registry/rig/voice/render code unchanged।
+- Real AI base की composed plate + existing farmer का 6s 768×432 12fps 72-frame silent walking preview `output/background-layouts/bg_village_post_office_composed/preview.mp4`; तीन frames और plate देखे। Sign/postbox clear, character crosses ground; painted base और flat landmark/rig style थोड़ी अलग है। Human visual/geometry approval, license review, durable import और actual GitHub V0.6.15 workflow verification बाकी। V0.6.14 regular CI [52901428787](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52901428787) success verified।
+- User ने Hybrid (AI art + JSON control) मंज़ूर किया और final testing, नई story व GitHub push explicitly कहा। उसी version branch पर pilot acceptance: अलग durable `bg_village_post_office_pilot` approved registry plate (same verified PNG; original draft ID untouched), JSON wardrobe looks `char_postman_hari`/ `char_nirmala` existing tested bases से, letter envelope grip 40 poses और visual review। `scripts/ek-chitthi-ka-safar.json` और text source: 48s, six scenes, 4 assets, zero preflight errors; walking, dialogue, envelope handoff, front view. JSON story is the directed acceptance input; TXT is the story source, not a promise of identical planning. Local preview silent, actual Hindi audio on GitHub.
+- New `asset_requests/structured/post-office-pilot.json`: structured subject/style/composition/detail/palette/lighting/constraints -> deterministic prompt, fixed seed, CPU benchmark. New character art and mail sorting room generation run on independent GitHub workflow, remain drafts. Wardrobe characters are not rigged from those draft AI images. Model provenance documented in structured README (OpenVINO/LCM MIT metadata, upstream DreamShaper CreativeML Open RAIL-M). No paid API or model weights in repo.
+- Final pilot local render `output/v0615/ek-chitthi-ka-safar-final.mp4` 48s/576 frames, inspected story frames and retained envelope in closing scene; neutral expressions (standard rig supports neutral/scared), no native Hindi audio locally. 10+10 layout/draft, 4 compiler, 6 benchmark, 10 character-look and 1 pilot test pass. Pilot regression exact baseline subset: old 49 preflights, 14 TXT plans, 289 frames, 80 asset frames, 108 pose hashes unchanged; total 50 preflights/15 TXT/295 frames/82 assets/120 poses/0 errors. New story assets and grip only; existing voice engine untouched.
+- Next actual GitHub review/structured draft/full render workflows; check results and report limitations. User explicitly authorized this branch commit/push. Main untouched.
 
 ## V0.6.14 — GitHub-only background draft automation (2026-12-31)
 
@@ -124,10 +136,11 @@ Roadmap के नियम और हर version का तरीका वै�
 | V0.6.12 | Stationary observer in automatic interactions | Push `5c9223a`, CI run `52758923106` सफल। |
 | V0.6.13 | CPU asset generation prototype | CPU benchmark pass (3 drafts, 84s, 8.82 GiB peak); visual review complete, production integration pending; regular CI running. |
 | V0.6.14 | GitHub-only background draft automation | 2 actual novel AI drafts + walking previews + cross-run cache hit verified; production visual approval pending; regular render CI running. |
+| V0.6.15 | Data-driven background landmark review | Hybrid pilot story, durable post-office plate, two new wardrobe looks, letter grip and structured draft input; local tests/preview, GitHub workflows pending. |
 
 ## अगला कदम
 
-**V0.6.14:** GitHub CPU generation, draft preview और cross-run cache reuse verified। User से दोनों visual drafts पर feedback लें; post-office semantic issue के लिए बेहतर art conditioning/landmark placement, फिर explicit review और durable approved asset registry import का अगला plan लें। Regular render CI verify बाकी। Character part separation/standard rig अलग prototype। Main untouched।
+**V0.6.15:** User approved hybrid pilot and push. Verify all GitHub workflows, new AI drafts, actual Hindi render and frames/voice. Arbitrary flat AI character to standard rig remains separate prototype. Main untouched.
 
 **समूह के सीन में कैमरा (उपयोगकर्ता की प्राथमिकता)** — दो या अधिक लोग बातचीत या साथ काम करें तो सभी पूरे सीन में एक ही वाइड शॉट में दिखें। वक्ता बदलने पर ज़ूम या कट न हो। चेहरे, हाथ और साझा काम दिखें। JSON प्रॉम्प्ट में नियम जोड़ दिया है। TXT प्लानर में अब दो या अधिक पात्रों का सीन वाइड रहता है। पहले से लिखे JSON के कैमरा निर्देश सुरक्षित हैं।
 

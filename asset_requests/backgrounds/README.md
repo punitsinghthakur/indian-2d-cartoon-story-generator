@@ -10,7 +10,8 @@ GPU, API token or paid inference service is needed. Every request contains:
   foreground, suitable camera angle, and no actors/text.
 - `seed`: an integer for the model's random generator.
 
-Push to the working feature branch. The **AI Background Drafts** workflow
+Push new/changed request JSON or model settings to the working feature branch.
+The **AI Background Drafts** workflow
 plans missing requests, skips already-ready registered backgrounds, and
 rejects collisions with aliases or unapproved/invalid entries. At most 12
 requests are allowed in a run; two jobs may execute in parallel. This is
@@ -45,3 +46,5 @@ license-checked background and its manifest entry via the existing registry
 approval process in a later reviewed step. This version does **not** auto-approve
 or automatically mutate the repository. The request JSON is the input;
 unknown story IDs do not silently invoke AI during normal rendering.
+
+For a usable draft with a missing landmark, see [background landmark review](../background_layouts/README.md). This independent workflow can reuse the exact prior artifact without another inference.

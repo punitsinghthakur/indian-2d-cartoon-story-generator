@@ -169,6 +169,30 @@
         "poses": 16,
         "problems": []
       }
+    },
+    "prop_letter_envelope": {
+      "sha256": "1733dae1cff69473c45396261b0d699a0cb67fb6a974da8eb9ea6539a9580a26",
+      "size": [
+        401,
+        298
+      ],
+      "grip": "wrap",
+      "point": [
+        0.4988,
+        0.5468
+      ],
+      "held_height": 0.11,
+      "upright": true,
+      "axis": 1.5707963267948966,
+      "uses": [
+        "carry"
+      ],
+      "status": "approved",
+      "profile": "prop_grip/1",
+      "qa": {
+        "poses": 40,
+        "problems": []
+      }
     }
   }
 }

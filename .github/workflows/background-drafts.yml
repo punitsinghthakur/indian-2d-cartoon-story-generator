@@ -3,12 +3,9 @@ on:
   push:
     branches: ['feature/**']
     paths:
-      - 'asset_requests/backgrounds/**'
-      - 'tools/asset_generation/background_drafts.py'
+      - 'asset_requests/backgrounds/*.json'
       - 'tools/asset_generation/benchmark.py'
       - 'tools/asset_generation/requirements.txt'
-      - 'tests/test_background_drafts.py'
-      - '.github/workflows/background-drafts.yml'
   workflow_dispatch:
 permissions:
   contents: read

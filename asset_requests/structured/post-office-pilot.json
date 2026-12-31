@@ -1,0 +1,34 @@
+[
+  {
+    "id": "draft_postman_hari",
+    "kind": "character",
+    "width": 512,
+    "height": 512,
+    "seed": 2718,
+    "visual": {
+      "subject": "One original adult Indian village postman wearing khaki kurta, khaki cap and plain brown dhoti",
+      "style": "Flat 2D Indian children's story cartoon, clean dark outlines, simple solid colors",
+      "composition": "Full body front view, straight standing, arms slightly separate, hands and feet fully visible, centered",
+      "details": "Brown satchel, friendly moustache, no other characters",
+      "palette": "Khaki, brown, warm skin tones",
+      "lighting": "Even diffuse light",
+      "constraints": "Plain white background, no crop, no text, no shadows, no 3D"
+    }
+  },
+  {
+    "id": "draft_post_office_sorting_room",
+    "kind": "background",
+    "width": 768,
+    "height": 448,
+    "seed": 3141,
+    "visual": {
+      "subject": "Interior of an original rural Indian post office mail sorting room",
+      "style": "Colorful flat 2D Indian story cartoon, simple painterly scenery and clean outlines",
+      "composition": "Wide eye-level view, level empty floor across the entire lower third, straight front-facing room",
+      "details": "Wooden sorting cubbies with envelopes along the rear wall, large red mailbag on the left, wooden counter against the wall",
+      "palette": "Warm terracotta, teal window trim, cream walls, wood brown, red",
+      "lighting": "Soft bright daytime light through a side window",
+      "constraints": "No people, no text, no clutter in foreground, no 3D, no photorealism"
+    }
+  }
+]

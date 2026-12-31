@@ -176,6 +176,18 @@ def preview(output, root=ROOT):
     with Image.open(image) as plate:
         if plate.size != (WIDTH, CROP_HEIGHT):
             raise ValueError("Incorrect preview crop")
+    render_sandbox_preview(output, request, image, root)
+    review["preview_rendered"] = True
+    review["geometry_status"] = "human_review_required"
+    (output / "review.json").write_text(json.dumps(review, ensure_ascii=False, indent=2) + "\n",
+                                       encoding="utf-8")
+
+
+def render_sandbox_preview(output, request, image, root=ROOT, walk=None):
+    """Render a review-only plate using the real engine in a disposable project."""
+    output = Path(output).resolve()
+    image = Path(image).resolve()
+    walk = walk or {"from_x": .16, "to_x": .78, "ground_y": .90, "height": .36}
     source = AssetRegistry(root / "assetRegistry.json", root / "assets")
     if registry_state(request, source) != "missing":
         raise ValueError("Do not overwrite a registered background")
@@ -206,10 +218,11 @@ def preview(output, root=ROOT):
             "scenes": [{
                 "background": request["id"], "duration": 6,
                 "actors": [
-                    {"asset": "char_kisan", "id": "walker", "x": .16, "y": .90,
-                     "height": .36, "facing": "right", "action": "walk",
+                    {"asset": "char_kisan", "id": "walker", "x": walk["from_x"], "y": walk["ground_y"],
+                     "height": walk["height"], "facing": "right", "action": "walk",
                      "character_view": "side", "walk_quality": "grounded",
-                     "walk_path": {"points": [[.16,.90,.36],[.78,.90,.36]],
+                     "walk_path": {"points": [[walk["from_x"],walk["ground_y"],walk["height"]],
+                                             [walk["to_x"],walk["ground_y"],walk["height"]]],
                                    "start": .05, "end": .95}},
                 ],
             }],
@@ -226,10 +239,6 @@ def preview(output, root=ROOT):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(seconds),
                         "-i", str(output / "preview.mp4"), "-frames:v", "1",
                         str(output / f"frame-{i}.png")], check=True)
-    review["preview_rendered"] = True
-    review["geometry_status"] = "human_review_required"
-    (output / "review.json").write_text(json.dumps(review, ensure_ascii=False, indent=2) + "\n",
-                                       encoding="utf-8")
 
 
 def main():

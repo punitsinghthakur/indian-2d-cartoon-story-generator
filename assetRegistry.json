@@ -7216,6 +7216,76 @@
       "art_origin": "look of char_std_man: recoloured parts and drawn extras (tools/character_look.py); no new painting"
     },
     {
+      "id": "char_postman_hari",
+      "type": "character",
+      "group": "standard",
+      "description": "हरि डाकिया (खाकी कुर्ता और टोपी)",
+      "source": "project",
+      "status": "approved",
+      "renderer": "skeleton_rig",
+      "file": "character_looks/char_postman_hari.png",
+      "base": "char_std_man",
+      "look": {
+        "colors": {
+          "kurta": [
+            170,
+            134,
+            85
+          ],
+          "dhoti": [
+            150,
+            113,
+            68
+          ],
+          "gamcha": [
+            107,
+            62,
+            35
+          ]
+        },
+        "extras": [
+          {
+            "kind": "topi",
+            "color": [
+              120,
+              87,
+              46
+            ]
+          }
+        ]
+      },
+      "rig_sha256": "833022dfad8d14a762a0ade110e18e1e562bbae9fc2504a86c2dc6720e3f0b1c",
+      "wardrobe_sha256": "ce3f1d1414f5234baa6a62a78fcd6912a4b068c6dcdb667e0bc1fddd9d8e0f8f",
+      "actions": [
+        "idle",
+        "walk",
+        "talk",
+        "gesture",
+        "nod",
+        "run",
+        "pick",
+        "namaste",
+        "point",
+        "eat",
+        "cook",
+        "serve",
+        "give",
+        "drink",
+        "phone"
+      ],
+      "expressions": [
+        "neutral",
+        "scared"
+      ],
+      "gender": "male",
+      "character_views": [
+        "side",
+        "front"
+      ],
+      "voice_style": "samanya",
+      "art_origin": "look of char_std_man: recoloured parts and drawn extras (tools/character_look.py); no new painting"
+    },
+    {
       "id": "char_std_woman",
       "type": "character",
       "group": "standard",
@@ -7442,6 +7512,75 @@
       "art_origin": "look of char_std_woman: recoloured parts and drawn extras (tools/character_look.py); no new painting"
     },
     {
+      "id": "char_nirmala",
+      "type": "character",
+      "group": "standard",
+      "description": "निर्मला (नीली-हरी साड़ी, सुनहरी किनारी)",
+      "source": "project",
+      "status": "approved",
+      "renderer": "skeleton_rig",
+      "file": "character_looks/char_nirmala.png",
+      "base": "char_std_woman",
+      "look": {
+        "colors": {
+          "saree": [
+            25,
+            138,
+            147
+          ],
+          "border": [
+            244,
+            174,
+            51
+          ],
+          "hair": [
+            42,
+            25,
+            22
+          ]
+        },
+        "print": {
+          "on": "saree",
+          "pattern": "buti",
+          "color": [
+            244,
+            174,
+            51
+          ],
+          "size": 1.2
+        }
+      },
+      "rig_sha256": "ac490e22fae3676b76d0949a452e4783489cfb1c2d382aa039b5d048b6e6a064",
+      "wardrobe_sha256": "9d79e71cc46c841a9a18976e2a1d1dc2dfdadfe39aff5f2c4f85961e2dbde496",
+      "actions": [
+        "idle",
+        "walk",
+        "talk",
+        "gesture",
+        "nod",
+        "pick",
+        "namaste",
+        "point",
+        "eat",
+        "cook",
+        "serve",
+        "give",
+        "drink",
+        "phone"
+      ],
+      "expressions": [
+        "neutral",
+        "scared"
+      ],
+      "gender": "female",
+      "character_views": [
+        "side",
+        "front"
+      ],
+      "voice_style": "samanya",
+      "art_origin": "look of char_std_woman: recoloured parts and drawn extras (tools/character_look.py); no new painting"
+    },
+    {
       "id": "char_std_girl",
       "type": "character",
       "group": "standard",
@@ -7607,6 +7746,19 @@
       ],
       "voice_style": "bachchi",
       "art_origin": "look of char_std_girl: recoloured parts and drawn extras (tools/character_look.py); no new painting"
+    },
+    {
+      "id": "bg_village_post_office_pilot",
+      "type": "background",
+      "group": "ai_reviewed",
+      "description": "ग्रामीण डाकघर, लाल डाक पेटी और द्विभाषी बोर्ड",
+      "source": "openvino_composed",
+      "status": "approved",
+      "renderer": "background",
+      "file": "backgrounds/ai_reviewed/bg_village_post_office_pilot.png",
+      "art_sha256": "2807252c629f4514efd04e07e1dc4157a5b33de12496a8615d6ed31a92bda62b",
+      "art_origin": "Pilot story plate: LCM DreamShaper v7 INT8 draft from GitHub run 52901428913 plus original hash-pinned landmark layers; visually checked, no new inference",
+      "source_art_sha256": "d3198935985510e589f85d43634549302728386efa22bf2af1c98897ce4d8403"
     }
   ]
 }

@@ -1,0 +1,28 @@
+{
+  "id": "bg_village_post_office_composed",
+  "description": "ग्रामीण डाकघर, लाल डाक पेटी और द्विभाषी डाकघर बोर्ड",
+  "source": {
+    "request_id": "bg_village_post_office",
+    "run_id": 52901428913,
+    "artifact_name": "background-draft-bg_village_post_office-52901428913-1",
+    "fingerprint": "95f9c7602aaf7740352a153a8ac4d0ad5fbae78a4270cf635a3ca0835f02b0cc",
+    "sha256": "d3198935985510e589f85d43634549302728386efa22bf2af1c98897ce4d8403"
+  },
+  "landmarks": [
+    {
+      "id": "postal_sign",
+      "file": "post_office_sign.png",
+      "sha256": "c594b48894552d3b5ac4de7b891ebe5d1641ec44aa24cee0688813400cfd6651",
+      "box": [342, 145, 148, 36],
+      "purpose": "Readable bilingual public post office sign above entrance"
+    },
+    {
+      "id": "red_mailbox",
+      "file": "postal_pillar.png",
+      "sha256": "99b7e3f12a562b700c5faa7dcee9f9c905c99cc0e1094a86abab1e852de66a6b",
+      "box": [327, 269, 42, 79],
+      "purpose": "Red pillar mailbox with visible mail slot, against wall"
+    }
+  ],
+  "walk": {"from_x": 0.16, "to_x": 0.78, "ground_y": 0.90, "height": 0.36}
+}

@@ -1,0 +1,301 @@
+{
+  "title": "एक चिट्ठी का सफर",
+  "version": "0.6.15",
+  "settings": {
+    "pacing": {
+      "timing": "fixed"
+    },
+    "autoVoices": true
+  },
+  "scenes": [
+    {
+      "background": "bg_village_post_office_pilot",
+      "duration": 4,
+      "actors": [],
+      "speech": [
+        {
+          "start": 0.1,
+          "end": 3.8,
+          "speaker": "narrator",
+          "text": "गाँव के छोटे से डाकघर में आज एक बड़ी खुशखबरी आने वाली थी।"
+        }
+      ]
+    },
+    {
+      "background": "bg_village_post_office_pilot",
+      "duration": 9,
+      "actors": [
+        {
+          "asset": "char_nirmala",
+          "id": "nirmala",
+          "x": 0.49,
+          "y": 0.9,
+          "height": 0.39,
+          "facing": "right",
+          "character_view": "side",
+          "action": "idle"
+        },
+        {
+          "asset": "char_postman_hari",
+          "id": "hari",
+          "x": 0.83,
+          "y": 0.9,
+          "height": 0.42,
+          "facing": "left",
+          "character_view": "side",
+          "action": "walk",
+          "walk_quality": "grounded",
+          "walk_path": {
+            "start": 0.38,
+            "end": 0.91,
+            "points": [
+              [
+                0.83,
+                0.9,
+                0.42
+              ],
+              [
+                0.69,
+                0.9,
+                0.42
+              ]
+            ]
+          }
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 3.1,
+          "speaker": "narrator",
+          "text": "निर्मला को अपनी बेटी की चिट्ठी का इंतजार था।"
+        },
+        {
+          "start": 4.0,
+          "end": 7.7,
+          "speaker": "narrator",
+          "text": "हरि चिट्ठियाँ लेकर डाकघर के सामने आ पहुँचा।"
+        }
+      ]
+    },
+    {
+      "background": "bg_village_post_office_pilot",
+      "duration": 10,
+      "actors": [
+        {
+          "asset": "char_nirmala",
+          "id": "nirmala",
+          "x": 0.49,
+          "y": 0.9,
+          "height": 0.39,
+          "facing": "right",
+          "character_view": "side",
+          "action": "talk"
+        },
+        {
+          "asset": "char_postman_hari",
+          "id": "hari",
+          "x": 0.69,
+          "y": 0.9,
+          "height": 0.42,
+          "facing": "left",
+          "character_view": "side",
+          "action": "talk"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.3,
+          "end": 4.0,
+          "speaker": "nirmala",
+          "text": "हरि भैया, शहर से कोई चिट्ठी आई क्या?"
+        },
+        {
+          "start": 4.8,
+          "end": 9.2,
+          "speaker": "hari",
+          "text": "हाँ बहन, तुम्हारी बेटी की चिट्ठी आ गई है।"
+        }
+      ],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_village_post_office_pilot",
+      "duration": 7,
+      "actors": [
+        {
+          "asset": "char_nirmala",
+          "id": "nirmala",
+          "x": 0.51,
+          "y": 0.9,
+          "height": 0.39,
+          "facing": "right",
+          "character_view": "side",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": 0.48,
+              "action": "give"
+            },
+            {
+              "at": 0.86,
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "asset": "char_postman_hari",
+          "id": "hari",
+          "x": 0.64,
+          "y": 0.9,
+          "height": 0.42,
+          "facing": "left",
+          "character_view": "side",
+          "beats": [
+            {
+              "at": 0,
+              "action": "idle"
+            },
+            {
+              "at": 0.48,
+              "action": "give"
+            },
+            {
+              "at": 0.86,
+              "action": "idle"
+            }
+          ]
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.2,
+          "end": 3.0,
+          "speaker": "narrator",
+          "text": "हरि ने निर्मला को चिट्ठी थमा दी।"
+        }
+      ],
+      "prop_tracks": [
+        {
+          "asset": "prop_letter_envelope",
+          "states": [
+            {
+              "at": 0,
+              "actor": "hari",
+              "hand": "lead"
+            },
+            {
+              "at": 0.68,
+              "actor": "nirmala",
+              "hand": "other"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "background": "bg_village_post_office_pilot",
+      "duration": 11,
+      "actors": [
+        {
+          "asset": "char_nirmala",
+          "id": "nirmala",
+          "x": 0.46,
+          "y": 0.9,
+          "height": 0.39,
+          "facing": "right",
+          "character_view": "front",
+          "action": "talk",
+          "held_props": [
+            {
+              "asset": "prop_letter_envelope",
+              "hand": "lead"
+            }
+          ]
+        },
+        {
+          "asset": "char_postman_hari",
+          "id": "hari",
+          "x": 0.71,
+          "y": 0.9,
+          "height": 0.42,
+          "facing": "left",
+          "character_view": "front",
+          "action": "talk"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.3,
+          "end": 4.8,
+          "speaker": "nirmala",
+          "text": "मेरी बेटी की पढ़ाई पूरी हो गई! अब वह घर आएगी।"
+        },
+        {
+          "start": 5.5,
+          "end": 9.8,
+          "speaker": "hari",
+          "text": "देखा, इंतजार का फल मीठा होता है।"
+        }
+      ],
+      "camera": {
+        "zoom": 1.13,
+        "pan": 0.025
+      }
+    },
+    {
+      "background": "bg_village_post_office_pilot",
+      "duration": 7,
+      "actors": [
+        {
+          "asset": "char_nirmala",
+          "id": "nirmala",
+          "x": 0.46,
+          "y": 0.9,
+          "height": 0.39,
+          "facing": "right",
+          "character_view": "front",
+          "action": "idle",
+          "held_props": [
+            {
+              "asset": "prop_letter_envelope",
+              "hand": "lead"
+            }
+          ]
+        },
+        {
+          "asset": "char_postman_hari",
+          "id": "hari",
+          "x": 0.71,
+          "y": 0.9,
+          "height": 0.42,
+          "facing": "left",
+          "character_view": "front",
+          "action": "idle"
+        }
+      ],
+      "speech": [
+        {
+          "start": 0.4,
+          "end": 6.5,
+          "speaker": "narrator",
+          "text": "निर्मला मुस्कुरा उठी। एक छोटी सी चिट्ठी ने उसके पूरे दिन को खुशियों से भर दिया।"
+        }
+      ],
+      "camera": {
+        "zoom": 1.13,
+        "pan": 0.025
+      }
+    }
+  ]
+}

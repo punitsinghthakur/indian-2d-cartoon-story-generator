@@ -1,0 +1,8 @@
+{
+  "colors": {
+    "saree": [25, 138, 147],
+    "border": [244, 174, 51],
+    "hair": [42, 25, 22]
+  },
+  "print": {"on": "saree", "pattern": "buti", "color": [244, 174, 51], "size": 1.2}
+}

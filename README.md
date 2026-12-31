@@ -62,7 +62,7 @@ python render.py scripts/chabi-ka-raaz.txt --output output/chabi.mp4 --plan-only
 The planner reuses available artwork across scenes. Check estimated roles in
 `output/chabi.plan.json`. For example, write `नैना (लड़की): ...` once to set a
 child role. New TXT plans also select different voices where available.
-See [the story guide](STORY_JSON_GUIDE.md#automatic-casting-v064) for limits.
+See [the story guide](STORY_JSON_GUIDE.md#automatic-casting-v064) for limits. V0.6.16 new TXT plans use front-facing wide stationary dialogue; new JSON can opt in with `settings.dialogueStaging: "front"`. The planner discovers approved wardrobe looks automatically. The library has 82 ready character IDs, including 35 standardized rigs/looks; wardrobe variants are not independent base rigs.
 
 **New characters by changing clothes (V0.6.1a, V0.6.1b):** a fully animated standard character can be
 re-dressed into a new one (new sari or shirt colours, a print, glasses, a beard, a topi or a pagdi)

@@ -1,0 +1,34 @@
+{
+  "colors": {
+    "saree": [
+      212,
+      108,
+      37
+    ],
+    "border": [
+      39,
+      100,
+      62
+    ],
+    "skin": [
+      181,
+      115,
+      69
+    ]
+  },
+  "extras": [
+    {
+      "kind": "bindi"
+    }
+  ],
+  "print": {
+    "on": "saree",
+    "pattern": "checks",
+    "color": [
+      156,
+      65,
+      33
+    ],
+    "size": 1.1
+  }
+}

@@ -1,5 +1,11 @@
 # Changelog
 
+## V0.6.16 — Front-dialogue staging and diverse reusable cast
+- New TXT plans opt into shared front-facing stationary dialogue; new JSON can use `settings.dialogueStaging: "front"`. Full-body wide shots, slight group arc, actual-speaker talk gating and listener gaze; supported three-quarter rigs retained. Walks, posture, doors and hand-prop choreography are not restaged.
+- 15 approved data-only wardrobe looks with distinct clothing, accessories, and skin/hair palettes (82 ready character IDs, 35 standardized). Planner discovers approved looks automatically; warns if exhausted. These looks reuse existing base rigs, not new body/face geometry.
+- Ramu story cast refreshed consistently; 25 dialogue scenes restaged, all 51 scenes/96 lines retained, unchanged Hindi voice plan and pacing. Local 12.13s actual Hindi audio before/after preview, all 25 restaged scene frames and 15-look contact sheet visually reviewed.
+- 103 targeted tests PASS, 50 previous JSON preflights match, all 67 prior character IDs ready and 116 old idle/talk sample frames pixel-identical. Full CI and full-story final render pending.
+
 ## V0.6.15 — Data-driven background landmark review
 - Compose hash-pinned original transparent landmark art over an existing real
   AI background draft; reusable layout JSON, controlled pixel boxes and walk

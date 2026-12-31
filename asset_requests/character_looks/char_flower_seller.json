@@ -1,0 +1,29 @@
+{
+  "colors": {
+    "saree": [
+      198,
+      63,
+      135
+    ],
+    "border": [
+      248,
+      213,
+      166
+    ]
+  },
+  "extras": [
+    {
+      "kind": "bindi"
+    }
+  ],
+  "print": {
+    "on": "saree",
+    "pattern": "dots",
+    "color": [
+      245,
+      217,
+      191
+    ],
+    "size": 1.2
+  }
+}

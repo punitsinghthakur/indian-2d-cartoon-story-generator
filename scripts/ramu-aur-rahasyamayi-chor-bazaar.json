@@ -1,6 +1,6 @@
 {
   "title": "रामू और रहस्यमयी चोर बाजार",
-  "version": "0.6.15",
+  "version": "0.6.16",
   "settings": {
     "autoVoices": true,
     "pacing": {
@@ -11,7 +11,8 @@
     },
     "characterGenders": {
       "grocer": "female"
-    }
+    },
+    "dialogueStaging": "front"
   },
   "scenes": [
     {
@@ -49,7 +50,7 @@
           "facial_animation": true
         },
         {
-          "asset": "char_std_man",
+          "asset": "char_mohan_farmer",
           "id": "mohan",
           "x": 0.5,
           "y": 0.91,
@@ -61,14 +62,16 @@
           "facial_animation": true
         },
         {
-          "asset": "char_father_village",
+          "asset": "char_gopal_villager",
           "id": "gopal",
           "x": 0.79,
           "y": 0.91,
           "height": 0.48,
           "facing": "left",
           "action": "talk",
-          "expression": "neutral"
+          "expression": "neutral",
+          "character_view": "front",
+          "facial_animation": true
         }
       ],
       "speech": [
@@ -1526,7 +1529,7 @@
           "facial_animation": true
         },
         {
-          "asset": "char_std_man",
+          "asset": "char_mohan_farmer",
           "id": "mohan",
           "x": 0.5,
           "y": 0.965,
@@ -1538,14 +1541,16 @@
           "facial_animation": true
         },
         {
-          "asset": "char_father_village",
+          "asset": "char_gopal_villager",
           "id": "gopal",
           "x": 0.79,
           "y": 0.965,
           "height": 0.36,
           "facing": "left",
           "action": "idle",
-          "expression": "happy"
+          "expression": "happy",
+          "character_view": "front",
+          "facial_animation": true
         }
       ],
       "speech": [
@@ -2316,7 +2321,7 @@
       "duration": 8.95,
       "actors": [
         {
-          "asset": "char_dada",
+          "asset": "char_panchayat_chief",
           "id": "chief",
           "x": 0.13,
           "y": 0.965,
@@ -2409,7 +2414,7 @@
       "duration": 14.49,
       "actors": [
         {
-          "asset": "char_std_man",
+          "asset": "char_mohan_farmer",
           "id": "mohan",
           "x": 0.21,
           "y": 0.91,
@@ -2421,17 +2426,19 @@
           "facial_animation": true
         },
         {
-          "asset": "char_father_village",
+          "asset": "char_gopal_villager",
           "id": "gopal",
           "x": 0.5,
           "y": 0.91,
           "height": 0.47,
           "facing": "left",
           "action": "talk",
-          "expression": "sad"
+          "expression": "sad",
+          "character_view": "front",
+          "facial_animation": true
         },
         {
-          "asset": "char_dada",
+          "asset": "char_panchayat_chief",
           "id": "chief",
           "x": 0.79,
           "y": 0.91,
@@ -2489,7 +2496,7 @@
           "facial_animation": true
         },
         {
-          "asset": "char_dada",
+          "asset": "char_panchayat_chief",
           "id": "chief",
           "x": 0.5,
           "y": 0.91,
@@ -2559,7 +2566,7 @@
           "facial_animation": true
         },
         {
-          "asset": "char_dada",
+          "asset": "char_panchayat_chief",
           "id": "chief",
           "x": 0.5,
           "y": 0.91,
@@ -2611,7 +2618,7 @@
       "duration": 13.22,
       "actors": [
         {
-          "asset": "char_std_man",
+          "asset": "char_mohan_farmer",
           "id": "mohan",
           "x": 0.12,
           "y": 0.91,
@@ -2635,7 +2642,7 @@
           "facial_animation": true
         },
         {
-          "asset": "char_dada",
+          "asset": "char_panchayat_chief",
           "id": "chief",
           "x": 0.5,
           "y": 0.91,
@@ -2659,14 +2666,16 @@
           "facial_animation": true
         },
         {
-          "asset": "char_father_village",
+          "asset": "char_gopal_villager",
           "id": "gopal",
           "x": 0.88,
           "y": 0.91,
           "height": 0.37,
           "facing": "left",
           "action": "talk",
-          "expression": "angry"
+          "expression": "angry",
+          "character_view": "front",
+          "facial_animation": true
         }
       ],
       "speech": [
@@ -2709,7 +2718,7 @@
           "facial_animation": true
         },
         {
-          "asset": "char_dada",
+          "asset": "char_panchayat_chief",
           "id": "chief",
           "x": 0.5,
           "y": 0.91,
@@ -2791,7 +2800,7 @@
           "facial_animation": true
         },
         {
-          "asset": "char_std_man",
+          "asset": "char_mohan_farmer",
           "id": "mohan",
           "x": 0.79,
           "y": 0.965,

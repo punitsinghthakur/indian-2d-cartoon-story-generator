@@ -317,7 +317,14 @@ def _auto_cast(groups, registry, bindings, aliases, fixed, warnings):
         spec = specs[name]
         asset = spec["asset"]
         if asset in used and priority(name):
-            for alt in RULES["alternates"].get(asset, []):
+            entry = registry.resolve(asset) or {}
+            base = entry.get("base", asset)
+            # New data-only looks are eligible automatically. Existing curated
+            # priorities remain first; never consume explicitly reserved art.
+            discovered = [e["id"] for e in registry.entries.values()
+                          if e.get("base") == base and e.get("renderer") == "skeleton_rig"
+                          and e.get("status") == "approved" and e["id"] != asset]
+            for alt in dict.fromkeys([*RULES["alternates"].get(asset, []), *discovered]):
                 if (alt not in reserved and alt not in used
                         and (registry.resolve(alt) or {}).get("status") == "approved"):
                     spec["asset"] = alt
@@ -761,16 +768,6 @@ def _stage(names, speech, cast, registry, warnings, resolve=None, background=Non
         for actor in actors:
             if actor.get("_caps"):
                 actor["character_view"] = "side"
-    elif (count >= 2 and any(line["speaker"] != "narrator" for line in speech)
-          and all(not a.get("held_props") and not a.get("posture")
-                  and all(b.get("action", "idle") in ("idle", "nod", "gesture", "talk", "namaste")
-                          and "posture" not in b for b in a.get("beats", ()))
-                  for a in actors)):
-        # Keep the middle listeners front-facing for gaze shifts. The
-        # two outer participants look inwards across the shared shot.
-        for actor, facing in ((actors[0], "right"), (actors[-1], "left")):
-            if actor.get("_caps"):
-                actor.update(character_view="side", facing=facing)
     for actor in actors:
         actor.pop("_caps", None)
     return actors
@@ -920,7 +917,7 @@ def plan(text, registry, overrides=None):
     if not scenes:
         raise ValueError("Script contains no narration or dialogue")
     story = {"title":title, "version":"0.6.0", "scenes":scenes,
-             "settings":{"pacing":{"timing":"auto", "sceneLead":.4, "sceneTail":.4}}}
+             "settings":{"dialogueStaging":"front", "pacing":{"timing":"auto", "sceneLead":.4, "sceneTail":.4}}}
     if cast:
         story["cast"] = cast
         story["settings"]["autoVoices"] = True

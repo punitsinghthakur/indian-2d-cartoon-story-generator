@@ -66,7 +66,22 @@
       "char_girl_b": "bachchi",
       "char_girl_c": "bachchi",
       "char_postman_hari": "samanya",
-      "char_nirmala": "samanya"
+      "char_nirmala": "samanya",
+      "char_mohan_farmer": "samanya",
+      "char_gopal_villager": "bhaari",
+      "char_panchayat_chief": "buzurg",
+      "char_blacksmith": "bhaari",
+      "char_carpenter": "samanya",
+      "char_schoolmaster": "samanya",
+      "char_young_trader": "samanya",
+      "char_village_guard": "bhaari",
+      "char_potter_woman": "samanya",
+      "char_village_teacher": "samanya",
+      "char_flower_seller": "samanya",
+      "char_elder_leela": "boodhi",
+      "char_boy_balu": "bachcha",
+      "char_boy_chintu": "bachcha",
+      "char_girl_meena": "bachchi"
     }
   }
 }

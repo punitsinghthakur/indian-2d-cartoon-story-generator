@@ -1,0 +1,34 @@
+{
+  "colors": {
+    "saree": [
+      43,
+      63,
+      138
+    ],
+    "border": [
+      216,
+      190,
+      107
+    ],
+    "hair": [
+      35,
+      26,
+      30
+    ]
+  },
+  "extras": [
+    {
+      "kind": "glasses"
+    }
+  ],
+  "print": {
+    "on": "saree",
+    "pattern": "stripes",
+    "color": [
+      123,
+      144,
+      184
+    ],
+    "size": 0.8
+  }
+}

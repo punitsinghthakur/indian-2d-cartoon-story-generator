@@ -27,7 +27,7 @@ RATE = 22050
 def read_story(path):
     story = json.loads(Path(path).read_text(encoding="utf-8"))
     registry().assert_ready(story)
-    if "cast" in story:
+    if "cast" in story or (isinstance(story.get("settings"), dict) and story["settings"].get("dialogueStaging") == "front"):
         from cartoon.story.cast import expand
         story = expand(story, registry())
     scenes = story.get("scenes")

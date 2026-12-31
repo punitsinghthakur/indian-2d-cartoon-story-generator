@@ -597,12 +597,27 @@ silent renders, overlapping speakers and replies shorter than 1.35 seconds
 stay wide. Sad or scared lines gradually move closer. Surprised or angry
 lines start with a tighter framing and ease back.
 
-V0.6.7 TXT scenes with two or more actors use one wide shot for
-dialogue, work and travel, including silent listeners. In simple conversation,
-the outer standard actors face inward while the middle actors can shift
-their gaze. Paths, posture and prop handling keep their own directions.
-A solo speaker
-keeps automatic framing. Existing JSON keeps its authored camera settings.
+V0.6.16: new TXT plans enable `settings.dialogueStaging: "front"`.
+For new authored JSON, set the same option, for example:
+```json
+{"settings": {"dialogueStaging": "front"}}
+```
+A supported stationary group of 2–6 characters shares a full-body wide
+shot. Standardized rigs face front; suitable continuous village rigs use
+their available three-quarter view. Listeners shift their gaze toward the
+active speaker, and talk gestures stop when their own measured dialogue
+ends. A shallow arc separates large groups; preserve painted ground and
+prop positions when authoring. Never assign one asset to two unrelated
+roles when visually different looks are available. The TXT planner discovers
+new approved wardrobe looks of the same standard base automatically, then
+warns when the distinct look pool is exhausted.
+
+Movement, seating, timed entrances, doorway and hand-prop/track scenes
+keep their existing view and choreography; unsupported groups are not
+automatically restaged. A solo speaker keeps automatic framing. Older
+authored JSON without the option retains its camera/view behavior.
+New wardrobe looks reuse the existing rig and are not independently
+sculpted or differently proportioned characters.
 
 In `bg_hut_interior`, adding a `prop_charpai` to the scene's `props` frames
 the left part of the room to keep the painted bed out of view. The actual

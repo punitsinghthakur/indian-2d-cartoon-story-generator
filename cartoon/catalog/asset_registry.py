@@ -415,7 +415,7 @@ class AssetRegistry:
         def prereqs(items,where):
             if not isinstance(items,list):issue("invalid_schema",where,"required_assets must be a list");return
             for j,name in enumerate(items):need(name,KINDS,f"{where}[{j}]")
-        if "cast" in story:
+        if "cast" in story or (isinstance(story.get("settings"), dict) and story["settings"].get("dialogueStaging") == "front"):
             from cartoon.story.cast import expand
             try:
                 story = expand(story, self)

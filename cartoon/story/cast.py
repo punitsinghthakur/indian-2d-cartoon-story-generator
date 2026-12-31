@@ -123,8 +123,9 @@ def face_for(actor, entry, emotion):
 
 def expand(story, registry):
     """Resolve once before preflight, voice planning and rendering. Leave old JSON alone."""
+    from cartoon.story.dialogue_staging import apply
     if "cast" not in story:
-        return story
+        return apply(story, registry)
     story = deepcopy(story)
     cast = story.pop("cast")
     if not isinstance(cast, dict) or not cast:
@@ -196,4 +197,4 @@ def expand(story, registry):
                                emotion=emotion, face=face, limited=face not in ("authored", emotion),
                                recorded=bool(line.get("audio"))))
     story["_cast_report"] = report
-    return story
+    return apply(story, registry)

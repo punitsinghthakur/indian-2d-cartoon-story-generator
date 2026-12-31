@@ -1,8 +1,16 @@
-# Roadmap की प्रगति: V0.4.23 से V0.6.15
+# Roadmap की प्रगति: V0.4.23 से V0.6.16
 
 अंतिम update: 2026-12-31
 
 पूरा roadmap, मंज़ूर बदलाव, नियम और हर version का तरीका [CARTOON_ROADMAP_PROMPT.md](CARTOON_ROADMAP_PROMPT.md) में है। उसका "अभी का काम" वाला हिस्सा V0.5.0 की शुरुआत के समय का है। अब आगे क्या करना है, यह इसी file से तय होगा।
+
+## V0.6.16 — Front-facing group dialogue and cast diversity (2026-12-31)
+
+- User approved: front-facing full-body conversations, identifiable speaker, distinct cast and 12–15 new looks. Local branch `feature/v0.6.16-dialogue-cast-diversity` based on V0.6.15's verified tree (`6396f06`); main unchanged.
+- `cartoon/story/dialogue_staging.py`: opt-in JSON, default for new TXT. Eligible 2–6 stationary talkers/listeners share a wide shot; standardized rigs front, supported continuous legacy rigs three-quarter, slight arc/spacing. Existing conversation direction follows measured speaker; inactive talk gestures gated. Leave walks, seating, props/hand-offs, entrances and unsupported scenes as authored. Previous explicit JSON without setting unaffected.
+- 15 curated wardrobe JSON requests + registered previews and voice data. Ready library 67 → 82, standardized 20 → 35, static remains 16. Reusable cosmetics/wardrobe only, not 15 newly painted base faces/bodies. New approved looks discovered by auto-cast after curated alternatives; exhaustion warning retained. Next larger asset-library upgrade: more truly independent facial shapes/body proportions via layered original art, existing auto-rig onboarding and QA; do not claim arbitrary flat-image rigging yet.
+- Ramu story: stable new Mohan, Gopal and sarpanch identities, 25 scenes automatically restaged. Same 51 scenes, 96 lines and same Indic-TTS voice plan (all line character, gender, style, variant, speaker and text fields identical). Pacing unchanged. Full preflight pass. Scene 49 rendered locally with the exact Hindi audio from V0.6.15 CI, 1280×720 at 24 fps, ~12.13s; actual prior CI vs updated split-screen 1920×540. Four new frame samples, before/after, all 25 restaged scene frames and all 15 wardrobe thumbnails reviewed. Art still shares base proportions, to be expanded in a later version.
+- Local 103 targeted tests pass (5 staging, 24 planner, 10 conversation, 10 wardrobe, 2 Ramu, 9 coverage, 17 asset registry, 12 cast, 14 camera). 50 previous authored JSON preflight reports match exactly. All 67 previous approved character registry entries unchanged and ready; 116 idle/talk sample frames were compared with prior choreography and matched pixel-for-pixel; 15 new ready entries. Sample outputs under `output/v0616`; completed sample only, not full regenerated video. Full GitHub suite, all-motion QA gates and 51-scene Hindi render pending explicit push authorization.
 
 ## V0.6.15 — Data-driven background landmark review (2026-12-31)
 
@@ -22,6 +30,8 @@
 - Pause follow-up regression: 82 character/animal asset frames and 120 rig poses byte-identical, all 50 preflights unchanged, 295 sampled frames/15 TXT plans with differences restricted to the new pilot only (prior pilot baseline predates its CI revision), 0 errors. User submitted a raw Ramu folktale and explicitly approved push on same feature branch for AI backgrounds and pause correction. Four independent missing asset requests (flooded harvest, secret forest market, grain shop, moneylender courtyard); use existing tested character rigs. Review real AI plates before durable import; final story JSON after review.
 
 - Ramu folktale user script: [AI Background Drafts run 52946979999](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52946979999), commit `d453ae0`, all seven jobs PASS, four new original CPU-generated plates imported after hash verification and visual review. Flooded field (art: muddy crop rows with partly sunny sky; dynamic rain/overcast), forest market (tighter stage crop), grocery storefront and lender courtyard. Drafts painterly rather than flat vectors; used measured scene placements. 31 ready assets, 51 directed scenes/96 dialogue lines, stable approved cast, original static wood bundle and independently reviewed grain-sack and land-document grips (40 poses each). Minor continuity repair: two rupees earned later from wood sale, multiple small grain bags, market name clarified; core plot preserved. New JSON pacing .22 lead/.28 tail/.24 dialogue gap, action-only minima, no voice-engine change. TXT retained as editable source. 51 authored scene frames reviewed; 30s silent 768×432 12fps preview rendered and eight video frames inspected. All 50 previous JSON preflights, 295 scene frames, 15 TXT plans, 82 character/animal frames and 120 rig poses match the pause-review baseline; new location data leaves old TXT hash unchanged, zero audit errors. Targeted 2 story + 9 coverage + 3 pilot + 5 pacing tests pass. Actual full Hindi 1080p render pending GitHub; main untouched.
+
+- Ramu final GitHub [run 52949270688](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52949270688), commit `6396f06`: 463/463 tests PASS; all applicable workflow steps including rig/lip-sync gates, Indic-TTS and actual rendering PASS (optional Kokoro skipped). Artifact 18325757141 downloaded and ZIP SHA-256 verified. MP4 498.867s, 1920×1080 at 30fps, H.264/AAC, 14,966 frames and 70,245,421 bytes. 51 scenes/96 speech lines, no out-of-bounds speech; the 50 scene-cut gaps measured 0.500–0.531s, dialogue slots 0.24s. Narration silence detection at -40dB found no pauses ≥0.7s. Thirteen sampled final frames inspected. Pacing-correction run 52946979902 also PASS. Perceptual Hindi voice acceptance and full-frame-by-frame motion review remain; no engine edits or new push.
 
 ## V0.6.14 — GitHub-only background draft automation (2026-12-31)
 
@@ -147,7 +157,7 @@ Roadmap के नियम और हर version का तरीका वै�
 
 ## अगला कदम
 
-**V0.6.15:** User approved hybrid pilot and push. All GitHub workflows, real AI drafts, actual Hindi render and scene frames verified. User visual/audio acceptance remains. Arbitrary flat AI character to standard rig remains a separate prototype. Main untouched.
+**V0.6.16:** Implemented locally and sample checked. Next: review the front-facing comparison, commit/push the version branch only when explicitly authorized, then verify GitHub full regression and Ramu render. Next independent character-library prototype should add distinct face/body base rigs rather than only wardrobe variants. Older versions and main stay untouched.
 
 **समूह के सीन में कैमरा (उपयोगकर्ता की प्राथमिकता)** — दो या अधिक लोग बातचीत या साथ काम करें तो सभी पूरे सीन में एक ही वाइड शॉट में दिखें। वक्ता बदलने पर ज़ूम या कट न हो। चेहरे, हाथ और साझा काम दिखें। JSON प्रॉम्प्ट में नियम जोड़ दिया है। TXT प्लानर में अब दो या अधिक पात्रों का सीन वाइड रहता है। पहले से लिखे JSON के कैमरा निर्देश सुरक्षित हैं।
 

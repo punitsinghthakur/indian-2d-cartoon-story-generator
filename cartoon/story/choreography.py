@@ -30,6 +30,8 @@ def beat_pose(actor,t,scene):
         return p["x"],p["action"],p["elapsed"],p["amount"],mouth,0.,actor.get("expression","neutral")
     if not beats:
         x,act,elapsed,weight,mouth=actor_motion(actor,t,d,scene)
+        if scene.get("_front_dialogue") and act == "talk" and not is_speaking(scene,actor.get("id",actor["asset"]),t):
+            act,weight="idle",0.
         if act in ("talk","gesture","nod","pet","bend","pick","give","sit"):
             weight=smooth(min(1,elapsed/.35))
         distance=abs(x-actor["x"])
@@ -49,6 +51,7 @@ def beat_pose(actor,t,scene):
             ramp=min(.32,max(.001,(end-start)*.20)) if action in ('bend','pick','sit','give') else .32
             attack=smooth(min(1,elapsed/ramp)); release=smooth(min(1,max(0,end-t)/ramp))
             amt=attack*release
+            if scene.get("_front_dialogue") and action=="talk" and not is_speaking(scene,ident,t):action="idle";amt=0.
             if action=="idle" and is_speaking(scene,ident,t):action="talk";amt=.65
             movement=smooth(p) if action in ("walk","run","fly","float") else 0
             return x+(dest-x)*movement,action,elapsed,amt,mouth,abs(dest-x)*movement,b.get("expression",actor.get("expression","neutral"))

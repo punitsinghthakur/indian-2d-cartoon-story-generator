@@ -39,7 +39,7 @@ class ScriptPlannerTests(unittest.TestCase):
                 if "मोहन:" in text:
                     left, right = scene["actors"][0], scene["actors"][-1]
                     self.assertEqual((left["facing"], right["facing"]), ("right", "left"))
-                    self.assertEqual((left["character_view"], right["character_view"]), ("side", "side"))
+                    self.assertEqual((left["character_view"], right["character_view"]), ("front", "front"))
                 if "रास्ते" in text:
                     for actor in scene["actors"]:
                         self.assertEqual(actor["walk_quality"], "grounded")
@@ -181,9 +181,14 @@ class ScriptPlannerTests(unittest.TestCase):
         self.assertEqual(rows[2]["speaker"], "hf_alpha")
 
     def test_more_roles_than_looks_warns(self):
-        text = "[गाँव]\n" + "\n".join(f"{n} (लड़का): आओ।" for n in ("क", "ख", "ग", "घ"))
+        # Exhaust the current data-driven wardrobe, instead of assuming the
+        # old hard-coded three-boy library.
+        capacity = 1 + sum(e.get("base") == "char_std_kid_boy"
+                           and e.get("status") == "approved" for e in self.reg.entries.values())
+        names = [f"बालक{n}" for n in range(capacity+1)]
+        text = "[गाँव]\n" + "\n".join(f"{n} (लड़का): आओ।" for n in names)
         story, warnings = plan(text, self.reg)
-        self.assertEqual(len(story["cast"]), 4)
+        self.assertEqual(len(story["cast"]), capacity+1)
         self.assertTrue(any("No distinct look" in w for w in warnings))
 
     def test_named_family_in_narration_without_dialogue(self):

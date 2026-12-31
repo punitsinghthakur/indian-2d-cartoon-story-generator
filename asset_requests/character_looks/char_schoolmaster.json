@@ -1,0 +1,37 @@
+{
+  "colors": {
+    "kurta": [
+      224,
+      199,
+      143
+    ],
+    "dhoti": [
+      111,
+      128,
+      153
+    ],
+    "gamcha": [
+      38,
+      70,
+      125
+    ]
+  },
+  "extras": [
+    {
+      "kind": "glasses"
+    },
+    {
+      "kind": "moustache"
+    }
+  ],
+  "print": {
+    "on": "kurta",
+    "pattern": "stripes",
+    "color": [
+      155,
+      120,
+      75
+    ],
+    "size": 1.0
+  }
+}

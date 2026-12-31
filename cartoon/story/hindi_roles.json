@@ -52,6 +52,10 @@
     ]
   },
   "locations": [
+    ["बाढ़ से डूबे खेत|डूबा हुआ गेहूँ का खेत|पानी में डूबे खेत", "bg_ramu_flooded_harvest"],
+    ["रहस्यमयी चोर बाजार|रहस्यमयी चोर बाज़ार|जंगल का चोर बाजार|जंगल का चोर बाज़ार", "bg_ramu_secret_forest_market"],
+    ["रामू की नई दुकान|रामू की किराने की दुकान", "bg_ramu_grain_shop"],
+    ["साहूकार का आँगन|साहूकार के आँगन", "bg_ramu_lender_courtyard"],
     ["डाकघर|डाक घर|पोस्ट ऑफिस|पोस्ट ऑफ़िस", "bg_village_post_office_pilot"],
     ["गर्भगृह|मंदिर के अंदर|मंदिर के भीतर|मूर्ति के सामने", "bg_temple_garbhagriha"],
     ["जगन्नाथ मंदिर|जगन्नाथ धाम|जगन्नाथ पुरी|जगन्नाथ जी के मंदिर", "bg_jagannath_sanctum"],
@@ -126,7 +130,7 @@
     ["चाँद पर|चांद पर", "bg_moon_surface"],
     ["हाईवे|राजमार्ग", "bg_city_highway_flyover"]
   ],
-  "outdoor": ["bg_village_post_office_pilot", "bg_village_day", "bg_village_market", "bg_farm_field", "bg_village_path", "bg_river_bank",
+  "outdoor": ["bg_ramu_flooded_harvest", "bg_ramu_secret_forest_market", "bg_ramu_grain_shop", "bg_ramu_lender_courtyard", "bg_village_post_office_pilot", "bg_village_day", "bg_village_market", "bg_farm_field", "bg_village_path", "bg_river_bank",
               "bg_forest_clearing", "bg_village_well", "bg_village_pond_ghat", "bg_temple_exterior",
               "bg_village_school_ext", "bg_royal_palace_exterior", "bg_haunted_haveli_ext", "bg_city_street",
               "bg_gurukul_ashram", "bg_panchayat", "bg_pakka_house_veranda", "bg_village_night",

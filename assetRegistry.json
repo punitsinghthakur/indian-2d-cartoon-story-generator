@@ -7759,6 +7759,97 @@
       "art_sha256": "2807252c629f4514efd04e07e1dc4157a5b33de12496a8615d6ed31a92bda62b",
       "art_origin": "Pilot story plate: LCM DreamShaper v7 INT8 draft from GitHub run 52901428913 plus original hash-pinned landmark layers; visually checked, no new inference",
       "source_art_sha256": "d3198935985510e589f85d43634549302728386efa22bf2af1c98897ce4d8403"
+    },
+    {
+      "id": "prop_grain_sack",
+      "type": "prop",
+      "group": "general",
+      "description": "बँधी हुई अनाज की बोरी",
+      "source": "original_story_art",
+      "status": "approved",
+      "renderer": "static",
+      "file": "props/general/prop_grain_sack.png",
+      "art_batch": "v0.6.15-ramu-story",
+      "art_origin": "Original flat cartoon prop drawn for Ramu story; static placement only",
+      "art_sha256": "eabe981892efdd4a1333e7206f7ea55664784cebfe91c107aaa8f982503ab1a5"
+    },
+    {
+      "id": "prop_firewood_bundle",
+      "type": "prop",
+      "group": "general",
+      "description": "बंधी सूखी लकड़ियाँ",
+      "source": "original_story_art",
+      "status": "approved",
+      "renderer": "static",
+      "file": "props/general/prop_firewood_bundle.png",
+      "art_batch": "v0.6.15-ramu-story",
+      "art_origin": "Original flat cartoon prop drawn for Ramu story; static placement only",
+      "art_sha256": "7450968ceb2a4b153615afab42c70f9afa9fd921fe762b649513d94c60fc8458"
+    },
+    {
+      "id": "prop_land_documents",
+      "type": "prop",
+      "group": "general",
+      "description": "ज़मीन के दस्तावेज़",
+      "source": "original_story_art",
+      "status": "approved",
+      "renderer": "static",
+      "file": "props/general/prop_land_documents.png",
+      "art_batch": "v0.6.15-ramu-story",
+      "art_origin": "Original flat cartoon prop drawn for Ramu story; static placement only",
+      "art_sha256": "a96a9486836aca6e92c9217a668a80d2d46473d4cc2642ff10bd938a911d6168"
+    },
+    {
+      "id": "bg_ramu_flooded_harvest",
+      "type": "background",
+      "group": "ai_reviewed",
+      "description": "कटाई के समय बाढ़ में डूबा गेहूँ का खेत",
+      "source": "openvino_reviewed",
+      "status": "approved",
+      "renderer": "background",
+      "file": "backgrounds/ai_reviewed/bg_ramu_flooded_harvest.png",
+      "art_sha256": "20f91ba75e7b66ae610a3d2c4f2f845c89e2046b404c80a32cbc748eda0ff898",
+      "source_art_sha256": "8ef4ba3ef54be64e12c78452edffe38b9d6db16b7d483ed5fbeb479a9ee04164",
+      "art_origin": "Original LCM DreamShaper v7 INT8 CPU draft from GitHub Actions run 52946979999 artifact 18321309037; manually reviewed for Ramu story. Flooded wheat field; shallow muddy channels visible. Rain and overcast applied in story; solo actor placed on open muddy strip."
+    },
+    {
+      "id": "bg_ramu_secret_forest_market",
+      "type": "background",
+      "group": "ai_reviewed",
+      "description": "जंगल के बीच रंगीन रहस्यमयी अनाज का बाज़ार",
+      "source": "openvino_reviewed",
+      "status": "approved",
+      "renderer": "background",
+      "file": "backgrounds/ai_reviewed/bg_ramu_secret_forest_market.png",
+      "art_sha256": "2a7a9028b5ab5511901890368e423e9f7567ae8c50fe6bf7cb67b26407a8a5b3",
+      "source_art_sha256": "cc838ea0d5e938335f274fc52f75d9278422cde0b6487404e4bf91b9bd5f3e71",
+      "art_origin": "Original LCM DreamShaper v7 INT8 CPU draft from GitHub Actions run 52946979999 artifact 18322732008; manually reviewed for Ramu story. Forest stalls and golden lanterns; center aisle verified. Tighter stage framing omits generated corner pseudo-signature."
+    },
+    {
+      "id": "bg_ramu_grain_shop",
+      "type": "background",
+      "group": "ai_reviewed",
+      "description": "गाँव की नई छोटी किराना और अनाज की दुकान का बाहर का दृश्य",
+      "source": "openvino_reviewed",
+      "status": "approved",
+      "renderer": "background",
+      "file": "backgrounds/ai_reviewed/bg_ramu_grain_shop.png",
+      "art_sha256": "cffaa7a941b2c8605f57048f66695fc70deef441a3a116279b6355664a41df8f",
+      "source_art_sha256": "164db7dee5bb6b568a5ee3efde4bf9720457ebf9027cc70f54cf1eec615ce7a1",
+      "art_origin": "Original LCM DreamShaper v7 INT8 CPU draft from GitHub Actions run 52946979999 artifact 18322556514; manually reviewed for Ramu story. Readable store exterior with doorway and stocked shelves; lower sidewalk line measured."
+    },
+    {
+      "id": "bg_ramu_lender_courtyard",
+      "type": "background",
+      "group": "ai_reviewed",
+      "description": "ग्रामीण साहूकार की हवेली का आँगन",
+      "source": "openvino_reviewed",
+      "status": "approved",
+      "renderer": "background",
+      "file": "backgrounds/ai_reviewed/bg_ramu_lender_courtyard.png",
+      "art_sha256": "c1c60112c6471ae79cf2fcd172767ba5f0f2ae52e956d13f410752801b8bb01a",
+      "source_art_sha256": "0188e8cbca5b9029c3f3530e5b53caaafbc594fcbb0035d13f7ea7ad25938f75",
+      "art_origin": "Original LCM DreamShaper v7 INT8 CPU draft from GitHub Actions run 52946979999 artifact 18322017565; manually reviewed for Ramu story. Traditional shaded courtyard, clear floor in foreground; avoid background furniture."
     }
   ]
 }

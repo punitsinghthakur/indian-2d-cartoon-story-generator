@@ -20,6 +20,10 @@
   validated prompt composition, isolated GitHub CPU benchmark, no auto-rig
   claim or automatic registry mutation.
 
+- Directed new Ramu folktale: 51 scenes and 96 lines, four reviewed original CPU
+  AI backgrounds, reusable cast, new static firewood and approved grain-sack
+  and land-document grip data. Speech-led pacing and action-only scene floors.
+
 ## V0.6.14 — GitHub-only background draft automation
 - Data-driven background requests; skip approved IDs, reject collisions, exact
   fingerprint cache with image/report integrity checks and no re-inference on hits.

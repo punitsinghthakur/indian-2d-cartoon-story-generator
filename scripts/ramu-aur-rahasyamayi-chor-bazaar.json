@@ -1,0 +1,2840 @@
+{
+  "title": "रामू और रहस्यमयी चोर बाजार",
+  "version": "0.6.15",
+  "settings": {
+    "autoVoices": true,
+    "pacing": {
+      "timing": "auto",
+      "dialogueGap": 0.24,
+      "sceneLead": 0.22,
+      "sceneTail": 0.28
+    },
+    "characterGenders": {
+      "grocer": "female"
+    }
+  },
+  "scenes": [
+    {
+      "background": "bg_ramu_flooded_harvest",
+      "duration": 7.74,
+      "actors": [],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.22,
+          "end": 7.34,
+          "text": "कटाई का समय था, लेकिन गाँव में कई दिनों से मूसलाधार बारिश हो रही थी। खेतों में पानी भर चुका था।"
+        }
+      ],
+      "environment": {
+        "rain": 0.84,
+        "wind": 0.55,
+        "overcast": 0.95
+      }
+    },
+    {
+      "background": "bg_farm_field",
+      "duration": 17.87,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.21,
+          "y": 0.91,
+          "height": 0.48,
+          "facing": "right",
+          "action": "talk",
+          "expression": "neutral",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_std_man",
+          "id": "mohan",
+          "x": 0.5,
+          "y": 0.91,
+          "height": 0.48,
+          "facing": "left",
+          "action": "talk",
+          "expression": "neutral",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_father_village",
+          "id": "gopal",
+          "x": 0.79,
+          "y": 0.91,
+          "height": 0.48,
+          "facing": "left",
+          "action": "talk",
+          "expression": "neutral"
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.22,
+          "end": 5.69,
+          "text": "कुछ दिन पहले तक सब ठीक था। सुनहरी फसल देखकर किसानों के चेहरों पर खुशी थी।"
+        },
+        {
+          "speaker": "mohan",
+          "start": 5.99,
+          "end": 9.07,
+          "text": "रामू भाई, इस बार सबकी फसल कितनी अच्छी है!"
+        },
+        {
+          "speaker": "ramu",
+          "start": 9.37,
+          "end": 13.19,
+          "text": "हाँ भाई, फसल बेचकर साहूकार का पूरा कर्ज चुका दूँगा।"
+        },
+        {
+          "speaker": "gopal",
+          "start": 13.49,
+          "end": 17.47,
+          "text": "और मैं अपने घर की मरम्मत करवाऊँगा। चलो, कल मिलते हैं।"
+        }
+      ],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_pakka_house_veranda",
+      "duration": 8.64,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.36,
+          "y": 0.91,
+          "height": 0.48,
+          "facing": "right",
+          "action": "talk",
+          "expression": "neutral",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_maa",
+          "id": "wife",
+          "x": 0.64,
+          "y": 0.91,
+          "height": 0.48,
+          "facing": "left",
+          "action": "talk",
+          "expression": "neutral",
+          "character_view": "side",
+          "facial_animation": true
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "ramu",
+          "start": 0.22,
+          "end": 4.79,
+          "text": "हे भगवान, बस कटाई होने तक मौसम ठीक रहे, तो सबका भला हो जाएगा।"
+        },
+        {
+          "speaker": "wife",
+          "start": 5.09,
+          "end": 8.24,
+          "text": "भगवान पर भरोसा रखिए। इस बार सब अच्छा होगा।"
+        }
+      ],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_farm_field",
+      "duration": 6.17,
+      "actors": [],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.22,
+          "end": 5.77,
+          "text": "लेकिन अचानक आसमान पर काले बादल छा गए। बिजली कड़की और तेज बारिश शुरू हो गई।"
+        }
+      ],
+      "environment": {
+        "rain": 0.84,
+        "wind": 0.55,
+        "overcast": 0.95
+      },
+      "effects": [
+        {
+          "asset": "vfx_lightning_flash",
+          "intensity": 0.55
+        }
+      ]
+    },
+    {
+      "background": "bg_hut_interior",
+      "duration": 8.12,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.36,
+          "y": 0.91,
+          "height": 0.48,
+          "facing": "right",
+          "action": "talk",
+          "expression": "sad",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_maa",
+          "id": "wife",
+          "x": 0.64,
+          "y": 0.91,
+          "height": 0.48,
+          "facing": "left",
+          "action": "talk",
+          "expression": "scared",
+          "character_view": "side",
+          "facial_animation": true
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "ramu",
+          "start": 0.22,
+          "end": 4.12,
+          "text": "ये बारिश रुक ही नहीं रही! अब हमारी फसल का क्या होगा?"
+        },
+        {
+          "speaker": "wife",
+          "start": 4.42,
+          "end": 7.72,
+          "text": "हिम्मत मत हारिए। शायद मौसम जल्दी ठीक हो जाए।"
+        }
+      ],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_ramu_flooded_harvest",
+      "duration": 9.85,
+      "actors": [],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.22,
+          "end": 9.45,
+          "text": "बारिश थमने का नाम ही नहीं ले रही थी। खड़ी फसल पानी में डूब गई। किसानों की महीनों की मेहनत देखते ही देखते मिट्टी में मिल गई।"
+        }
+      ],
+      "environment": {
+        "rain": 0.84,
+        "wind": 0.55,
+        "overcast": 0.95
+      }
+    },
+    {
+      "background": "bg_ramu_flooded_harvest",
+      "duration": 8.57,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.65,
+          "y": 0.82,
+          "height": 0.38,
+          "facing": "left",
+          "action": "talk",
+          "expression": "sad",
+          "character_view": "side",
+          "facial_animation": true
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.22,
+          "end": 4.34,
+          "text": "जब रामू अपने खेत पहुँचा, तो उसकी सारी उम्मीदें टूट गईं।"
+        },
+        {
+          "speaker": "ramu",
+          "start": 4.64,
+          "end": 8.17,
+          "text": "हे भगवान! अब मैं साहूकार का कर्ज कैसे चुकाऊँगा?"
+        }
+      ],
+      "environment": {
+        "overcast": 0.95,
+        "rain": 0.18
+      }
+    },
+    {
+      "background": "bg_ramu_lender_courtyard",
+      "duration": 15.99,
+      "actors": [
+        {
+          "asset": "char_dukandar",
+          "id": "lender",
+          "x": 0.36,
+          "y": 0.96,
+          "height": 0.42,
+          "facing": "right",
+          "action": "talk",
+          "expression": "angry",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.64,
+          "y": 0.96,
+          "height": 0.42,
+          "facing": "left",
+          "action": "talk",
+          "expression": "sad",
+          "character_view": "side",
+          "facial_animation": true
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.22,
+          "end": 6.14,
+          "text": "फसलों की बर्बादी के बाद भी कर्ज बाकी था। साहूकार ने रामू को बुलाकर हिसाब माँगा।"
+        },
+        {
+          "speaker": "lender",
+          "start": 6.44,
+          "end": 10.49,
+          "text": "रामू, मेरा कर्ज लौटा दो, वरना तुम्हारी जमीन मेरी होगी।"
+        },
+        {
+          "speaker": "ramu",
+          "start": 10.79,
+          "end": 15.59,
+          "text": "साहूकार जी, मेरी फसल बर्बाद हो गई है। कृपा करके थोड़ा समय दीजिए।"
+        }
+      ],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_ramu_lender_courtyard",
+      "duration": 8.19,
+      "actors": [
+        {
+          "asset": "char_dukandar",
+          "id": "lender",
+          "x": 0.36,
+          "y": 0.96,
+          "height": 0.42,
+          "facing": "right",
+          "action": "talk",
+          "expression": "angry",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.64,
+          "y": 0.96,
+          "height": 0.42,
+          "facing": "left",
+          "action": "idle",
+          "expression": "sad",
+          "character_view": "side",
+          "facial_animation": true
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "lender",
+          "start": 0.22,
+          "end": 3.9,
+          "text": "बस दो दिन देता हूँ। पैसे नहीं लौटाए तो जमीन मेरी!"
+        },
+        {
+          "speaker": "narrator",
+          "start": 4.19,
+          "end": 7.79,
+          "text": "रामू ने बहुत मिन्नतें कीं, पर साहूकार नहीं माना।"
+        }
+      ],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_hut_interior",
+      "duration": 16.59,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.36,
+          "y": 0.91,
+          "height": 0.48,
+          "facing": "right",
+          "action": "talk",
+          "expression": "sad",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_maa",
+          "id": "wife",
+          "x": 0.64,
+          "y": 0.91,
+          "height": 0.48,
+          "facing": "left",
+          "action": "talk",
+          "expression": "sad",
+          "character_view": "side",
+          "facial_animation": true
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.22,
+          "end": 3.97,
+          "text": "घर लौटकर रामू ने अपनी पत्नी गौरी को सारी बात बताई।"
+        },
+        {
+          "speaker": "ramu",
+          "start": 4.27,
+          "end": 8.54,
+          "text": "दो दिन में पैसे नहीं जुटे तो साहूकार हमारी जमीन छीन लेगा।"
+        },
+        {
+          "speaker": "wife",
+          "start": 8.84,
+          "end": 12.67,
+          "text": "अब हम क्या करेंगे? घर और खेत ही तो हमारी उम्मीद थे।"
+        },
+        {
+          "speaker": "narrator",
+          "start": 12.97,
+          "end": 16.2,
+          "text": "रामू चुप हो गया। उसकी आँखों में आँसू भर आए।"
+        }
+      ],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_village_path",
+      "duration": 8.72,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.2,
+          "y": 0.91,
+          "height": 0.45,
+          "facing": "right",
+          "action": "walk",
+          "expression": "sad",
+          "character_view": "side",
+          "facial_animation": true,
+          "walk_quality": "grounded",
+          "walk_path": {
+            "start": 0.12,
+            "end": 0.9,
+            "points": [
+              [
+                0.2,
+                0.91,
+                0.45
+              ],
+              [
+                0.73,
+                0.91,
+                0.45
+              ]
+            ]
+          }
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.22,
+          "end": 8.32,
+          "text": "रामू ने हर परिचित से मदद माँगी, लेकिन पूरे गाँव की फसलें नष्ट हो गई थीं। दो दिन बीत गए और पैसे नहीं जुट सके।"
+        }
+      ],
+      "minimum_duration": 5.0
+    },
+    {
+      "background": "bg_ramu_lender_courtyard",
+      "duration": 9.39,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.36,
+          "y": 0.96,
+          "height": 0.42,
+          "facing": "right",
+          "action": "idle",
+          "expression": "sad",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_dukandar",
+          "id": "lender",
+          "x": 0.64,
+          "y": 0.96,
+          "height": 0.42,
+          "facing": "left",
+          "action": "talk",
+          "expression": "happy",
+          "character_view": "side",
+          "facial_animation": true,
+          "held_props": [
+            {
+              "asset": "prop_land_documents",
+              "hand": "lead"
+            }
+          ]
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.22,
+          "end": 4.64,
+          "text": "मजबूर होकर रामू ने अपनी जमीन के कागजात साहूकार को सौंप दिए।"
+        },
+        {
+          "speaker": "lender",
+          "start": 4.94,
+          "end": 8.99,
+          "text": "अब ये जमीन मेरी हुई। देख लिया, कर्ज न चुकाने का अंजाम?"
+        }
+      ],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_village_day",
+      "duration": 7.74,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.76,
+          "y": 0.91,
+          "height": 0.45,
+          "facing": "left",
+          "action": "walk",
+          "expression": "sad",
+          "character_view": "side",
+          "facial_animation": true,
+          "walk_quality": "grounded",
+          "walk_path": {
+            "start": 0.12,
+            "end": 0.9,
+            "points": [
+              [
+                0.76,
+                0.91,
+                0.45
+              ],
+              [
+                0.25,
+                0.91,
+                0.45
+              ]
+            ]
+          }
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.22,
+          "end": 7.34,
+          "text": "रामू भारी कदमों से घर की ओर लौट चला। जमीन छिनने के बाद उसके पास कमाने का केवल एक रास्ता बचा था।"
+        }
+      ],
+      "minimum_duration": 4.5
+    },
+    {
+      "background": "bg_forest_clearing",
+      "duration": 6.62,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.56,
+          "y": 0.91,
+          "height": 0.48,
+          "facing": "left",
+          "action": "pick",
+          "expression": "neutral",
+          "character_view": "side",
+          "facial_animation": true
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.22,
+          "end": 6.22,
+          "text": "वह रोज जंगल से सूखी लकड़ियाँ इकट्ठी करता, गाँव में बेचता और परिवार का पेट पालता।"
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_firewood_bundle",
+          "x": 0.62,
+          "y": 0.91,
+          "height": 0.13,
+          "layer": "behind"
+        },
+        {
+          "asset": "prop_firewood_bundle",
+          "x": 0.39,
+          "y": 0.91,
+          "height": 0.1,
+          "layer": "behind"
+        }
+      ],
+      "camera": {
+        "zoom": 1.045,
+        "pan": 0.008
+      }
+    },
+    {
+      "background": "bg_forest_clearing",
+      "duration": 16.45,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.36,
+          "y": 0.91,
+          "height": 0.48,
+          "facing": "right",
+          "action": "talk",
+          "expression": "neutral",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_sage_rishi",
+          "id": "sadhu",
+          "x": 0.64,
+          "y": 0.91,
+          "height": 0.48,
+          "facing": "left",
+          "action": "talk",
+          "expression": "neutral"
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.22,
+          "end": 5.24,
+          "text": "एक दिन रामू जंगल से लकड़ियाँ इकट्ठी कर रहा था। तभी एक साधु वहाँ आए।"
+        },
+        {
+          "speaker": "sadhu",
+          "start": 5.54,
+          "end": 9.37,
+          "text": "बेटा, बहुत भूख लगी है। तुम्हारे पास कुछ खाने को है?"
+        },
+        {
+          "speaker": "ramu",
+          "start": 9.67,
+          "end": 16.04,
+          "text": "महाराज, खाना तो नहीं है, लेकिन मेरे पास पाँच रुपये हैं। पास के ढाबे पर भोजन कर लीजिए।"
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_firewood_bundle",
+          "x": 0.17,
+          "y": 0.91,
+          "height": 0.13,
+          "layer": "behind"
+        }
+      ],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_forest_clearing",
+      "duration": 12.77,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.36,
+          "y": 0.91,
+          "height": 0.48,
+          "facing": "right",
+          "action": "idle",
+          "expression": "happy",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_sage_rishi",
+          "id": "sadhu",
+          "x": 0.64,
+          "y": 0.91,
+          "height": 0.48,
+          "facing": "left",
+          "action": "talk",
+          "expression": "happy"
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.22,
+          "end": 6.07,
+          "text": "रामू के पास उस समय बस यही पाँच रुपये थे। फिर भी उसने बिना सोचे साधु की मदद की।"
+        },
+        {
+          "speaker": "sadhu",
+          "start": 6.37,
+          "end": 12.37,
+          "text": "बेटा, अपने पास कम होते हुए भी तुमने मेरी मदद की। मैं तुम्हें एक रहस्य बताता हूँ।"
+        }
+      ],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_forest_clearing",
+      "duration": 17.34,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.36,
+          "y": 0.91,
+          "height": 0.48,
+          "facing": "right",
+          "action": "talk",
+          "expression": "neutral",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_sage_rishi",
+          "id": "sadhu",
+          "x": 0.64,
+          "y": 0.91,
+          "height": 0.48,
+          "facing": "left",
+          "action": "talk",
+          "expression": "neutral"
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "sadhu",
+          "start": 0.22,
+          "end": 7.42,
+          "text": "इस जंगल में एक अनोखा बाजार लगता है। लोग उसे चोर बाजार कहते हैं, मगर वहाँ चोरी का माल नहीं मिलता।"
+        },
+        {
+          "speaker": "sadhu",
+          "start": 7.72,
+          "end": 14.69,
+          "text": "वहाँ से जरूरत का सामान खरीदकर गाँव में बेचो और अपना घर चलाओ। मैं तुम्हें रास्ता बता देता हूँ।"
+        },
+        {
+          "speaker": "ramu",
+          "start": 14.99,
+          "end": 16.94,
+          "text": "आपका बहुत धन्यवाद, महाराज।"
+        }
+      ],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_hut_interior",
+      "duration": 9.85,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.36,
+          "y": 0.91,
+          "height": 0.48,
+          "facing": "right",
+          "action": "idle",
+          "expression": "neutral",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_maa",
+          "id": "wife",
+          "x": 0.64,
+          "y": 0.91,
+          "height": 0.48,
+          "facing": "left",
+          "action": "idle",
+          "expression": "neutral",
+          "character_view": "side",
+          "facial_animation": true
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.22,
+          "end": 9.45,
+          "text": "रामू घर लौटा। साधु की बात उसके मन में घूमती रही। शाम को बेची हुई लकड़ियों के दो रुपये मिलने पर उसने उन्हें संभालकर रख लिया।"
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_firewood_bundle",
+          "x": 0.16,
+          "y": 0.91,
+          "height": 0.13,
+          "layer": "behind"
+        }
+      ],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_village_path",
+      "duration": 6.02,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.19,
+          "y": 0.91,
+          "height": 0.45,
+          "facing": "right",
+          "action": "walk",
+          "expression": "neutral",
+          "character_view": "side",
+          "facial_animation": true,
+          "walk_quality": "grounded",
+          "walk_path": {
+            "start": 0.12,
+            "end": 0.9,
+            "points": [
+              [
+                0.19,
+                0.91,
+                0.45
+              ],
+              [
+                0.74,
+                0.91,
+                0.45
+              ]
+            ]
+          }
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.22,
+          "end": 5.62,
+          "text": "अगली सुबह रामू किसी को अपना इरादा बताए बिना चुपचाप जंगल की ओर निकल पड़ा।"
+        }
+      ],
+      "minimum_duration": 4.0
+    },
+    {
+      "background": "bg_dark_forest_fog",
+      "duration": 9.4,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.18,
+          "y": 0.91,
+          "height": 0.45,
+          "facing": "right",
+          "action": "walk",
+          "expression": "scared",
+          "character_view": "side",
+          "facial_animation": true,
+          "walk_quality": "grounded",
+          "walk_path": {
+            "start": 0.12,
+            "end": 0.9,
+            "points": [
+              [
+                0.18,
+                0.91,
+                0.45
+              ],
+              [
+                0.69,
+                0.91,
+                0.45
+              ]
+            ]
+          }
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.22,
+          "end": 9.0,
+          "text": "वह साधु के बताए रास्ते को याद करते हुए घने जंगल में पहुँचा। काफी देर भटकने के बाद पेड़ों के बीच चमकती रोशनी दिखाई दी।"
+        }
+      ],
+      "minimum_duration": 5.0,
+      "effects": [
+        {
+          "asset": "vfx_magic_sparkles",
+          "intensity": 0.3
+        }
+      ]
+    },
+    {
+      "background": "bg_ramu_secret_forest_market",
+      "duration": 9.47,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.5,
+          "y": 0.95,
+          "height": 0.36,
+          "facing": "left",
+          "action": "idle",
+          "expression": "surprised",
+          "character_view": "side",
+          "facial_animation": true
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.22,
+          "end": 9.07,
+          "text": "रामू ने धीरे से कदम बढ़ाए। सामने एक रंगीन बाजार सजा हुआ था। अनाज, दालें और मसालों की दुकानों को देखकर वह हैरान रह गया।"
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_grain_sack",
+          "x": 0.22,
+          "y": 0.95,
+          "height": 0.12,
+          "layer": "behind"
+        },
+        {
+          "asset": "prop_grain_sack",
+          "x": 0.77,
+          "y": 0.95,
+          "height": 0.12,
+          "layer": "behind"
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_magic_sparkles",
+          "intensity": 0.22
+        }
+      ]
+    },
+    {
+      "background": "bg_ramu_secret_forest_market",
+      "duration": 11.27,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.4,
+          "y": 0.95,
+          "height": 0.36,
+          "facing": "right",
+          "action": "talk",
+          "expression": "surprised",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_shopkeeper",
+          "id": "merchant",
+          "x": 0.6,
+          "y": 0.95,
+          "height": 0.36,
+          "facing": "left",
+          "action": "talk",
+          "expression": "neutral"
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "ramu",
+          "start": 0.22,
+          "end": 2.47,
+          "text": "भैया, यहाँ क्या-क्या मिलता है?"
+        },
+        {
+          "speaker": "merchant",
+          "start": 2.77,
+          "end": 5.09,
+          "text": "बेटा, जरूरत की हर चीज मिलती है।"
+        },
+        {
+          "speaker": "ramu",
+          "start": 5.39,
+          "end": 7.64,
+          "text": "चावल और गेहूँ की क्या कीमत है?"
+        },
+        {
+          "speaker": "merchant",
+          "start": 7.94,
+          "end": 10.87,
+          "text": "कोई भी अनाज लो, एक रुपये में पचास किलो।"
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_grain_sack",
+          "x": 0.22,
+          "y": 0.95,
+          "height": 0.12,
+          "layer": "behind"
+        },
+        {
+          "asset": "prop_grain_sack",
+          "x": 0.77,
+          "y": 0.95,
+          "height": 0.12,
+          "layer": "behind"
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_magic_sparkles",
+          "intensity": 0.22
+        }
+      ],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_ramu_secret_forest_market",
+      "duration": 13.82,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.4,
+          "y": 0.95,
+          "height": 0.36,
+          "facing": "right",
+          "action": "talk",
+          "expression": "happy",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_shopkeeper",
+          "id": "merchant",
+          "x": 0.6,
+          "y": 0.95,
+          "height": 0.36,
+          "facing": "left",
+          "action": "idle",
+          "expression": "happy"
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "ramu",
+          "start": 0.22,
+          "end": 4.42,
+          "text": "वाह! तो मुझे पचास किलो चावल और पचास किलो गेहूँ दे दीजिए।"
+        },
+        {
+          "speaker": "narrator",
+          "start": 4.72,
+          "end": 13.42,
+          "text": "रामू ने अपने दो रुपये दे दिए। दुकानदार ने अनाज छोटी बोरियों में बाँध दिया ताकि रामू उसे कई फेरों में गाँव ले जा सके।"
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_grain_sack",
+          "x": 0.22,
+          "y": 0.95,
+          "height": 0.12,
+          "layer": "behind"
+        },
+        {
+          "asset": "prop_grain_sack",
+          "x": 0.77,
+          "y": 0.95,
+          "height": 0.12,
+          "layer": "behind"
+        },
+        {
+          "asset": "prop_grain_sack",
+          "x": 0.57,
+          "y": 0.95,
+          "height": 0.12,
+          "layer": "behind"
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_magic_sparkles",
+          "intensity": 0.22
+        }
+      ],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_village_path",
+      "duration": 6.62,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.18,
+          "y": 0.91,
+          "height": 0.45,
+          "facing": "right",
+          "action": "walk",
+          "expression": "happy",
+          "character_view": "side",
+          "facial_animation": true,
+          "end_x": 0.79,
+          "move_seconds": 5.8256000000000006,
+          "held_props": [
+            {
+              "asset": "prop_grain_sack",
+              "hand": "lead"
+            }
+          ]
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.22,
+          "end": 6.22,
+          "text": "रामू पहली खेप लेकर गाँव की ओर लौटा। लंबे समय बाद उसके चेहरे पर उम्मीद की चमक थी।"
+        }
+      ],
+      "minimum_duration": 4.4
+    },
+    {
+      "background": "bg_hut_interior",
+      "duration": 13.29,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.36,
+          "y": 0.91,
+          "height": 0.48,
+          "facing": "right",
+          "action": "talk",
+          "expression": "happy",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_maa",
+          "id": "wife",
+          "x": 0.64,
+          "y": 0.91,
+          "height": 0.48,
+          "facing": "left",
+          "action": "talk",
+          "expression": "surprised",
+          "character_view": "side",
+          "facial_animation": true
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "wife",
+          "start": 0.22,
+          "end": 4.12,
+          "text": "इतना अनाज कहाँ से आया? हमारे पास तो पैसे भी नहीं थे!"
+        },
+        {
+          "speaker": "ramu",
+          "start": 4.42,
+          "end": 10.12,
+          "text": "एक साधु महाराज ने मुझे जगह बताई है, वहाँ जरूरत का सामान बहुत सस्ता मिलता है।"
+        },
+        {
+          "speaker": "wife",
+          "start": 10.42,
+          "end": 12.89,
+          "text": "तो अब हमारा घर फिर से चल सकता है!"
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_grain_sack",
+          "x": 0.14,
+          "y": 0.91,
+          "height": 0.19,
+          "layer": "behind"
+        },
+        {
+          "asset": "prop_grain_sack",
+          "x": 0.86,
+          "y": 0.91,
+          "height": 0.16,
+          "layer": "behind"
+        }
+      ],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_hut_interior",
+      "duration": 11.87,
+      "actors": [
+        {
+          "asset": "char_maa",
+          "id": "wife",
+          "x": 0.36,
+          "y": 0.91,
+          "height": 0.48,
+          "facing": "right",
+          "action": "talk",
+          "expression": "happy",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.64,
+          "y": 0.91,
+          "height": 0.48,
+          "facing": "left",
+          "action": "talk",
+          "expression": "happy",
+          "character_view": "side",
+          "facial_animation": true
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "wife",
+          "start": 0.22,
+          "end": 4.64,
+          "text": "कुछ अनाज घर के लिए रख लो और बाकी किराने की दुकान पर बेच दो।"
+        },
+        {
+          "speaker": "ramu",
+          "start": 4.94,
+          "end": 11.47,
+          "text": "ठीक कहती हो। इससे घर का खर्च भी चलेगा और हम अपनी जमीन वापस लेने के लिए पैसे बचा सकेंगे।"
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_grain_sack",
+          "x": 0.12,
+          "y": 0.91,
+          "height": 0.19,
+          "layer": "behind"
+        },
+        {
+          "asset": "prop_grain_sack",
+          "x": 0.83,
+          "y": 0.91,
+          "height": 0.16,
+          "layer": "behind"
+        }
+      ],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_shop_grocery",
+      "duration": 12.04,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.36,
+          "y": 0.91,
+          "height": 0.48,
+          "facing": "right",
+          "action": "talk",
+          "expression": "happy",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_sabziwali",
+          "id": "grocer",
+          "x": 0.64,
+          "y": 0.91,
+          "height": 0.48,
+          "facing": "left",
+          "action": "talk",
+          "expression": "happy",
+          "character_view": "side",
+          "facial_animation": true
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.22,
+          "end": 5.99,
+          "text": "रामू अनाज की बोरियाँ लेकर किराने की दुकान पहुँचा। अनाज अच्छी कीमत पर बिक गया।"
+        },
+        {
+          "speaker": "grocer",
+          "start": 6.29,
+          "end": 10.19,
+          "text": "अनाज बहुत बढ़िया है, रामू भाई। अगली बार भी लेकर आना।"
+        },
+        {
+          "speaker": "ramu",
+          "start": 10.49,
+          "end": 11.64,
+          "text": "जरूर, धन्यवाद!"
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_grain_sack",
+          "x": 0.14,
+          "y": 0.91,
+          "height": 0.19,
+          "layer": "behind"
+        },
+        {
+          "asset": "prop_grain_sack",
+          "x": 0.82,
+          "y": 0.91,
+          "height": 0.16,
+          "layer": "behind"
+        }
+      ],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_ramu_secret_forest_market",
+      "duration": 6.77,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.4,
+          "y": 0.95,
+          "height": 0.36,
+          "facing": "right",
+          "action": "idle",
+          "expression": "happy",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_shopkeeper",
+          "id": "merchant",
+          "x": 0.6,
+          "y": 0.95,
+          "height": 0.36,
+          "facing": "left",
+          "action": "idle",
+          "expression": "neutral"
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.22,
+          "end": 6.37,
+          "text": "अगले दिन रामू फिर बाजार पहुँचा। इस बार वह चावल, गेहूँ, दालें और मसाले खरीदकर लाया।"
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_grain_sack",
+          "x": 0.22,
+          "y": 0.95,
+          "height": 0.12,
+          "layer": "behind"
+        },
+        {
+          "asset": "prop_grain_sack",
+          "x": 0.77,
+          "y": 0.95,
+          "height": 0.12,
+          "layer": "behind"
+        },
+        {
+          "asset": "prop_grain_sack",
+          "x": 0.57,
+          "y": 0.95,
+          "height": 0.12,
+          "layer": "behind"
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_magic_sparkles",
+          "intensity": 0.22
+        }
+      ],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_ramu_grain_shop",
+      "duration": 10.29,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.21,
+          "y": 0.965,
+          "height": 0.36,
+          "facing": "right",
+          "action": "idle",
+          "expression": "happy",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_std_man",
+          "id": "mohan",
+          "x": 0.5,
+          "y": 0.965,
+          "height": 0.36,
+          "facing": "left",
+          "action": "idle",
+          "expression": "happy",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_father_village",
+          "id": "gopal",
+          "x": 0.79,
+          "y": 0.965,
+          "height": 0.36,
+          "facing": "left",
+          "action": "idle",
+          "expression": "happy"
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.22,
+          "end": 9.89,
+          "text": "धीरे-धीरे रामू का काम बढ़ने लगा। उसने उचित दाम पर सामान बेचा, गाँव वालों का भरोसा जीता और अपना नया घर तथा किराने की दुकान खोल ली।"
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_grain_sack",
+          "x": 0.06,
+          "y": 0.965,
+          "height": 0.14,
+          "layer": "behind"
+        },
+        {
+          "asset": "prop_grain_sack",
+          "x": 0.94,
+          "y": 0.965,
+          "height": 0.14,
+          "layer": "behind"
+        }
+      ],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_pakka_house_veranda",
+      "duration": 10.22,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.14,
+          "y": 0.91,
+          "height": 0.42,
+          "facing": "right",
+          "action": "idle",
+          "expression": "happy",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_maa",
+          "id": "wife",
+          "x": 0.38,
+          "y": 0.91,
+          "height": 0.42,
+          "facing": "right",
+          "action": "idle",
+          "expression": "happy",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_std_kid_boy",
+          "id": "boy",
+          "x": 0.62,
+          "y": 0.91,
+          "height": 0.31,
+          "facing": "left",
+          "action": "idle",
+          "expression": "happy",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_std_girl",
+          "id": "girl",
+          "x": 0.86,
+          "y": 0.91,
+          "height": 0.31,
+          "facing": "left",
+          "action": "idle",
+          "expression": "happy",
+          "character_view": "side",
+          "facial_animation": true
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.22,
+          "end": 9.82,
+          "text": "जिस परिवार को कभी दो वक्त का अनाज जुटाना कठिन था, अब उसी घर में खुशियाँ लौट आई थीं। रामू अपनी मेहनत और नेकदिली को कभी नहीं भूला।"
+        }
+      ],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_ramu_lender_courtyard",
+      "duration": 11.42,
+      "actors": [
+        {
+          "asset": "char_postman_hari",
+          "id": "servant",
+          "x": 0.36,
+          "y": 0.96,
+          "height": 0.42,
+          "facing": "right",
+          "action": "talk",
+          "expression": "neutral",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_dukandar",
+          "id": "lender",
+          "x": 0.64,
+          "y": 0.96,
+          "height": 0.42,
+          "facing": "left",
+          "action": "talk",
+          "expression": "surprised",
+          "character_view": "side",
+          "facial_animation": true
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "servant",
+          "start": 0.22,
+          "end": 5.92,
+          "text": "मालिक, वही गरीब किसान रामू अब अपनी दुकान चलाता है। उसका नया घर भी बन गया है।"
+        },
+        {
+          "speaker": "lender",
+          "start": 6.22,
+          "end": 11.02,
+          "text": "क्या! जिसके पास खाने को दाना नहीं था, वह इतना धनवान कैसे हो गया?"
+        }
+      ],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_ramu_lender_courtyard",
+      "duration": 13.07,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.36,
+          "y": 0.96,
+          "height": 0.42,
+          "facing": "right",
+          "action": "talk",
+          "expression": "happy",
+          "character_view": "side",
+          "facial_animation": true,
+          "held_props": [
+            {
+              "asset": "prop_land_documents",
+              "hand": "lead"
+            }
+          ]
+        },
+        {
+          "asset": "char_dukandar",
+          "id": "lender",
+          "x": 0.64,
+          "y": 0.96,
+          "height": 0.42,
+          "facing": "left",
+          "action": "talk",
+          "expression": "surprised",
+          "character_view": "side",
+          "facial_animation": true
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "ramu",
+          "start": 0.22,
+          "end": 6.14,
+          "text": "साहूकार जी, ये लीजिए आपके कर्ज के पूरे पैसे। अब मेरी जमीन के कागजात लौटा दीजिए।"
+        },
+        {
+          "speaker": "lender",
+          "start": 6.44,
+          "end": 9.29,
+          "text": "हाँ, हाँ रामू। ये रहे तुम्हारे कागजात।"
+        },
+        {
+          "speaker": "ramu",
+          "start": 9.59,
+          "end": 12.67,
+          "text": "धन्यवाद। आखिर मेरी जमीन मुझे वापस मिल गई!"
+        }
+      ],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_farm_field",
+      "duration": 7.59,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.5,
+          "y": 0.91,
+          "height": 0.48,
+          "facing": "left",
+          "action": "idle",
+          "expression": "happy",
+          "character_view": "side",
+          "facial_animation": true
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.22,
+          "end": 7.19,
+          "text": "जिस जमीन को खोकर रामू टूट गया था, आज वही जमीन उसकी मेहनत और ईमानदारी के बल पर फिर उसकी हो गई।"
+        }
+      ],
+      "camera": {
+        "zoom": 1.045,
+        "pan": 0.008
+      }
+    },
+    {
+      "background": "bg_ramu_lender_courtyard",
+      "duration": 4.97,
+      "actors": [
+        {
+          "asset": "char_dukandar",
+          "id": "lender",
+          "x": 0.5,
+          "y": 0.96,
+          "height": 0.42,
+          "facing": "left",
+          "action": "talk",
+          "expression": "angry",
+          "character_view": "side",
+          "facial_animation": true
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "lender",
+          "start": 0.22,
+          "end": 4.57,
+          "text": "रामू के पास इतना पैसा आया कहाँ से? मुझे पता लगाना ही होगा।"
+        }
+      ],
+      "camera": {
+        "zoom": 1.045,
+        "pan": 0.008
+      }
+    },
+    {
+      "background": "bg_village_path",
+      "duration": 6.99,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.38,
+          "y": 0.91,
+          "height": 0.45,
+          "facing": "right",
+          "action": "walk",
+          "expression": "happy",
+          "character_view": "side",
+          "facial_animation": true,
+          "walk_quality": "grounded",
+          "walk_path": {
+            "start": 0.12,
+            "end": 0.9,
+            "points": [
+              [
+                0.38,
+                0.91,
+                0.45
+              ],
+              [
+                0.87,
+                0.91,
+                0.45
+              ]
+            ]
+          }
+        },
+        {
+          "asset": "char_dukandar",
+          "id": "lender",
+          "x": 0.09,
+          "y": 0.91,
+          "height": 0.4,
+          "facing": "right",
+          "action": "walk",
+          "expression": "angry",
+          "character_view": "side",
+          "facial_animation": true,
+          "walk_quality": "grounded",
+          "walk_path": {
+            "start": 0.12,
+            "end": 0.9,
+            "points": [
+              [
+                0.09,
+                0.91,
+                0.4
+              ],
+              [
+                0.44,
+                0.91,
+                0.4
+              ]
+            ]
+          }
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.22,
+          "end": 6.59,
+          "text": "अगले दिन रामू जंगल की ओर निकला। उसे पता नहीं था कि साहूकार छिपकर उसका पीछा कर रहा है।"
+        }
+      ],
+      "minimum_duration": 5.0,
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_ramu_secret_forest_market",
+      "duration": 11.94,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.49,
+          "y": 0.95,
+          "height": 0.36,
+          "facing": "right",
+          "action": "idle",
+          "expression": "happy",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_shopkeeper",
+          "id": "merchant",
+          "x": 0.7,
+          "y": 0.95,
+          "height": 0.36,
+          "facing": "left",
+          "action": "idle",
+          "expression": "neutral"
+        },
+        {
+          "asset": "char_dukandar",
+          "id": "lender",
+          "x": 0.25,
+          "y": 0.95,
+          "height": 0.3,
+          "facing": "right",
+          "action": "idle",
+          "expression": "angry",
+          "character_view": "side",
+          "facial_animation": true
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.22,
+          "end": 4.27,
+          "text": "साहूकार ने दूर से रामू को बाजार में खरीदारी करते देखा।"
+        },
+        {
+          "speaker": "lender",
+          "start": 4.57,
+          "end": 11.54,
+          "text": "तो रामू यहाँ से सामान खरीदता है! कल मैं भी आऊँगा। सोना खरीदूँगा और रामू से भी अमीर बन जाऊँगा।"
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_grain_sack",
+          "x": 0.22,
+          "y": 0.95,
+          "height": 0.12,
+          "layer": "behind"
+        },
+        {
+          "asset": "prop_grain_sack",
+          "x": 0.77,
+          "y": 0.95,
+          "height": 0.12,
+          "layer": "behind"
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_magic_sparkles",
+          "intensity": 0.22
+        }
+      ],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_forest_clearing",
+      "duration": 10.97,
+      "actors": [
+        {
+          "asset": "char_dukandar",
+          "id": "lender",
+          "x": 0.57,
+          "y": 0.91,
+          "height": 0.45,
+          "facing": "right",
+          "action": "talk",
+          "expression": "angry",
+          "character_view": "side",
+          "facial_animation": true
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.22,
+          "end": 7.64,
+          "text": "अगले दिन साहूकार उसी रास्ते से जंगल पहुँचा। पर जहाँ कल बाजार था, वहाँ आज केवल पेड़ और खाली जमीन थी।"
+        },
+        {
+          "speaker": "lender",
+          "start": 7.94,
+          "end": 10.57,
+          "text": "अरे! बाजार कहाँ गया? कल तो यहीं था!"
+        }
+      ]
+    },
+    {
+      "background": "bg_ramu_lender_courtyard",
+      "duration": 8.19,
+      "actors": [
+        {
+          "asset": "char_dukandar",
+          "id": "lender",
+          "x": 0.5,
+          "y": 0.96,
+          "height": 0.42,
+          "facing": "left",
+          "action": "idle",
+          "expression": "angry",
+          "character_view": "side",
+          "facial_animation": true
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.22,
+          "end": 7.79,
+          "text": "काफी देर खोजने के बाद वह गुस्से में खाली हाथ लौट आया। बाजार का रहस्य उसे चैन से बैठने नहीं दे रहा था।"
+        }
+      ],
+      "camera": {
+        "zoom": 1.045,
+        "pan": 0.008
+      }
+    },
+    {
+      "background": "bg_hut_interior",
+      "duration": 10.82,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.36,
+          "y": 0.91,
+          "height": 0.48,
+          "facing": "right",
+          "action": "talk",
+          "expression": "neutral",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_maa",
+          "id": "wife",
+          "x": 0.64,
+          "y": 0.91,
+          "height": 0.48,
+          "facing": "left",
+          "action": "talk",
+          "expression": "neutral",
+          "character_view": "side",
+          "facial_animation": true
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "ramu",
+          "start": 0.22,
+          "end": 7.19,
+          "text": "मैं एक आखिरी बार बाजार जाकर सबका धन्यवाद करना चाहता हूँ। उसी की वजह से हमारा घर फिर संभला है।"
+        },
+        {
+          "speaker": "wife",
+          "start": 7.49,
+          "end": 10.42,
+          "text": "जैसा आपको ठीक लगे। भगवान आपका भला करें।"
+        }
+      ],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_forest_clearing",
+      "duration": 12.84,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.36,
+          "y": 0.91,
+          "height": 0.48,
+          "facing": "right",
+          "action": "talk",
+          "expression": "happy",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_sage_rishi",
+          "id": "sadhu",
+          "x": 0.64,
+          "y": 0.91,
+          "height": 0.48,
+          "facing": "left",
+          "action": "talk",
+          "expression": "happy"
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "ramu",
+          "start": 0.22,
+          "end": 5.24,
+          "text": "प्रणाम, साधु महाराज! मैं बाजार के लोगों को धन्यवाद कहने जा रहा हूँ।"
+        },
+        {
+          "speaker": "sadhu",
+          "start": 5.54,
+          "end": 12.44,
+          "text": "बेटा, वह बाजार अब वहाँ नहीं है। वह किसी और जरूरतमंद की सहायता करने के लिए कहीं और लग गया है।"
+        }
+      ],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_forest_clearing",
+      "duration": 7.14,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.36,
+          "y": 0.91,
+          "height": 0.48,
+          "facing": "right",
+          "action": "talk",
+          "expression": "happy",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_sage_rishi",
+          "id": "sadhu",
+          "x": 0.64,
+          "y": 0.91,
+          "height": 0.48,
+          "facing": "left",
+          "action": "talk",
+          "expression": "happy"
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "sadhu",
+          "start": 0.22,
+          "end": 4.19,
+          "text": "अब घर जाओ। अपनी मेहनत और नेकदिली मत छोड़ना। सुखी रहो।"
+        },
+        {
+          "speaker": "ramu",
+          "start": 4.49,
+          "end": 6.74,
+          "text": "आपका आशीर्वाद बना रहे, महाराज।"
+        }
+      ],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_village_path",
+      "duration": 17.05,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.36,
+          "y": 0.91,
+          "height": 0.48,
+          "facing": "right",
+          "action": "talk",
+          "expression": "neutral",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_dukandar",
+          "id": "lender",
+          "x": 0.64,
+          "y": 0.91,
+          "height": 0.48,
+          "facing": "left",
+          "action": "talk",
+          "expression": "angry",
+          "character_view": "side",
+          "facial_animation": true
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "lender",
+          "start": 0.22,
+          "end": 6.97,
+          "text": "मुझे पता है तुमने चोर बाजार से पैसे कमाए हैं। उसका रास्ता बता दो, नहीं तो अच्छा नहीं होगा।"
+        },
+        {
+          "speaker": "ramu",
+          "start": 7.27,
+          "end": 12.89,
+          "text": "साहूकार जी, वह बाजार यहाँ से जा चुका है। वह केवल जरूरतमंदों की मदद करता है।"
+        },
+        {
+          "speaker": "lender",
+          "start": 13.2,
+          "end": 16.64,
+          "text": "तो तुम नहीं बताओगे? ठीक है, देख लूँगा तुम्हें!"
+        }
+      ],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_ramu_grain_shop",
+      "duration": 4.82,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.5,
+          "y": 0.965,
+          "height": 0.36,
+          "facing": "right",
+          "action": "walk",
+          "expression": "neutral",
+          "character_view": "side",
+          "facial_animation": true,
+          "walk_quality": "grounded",
+          "walk_path": {
+            "start": 0.12,
+            "end": 0.9,
+            "points": [
+              [
+                0.5,
+                0.965,
+                0.36
+              ],
+              [
+                0.84,
+                0.965,
+                0.36
+              ]
+            ]
+          }
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.22,
+          "end": 4.42,
+          "text": "अगली रात रामू रोज की तरह अपनी दुकान बंद करके घर चला गया।"
+        }
+      ],
+      "minimum_duration": 3.6,
+      "atmosphere": {
+        "timeOfDay": "night"
+      }
+    },
+    {
+      "background": "bg_ramu_grain_shop",
+      "duration": 8.95,
+      "actors": [
+        {
+          "asset": "char_dada",
+          "id": "chief",
+          "x": 0.13,
+          "y": 0.965,
+          "height": 0.36,
+          "facing": "right",
+          "action": "idle",
+          "expression": "surprised",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_dukandar",
+          "id": "lender",
+          "x": 0.52,
+          "y": 0.965,
+          "height": 0.36,
+          "facing": "right",
+          "action": "walk",
+          "expression": "angry",
+          "character_view": "side",
+          "facial_animation": true,
+          "walk_quality": "grounded",
+          "walk_path": {
+            "start": 0.12,
+            "end": 0.9,
+            "points": [
+              [
+                0.52,
+                0.965,
+                0.36
+              ],
+              [
+                0.86,
+                0.965,
+                0.36
+              ]
+            ]
+          }
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.22,
+          "end": 8.54,
+          "text": "ईर्ष्या में अंधे साहूकार ने रात में रामू की दुकान को आग लगा दी। वहाँ से जाते हुए उसे गाँव के सरपंच ने देख लिया।"
+        }
+      ],
+      "minimum_duration": 4.5,
+      "atmosphere": {
+        "timeOfDay": "night"
+      },
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_ramu_grain_shop",
+      "duration": 7.22,
+      "actors": [],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.22,
+          "end": 6.82,
+          "text": "देखते ही देखते दुकान आग की लपटों में घिर गई। रामू की मेहनत पर फिर एक बड़ी मुसीबत आ पड़ी।"
+        }
+      ],
+      "effects": [
+        {
+          "asset": "vfx_fire",
+          "intensity": 0.85
+        },
+        {
+          "asset": "vfx_smoke_dust",
+          "intensity": 0.55
+        }
+      ],
+      "atmosphere": {
+        "timeOfDay": "night"
+      }
+    },
+    {
+      "background": "bg_panchayat",
+      "duration": 14.49,
+      "actors": [
+        {
+          "asset": "char_std_man",
+          "id": "mohan",
+          "x": 0.21,
+          "y": 0.91,
+          "height": 0.47,
+          "facing": "right",
+          "action": "talk",
+          "expression": "surprised",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_father_village",
+          "id": "gopal",
+          "x": 0.5,
+          "y": 0.91,
+          "height": 0.47,
+          "facing": "left",
+          "action": "talk",
+          "expression": "sad"
+        },
+        {
+          "asset": "char_dada",
+          "id": "chief",
+          "x": 0.79,
+          "y": 0.91,
+          "height": 0.47,
+          "facing": "left",
+          "action": "idle",
+          "expression": "angry",
+          "character_view": "side",
+          "facial_animation": true
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.22,
+          "end": 7.12,
+          "text": "अगली सुबह पूरे गाँव में खबर फैल गई। सरपंच ने पंचायत बुलवाई और रामू तथा साहूकार को भी बुलाया।"
+        },
+        {
+          "speaker": "mohan",
+          "start": 7.42,
+          "end": 9.82,
+          "text": "सुबह-सुबह पंचायत क्यों बुलाई गई?"
+        },
+        {
+          "speaker": "gopal",
+          "start": 10.12,
+          "end": 14.09,
+          "text": "कल रात रामू की दुकान जला दी गई। आज उसी का फैसला होगा।"
+        }
+      ],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_panchayat",
+      "duration": 12.32,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.21,
+          "y": 0.91,
+          "height": 0.47,
+          "facing": "right",
+          "action": "talk",
+          "expression": "sad",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_dada",
+          "id": "chief",
+          "x": 0.5,
+          "y": 0.91,
+          "height": 0.47,
+          "facing": "left",
+          "action": "talk",
+          "expression": "angry",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_dukandar",
+          "id": "lender",
+          "x": 0.79,
+          "y": 0.91,
+          "height": 0.47,
+          "facing": "left",
+          "action": "talk",
+          "expression": "scared",
+          "character_view": "side",
+          "facial_animation": true
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "lender",
+          "start": 0.22,
+          "end": 2.54,
+          "text": "लेकिन रामू की दुकान किसने जलाई?"
+        },
+        {
+          "speaker": "chief",
+          "start": 2.84,
+          "end": 8.09,
+          "text": "इतने भोले मत बनो। कल रात मैंने तुम्हें वहाँ आग लगाकर जाते हुए देखा था।"
+        },
+        {
+          "speaker": "ramu",
+          "start": 8.39,
+          "end": 11.92,
+          "text": "कल इसने मुझे रास्ता बताने के लिए धमकी भी दी थी।"
+        }
+      ],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_panchayat",
+      "duration": 11.94,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.21,
+          "y": 0.91,
+          "height": 0.47,
+          "facing": "right",
+          "action": "idle",
+          "expression": "sad",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_dada",
+          "id": "chief",
+          "x": 0.5,
+          "y": 0.91,
+          "height": 0.47,
+          "facing": "left",
+          "action": "talk",
+          "expression": "angry",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_dukandar",
+          "id": "lender",
+          "x": 0.79,
+          "y": 0.91,
+          "height": 0.47,
+          "facing": "left",
+          "action": "talk",
+          "expression": "sad",
+          "character_view": "side",
+          "facial_animation": true
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "chief",
+          "start": 0.22,
+          "end": 3.45,
+          "text": "साहूकार, सच-सच बताओ। तुम्हारा क्या कहना है?"
+        },
+        {
+          "speaker": "lender",
+          "start": 3.75,
+          "end": 11.54,
+          "text": "हाँ, मैंने ही गुस्से में रामू की दुकान जलाई। मुझसे उसकी तरक्की देखी नहीं गई। मुझसे बहुत बड़ी गलती हो गई।"
+        }
+      ],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_panchayat",
+      "duration": 13.22,
+      "actors": [
+        {
+          "asset": "char_std_man",
+          "id": "mohan",
+          "x": 0.12,
+          "y": 0.91,
+          "height": 0.37,
+          "facing": "right",
+          "action": "idle",
+          "expression": "angry",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.31,
+          "y": 0.91,
+          "height": 0.37,
+          "facing": "right",
+          "action": "talk",
+          "expression": "neutral",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_dada",
+          "id": "chief",
+          "x": 0.5,
+          "y": 0.91,
+          "height": 0.37,
+          "facing": "left",
+          "action": "idle",
+          "expression": "neutral",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_dukandar",
+          "id": "lender",
+          "x": 0.69,
+          "y": 0.91,
+          "height": 0.37,
+          "facing": "left",
+          "action": "idle",
+          "expression": "sad",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_father_village",
+          "id": "gopal",
+          "x": 0.88,
+          "y": 0.91,
+          "height": 0.37,
+          "facing": "left",
+          "action": "talk",
+          "expression": "angry"
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "gopal",
+          "start": 0.22,
+          "end": 5.24,
+          "text": "तुमने कर्ज के नाम पर लोगों को दुख दिया। अब रामू की दुकान भी जला दी!"
+        },
+        {
+          "speaker": "ramu",
+          "start": 5.54,
+          "end": 12.82,
+          "text": "भाइयों, गुस्से से नहीं, सच्चाई और मेहनत से इंसान जीतता है। इसने गलती मान ली है, इसे माफ कर दीजिए।"
+        }
+      ],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_panchayat",
+      "duration": 14.87,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.21,
+          "y": 0.91,
+          "height": 0.47,
+          "facing": "right",
+          "action": "talk",
+          "expression": "neutral",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_dada",
+          "id": "chief",
+          "x": 0.5,
+          "y": 0.91,
+          "height": 0.47,
+          "facing": "left",
+          "action": "talk",
+          "expression": "neutral",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_dukandar",
+          "id": "lender",
+          "x": 0.79,
+          "y": 0.91,
+          "height": 0.47,
+          "facing": "left",
+          "action": "talk",
+          "expression": "sad",
+          "character_view": "side",
+          "facial_animation": true
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "chief",
+          "start": 0.22,
+          "end": 8.02,
+          "text": "ठीक है। साहूकार, तुम्हें रामू की दुकान फिर से बनवानी होगी और गाँव के किसानों का बाकी कर्ज आधा करना होगा।"
+        },
+        {
+          "speaker": "lender",
+          "start": 8.32,
+          "end": 12.82,
+          "text": "मैं अपनी गलती सुधारूँगा। जैसा पंचायत ने कहा, वैसा ही करूँगा।"
+        },
+        {
+          "speaker": "ramu",
+          "start": 13.12,
+          "end": 14.47,
+          "text": "धन्यवाद, सरपंच जी।"
+        }
+      ],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "background": "bg_ramu_grain_shop",
+      "duration": 13.0,
+      "actors": [
+        {
+          "asset": "char_kisan",
+          "id": "ramu",
+          "x": 0.21,
+          "y": 0.965,
+          "height": 0.36,
+          "facing": "right",
+          "action": "idle",
+          "expression": "happy",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_maa",
+          "id": "wife",
+          "x": 0.5,
+          "y": 0.965,
+          "height": 0.36,
+          "facing": "left",
+          "action": "idle",
+          "expression": "happy",
+          "character_view": "side",
+          "facial_animation": true
+        },
+        {
+          "asset": "char_std_man",
+          "id": "mohan",
+          "x": 0.79,
+          "y": 0.965,
+          "height": 0.36,
+          "facing": "left",
+          "action": "idle",
+          "expression": "happy",
+          "character_view": "side",
+          "facial_animation": true
+        }
+      ],
+      "speech": [
+        {
+          "speaker": "narrator",
+          "start": 0.22,
+          "end": 12.6,
+          "text": "रामू की दुकान फिर बन गई। गाँव ने मिलकर एक दूसरे का साथ दिया। अन्याय चाहे कितना भी बड़ा हो, जब लोग सच्चाई के लिए एकजुट होते हैं, तो बुराई हारती है और अच्छाई जीतती है।"
+        }
+      ],
+      "props": [
+        {
+          "asset": "prop_grain_sack",
+          "x": 0.07,
+          "y": 0.965,
+          "height": 0.14,
+          "layer": "behind"
+        },
+        {
+          "asset": "prop_grain_sack",
+          "x": 0.93,
+          "y": 0.965,
+          "height": 0.14,
+          "layer": "behind"
+        }
+      ],
+      "camera": {
+        "shots": [
+          {
+            "at": 0,
+            "type": "wide"
+          }
+        ]
+      }
+    }
+  ]
+}

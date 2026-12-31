@@ -193,6 +193,54 @@
         "poses": 40,
         "problems": []
       }
+    },
+    "prop_grain_sack": {
+      "sha256": "eabe981892efdd4a1333e7206f7ea55664784cebfe91c107aaa8f982503ab1a5",
+      "size": [
+        241,
+        286
+      ],
+      "grip": "handle",
+      "point": [
+        0.4896,
+        0.0284
+      ],
+      "held_height": 0.31,
+      "upright": true,
+      "axis": 1.5707963267948966,
+      "uses": [
+        "carry"
+      ],
+      "status": "approved",
+      "profile": "prop_grip/1",
+      "qa": {
+        "poses": 40,
+        "problems": []
+      }
+    },
+    "prop_land_documents": {
+      "sha256": "a96a9486836aca6e92c9217a668a80d2d46473d4cc2642ff10bd938a911d6168",
+      "size": [
+        222,
+        173
+      ],
+      "grip": "wrap",
+      "point": [
+        0.5045,
+        0.55
+      ],
+      "held_height": 0.13,
+      "upright": true,
+      "axis": 1.5707963267948966,
+      "uses": [
+        "carry"
+      ],
+      "status": "approved",
+      "profile": "prop_grip/1",
+      "qa": {
+        "poses": 40,
+        "problems": []
+      }
     }
   }
 }

@@ -1,5 +1,13 @@
 # Changelog
 
+## V0.6.14 — GitHub-only background draft automation
+- Data-driven background requests; skip approved IDs, reject collisions, exact
+  fingerprint cache with image/report integrity checks and no re-inference on hits.
+- New rural Indian post-office request, 16:9 crop and isolated 6s existing-rig
+  walking preview with frame/preflight artifacts. Production registry untouched.
+- Local offline tests and diagnostic fixture preview pass; actual new AI image
+  and cross-run cache restore await GitHub Actions. Manual visual approval required.
+
 ## V0.6.13 — CPU asset-generation prototype (experimental)
 - Separate pinned OpenVINO INT8 LCM benchmark and branch-triggered Actions job;
   one character and two environment drafts, four inference steps, cache,

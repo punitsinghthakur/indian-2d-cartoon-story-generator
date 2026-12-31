@@ -1,8 +1,17 @@
-# Roadmap की प्रगति: V0.4.23 से V0.6.13
+# Roadmap की प्रगति: V0.4.23 से V0.6.14
 
 अंतिम update: 2026-12-31
 
 पूरा roadmap, मंज़ूर बदलाव, नियम और हर version का तरीका [CARTOON_ROADMAP_PROMPT.md](CARTOON_ROADMAP_PROMPT.md) में है। उसका "अभी का काम" वाला हिस्सा V0.5.0 की शुरुआत के समय का है। अब आगे क्या करना है, यह इसी file से तय होगा।
+
+## V0.6.14 — GitHub-only background draft automation (2026-12-31)
+
+- User ने अगले version और बिल्कुल नए background के test की मंजूरी दी। V0.6.13 के verified `0576ea8` से नई branch `feature/v0.6.14-background-automation` बनी। Main unchanged।
+- नया concept `bg_village_post_office` (ग्रामीण डाकघर, लाल डाक पेटी); पुरानी registry और scripts में यह ID/concept नहीं मिला। `asset_requests/backgrounds/bg_village_post_office.json` से data-driven prompt/seed; भविष्य में अन्य request JSON डालें, नया Python code आवश्यक नहीं।
+- स्वतंत्र `AI Background Drafts` GitHub Actions workflow: approved background skip, collision fail, request+model+runtime fingerprint cache, cache hit पर model install/download/inference skip। Exact raw + report hashes verify, 768×448 से 768×432 crop, 6s farmer walking preview, PNG/MP4/preflight/review artifacts। Model पहले verified OpenVINO LCM INT8 CPU वाला ही। Immediate cache-only reuse verify; वास्तविक cross-run cache restore बाकी। GitHub caches branch-scoped/evictable, 14-day artifacts; permanent asset के लिए review और explicit approval/commit अलग चरण।
+- Production में registry/asset/animation/voice कोई परिवर्तन नहीं। Isolated temporary project में preview-only manifest entry बनाकर existing renderer से preflight/preview। Ground y=.90 और path diagnostic हैं, image-specific geometry/human review pending। Unknown story ID normal render में कभी AI को call नहीं करता।
+- 10 नए + 6 पुराने prototype offline tests पास। V0.6.13 audit से **exact match:** 80 ready character/animal frames, 108 rig poses, 289 scene frames, 49 JSON preflight, 14 TXT plans/warnings, 0 errors। Workflow YAML parsed।
+- Diagnostic fixture (AI image नहीं) पर वास्तविक renderer का 6s 768×432 12fps walking preview `output/v0614/fixture-final/outputs/bg_village_post_office/preview.mp4`; 3 frames देखे, किसान left से right जमीन पर चला। Actual नया AI image, measured performance, GitHub preview और warm cache run अभी pending। User ने "Ha" से V0.6.14 की isolated branch commit/push और वास्तविक GitHub benchmark की अनुमति दी।
 
 ## V0.6.13 — CPU asset generation prototype (2026-12-31)
 
@@ -108,10 +117,11 @@ Roadmap के नियम और हर version का तरीका वै�
 | V0.6.11 | Automatic interaction coverage: 6 नए profiles | `e6a5fd2` push, CI run `52749692752` pass, user approval मिला। |
 | V0.6.12 | Stationary observer in automatic interactions | Push `5c9223a`, CI run `52758923106` सफल। |
 | V0.6.13 | CPU asset generation prototype | CPU benchmark pass (3 drafts, 84s, 8.82 GiB peak); visual review complete, production integration pending; regular CI running. |
+| V0.6.14 | GitHub-only background draft automation | Local tests + diagnostic preview pass; actual novel AI background/CI pending. |
 
 ## अगला कदम
 
-**V0.6.13:** CPU benchmark सफल; regular render CI और warm-cache benchmark verify करें। अगले version के लिए background-only draft import और geometry QA का plan user से approve कराएँ; character part separation/standard rig अलग prototype रहे। अभी production integration/auto-rig का दावा नहीं। `main` untouched। अगला version user approval के बाद।
+**V0.6.14:** User की commit/push अनुमति के बाद नई isolated branch का GitHub workflow चलाएँ। Novel post-office AI draft और farmer preview के frames देखना, RAM/time/16:9 geometry और cross-run cache hit verify करना बाकी। उचित art को explicit approval के बाद durable registry import के लिए plan; character part separation/standard rig अलग prototype। Main untouched।
 
 **समूह के सीन में कैमरा (उपयोगकर्ता की प्राथमिकता)** — दो या अधिक लोग बातचीत या साथ काम करें तो सभी पूरे सीन में एक ही वाइड शॉट में दिखें। वक्ता बदलने पर ज़ूम या कट न हो। चेहरे, हाथ और साझा काम दिखें। JSON प्रॉम्प्ट में नियम जोड़ दिया है। TXT प्लानर में अब दो या अधिक पात्रों का सीन वाइड रहता है। पहले से लिखे JSON के कैमरा निर्देश सुरक्षित हैं।
 

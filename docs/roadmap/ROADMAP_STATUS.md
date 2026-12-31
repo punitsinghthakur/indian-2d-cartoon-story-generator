@@ -12,7 +12,9 @@
 - Separate OpenVINO GenAI CPU benchmark: `OpenVINO/LCM_Dreamshaper_v7-int8-ov` (~2.29 GB, pinned revision), 4 steps, 1 character + 2 backgrounds. `tools/asset_generation/cases.json` में prompts/seeds; dedicated Actions workflow, model cache, per-image inference time, pipeline load time और peak process RSS report।
 - सभी outputs drafts हैं: registry या renderer में auto-import नहीं। Existing assets, movement, voice, render code और main unchanged। Model card MIT, upstream DreamShaper CreativeML OpenRAIL-M; production use से पहले terms review।
 - छह offline prototype unit tests पास (mock images, वास्तविक model inference नहीं)। 30s silent regression preview `output/v0613/observer-regression.mp4` (640×360, 12 fps, 360 frames), 9 frames `output/v0613/observer-review.jpg` में देखे। Regression: 49 JSON preflight, 12 पुराने TXT plans/warnings, 289 scene frame hashes, सभी 80 ready character/animal frames और 108 rig pose hashes V0.6.11 baseline के बराबर; 2 नए TXT समेत 14 plans, 0 audit errors।
-- Actual Hugging Face download/inference, CPU timing, RAM और visual quality GitHub Actions पर verify बाकी। Local environment में OpenVINO/model उपलब्ध नहीं। Existing full suite CI पर चलेगी। User ने "Ha kro" से V0.6.13 के लिए एक बार isolated branch commit/push और CI benchmark की अनुमति दी। Main तथा पुराने versions unchanged रखने हैं।
+- **CPU benchmark PASS:** commit `be5f06a`, [run 52899751189](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52899751189), [3 PNG + benchmark.json artifact](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52899751189/artifacts/18303343073)। 4 logical CPUs; 15.544s model resolution/download, 9.230s pipeline load, farmer 512×512 17.266s, courtyard 768×448 20.947s, forest 768×448 20.673s; total 83.974s, peak process RSS 9027.1 MiB (~8.82 GiB)। Model cache save पास; warm-cache benchmark अभी नहीं किया। 8 GB PC के लिए भारी, standard Linux runner पर सफल।
+- तीनों images खुद देखीं: forest और courtyard उपयोगी painted background drafts हैं, लेकिन existing bright cartoon style, ground geometry/widescreen crop और courtyard के कुएँ को review करना है। Farmer full-body है पर dark background, stylized anatomy, overlapping clothes/limbs और अलग front/side parts नहीं हैं; auto-rig के लिए अभी reject, production registry में कोई asset नहीं जोड़ा।
+- User ने "Ha kro" से V0.6.13 की isolated branch commit/push और benchmark की अनुमति दी। Main तथा पुराने versions unchanged। Full render/regression CI [run 52899751131](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52899751131) अभी चल रही है।
 
 ## V0.6.12 — automatic scene interactions with a stationary observer (2026-12-30)
 
@@ -105,11 +107,11 @@ Roadmap के नियम और हर version का तरीका वै�
 | V0.6.10 | TXT से automatic scene interaction | `9a90430` push, [CI run 52718115682](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52718115682) पास। |
 | V0.6.11 | Automatic interaction coverage: 6 नए profiles | `e6a5fd2` push, CI run `52749692752` pass, user approval मिला। |
 | V0.6.12 | Stationary observer in automatic interactions | Push `5c9223a`, CI run `52758923106` सफल। |
-| V0.6.13 | CPU asset generation prototype | Local implementation + offline tests; benchmark inference/visual QA pending. |
+| V0.6.13 | CPU asset generation prototype | CPU benchmark pass (3 drafts, 84s, 8.82 GiB peak); visual review complete, production integration pending; regular CI running. |
 
 ## अगला कदम
 
-**V0.6.13:** User की V0.6.13-only अनुमति से prototype को उसकी अलग branch में push कर GitHub Actions benchmark verify करें। तीन असली images, model cache, timing और RSS report review करें; unsuitable draft reject करें। अभी production integration/auto-rig का दावा नहीं। `main` untouched। अगला version user approval के बाद।
+**V0.6.13:** CPU benchmark सफल; regular render CI और warm-cache benchmark verify करें। अगले version के लिए background-only draft import और geometry QA का plan user से approve कराएँ; character part separation/standard rig अलग prototype रहे। अभी production integration/auto-rig का दावा नहीं। `main` untouched। अगला version user approval के बाद।
 
 **समूह के सीन में कैमरा (उपयोगकर्ता की प्राथमिकता)** — दो या अधिक लोग बातचीत या साथ काम करें तो सभी पूरे सीन में एक ही वाइड शॉट में दिखें। वक्ता बदलने पर ज़ूम या कट न हो। चेहरे, हाथ और साझा काम दिखें। JSON प्रॉम्प्ट में नियम जोड़ दिया है। TXT प्लानर में अब दो या अधिक पात्रों का सीन वाइड रहता है। पहले से लिखे JSON के कैमरा निर्देश सुरक्षित हैं।
 

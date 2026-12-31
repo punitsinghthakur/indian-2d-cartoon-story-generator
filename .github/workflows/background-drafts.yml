@@ -53,14 +53,19 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install preview dependencies
+        timeout-minutes: 5
         run: |
-          python -m pip install --no-cache-dir -r requirements.txt
-          if [[ -f /etc/apt/sources.list.d/ubuntu.sources ]]; then
-            sudo apt-get update -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-
+          python -m pip install --no-cache-dir --timeout 30 --retries 2 -r requirements.txt
+          if command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null; then
+            echo "Using runner FFmpeg"
           else
-            sudo apt-get update
+            if [[ -f /etc/apt/sources.list.d/ubuntu.sources ]]; then
+              sudo apt-get update -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-
+            else
+              sudo apt-get update
+            fi
+            sudo apt-get install -y ffmpeg
           fi
-          sudo apt-get install -y ffmpeg
       - name: Restore exact draft cache
         id: draft-cache
         uses: actions/cache/restore@v4

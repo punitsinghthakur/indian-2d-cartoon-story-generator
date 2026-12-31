@@ -3,7 +3,9 @@
   "version": "0.6.15",
   "settings": {
     "pacing": {
-      "timing": "auto"
+      "timing": "auto",
+      "sceneLead": 0.22,
+      "sceneTail": 0.28
     },
     "autoVoices": true
   },
@@ -19,8 +21,7 @@
           "speaker": "narrator",
           "text": "गाँव के छोटे से डाकघर में आज एक बड़ी खुशखबरी आने वाली थी।"
         }
-      ],
-      "minimum_duration": 4
+      ]
     },
     {
       "background": "bg_village_post_office_pilot",
@@ -78,7 +79,7 @@
           "text": "डाकिया हरि चिट्ठियाँ लेकर डाकघर के सामने आ पहुँचा।"
         }
       ],
-      "minimum_duration": 9
+      "minimum_duration": 6.4
     },
     {
       "background": "bg_village_post_office_pilot",
@@ -126,8 +127,7 @@
             "type": "wide"
           }
         ]
-      },
-      "minimum_duration": 10
+      }
     },
     {
       "background": "bg_village_post_office_pilot",
@@ -205,7 +205,7 @@
           ]
         }
       ],
-      "minimum_duration": 7
+      "minimum_duration": 3.3
     },
     {
       "background": "bg_village_post_office_pilot",
@@ -255,8 +255,7 @@
       "camera": {
         "zoom": 1.13,
         "pan": 0.025
-      },
-      "minimum_duration": 11
+      }
     },
     {
       "background": "bg_village_post_office_pilot",
@@ -300,8 +299,7 @@
       "camera": {
         "zoom": 1.13,
         "pan": 0.025
-      },
-      "minimum_duration": 7
+      }
     }
   ]
 }

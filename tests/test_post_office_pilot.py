@@ -50,7 +50,7 @@ class PostOfficePilotTests(unittest.TestCase):
                          for seconds in durations]
                 plan = [{"character": line["speaker"]} for line in scene["speech"]]
                 runtime, chunks, report = pace_scene(scene, clips, plan, cfg, 30)
-                self.assertGreaterEqual(runtime["duration"], scene["duration"])
+                self.assertGreaterEqual(runtime["duration"], scene.get("minimum_duration", 1.2))
                 self.assertEqual(runtime["duration"], round(runtime["duration"] * 30) / 30)
                 self.assertEqual(len(chunks), len(clips))
                 for j, (start, data) in enumerate(chunks):
@@ -64,3 +64,32 @@ class PostOfficePilotTests(unittest.TestCase):
                 self.assertEqual(runtime.get("prop_tracks"), scene.get("prop_tracks"))
                 if scene.get("prop_tracks"):
                     self.assertTrue(validate_contacts(runtime, 960, 540))
+
+    def test_measured_ci_scene_gaps_and_action_timing(self):
+        story = json.loads((ROOT / "scripts/ek-chitthi-ka-safar.json").read_text(encoding="utf-8"))
+        # Speech lengths from successful Indic-TTS run 52937395862.
+        measured = [(3.9811,), (2.6442, 3.1331), (2.4845, 2.6142),
+                    (1.9258,), (3.3132, 2.3947), (4.8896,)]
+        cfg = story["settings"]["pacing"]
+        runtime_scenes, lines = [], []
+        for scene, durations in zip(story["scenes"], measured):
+            clips = [(np.full(round(d * RATE), .1, dtype=np.float32), {}) for d in durations]
+            plan = [{"character": row["speaker"]} for row in scene["speech"]]
+            runtime, _, report = pace_scene(scene, clips, plan, cfg, 30)
+            runtime_scenes.append(runtime)
+            lines.append(report)
+            self.assertTrue(all(a["end"] <= b["start"] for a, b in zip(report, report[1:])))
+        for i in range(len(lines) - 1):
+            gap = runtime_scenes[i]["duration"] - lines[i][-1]["end"] + lines[i+1][0]["start"]
+            with self.subTest(after_scene=i+1):
+                # Scene 4 includes a visible envelope transfer, not an idle hold.
+                self.assertGreaterEqual(gap, .4)
+                self.assertLessEqual(gap, 1.5 if i == 3 else .7)
+        walk = runtime_scenes[1]
+        path = walk["actors"][1]["walk_path"]
+        self.assertGreaterEqual((path["end"] - path["start"]) * walk["duration"], 3.3)
+        handoff = runtime_scenes[3]
+        contact_at = handoff["prop_tracks"][0]["states"][1]["at"] * handoff["duration"]
+        self.assertGreater(contact_at, lines[3][0]["end"])
+        self.assertTrue(validate_contacts(handoff, 960, 540))
+        self.assertLess(sum(s["duration"] for s in runtime_scenes), 33)

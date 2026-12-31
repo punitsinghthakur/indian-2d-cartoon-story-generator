@@ -9,10 +9,13 @@
   draft workflow never auto-approves assets.
 - Separate GitHub artifact-to-preview workflow; exact source and sprite hashes,
   visible-region checks, fail closed on unavailable source. New tests and
-  complete previous-version hash audit pass locally; GitHub CI pending.
-- Pilot story `ek-chitthi-ka-safar.json` (48s minimum, speech-led timing): two newly registered JSON
+  complete previous-version hash audit pass locally; GitHub CI passes all
+  460 tests and all 34 steps, including actual Hindi 1080p render.
+- Pilot story `ek-chitthi-ka-safar.json` (speech-led timing, action-only minimums): two newly registered JSON
   wardrobe looks, durable new post-office plate, walking, two-way dialogue,
   letter grip and handoff, front-view reaction. No new animation or voice engine.
+- Pilot voice-pacing follow-up: remove unnecessary scene floors; preserve natural
+  pauses, walking and handoff timing. Voice settings and engine unchanged elsewhere.
 - Structured JSON visual briefs for new postman and sorting-room image drafts:
   validated prompt composition, isolated GitHub CPU benchmark, no auto-rig
   claim or automatic registry mutation.

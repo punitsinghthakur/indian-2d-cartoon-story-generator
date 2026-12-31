@@ -230,7 +230,7 @@ You are writing a story file for a Hindi 2D cartoon renderer. Output one valid J
   - pick up / put down: the actor plays a `pick` beat and the change sits where the bend is fully down (preflight prints the window); the hand goes to the prop's grip, characters with legs crouch for low props, a sari bends but never crouches
   - hand over: both actors play `give` at the change, stand facing each other, about an arm's length apart; the prop changes hands at a point between them
   - the owner needs `beats` (not `walk_path`); it may walk before and after, carrying the prop
-  - scenes full of actions need their time: `"settings":{"pacing":{"timing":"fixed"}}` keeps each scene's `duration` (every speech line must then fit its `start`..`end`); with the default `auto` a scene lasts only as long as its speech
+  - scenes full of actions need their time: `"settings":{"pacing":{"timing":"fixed"}}` keeps each scene's `duration` (every speech line must then fit its `start`..`end`); with the default `auto` a scene follows measured speech plus short pauses, and an optional action-only `minimum_duration`
   - preflight measures every change and says what to move: "stand mohan near x 0.456", "put mohan near x 0.41", "put the prop higher, on a table", "dadi must face mohan"
   - a prop can be held by one character at a time; changing hands within one character, ground-to-ground moves and props that turn in the hand are not supported yet
 - not supported yet: sitting in the front view, sitting on the floor
@@ -376,7 +376,12 @@ The planner sets an optional scene field `minimum_duration` (seconds), 8 for
 tree, 11 for turning, 9 for door. It must lie between 1.2 and authored
 `duration` (inclusive), and is used only to prevent automatic voice pacing
 from shrinking a shot below the time reserved for the animation. Longer
-speech can still extend it; fixed pacing is unchanged. The path and door
+speech can still extend it; fixed pacing is unchanged. Do not copy authored
+`duration` into every scene as a minimum: ordinary narration/dialogue needs
+no floor. Reserve only the time needed to complete a visible action (e.g.,
+walking or a handoff). Keep natural pauses (roughly 0.4–0.7 seconds across
+ordinary cuts); review longer action holds instead of leaving idle silence.
+The path and door
 timings are scene fractions, not word-level narration alignment.
 
 ```sh

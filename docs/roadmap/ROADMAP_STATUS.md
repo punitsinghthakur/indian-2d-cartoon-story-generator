@@ -6,6 +6,8 @@
 
 ## V0.6.13 — CPU asset generation prototype (2026-12-31)
 
+- [पहला GitHub benchmark run](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52899477894) में 27 HF files डाउनलोड हुईं, dependencies install और offline tests पास, पर OpenVINO 2025.4.1 के साथ GenAI 2025.4.0.0 की shared-library ABI mismatch से inference शुरू नहीं हुआ। 2025.4.0 runtime और 2025.4.0.0 tokenizer/GenAI exact pins तथा pre-download import smoke check लगाकर उसी branch पर retry।
+
 - User की मंजूरी से V0.6.12 के verified remote commit `5c9223a` से branch `feature/v0.6.13-cpu-asset-prototype` बनाई। V0.6.12 [CI run 52758923106](https://github.com/punitsinghthakur/indian-2d-cartoon-story-generator/actions/runs/52758923106) सफल: regression, सभी 17 QA gates, Indic-TTS और render artifact upload।
 - Separate OpenVINO GenAI CPU benchmark: `OpenVINO/LCM_Dreamshaper_v7-int8-ov` (~2.29 GB, pinned revision), 4 steps, 1 character + 2 backgrounds. `tools/asset_generation/cases.json` में prompts/seeds; dedicated Actions workflow, model cache, per-image inference time, pipeline load time और peak process RSS report।
 - सभी outputs drafts हैं: registry या renderer में auto-import नहीं। Existing assets, movement, voice, render code और main unchanged। Model card MIT, upstream DreamShaper CreativeML OpenRAIL-M; production use से पहले terms review।
